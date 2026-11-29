@@ -20,8 +20,10 @@ class ContextManager:
 
    def start_root(self, testCaseId):
        self.root_id = f"{testCaseId}_{uuid.uuid4().hex[:6]}"
-       os.makedirs("logs", exist_ok=True)
-       self.log_file_path = f"logs/context_log_{self.root_id}.json"
+       # a run started by the web app keeps it in its own folder (runDir), not in a ./logs every run shares
+       folder = os.path.join(os.getenv("runDir") or ".", "logs")
+       os.makedirs(folder, exist_ok=True)
+       self.log_file_path = os.path.join(folder, f"context_log_{self.root_id}.json")
        self._log = []
        with open(self.log_file_path, "w", encoding="utf-8") as f:
            json.dump({"root_id": self.root_id, "log": []}, f, indent=2)

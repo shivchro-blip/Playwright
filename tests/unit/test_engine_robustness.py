@@ -248,3 +248,16 @@ def test_no_blocking_sleep_inside_async_functions():
                             and node.func.value.id == "time":
                         found.append(f"{path.relative_to(root)}:{node.lineno} in {fn.name}()")
     assert found == []  # before: utils/auth_helper.py login_if_needed() stopped Playwright for 2 s
+
+
+@pytest.mark.parametrize("run_dir", [True, False])
+def test_the_context_log_goes_to_the_run_folder_when_there_is_one(tmp_path: Path, monkeypatch, run_dir: bool):
+    monkeypatch.chdir(tmp_path)
+    if run_dir:
+        monkeypatch.setenv("runDir", str(tmp_path / "runs" / "r1"))
+    else:
+        monkeypatch.delenv("runDir", raising=False)
+    cm = ContextManager()
+    cm.start_root("TC-1")
+    expected = tmp_path / "runs" / "r1" / "logs" if run_dir else tmp_path / "logs"
+    assert Path(cm.log_file_path).resolve().parent == expected  # before: always ./logs, shared by every run
