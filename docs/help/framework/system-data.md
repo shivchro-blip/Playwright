@@ -29,6 +29,12 @@
 | `login_pre` | no | Login steps file (same step format as a test case), relative to the workspace. |
 | `username_env` / `password_env` | no | Names of the `.env` variables holding the credentials. |
 | `loginType: "urlEmbed"` | no | Send the credentials as HTTP authentication. |
+| `token_wait_seconds` | no | After signing in, the longest wait for the site's `token` in local storage (saved as `DICT.authToken`). 5 when not given; `0` for a site without one. The token is read as soon as it is there and stays the same for `token_settle_seconds`. |
+| `token_settle_seconds` | no | How long the token must stay unchanged before it is read (2 when not given). Set it to `token_wait_seconds` for a fixed wait, as before. |
+
+Browsers of tests that run in parallel start 3-9 s apart, so they don't all sign in at the same moment; tests one at a time start at once. `browserStartStagger` in `.env` changes it (`"2-5"`, or `0` for none).
+
+A reusable test case with its own `"env"` signs in to that environment's `base_url` with that environment's login, as its credentials already were.
 
 ## Adding a system
 

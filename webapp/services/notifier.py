@@ -19,6 +19,7 @@ from email.message import EmailMessage
 from typing import TYPE_CHECKING, Callable, Iterable
 from urllib.parse import urlsplit
 
+from webapp.services import outbound
 from webapp.services.run_insights import FAILING, compare, previous_run, summarize
 
 if TYPE_CHECKING:
@@ -157,6 +158,10 @@ def _post(url: str, payload: dict) -> None:
     parts = urlsplit(url)
     if parts.scheme not in ("https", "http") or not parts.netloc:
         raise NotifyError("the configured URL is not an http(s) URL")
+    try:
+        outbound.check(url)  # not the cloud metadata service, and only the allowed hosts when they are set
+    except outbound.OutboundError as e:
+        raise NotifyError(str(e)) from None
     request = urllib.request.Request(url, data=json.dumps(payload).encode("utf-8"), method="POST",
                                      headers={"Content-Type": "application/json", "User-Agent": "AutoPlay"})
     try:

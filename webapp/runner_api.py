@@ -111,7 +111,7 @@ async def results(run_id: str, request: Request, name: str = Depends(runner_name
                 size += len(chunk)
                 if size > MAX_UPLOAD:
                     raise HTTPException(413, "The results archive is too large.")
-                out.write(chunk)
+                await run_in_threadpool(out.write, chunk)  # a disk write must not hold up every open page
         try:
             files = await run_in_threadpool(services().runs.remote_results, run, Path(tmp))
         except ArchiveError as e:

@@ -68,18 +68,6 @@ logging.getLogger('playwright').setLevel(logging.WARNING)
 logging.getLogger('asyncio').setLevel(logging.WARNING)
 
 
-def load_test_cases_from_json(file_path, selected_tags, selected_modules, selected_env):
-    with open(file_path, "r", encoding="utf-8") as file:
-      logger.info(f"Try to load test case: {file}")
-    test_data = json.load(file)
-    return [
-        test_case for test_case in test_data["testCases"]
-        if (not selected_tags or any(tag in selected_tags for tag in test_case["tags"]))
-           and (not selected_modules or test_case["module"] in selected_modules)
-           and (not selected_env or any(env in selected_env for env in test_case["environment"]))
-    ]
-
-
 def load_test_cases_from_folder(folder_path, selected_tags=[], selected_modules=[], selected_env=[]):
     logger.warning("~~~ Loading Test Cases From Folder ~~~")
     LOAD_ERRORS.clear()  # the problems of this load
@@ -217,30 +205,3 @@ def load_all_test_cases(root_folder_OLD, selected_tags=[], selected_modules=[], 
 
     logger.info("Total Loaded Test Cases: %d", len(test_cases))
     return test_cases
-
-def load_api(root_folder):
-    logger.info("~~~ Loading ALL API Endpoints ~~~")
-    apiEndpoints = []
-
-    if not os.path.exists(root_folder):
-        logger.error("Root Directory %s not found.", root_folder)
-        return []
-
-        file_path = os.path.join(root_folder, "data/mappings/apiEndpoints.json")
-        logger.info("-> Reading API File: %s", file_path)
-
-        try:
-            with open(file_path, "r", encoding="utf-8") as file:
-                data = json.load(file)
-
-            endpoints = data.get("endpoints", {}) 
-
-            for endpointName, endpointData in endpoints.items():
-                apiEndpoints[endpointName] = endpointData
-                logger.info(f"Loaded API Endpoint: {endpointName}\nData: {endpointData}")
-
-        except Exception as e:
-            logger.error("[ERROR] Failed to read %s: %s", file_path, e)
-
-    logger.info("Total Loaded API Endpoints: %d", len(apiEndpoints))
-    return apiEndpoints
