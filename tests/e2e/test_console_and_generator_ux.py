@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 from playwright.sync_api import expect, sync_playwright
 
+from tests.e2e.test_debug_tools import click_until
 from tests.e2e.test_runs import run_and_wait
 from tests.e2e.test_ui import running_app
 
@@ -158,8 +159,9 @@ def test_a_browser_that_cannot_start_is_one_cause_with_a_way_out(workspace: Path
         page.get_by_test_id("run-button").click()
         shared = page.get_by_test_id("shared-cause")
         expect(shared).to_contain_text("The browser could not start", timeout=240_000)
-        page.get_by_test_id("fix-headless").click()
-        expect(page.get_by_role("switch", name="Headless")).to_have_attribute("aria-checked", "true")
+        click_until(page.get_by_test_id("fix-headless"),  # the panel is redrawn once the report is ready
+                    lambda t: expect(page.get_by_role("switch", name="Headless")).to_have_attribute(
+                        "aria-checked", "true", timeout=t), timeout_s=60)
         browser.close()
 
 

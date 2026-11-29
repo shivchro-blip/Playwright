@@ -20,6 +20,8 @@ from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from pathlib import Path
 
+from webapp.services.private_files import PRIVATE, create_private, write_private
+
 ROLES = ("viewer", "runner", "editor", "admin")
 # What each role may do; a role can do everything the roles before it can
 PERMISSIONS = {
@@ -146,10 +148,8 @@ class UserStore:
         return {u["username"]: User(**u) for u in data.get("users", [])}
 
     def _write(self, users: dict[str, User]) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = self.path.with_name(self.path.name + ".tmp")
-        tmp.write_text(json.dumps({"users": [asdict(u) for u in users.values()]}, indent=2), encoding="utf-8")
-        tmp.replace(self.path)
+        # password and token hashes: readable by this account only
+        write_private(self.path, json.dumps({"users": [asdict(u) for u in users.values()]}, indent=2), PRIVATE)
 
     def list(self) -> list[User]:
         return sorted(self._read().values(), key=lambda u: u.username.casefold())
@@ -236,7 +236,8 @@ class UserStore:
             self._write(users)
         return changed
 
-    def sso_user(self, username: str, role: str | None, grants: list[dict] | None, default_role: str = "") -> User:
+    def sso_user(self, username: str, role: str | None, grants: list[dict] | None, default_role: str = "",
+                 vouched: bool = True) -> User:
         """The user who just signed in through single sign-on, created or updated. `role` and `grants` come from
         the identity provider's groups when it sends any that are mapped (it is then the source of truth);
         otherwise a known user keeps their role here and a new one gets `default_role` (none: refused)."""
@@ -252,6 +253,12 @@ class UserStore:
                 user = users[username] = User(username, role, sso=True)
             elif user.disabled:
                 raise PermissionError(f"{username} is disabled.")
+            elif user.password_hash and not vouched:
+                # an account that signs in with a password here is only taken over by single sign-on when the
+                # provider vouches for the name: an email it did not verify can be anyone's (and can be an admin's)
+                raise PermissionError(f"{username} signs in with a password here, and the identity provider did not "
+                                      "confirm this address (email_verified). Sign in with the password, or ask an "
+                                      "admin to set AUTOPLAY_OIDC_USERNAME_CLAIM to a claim the provider controls.")
             elif role:
                 user.role = role
             if role and role not in ROLES:
@@ -323,11 +330,7 @@ def session_secret(path: Path) -> str:
     path = Path(path)
     if path.is_file():
         return path.read_text(encoding="utf-8").strip()
-    path.parent.mkdir(parents=True, exist_ok=True)
     value = secrets.token_urlsafe(48)
-    path.write_text(value, encoding="utf-8")
-    try:
-        path.chmod(0o600)
-    except OSError:
-        pass
+    if not create_private(path, value):  # made private from the start (it signs every session); another process won
+        return path.read_text(encoding="utf-8").strip()
     return value

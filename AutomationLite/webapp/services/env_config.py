@@ -9,6 +9,8 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from webapp.services.private_files import write_private
+
 # NOTIFY_*: notification webhook URLs and SMTP settings (a webhook URL is a credential)
 SECRET_PATTERN = re.compile(r"(USERNAME|PASS|PWD|SECRET|TOKEN|APIKEY|API_KEY|_KEY|KEY_|CREDENTIAL|AUTH|COOKIE|PRIVATE"
                             r"|^NOTIFY_)", re.IGNORECASE)
@@ -139,10 +141,8 @@ class EnvConfigService:
                 lines[i] = f"{m.group(1)}={pending.pop(m.group(1))}"
         lines.extend(f"{k}={v}" for k, v in pending.items())
 
-        self.env_path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = self.env_path.with_name(self.env_path.name + ".tmp")
-        tmp.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        tmp.replace(self.env_path)
+        # keeps the file's permissions: a .env made private (chmod 600) stays private after a save
+        write_private(self.env_path, "\n".join(lines) + "\n")
 
 
 def format_value(value: object) -> str:

@@ -18,6 +18,8 @@ import threading
 import time
 from pathlib import Path
 
+from webapp.services.private_files import PRIVATE, write_private
+
 TOKEN_PREFIX = "apr_"
 NAME_OK = re.compile(r"^[A-Za-z0-9][\w\-]{0,39}$")
 LABEL_OK = re.compile(r"^[A-Za-z0-9][\w\-.]{0,29}$")
@@ -47,10 +49,7 @@ class RunnerStore:
         return data if isinstance(data, dict) else {}
 
     def _write(self, data: dict[str, dict]) -> None:
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = self.path.with_suffix(".tmp")
-        tmp.write_text(json.dumps(data, indent=2), encoding="utf-8")
-        tmp.replace(self.path)
+        write_private(self.path, json.dumps(data, indent=2), PRIVATE)  # runner token hashes: this account only
 
     def names(self) -> list[str]:
         return sorted(self._read())

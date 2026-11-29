@@ -201,8 +201,15 @@ class ApiAuditMiddleware:
 
 
 def _safe_next(target: str) -> str:
-    parts = urlsplit(target or "/")
-    return target if target.startswith("/") and not target.startswith("//") and not parts.netloc else "/"
+    """A path on this app to open after signing in; "/" for anything else. Browsers read "\\" as "/" and drop tabs and
+    line breaks, so "/\\evil.example" or "/<tab>/evil.example" lead off this app: refused (an open redirect would turn
+    a link to this sign-in page into a phishing page right after a real sign-in)."""
+    target = str(target or "/")
+    if not target.startswith("/") or target.startswith("//") or any(c == "\\" or ord(c) < 32 or ord(c) == 127
+                                                                     for c in target):
+        return "/"
+    parts = urlsplit(target)
+    return "/" if parts.scheme or parts.netloc else target
 
 
 def _login_page(error: str = "", next_path: str = "/") -> HTMLResponse:
@@ -343,7 +350,10 @@ def install_auth(app, settings: Settings) -> None:
         try:
             who = await run.io_bound(sso_client(settings).finish, flow, dict(request.query_params))
             role, grants = RoleMap.parse(settings.oidc_role_map).resolve(who.groups)
-            user = services().users.sso_user(who.username, role, grants, settings.oidc_default_role)
+            # the provider vouches for the name: a claim it controls, or an email it says it verified
+            vouched = settings.oidc_username_claim != "email" or who.claims.get("email_verified") is True
+            user = services().users.sso_user(who.username, role, grants, settings.oidc_default_role,
+                                             vouched=vouched)
         except (SSOError, PermissionError, ValueError) as e:
             services().audit.record("?", "login.failed", client, via="sso", reason=str(e))
             return _login_page(str(e), next_path)

@@ -7,6 +7,7 @@ from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
 
+from tests.e2e.test_debug_tools import click_until
 from tests.e2e.test_ui import running_app
 
 FIXTURES = Path(__file__).resolve().parents[1] / "unit" / "fixtures" / "opa_pages"
@@ -39,8 +40,9 @@ def test_from_html_builds_the_fields_and_steps_and_adds_them_to_the_page(workspa
         open_generator(page, "Pages")
         page.get_by_text("OpaPage", exact=True).first.click()
         expect(page.get_by_role("heading", name="OpaPage", level=2)).to_be_visible()
-        page.get_by_test_id("html-open").click()
         dialog = page.get_by_role("dialog", name="Add fields from pasted HTML")
+        # the page editor is redrawn once the page has loaded: a click in that moment is dropped
+        click_until(page.get_by_test_id("html-open"), lambda ms: expect(dialog).to_be_visible(timeout=ms), 60)
         dialog.get_by_test_id("html-build").click()  # nothing pasted yet
         expect(page.get_by_text("Paste the page's HTML first.")).to_be_visible()
         dialog.get_by_test_id("html-input").fill(html)
@@ -87,16 +89,16 @@ def test_from_html_adds_the_steps_to_the_open_test(workspace: Path, tmp_path: Pa
         open_generator(page, "Pages")
         page.get_by_text("OpaPage", exact=True).first.click()
         expect(page.get_by_role("heading", name="OpaPage", level=2)).to_be_visible()
-        page.get_by_test_id("html-open").click()
         dialog = page.get_by_role("dialog", name="Add fields from pasted HTML")
+        click_until(page.get_by_test_id("html-open"), lambda ms: expect(dialog).to_be_visible(timeout=ms), 60)
         dialog.get_by_test_id("html-input").fill(html)
         dialog.get_by_test_id("html-build").click()
         expect(dialog.get_by_test_id("html-found")).to_contain_text("7 fields found")
         dialog.get_by_test_id("html-add").click()  # the page first, so the step can find its fields
         page.get_by_role("region", name="Page editor").get_by_role("button", name="Save").click()
         expect(page.get_by_role("region", name="Page editor").get_by_text("unsaved")).to_be_hidden()
-        page.get_by_test_id("html-open").click()
         dialog = page.get_by_role("dialog", name="Add fields from pasted HTML")
+        click_until(page.get_by_test_id("html-open"), lambda ms: expect(dialog).to_be_visible(timeout=ms), 60)
         dialog.get_by_test_id("html-input").fill(html)
         dialog.get_by_test_id("html-build").click()
         dialog.get_by_test_id("html-add-test").click()

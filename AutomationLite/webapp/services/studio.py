@@ -18,6 +18,7 @@ from dataclasses import dataclass, field
 from urllib.parse import urlsplit
 
 from utils.element_identity import make_identity
+from webapp.services import outbound
 from webapp.services.locator_check import build_locator
 from webapp.services.page_scan import ENUMERATE, candidates_for, field_type
 from webapp.services.recorder import Recording, field_name
@@ -107,6 +108,8 @@ def _check_url(url: str) -> str:
     parts = urlsplit(url or "")
     if parts.scheme not in ("http", "https") or not parts.netloc:
         raise StudioError("Give a full http(s) address of the page to open.")
+    if outbound.blocked_page(url):
+        raise StudioError(outbound.BLOCKED_MESSAGE)
     return url
 
 
@@ -127,6 +130,7 @@ class StudioSession:
         try:
             self._browser = await self._pw.chromium.launch(headless=True)
             context = await self._browser.new_context(viewport=VIEWPORT, storage_state=storage_state)
+            await outbound.guard_context_async(context)  # no cloud metadata pages, also through a redirect
             self.page = await context.new_page()
             await self.page.goto(url, wait_until="load", timeout=30000)
             from webapp.services.site_ids import detect_expression
@@ -174,9 +178,14 @@ class StudioSession:
         if not self.open:
             raise StudioError("Open a page first.")
 
+    async def _refuse_blocked(self) -> None:
+        if await outbound.page_shows_blocked_async(self.page):  # a redirect or a click led to it
+            raise StudioError(outbound.BLOCKED_MESSAGE)
+
     async def screenshot(self) -> str:
         """The page as a data: URL for an image."""
         self._need()
+        await self._refuse_blocked()
         png = await self.page.screenshot(type="jpeg", quality=75, scale="css")  # clicks are in CSS pixels
         return "data:image/jpeg;base64," + base64.b64encode(png).decode()
 
@@ -187,6 +196,7 @@ class StudioSession:
     async def pick(self, x: float, y: float, taken: set[str]) -> Picked | None:
         """The interactive element at viewport point (x, y), named and located; None when there is none."""
         self._need()
+        await self._refuse_blocked()
         if not await self.page.evaluate(PICK_JS, [x, y]):
             return None
         found = await self.page.evaluate(ENUMERATE, self.id_attribute or "")

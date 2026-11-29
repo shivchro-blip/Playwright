@@ -72,7 +72,7 @@ def open_runners() -> None:
                     ui.button("Cancel", color=None, on_click=lambda: box.submit(False)).classes("any-btn is-38")
                     ui.button("Save", color=None, on_click=lambda: box.submit(True)) \
                         .props('data-testid="runner-labels-save"').classes("any-primary")
-            if await box:
+            if await box and guard("users", "change runner labels", name):  # again: the role may have changed
                 try:
                     saved = svc.runners.set_labels(name, _labels(field.value))
                 except ValueError as e:

@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from webapp.services import outbound
 from webapp.services.locator_check import build_locator
 from webapp.services.recorder import field_name
 
@@ -225,6 +226,9 @@ def scan_page(url: str, *, id_attribute: str = "", id_prefix: str = "", storage_
     if parts.scheme not in ("http", "https") or not parts.netloc:
         result.error = "Enter a full http(s) URL (the page's path and the system's base_url make one)."
         return result
+    if outbound.blocked_page(url):
+        result.error = outbound.BLOCKED_MESSAGE
+        return result
     if id_attribute and not ATTR_RE.match(id_attribute):
         result.error = f"{id_attribute!r} is not an attribute name."
         return result
@@ -237,8 +241,13 @@ def scan_page(url: str, *, id_attribute: str = "", id_prefix: str = "", storage_
             browser = p.chromium.launch(headless=True)
             try:
                 state = str(storage_state) if storage_state and Path(storage_state).is_file() else None
-                page = browser.new_context(viewport={"width": 1280, "height": 900}, storage_state=state).new_page()
+                context = browser.new_context(viewport={"width": 1280, "height": 900}, storage_state=state)
+                outbound.guard_context(context)  # no cloud metadata pages, also through a redirect or a frame
+                page = context.new_page()
                 page.goto(url, wait_until=wait_until, timeout=timeout_ms)
+                if outbound.page_shows_blocked(page):  # a redirect to it: nothing of the page goes back
+                    result.error = outbound.BLOCKED_MESSAGE
+                    return result
                 _scan(page, result, id_attribute, id_prefix, visible_only)
             finally:
                 browser.close()
