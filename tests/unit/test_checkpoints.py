@@ -100,6 +100,7 @@ def test_run_options_for_running_from_a_step_are_checked(manager, tmp_path):
     env = manager._environment(run)
     assert env["runFromStep"] == "3" and env["resumeCheckpoint"] == str(good) and env["saveCheckpoints"] == "true"
     assert env["checkpointsDir"] == str(run.dir / "checkpoints")
+    assert env["runDir"] == str(run.dir)  # failure screenshots and traces stay in the run's own folder
     assert manager.start(_config({"startUrl": "https://portal.example/apply", "runFromStep": 2}))
 
 

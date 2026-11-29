@@ -281,6 +281,7 @@ def pytest_environment(run: Run, workspace: Path) -> dict[str, str]:
     if level:  # one choice for every framework logger, ahead of any per-module level in .env
         env.update({k: str(level) for k in ("TestSuiteLoggerLevel", "PageLoggerLevel", "FormHandlerLoggerLevel")})
     env["checkpointsDir"] = str(run.dir / "checkpoints")  # used when saveCheckpoints is on
+    env["runDir"] = str(run.dir)  # failure screenshots and traces go here, not to a folder every run shares
     if is_truthy(cfg.options.get("debugOnFailure")):  # only a run that asked for it can pause (utils/debug_pause.py)
         env["debugDir"] = str(run.dir / "debug")
     else:

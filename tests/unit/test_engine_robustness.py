@@ -203,3 +203,29 @@ def test_savefield_regex_may_contain_a_pipe():
 def test_savefield_without_a_regex_saves_the_text():
     action = asyncio.run(customField_SaveField_CreateAction(POM, "appId|appId"))
     assert (action["value"], action["field"], action["regex"]) == ("appId", "appId", "")
+
+
+# ───────────── failure screenshots: in the run's own folder ─────────────
+
+class ShotPage:
+    async def screenshot(self, path: str, full_page: bool = False) -> None:
+        Path(path).write_bytes(b"\x89PNG")
+
+    async def content(self) -> str:
+        return "<html></html>"
+
+    url = "https://site.test/form"
+
+
+@pytest.mark.parametrize("run_dir", [True, False])
+def test_failure_screenshots_go_to_the_run_folder_when_there_is_one(tmp_path: Path, monkeypatch, run_dir: bool):
+    from utils.errors import attach_allure_failure_details
+    monkeypatch.chdir(tmp_path)  # a command-line run: ./reports
+    if run_dir:
+        monkeypatch.setenv("runDir", str(tmp_path / "runs" / "r1"))
+    else:
+        monkeypatch.delenv("runDir", raising=False)
+    asyncio.run(attach_allure_failure_details(ShotPage(), name="Step Failure"))
+    shots = list(tmp_path.rglob("Step Failure_*.png"))
+    expected = tmp_path / "runs" / "r1" / "screenshots" if run_dir else tmp_path / "reports" / "screenshots"
+    assert [p.parent for p in shots] == [expected]  # before: always ./reports, shared by every run
