@@ -49,7 +49,9 @@ realistic security/a11y gap; Low = hardening, edge cases, hygiene.
 | SEC-03 | Low | Web app | Session cookie never `Secure`, even behind HTTPS. | `https_only=False` hard-coded. | `Secure` when `AUTOPLAY_PUBLIC_URL` is `https://` (plain-http installs keep working). | `test_session_cookie_is_secure_only_when…` |
 | TOOL-01 | Low | tools | `check_pom.py` with missing args or `--help` → `IndexError`. It also could not see DATA-01/02. | No usage handling. | Usage/exit 2, `--help`; new WARN checks: undefined common actions, unknown/invalid autoGen rules (`--strict` makes them errors). | `test_usage_instead_of_a_crash`, `test_undefined_common_actions…`, `test_no_warnings_when…` |
 
-### Open — needs your decision or your files
+### Open — outside the code
+
+The NYBE workspace items (DATA-01..03) are out of scope by the owner's decision: that workspace is kept locally, not in the repository. Branch protection (PROC-01) is a repository setting.
 
 | ID | Sev | Area | Finding | Recommendation |
 |---|---|---|---|---|
@@ -75,6 +77,10 @@ realistic security/a11y gap; Low = hardening, edge cases, hygiene.
 | UI-02 | Medium | "Fix on the live page" vanished after "Use this": the Generator reopened the fixed test and its run panel, where the dialog lived, was redrawn (only when that test was open). Found by PR #78 CI. | The dialog is made at the page's layout and removed when it closes (merged in #78). | `test_fix_the_locator_on_the_live_page…` |
 | UI-03 | Low | Saving a monitor or journey after its list was redrawn (a check or run finished) raised "The parent element this slot belongs to has been deleted": no notice, no refreshed list. Found by PR #78 CI. | The rest of the save runs in the page's layout (merged in #78). | `test_monitors.py` |
 | ENG-15 | Medium | Failure screenshots and traces of every web-app run went to one shared `./reports` folder: runs side by side mixed their files, and "Clear all" counted and deleted other runs' files. Found by PR #78 CI. | A run started by the web app writes them to its own folder (`runDir`); a command-line run still uses `./reports` (merged in #78). | `test_failure_screenshots_go_to_the_run_folder…`, `test_clear_all.py` |
+| ASYNC-01 | Low | The legacy login (`utils/auth_helper.py`) called `time.sleep(2)` inside an async function: Playwright stood still for 2 s; API steps made their HTTP call on the event loop for up to the request timeout. | `await asyncio.sleep(2)`; the HTTP call runs on a worker thread. A unit test fails if any async function in `utils/`, `webapp/`, `pages/` or the suite calls `time.sleep` again. | `test_no_blocking_sleep_inside_async_functions` |
+| SEC-06 | Low | The remote-runner API's record of refused tokens was never pruned (one entry per client address, kept forever). | Entries forgotten after the 5-minute window, record capped at 10 000, as for sign-ins. | `test_refused_runner_tokens_are_forgotten_after_the_window` |
+| SEC-07 | Low | Excel uploads (data sets) are parsed with `xml.etree`. Not exploitable as is (expat neither fetches external entities nor allows runaway expansion; sizes are capped), but nothing stopped a DTD. | A workbook part that declares a DTD or an entity is refused; Excel never writes one. | `test_a_workbook_part_with_a_dtd_is_refused` |
+| NIT-02 | — | `addWarn` was defined twice in `utils/dynamic_form_handler.py` (the import and an identical copy). | One definition (the import). | unit suite |
 
 ### Checked and sound (no change needed)
 

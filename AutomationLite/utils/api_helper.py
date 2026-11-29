@@ -1,3 +1,4 @@
+import asyncio
 import re
 import requests
 import logging
@@ -126,9 +127,9 @@ async def run_api_request(endpoint_key: str, dictionaryContext, env=None):
         # Header and body values can hold tokens/credentials: log names only
         logger.info(f"url: {url}\nheaders: {list(headers)}\nbody keys: {list(body)}")
         if method == "GET":
-            res = requests.get(url, headers=headers, params=body, timeout=timeout)
+            res = await asyncio.to_thread(requests.get, url, headers=headers, params=body, timeout=timeout)
         elif method == "POST":
-            res = requests.post(url, headers=headers, json=body, timeout=timeout)
+            res = await asyncio.to_thread(requests.post, url, headers=headers, json=body, timeout=timeout)
         else:
             raise Exception(f"Unsupported method: {method}")
 
