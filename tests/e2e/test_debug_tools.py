@@ -168,6 +168,8 @@ def test_fix_the_locator_on_the_live_page_then_run_again_and_mark_the_run(worksp
         expect(picked).to_be_visible(timeout=60_000)
         expect(picked).to_contain_text("notes")
         dialog.get_by_test_id("fix-use-picked").click()
+        # the click is answered on the server: read the file once the app says it saved it
+        expect(page.get_by_text("Saved the new locator for 'missing'")).to_be_visible()
         saved = json.loads(page_file.read_text(encoding="utf-8"))
         assert "notes" in json.dumps(saved["fields"]["missing"]) and saved["fields"]["missing"]["type"] == "text"
         dialog.get_by_test_id("fix-close").click()

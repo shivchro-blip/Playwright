@@ -20,45 +20,62 @@ from tests.e2e.fixtures.ai import fake_anthropic
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
 
+PORT_TAKEN = ("address already in use", "10048")  # Linux/macOS, Windows (WSAEADDRINUSE)
+
+
+def wait_until_serving(proc: subprocess.Popen, url: str, log_path: Path, last_try: bool) -> bool:
+    """True once the app answers; False when it stopped because its port was taken (start it again on another);
+    any other exit, or no answer in a minute, fails the test with the app's log."""
+    for _ in range(120):
+        try:
+            urllib.request.urlopen(url + "login", timeout=2)  # public, with or without sign-in
+            return True
+        except OSError:
+            if proc.poll() is not None:
+                text = log_path.read_text(encoding="utf-8")
+                if not last_try and any(sign in text for sign in PORT_TAKEN):
+                    return False
+                pytest.fail("web app exited:\n" + text)
+            time.sleep(0.5)
+    pytest.fail("web app did not start")
+
+
 @contextlib.contextmanager
 def running_app(tmp_path: Path, cwd: Path | None = None, **extra_env: str):
     env_file = tmp_path / "ui.env"
     env_file.write_text("systemConfig=SMOKE\nenvConfig=dev\nrunTags=smoke\nbrowsers=chromium\nheadlessMode=true\n",
                         encoding="utf-8")
-    port = free_port()
     # Drop PYTEST_* variables: NiceGUI treats them as its own screen-test mode
     base_env = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST_")}
     fake_codegen = Path(__file__).resolve().parent / "fixtures" / "recorder" / "fake_codegen.py"
     base_env = {k: v for k, v in base_env.items() if k not in ("ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE")}
     ai_server, ai_url = fake_anthropic.serve()  # AI assist talks to a local fake Messages API
-    env = {**base_env, "AUTOPLAY_PORT": str(port), "AUTOPLAY_RUNS_DIR": str(tmp_path / "runs"),
-           "AUTOPLAY_DOTENV_PATH": str(env_file), "PYTHONUNBUFFERED": "1",
-           "AUTOPLAY_RECORDER_COMMAND": json.dumps([sys.executable, str(fake_codegen)]),
-           "ANTHROPIC_BASE_URL": ai_url, "ANTHROPIC_API_KEY": "sk-ant-test-not-a-real-key", **extra_env}
-    log = (tmp_path / "webapp.log").open("w", encoding="utf-8")
-    proc = subprocess.Popen([sys.executable, "-m", "webapp"], cwd=cwd or REPO_ROOT, env=env, stdout=log,
-                            stderr=subprocess.STDOUT)
-    url = f"http://127.0.0.1:{port}/"
+    log = proc = None
     try:
-        for _ in range(120):
-            try:
-                urllib.request.urlopen(url + "login", timeout=2)  # public, with or without sign-in
+        for attempt in range(1, 4):  # a port something outside the tests took meanwhile: start again on another
+            port = free_port()
+            env = {**base_env, "AUTOPLAY_PORT": str(port), "AUTOPLAY_RUNS_DIR": str(tmp_path / "runs"),
+                   "AUTOPLAY_DOTENV_PATH": str(env_file), "PYTHONUNBUFFERED": "1",
+                   "AUTOPLAY_RECORDER_COMMAND": json.dumps([sys.executable, str(fake_codegen)]),
+                   "ANTHROPIC_BASE_URL": ai_url, "ANTHROPIC_API_KEY": "sk-ant-test-not-a-real-key", **extra_env}
+            log = (tmp_path / "webapp.log").open("w", encoding="utf-8")
+            proc = subprocess.Popen([sys.executable, "-m", "webapp"], cwd=cwd or REPO_ROOT, env=env, stdout=log,
+                                    stderr=subprocess.STDOUT)
+            url = f"http://127.0.0.1:{port}/"
+            if wait_until_serving(proc, url, tmp_path / "webapp.log", last_try=attempt == 3):
                 break
-            except OSError:
-                if proc.poll() is not None:
-                    pytest.fail("web app exited:\n" + (tmp_path / "webapp.log").read_text(encoding="utf-8"))
-                time.sleep(0.5)
-        else:
-            pytest.fail("web app did not start")
+            log.close()
         yield url
     finally:
         ai_server.shutdown()
-        proc.terminate()
-        try:
-            proc.wait(timeout=15)
-        except subprocess.TimeoutExpired:
-            proc.kill()
-        log.close()
+        if proc is not None:
+            proc.terminate()
+            try:
+                proc.wait(timeout=15)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+        if log is not None:
+            log.close()
         server_log = (tmp_path / "webapp.log").read_text(encoding="utf-8")
         # Windows' proactor loop logs this when the browser closes a socket first; it is not an app error
         server_log = re.sub(
