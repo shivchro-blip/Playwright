@@ -147,3 +147,23 @@ def test_browser_sign_in_with_session_cookie_and_throttling(app_client):
         client.post("/login", data={"username": "vic", "password": "nope"})
     assert "Too many attempts" in client.post("/login", data={"username": "vic", "password": PASSWORD}).text
     assert {"login", "login.failed", "logout", "login.throttled"} <= {e["action"] for e in svc.audit.recent()}
+
+
+def test_session_cookie_is_secure_only_when_the_app_is_served_over_https(app_client, monkeypatch):
+    from collections import defaultdict, deque
+
+    from webapp import auth
+    from webapp.auth import install_auth, secure_cookie
+    from webapp.settings import Settings
+    monkeypatch.setattr(auth, "_failures", defaultdict(deque))  # sign-in attempts other tests made from this client
+    assert secure_cookie(Settings(public_url="https://autoplay.example.com"))
+    assert not secure_cookie(Settings(public_url="http://10.0.0.5:8080")) and not secure_cookie(Settings())
+    client, svc = app_client
+    plain = client.post("/login", data={"username": "ann", "password": PASSWORD}, follow_redirects=False)
+    assert "secure" not in plain.headers["set-cookie"].lower()  # plain http: a Secure cookie would never come back
+    app = FastAPI()
+    install_auth(app, svc.settings.model_copy(update={"public_url": "https://autoplay.example.com"}))
+    https = TestClient(app, base_url="https://autoplay.example.com")
+    done = https.post("/login", data={"username": "ann", "password": PASSWORD}, follow_redirects=False)
+    assert done.status_code == 303 and "; secure" in done.headers["set-cookie"].lower()
+

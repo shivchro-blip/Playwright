@@ -40,6 +40,31 @@ def test_risky_snippets_are_refused(code, reason):
         code_policy.check(code)
 
 
+@pytest.mark.parametrize("code, reason", [
+    # each of these passed the check before and reached os, sys or the caller's frames when run
+    ("import os\nos.path.os.getcwd()", "attribute 'os'"),
+    ("import os as o\no.getcwd()", "import os as o"),
+    ("import os\nx = os\nx.getcwd()", "os may only be used as os.path"),
+    ("from os import path as p\np.os.getcwd()", "attribute 'os'"),
+    ("import uuid\nuuid.os.getcwd()", "attribute 'os'"),
+    ("import calendar\ncalendar.sys.modules", "attribute '(sys|modules)'"),
+    ("import json\njson.codecs.open('/etc/hosts')", "attribute '(codecs|open)'"),
+    ("def g():\n    yield 1\ng().gi_frame.f_back", "attribute '(gi_frame|f_back)'"),
+])
+def test_escapes_through_allowed_modules_are_refused(code, reason):
+    with pytest.raises(code_policy.CodePolicyError, match=reason):
+        code_policy.check(code)
+
+
+def test_the_bundled_autogen_snippets_still_pass():
+    root = Path(__file__).resolve().parents[2]
+    for rules in (root / "workspace" / "Data" / "rand_gen_rules.json",
+                  root / "AutomationLite" / "workspace" / "Data" / "rand_gen_rules.json"):
+        data = json.loads(rules.read_text(encoding="utf-8-sig"))
+        for source in [*data.get("custom_functions", {}).values(), *data.get("dynamic_objects", {}).values()]:
+            code_policy.check(source)
+
+
 def test_restricted_builtins_block_dynamic_imports():
     ns = code_policy.namespace(cwd=".")
     exec("import random\nx = random.random()", ns)

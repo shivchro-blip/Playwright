@@ -20,7 +20,7 @@ async def get_token(page, dictionaryContext, key="token", dictKey = "authToken")
     logger.info(f"[TOKEN] Extracted token '{key}' saved to DICT.{dictKey} ({len(value)} chars)")
 
 def load_api_endpoints():
-    with open(data_path("mappings", "apiEndpoints.json"), encoding="utf-8") as f:
+    with open(data_path("mappings", "apiEndpoints.json"), encoding="utf-8-sig") as f:
         return json.load(f).get("endpoints", {})
 
 def replace_env(url: str, envConfig: str):
@@ -74,6 +74,19 @@ def resolve_dict_placeholders(text: str, dictionaryContext) -> str:
        text = text.replace(f"DICT.{key}", str(val))
    return text
 
+DEFAULT_TIMEOUT = 120  # seconds an API_REQUEST may take; an endpoint can set its own "timeout"
+
+
+def dict_value(dictionaryContext, text: str):
+    """The value saved under "DICT.<key>" (the key is saved without the prefix). Fails when nothing is saved, rather
+    than sending the request with an empty value."""
+    key = text[5:].strip()
+    value = dictionaryContext.get(key)
+    if value is None:
+        raise ValueError(f"[API_REQUEST] Key 'DICT.{key}' not found for the request body.")
+    return value
+
+
 async def run_api_request(endpoint_key: str, dictionaryContext):
     endpoints = load_api_endpoints()
     endpoint = endpoints.get(endpoint_key)
@@ -90,8 +103,8 @@ async def run_api_request(endpoint_key: str, dictionaryContext):
 
     if isinstance(raw_url, str):
         raw_url = replace_env(raw_url, envConfig)
-        if raw_url.startswith("DICT."):
-            url = dictionaryContext.get(raw_url)
+        if raw_url.startswith("DICT."):  # the key is saved without the "DICT." prefix (as everywhere else)
+            url = dictionaryContext.get(raw_url[5:].strip())
         else:        
             url = replace_url_placeholders(raw_url, dictionaryContext)
 
@@ -104,17 +117,18 @@ async def run_api_request(endpoint_key: str, dictionaryContext):
     }
 
     body = {
-        k: dictionaryContext.get(v) if isinstance(v, str) and v.startswith("DICT.") else v
+        k: dict_value(dictionaryContext, v) if isinstance(v, str) and v.startswith("DICT.") else v
         for k, v in endpoint.get("body", {}).items()
     } if isinstance(endpoint.get("body", {}), dict) else {}
+    timeout = endpoint.get("timeout", DEFAULT_TIMEOUT)  # seconds; without one a hung server hangs the test forever
 
     try:
         # Header and body values can hold tokens/credentials: log names only
         logger.info(f"url: {url}\nheaders: {list(headers)}\nbody keys: {list(body)}")
         if method == "GET":
-            res = requests.get(url, headers=headers, params=body)
+            res = requests.get(url, headers=headers, params=body, timeout=timeout)
         elif method == "POST":
-            res = requests.post(url, headers=headers, json=body)
+            res = requests.post(url, headers=headers, json=body, timeout=timeout)
         else:
             raise Exception(f"Unsupported method: {method}")
 

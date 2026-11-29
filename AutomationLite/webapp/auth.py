@@ -262,6 +262,13 @@ def _callback_url(request: Request, settings: Settings) -> str:
     return base + "/login/sso/callback"
 
 
+def secure_cookie(settings: Settings) -> bool:
+    """Mark the session cookie Secure (sent over HTTPS only) when the app says it is served over HTTPS
+    (AUTOPLAY_PUBLIC_URL=https://...). Without that the app may be reached over plain http, where a Secure cookie
+    would never come back and nobody could stay signed in."""
+    return str(settings.public_url or "").strip().lower().startswith("https://")
+
+
 def _throttled(key: str) -> bool:
     attempts = _failures[key]
     while attempts and time.time() - attempts[0] > FAILURE_WINDOW:
@@ -343,7 +350,7 @@ def install_auth(app, settings: Settings) -> None:
     app.add_middleware(AuthMiddleware)
     secret = session_secret(settings.resolved_users_file.with_name(".session-secret"))
     app.add_middleware(SessionMiddleware, secret_key=secret, session_cookie="autoplay_session",
-                       max_age=SESSION_HOURS * 3600, same_site="lax", https_only=False)
+                       max_age=SESSION_HOURS * 3600, same_site="lax", https_only=secure_cookie(settings))
     return secret
 
 

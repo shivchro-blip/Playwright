@@ -191,6 +191,50 @@ def test_a_stale_command_is_ignored(pause_env):
     assert asyncio.run(run()) is None
 
 
+def test_end_the_test_sent_while_the_test_went_on_still_ends_its_next_pause(pause_env):
+    folder, events = pause_env  # the person ended the test while it was between two pauses (e.g. just resumed)
+
+    async def run():
+        task = asyncio.create_task(dp.on_failure(failure(), page=FakePage(), step_no=1, step={}, of=1, kind="page",
+                                                 label="S1", reload_steps=lambda: [{}], test_id="T"))
+        while not events:
+            await asyncio.sleep(0.01)
+        (folder / "command.json").write_text(json.dumps({"do": "abort", "seq": events[0]["seq"] - 1, "test": "T"}))
+        return await asyncio.wait_for(task, 10)  # the pause itself would wait 30 minutes
+
+    assert asyncio.run(run()) is None  # before: ignored as stale, and the run waited until the pause timed out
+
+
+def test_an_abort_waiting_when_the_pause_starts_is_not_thrown_away(pause_env):
+    folder, events = pause_env
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "command.json").write_text(json.dumps({"do": "abort", "seq": 1, "test": "T"}))
+    decision = asyncio.run(asyncio.wait_for(dp.on_failure(
+        failure(), page=FakePage(), step_no=1, step={}, of=1, kind="page", label="S1", reload_steps=lambda: [{}],
+        test_id="T"), 10))  # before: deleted when the pause started, and the pause waited 30 minutes
+    assert decision is None
+
+
+def test_an_abort_for_another_test_does_not_end_this_pause(pause_env):
+    folder, events = pause_env
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / "command.json").write_text(json.dumps({"do": "abort", "seq": 1, "test": "OTHER"}))
+
+    async def run():
+        task = asyncio.create_task(dp.on_failure(failure(), page=FakePage(), step_no=1, step={}, of=1, kind="page",
+                                                 label="S1", reload_steps=lambda: [{}], test_id="T"))
+        while not events:
+            await asyncio.sleep(0.01)
+        (folder / "command.json").write_text(json.dumps({"do": "abort", "seq": events[0]["seq"] - 1,
+                                                         "test": "OTHER"}))
+        await asyncio.sleep(0.1)
+        assert not task.done()  # another test's "end the test" is not this one's
+        (folder / "command.json").write_text(json.dumps({"do": "abort", "seq": events[0]["seq"], "test": "T"}))
+        return await asyncio.wait_for(task, 10)
+
+    assert asyncio.run(run()) is None
+
+
 def test_a_pause_ends_when_nobody_answers_or_the_page_is_closed(pause_env, monkeypatch):
     folder, events = pause_env
     monkeypatch.setattr(dp, "_timeout_minutes", lambda: 0.005)

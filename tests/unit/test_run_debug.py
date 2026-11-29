@@ -37,7 +37,7 @@ def test_a_pause_event_marks_the_run_and_the_command_names_that_pause(tmp_path):
     assert any("Paused: step 2 failed on field 'zip'" in line for line in run.log)
 
     assert m.debug_command("r1", "retry")
-    assert json.loads((run.dir / "debug" / "command.json").read_text()) == {"do": "retry", "seq": 4}
+    assert json.loads((run.dir / "debug" / "command.json").read_text()) == {"do": "retry", "seq": 4, "test": "TC-1"}
 
     m._handle_event(run, json.dumps({"event": "debug", "phase": "resumed", "seq": 4, "do": "retry"}))
     assert run.paused is None and [e["change"] for e in heard if e["change"] != "log"] == ["paused", "resumed"]
@@ -46,6 +46,19 @@ def test_a_pause_event_marks_the_run_and_the_command_names_that_pause(tmp_path):
     m._handle_event(run, json.dumps({**PAUSED, "seq": 5, "notice": "Could not read the edited files"}))
     m._handle_event(run, json.dumps({**PAUSED, "seq": 6}))
     assert run.debug_pauses == 2  # a pause told again with a notice is the same pause
+
+
+def test_end_the_test_right_after_a_resume_is_kept_for_its_next_pause(tmp_path):
+    m = manager(tmp_path)
+    run = running(m, debugOnFailure=True)
+    m._handle_event(run, json.dumps(PAUSED))
+    m._handle_event(run, json.dumps({"event": "debug", "phase": "resumed", "seq": 4, "do": "retry"}))
+    assert run.paused is None
+    assert not m.debug_command("r1", "retry")  # nothing to retry while it runs
+    assert m.debug_command("r1", "abort")  # before: refused, and the test then waited at its next pause until timeout
+    assert json.loads((run.dir / "debug" / "command.json").read_text()) == {"do": "abort", "seq": 4, "test": "TC-1"}
+    run.status = "passed"
+    assert not m.debug_command("r1", "abort")  # an ended run is not told anything
 
 
 def test_only_known_commands_and_only_skip_when_there_is_a_field(tmp_path):

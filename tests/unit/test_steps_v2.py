@@ -4,8 +4,8 @@ from pathlib import Path
 
 import pytest
 
-from utils.steps_v2 import (StepError, apply_params, edit_form, expand_common, form_data, is_v2, params_used, to_v1,
-                            to_v2)
+from utils.steps_v2 import (StepError, apply_params, edit_form, expand_common, form_data, is_v2, loop_count,
+                            params_used, parse_override, to_v1, to_v2)
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -81,3 +81,35 @@ def test_common_action_parameters():
     assert action["steps"][0]["do"][0]["value"] == "{{user}}"  # the action itself is never changed
     assert params_used(action["steps"]) == {"user", "remember", "unknown"}
     assert apply_params({"a": ["{{x}}", 1]}, {"x": {"deep": True}}) == {"a": [{"deep": True}, 1]}
+
+
+# ───────────── a common action call's "loop" and "override" ─────────────
+
+@pytest.mark.parametrize("value, expected", [(1, 1), (3, 3), (0, 0), ("3", 3), (" 2 ", 2), (2.0, 2), ("+4", 4)])
+def test_loop_count_takes_numbers_and_numbers_written_as_text(value, expected):
+    assert loop_count(value) == expected  # a DICT value is text: range("3") was a TypeError
+
+
+@pytest.mark.parametrize("value, written, message", [
+    ("three", "three", "whole number"),
+    ("abc", "DICT.times", "found 'abc'"),
+    (None, "DICT.times", "has no value"),
+    (2.5, 2.5, "whole number"),
+    ([1], [1], "whole number"),
+])
+def test_loop_count_names_the_problem(value, written, message):
+    with pytest.raises(StepError, match=message):
+        loop_count(value, written)
+
+
+def test_parse_override_keeps_a_pipe_in_the_value():
+    assert parse_override("Home|notes|a|b") == ("Home", "notes", "a|b")  # was "too many values to unpack"
+    assert parse_override(" Home | notes |x") == ("Home", "notes", "x")
+    assert parse_override("Home|notes|") == ("Home", "notes", "")
+    assert parse_override(None) is None and parse_override("") is None
+
+
+@pytest.mark.parametrize("text", ["Home|notes", "Home", "|notes|x", "Home||x"])
+def test_parse_override_needs_a_screen_and_a_field(text):
+    with pytest.raises(StepError, match="<screen>|<field>|<value>"):
+        parse_override(text)

@@ -5,6 +5,8 @@ attachment text is rendered as text, and HTML snapshots open in a new tab that t
 """
 from __future__ import annotations
 
+import json
+
 from nicegui import ui
 
 from webapp.services.run_artifacts import TestDetails
@@ -218,5 +220,18 @@ def open_test_details(run: Run, row: dict) -> None:
 
         if not (message or item and (item.attachments or item.log)):
             ui.label("No failure details were recorded for this test.").classes("any-muted")
-    dialog.on("hide", dialog.delete)
+    dialog.on("hide", lambda: (refocus_details_chip(test_id), dialog.delete()))
     dialog.open()
+
+
+def refocus_details_chip(test_id: str) -> None:
+    """Give the keyboard back its place. A dialog returns focus to the element that opened it, but the results
+    table redraws its rows while the dialog opens and closes (adding or removing the dialog redraws the page, so do
+    a run's events), so that element is gone and focus falls to the page. Then focus the test's Details chip again
+    (its new copy), for a moment, in case a redraw comes after; never while focus is anywhere but the page itself."""
+    label = json.dumps(f"Details of {test_id}")
+    ui.run_javascript(
+        "(() => { let left = 20; const again = () => { const a = document.activeElement;"
+        " if (!a || a === document.body) { const chip = [...document.querySelectorAll('button.any-details-chip')]"
+        f".find(b => b.getAttribute('aria-label') === {label}); if (chip) chip.focus(); }}"
+        " if (--left > 0) setTimeout(again, 100); }; again(); })()")

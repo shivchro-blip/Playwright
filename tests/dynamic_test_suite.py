@@ -10,7 +10,7 @@ import tempfile
 import random
 from playwright.async_api import async_playwright, expect
 from pages.dynamic_page import DynamicPage
-from utils.test_data_loader import load_test_cases_from_folder, load_all_test_cases
+from utils.test_data_loader import LOAD_ERRORS, load_test_cases_from_folder, load_all_test_cases
 from utils.data_sets import expand as expand_data_sets
 import utils.a11y as a11y
 import utils.checkpoints as checkpoints
@@ -123,7 +123,7 @@ if not os.path.exists(SYSTEMDATA_FILE):
         f"workspace={workspaceDir} systemData={SYSTEMDATA_FILE}"
     )
 
-with open(SYSTEMDATA_FILE, "r", encoding="utf-8") as f:
+with open(SYSTEMDATA_FILE, "r", encoding="utf-8-sig") as f:  # -sig: a file saved with a BOM reads too
     login_data = json.load(f)
 
 dictionary = Dictionary()
@@ -155,6 +155,7 @@ headlessFlag = get_bool_env("headlessMode", False)
 
 tests_folder = os.path.join(workspaceDir, "Tests", systemConfig)
 test_cases = load_test_cases_from_folder(tests_folder, runTagsConfig, ["applications"], ["dev"])
+test_file_problems = sorted(LOAD_ERRORS)  # (file, why): each is reported as a failing test below
 # Optional narrowing to specific test IDs (web app "Run this test"); empty = all tag matches
 runTestIdsConfig = set(_normalize_run_tags(os.getenv("runTestIds")))
 if runTestIdsConfig:
@@ -329,7 +330,7 @@ def load_common_actions():
                 filepath = os.path.join(dirpath, filename)
                 logger.info(f"Loading common actions from: {filepath}")
                 try:
-                    with open(filepath, "r", encoding="utf-8") as f:
+                    with open(filepath, "r", encoding="utf-8-sig") as f:
                         data = json.load(f)
                         file_common_actions = data.get("commonActions", {}) 
 
@@ -357,7 +358,7 @@ def _refresh_definitions():
     build_screen_cache(systemConfig)
     load_common_actions()
     try:  # systemData.json too: a fixed base_url or login check is what the sign-in tries next
-        with open(SYSTEMDATA_FILE, "r", encoding="utf-8") as f:
+        with open(SYSTEMDATA_FILE, "r", encoding="utf-8-sig") as f:
             login_data.clear()
             login_data.update(json.load(f))
     except (OSError, ValueError) as e:
@@ -492,7 +493,7 @@ async def run_login_pretest(page, browser, dictionaryContext, system_needed):
             await addFail(f"Login pre-test file not found: {steps_path}")
 
         try:
-            with open(steps_path, "r", encoding="utf-8") as f:
+            with open(steps_path, "r", encoding="utf-8-sig") as f:
                 raw = json.load(f)
             steps = raw["steps"] if isinstance(raw, dict) and "steps" in raw else raw
         except Exception as e:
@@ -605,12 +606,19 @@ async def run_steps(steps, page, browser, dictionaryContext, testSystem, current
                         await addFail(f"Common Action: {commonAction} not found!")
 
                     override = step.get("override", parent_override)
-                    oScreen, oField, oData = (override.split('|') if override else (None, None, None))
+                    try:
+                        oScreen, oField, oData = steps_v2.parse_override(override) or (None, None, None)
+                    except steps_v2.StepError as e:
+                        await addFail(f"Common Action: {commonAction} - {e}")
 
                     loop = step.get("loop", 1)
-                    if isinstance(loop, str) and loop.startswith("DICT."):
-                        dict_key = loop.split('.', 1)[1].strip()
+                    if isinstance(loop, str) and loop.strip().startswith("DICT."):
+                        dict_key = loop.strip().split('.', 1)[1].strip()
                         loop = await loadFromDictionary(dictionaryContext, dict_key)
+                    try:  # a DICT value is text ("3"), and a loop can be written as text too
+                        loop = steps_v2.loop_count(loop, step.get("loop", 1))
+                    except steps_v2.StepError as e:
+                        await addFail(f"Common Action: {commonAction} - {e}")
 
                     for loop_no in range(loop):
                         for sub_no, comStep in enumerate(comActSteps):
@@ -618,7 +626,7 @@ async def run_steps(steps, page, browser, dictionaryContext, testSystem, current
                                 continue
                             debug_pause.note_sub(loop_no, sub_no)
                             if oScreen and comStep.get("screen") == oScreen:
-                                comStep["formData"][oField] = oData
+                                comStep.setdefault("formData", {})[oField] = oData
                                 logger.info("Overrode field: %s", comStep)
                             with allure.step(f"- Screen: {comStep.get('screen')} -"):
                                 page = await run_single_step(comStep, page, base_url, browser, system_needed, dictionaryContext)
@@ -765,7 +773,7 @@ async def run_single_step(step, page, base_url, browser, systemConfig, dictionar
         await attach_allure_failure_details(page, step, name="POMFailure", extra_label=f"Page Config - {message}")
         await addFail(f"Page Config: {message}")
 
-    with open(screen_config_path, "r", encoding="utf-8") as file:
+    with open(screen_config_path, "r", encoding="utf-8-sig") as file:
         screen_config = json.load(file)
     try:  # the shared components the page uses (utils/page_components.py)
         screen_config = page_components.expand(screen_config, page_components.file_lookup(screen_config_cache))
@@ -869,8 +877,9 @@ async def browser_context(test_case, suite_browser):
     """
     global slowmoConfig
 
-    system = test_case.get("system") or test_case.get("systemConfig")
-    env    = test_case.get("env")    or test_case.get("envConfig")
+    # the same choice as the test_case fixture: the test's own system/env, else the run's
+    system = test_case.get("system") or test_case.get("systemConfig") or RUN_SYSTEM_CONFIG
+    env    = test_case.get("env")    or test_case.get("envConfig")    or RUN_ENV_CONFIG
 
     recording_on = str(os.getenv("recording", recordingConfig)).lower() == "true"
 
@@ -1002,8 +1011,9 @@ if test_cases:
         page, browser, context = browser_context
 
         testCaseId = test_case['testCaseID']
-        testSystem = test_case['system']
-        testModule = test_case['module']
+        # the same choice as the test_case fixture: the test's own system, else the run's
+        testSystem = test_case.get('system') or test_case.get('systemConfig') or RUN_SYSTEM_CONFIG
+        testModule = test_case.get('module') or ""
 
         logger.info(f"testCaseId: {testCaseId}")
 
@@ -1084,3 +1094,10 @@ if test_cases:
 else:
     def test_dynamic_execution_selection_error():
         pytest.fail(selection_error_message)
+
+if test_file_problems:  # a test file that can't be read fails here, and every other test still runs
+    @pytest.mark.parametrize("problem", test_file_problems, ids=[f"{name}#{n}" for n, (name, _) in
+                                                                enumerate(test_file_problems, 1)])
+    def test_unreadable_test_file(problem):
+        name, why = problem
+        pytest.fail(f"Test file {name}: {why}. Its tests did not run.")

@@ -155,6 +155,37 @@ def expand_common(action: dict, call: dict) -> list[dict]:
     return [to_v1(s) for s in apply_params(action.get("steps") or [], params)]
 
 
+def loop_count(value, written=None) -> int:
+    """How many times a common-action call runs, from its "loop": a number, a number written as text ("3"), or the
+    value a "DICT.key" loop found (a step saves text, so DICT values are text). `written` is the "loop" as the test
+    has it, for the message. Raises StepError for anything that is not a whole number."""
+    written = value if written is None else written
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    elif isinstance(value, str):
+        text = value.strip()
+        if not re.fullmatch(r"[+-]?\d+", text):
+            found = "" if value is written else f" (found {value!r})"
+            raise StepError(f'"loop": {written!r} must be a whole number of times{found}.')
+        value = int(text)
+    if value is None:
+        raise StepError(f'"loop": {written!r} has no value: save it in an earlier step before this one uses it.')
+    if not isinstance(value, int):
+        raise StepError(f'"loop": {written!r} must be a whole number of times (found {value!r}).')
+    return value
+
+
+def parse_override(text) -> tuple[str, str, str] | None:
+    """(screen, field, value) from a common-action call's "override": "<screen>|<field>|<value>". The value is
+    everything after the second "|", so it may contain "|" itself. None when there is no override."""
+    if not text:
+        return None
+    parts = str(text).split("|", 2)
+    if len(parts) != 3 or not parts[0].strip() or not parts[1].strip():
+        raise StepError(f'"override": {text!r} must be "<screen>|<field>|<value>".')
+    return parts[0].strip(), parts[1].strip(), parts[2]
+
+
 def params_used(steps) -> set[str]:
     """The parameter names a list of steps refers to."""
     found: set[str] = set()
