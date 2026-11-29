@@ -36,6 +36,23 @@ def start_debug(page) -> None:
     page.get_by_role("region", name="Test case editor").get_by_role("button", name="Debug").click()
 
 
+def click_until(button, done, timeout_s: float = 120) -> None:
+    """Click until `done` (a Playwright expectation) holds. The panel a button is in is redrawn when the run's state
+    changes (it ended, its report is ready, the pause's details came in); a click that lands on the old button in that
+    moment is dropped (the server ignores events of elements it removed). Clicking again is harmless here."""
+    import time as _time
+    deadline = _time.monotonic() + timeout_s
+    while True:
+        if button.count():
+            button.first.click()
+        try:
+            done(10_000)
+            return
+        except AssertionError:
+            if _time.monotonic() > deadline:
+                raise
+
+
 def click_on_picture(page, p, port: int, selector: str) -> None:
     """Click, on the picture of the paused page, where `selector` is on that page (asked of the browser itself)."""
     remote = p.chromium.connect_over_cdp(f"http://127.0.0.1:{port}")
@@ -111,8 +128,8 @@ def test_walk_a_test_one_step_at_a_time_run_skip_and_go_on(workspace: Path, tmp_
         page.get_by_test_id("debug-retry").click()  # run this step
         expect(banner).to_contain_text("Paused before step 2", timeout=120_000)
         expect(page.get_by_test_id("debug-retry")).to_have_text("Run this step")
-        page.get_by_test_id("debug-skip").click()  # leave step 2 (the broken one) out
-        expect(page.get_by_test_id("tc-run-status")).to_have_text("Passed", timeout=120_000)
+        click_until(page.get_by_test_id("debug-skip"),  # leave step 2 (the broken one) out
+                    lambda t: expect(page.get_by_test_id("tc-run-status")).to_have_text("Passed", timeout=t))
         browser.close()
     log = console(tmp_path)
     assert "RUNNING step 1 (retry)" in log and "SKIPPING step 2" in log
