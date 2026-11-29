@@ -73,7 +73,10 @@ async def open_fix_dialog(run, paused: dict, on_fixed: Callable[[str, str, str],
         if on_fixed:
             on_fixed(system, screen, test_id)
 
-    with ui.dialog().props("maximized=false") as dialog, ui.card().classes("any-app any-dialog any-details").props(
+    # at the page's layout, not in the panel that opened it: that panel redraws (a run event, or the Generator reopening
+    # the test this dialog just fixed) and would take the open dialog with it
+    with ui.context.client.layout, ui.dialog().props("maximized=false") as dialog, \
+            ui.card().classes("any-app any-dialog any-details").props(
             'role="dialog" aria-label="Fix on the live page"'):
         with ui.element("div").classes("any-details-head"):
             with ui.element("div").classes("min-w-0"):
@@ -256,6 +259,6 @@ async def open_fix_dialog(run, paused: dict, on_fixed: Callable[[str, str, str],
             finally:
                 state["busy"] = False
 
-        dialog.on("hide", lambda: background_tasks.create(session.close(), name="fix-detach"))
+        dialog.on("hide", lambda: (background_tasks.create(session.close(), name="fix-detach"), dialog.delete()))
     dialog.open()
     await refresh()
