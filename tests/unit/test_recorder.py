@@ -75,7 +75,7 @@ def test_actions_become_fields_and_one_step_in_order():
 
 def test_a_user_name_is_kept_as_typed():
     rec = parse_codegen(codegen('page.get_by_label("Username").fill("qa.tester")',
-                                'page.locator("#loginform\\:username").fill("dummy")'))
+                                'page.locator("#loginform\\\\:username").fill("dummy")'))
     assert list(rec.steps[0].values()) == ["qa.tester", "dummy"] and not rec.warnings
 
 

@@ -20,6 +20,7 @@ import utils.self_heal as self_heal
 import utils.step_events as step_events
 import utils.step_capture as step_capture
 import utils.steps_v2 as steps_v2
+import utils.run_timing as run_timing
 import utils.page_components as page_components
 from utils.auth_helper import login_if_needed
 from utils.errors import addFail, addWarn, allure_step, attach_allure_failure_details
@@ -459,17 +460,18 @@ def mkdir_per_worker(base="reports/videos/raw"):
     d.mkdir(parents=True, exist_ok=True)
     return str(d)
 
-async def run_login_pretest(page, browser, dictionaryContext, system_needed):
-    sys_env = login_data["systems"].get(system_needed, {}).get(envConfig, {})
+async def run_login_pretest(page, browser, dictionaryContext, system_needed, env=None):
+    env = env or envConfig  # a reusable test can sign in to its own environment
+    sys_env = login_data["systems"].get(system_needed, {}).get(env, {})
     if not sys_env:
-        await addFail(f"Missing login data for system '{system_needed}' in env '{envConfig}'")
+        await addFail(f"Missing login data for system '{system_needed}' in env '{env}'")
 
     base_url        = sys_env.get("base_url")
     logged_in_check = sys_env.get("logged_in_check")   # selector used to verify login success
     login_pre       = sys_env.get("login_pre")         # {"type":"steps","path":"../Tests/<SYSTEM>/auth/login.json"}
 
     if not base_url or not logged_in_check:
-        await addFail(f"Login config requires 'base_url' and 'logged_in_check' for {system_needed}/{envConfig}")
+        await addFail(f"Login config requires 'base_url' and 'logged_in_check' for {system_needed}/{env}")
 
     # go to root; quick short-circuit if already logged in
     await page.goto(base_url)
@@ -483,7 +485,7 @@ async def run_login_pretest(page, browser, dictionaryContext, system_needed):
     if login_pre and login_pre.get("type") == "steps":
         steps_path = login_pre.get("path")
         if not steps_path:
-            await addFail(f"login_pre.steps requires 'path' for {system_needed}/{envConfig}")
+            await addFail(f"login_pre.steps requires 'path' for {system_needed}/{env}")
         if not os.path.isabs(steps_path):
             normalized_steps_path = steps_path.replace("/", os.sep).replace("\\", os.sep)
             if normalized_steps_path.startswith(f"..{os.sep}"):
@@ -510,7 +512,7 @@ async def run_login_pretest(page, browser, dictionaryContext, system_needed):
         # legacy fallback if present
         try:
             from utils.auth_helper import login_if_needed
-            await login_if_needed(page, system_needed, envConfig)
+            await login_if_needed(page, system_needed, env)
         except Exception as e:
             await addFail(f"Legacy login failed: {e}")
 
@@ -529,21 +531,22 @@ a11y_scanner = None  # set for the length of one test when a11yScan=true
 
 async def run_steps(steps, page, browser, dictionaryContext, testSystem, current_login_state, system_needed, parent_override=None,
                     start_url=None, after_step=None, step_reporter=None, reload_steps=None, test_id="", step_offset=0,
-                    resume=False):
+                    resume=False, env=None):
     """Run the steps. With "pause on failure" (utils/debug_pause.py) a failed step waits for the person, then this
     runs again on the steps as they are on disk now (reload_steps), from the failed one, in the same browser:
     `step_offset` steps of the list are behind us, and `resume` skips what only the first call does."""
     global reportDescription
+    env = env or envConfig  # the run's environment, or a reusable test's own
     if current_login_state.get("system") != system_needed:
         logger.info(f"[LOGIN SWITCH] CURRENT = {current_login_state.get('system')} → NEW = {system_needed}")
         debug_pause.begin_step()
         try:
-            system_data = login_data["systems"].get(system_needed, {}).get(envConfig, {})
+            system_data = login_data["systems"].get(system_needed, {}).get(env, {})
             if not system_data:
-                raise ValueError(f"Missing login data for system '{system_needed}' in env '{envConfig}'")
+                raise ValueError(f"Missing login data for system '{system_needed}' in env '{env}'")
 
             build_screen_cache(system_needed)
-            base_url = await run_login_pretest(page, browser, dictionaryContext, system_needed)
+            base_url = await run_login_pretest(page, browser, dictionaryContext, system_needed, env=env)
         except BaseException as login_error:
             if debug_pause.pausable(login_error):  # pause on failure covers signing in too: fix it, try again
                 decision = await debug_pause.on_failure(
@@ -553,7 +556,8 @@ async def run_steps(steps, page, browser, dictionaryContext, testSystem, current
                     return await run_steps(decision.steps, page, browser, dictionaryContext, testSystem,
                                            current_login_state, system_needed, parent_override=parent_override,
                                            start_url=start_url, after_step=after_step, step_reporter=step_reporter,
-                                           reload_steps=reload_steps, test_id=test_id, step_offset=decision.offset)
+                                           reload_steps=reload_steps, test_id=test_id, step_offset=decision.offset,
+                                           env=env)
             raise
         #await asyncio.sleep(2)
         current_login_state["system"] = system_needed
@@ -566,8 +570,13 @@ async def run_steps(steps, page, browser, dictionaryContext, testSystem, current
         await page.goto(start_url, wait_until="domcontentloaded")
 
     if not resume:  # picking the run up again after a pause needs none of this
+        timing = login_data["systems"].get(system_needed, {}).get(env, {})
         try:
-            await asyncio.sleep(5)
+            # as soon as the token is in storage and has stopped changing, at the latest after the longest wait
+            # (before: always a fixed 5 s)
+            await run_timing.wait_for_token(lambda: page.evaluate("() => window.localStorage.getItem('token')"),
+                                            run_timing.token_wait_seconds(timing),
+                                            settle=run_timing.token_settle_seconds(timing))
             await get_token(page, dictionaryContext, "token", "authToken")
         except Exception:
             # Normal for systems without a token in storage (e.g. public sites)
@@ -586,7 +595,7 @@ async def run_steps(steps, page, browser, dictionaryContext, testSystem, current
             return await run_steps(decision.steps, page, browser, dictionaryContext, testSystem,
                                    current_login_state, system_needed, parent_override=parent_override,
                                    after_step=after_step, step_reporter=step_reporter, reload_steps=reload_steps,
-                                   test_id=test_id, step_offset=decision.offset, resume=True)
+                                   test_id=test_id, step_offset=decision.offset, resume=True, env=env)
         if step_reporter:
             step_reporter.start(step_no, step)
         try:
@@ -644,7 +653,7 @@ async def run_steps(steps, page, browser, dictionaryContext, testSystem, current
     
                     # Allow nested test to specify its own system/env; fallback to parent
                     nested_system = nested_tc.get("system", system_needed)
-                    nested_env = nested_tc.get("env") or nested_tc.get("envConfig") or envConfig
+                    nested_env = nested_tc.get("env") or nested_tc.get("envConfig") or env  # else the calling test's
 
                     # Rebuild screen cache for that system
                     build_screen_cache(nested_system)
@@ -689,6 +698,7 @@ async def run_steps(steps, page, browser, dictionaryContext, testSystem, current
                             nested_system,
                             reload_steps=lambda: _fresh_reusable_steps(tcID),
                             test_id=tcID,
+                            env=nested_env,  # its own environment: signing in, as for its credentials above
                         )
                     finally:
                         try:
@@ -710,7 +720,7 @@ async def run_steps(steps, page, browser, dictionaryContext, testSystem, current
 
                 with allure.step(f"API Request: {api_key}"):
                     try:
-                        await run_api_request(api_key, dictionaryContext)
+                        await run_api_request(api_key, dictionaryContext, env=env)
                     except Exception as e:
                         await attach_allure_failure_details(page, step, name="APIRequestFailure", extra_label=str(e))
                         await addFail(f"API Request Failure: '{api_key}' - {e}")
@@ -733,7 +743,7 @@ async def run_steps(steps, page, browser, dictionaryContext, testSystem, current
                                            current_login_state, system_needed, parent_override=parent_override,
                                            after_step=after_step, step_reporter=step_reporter,
                                            reload_steps=reload_steps, test_id=test_id, step_offset=decision.offset,
-                                           resume=True)
+                                           resume=True, env=env)
             if step_reporter:
                 record = step_reporter.end(step_no, step, step_error)
                 if step_capture.enabled() and not isinstance(step_error, (KeyboardInterrupt, SystemExit,
@@ -913,7 +923,9 @@ async def browser_context(test_case, suite_browser):
                     "[browser_context] urlEmbed selected but username/password env vars are missing"
                 )
 
-        await asyncio.sleep(random.uniform(3, 9))
+        stagger = run_timing.browser_start_stagger()
+        if stagger:  # tests in parallel: don't let them all start a browser and sign in at the same moment
+            await asyncio.sleep(random.uniform(*stagger))
 
         maximized = (
             browserConfigMaximized

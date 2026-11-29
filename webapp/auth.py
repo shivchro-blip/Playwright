@@ -37,6 +37,7 @@ PUBLIC_PATHS = ("/login", "/logout", "/favicon.ico", "/login/sso", "/login/sso/c
 PUBLIC_PREFIXES = ("/_nicegui", "/assets/",   # framework and app assets (no data), and the websocket
                    "/runner-api/")  # remote runners: each call is checked against its runner token instead
 MAX_FAILURES, FAILURE_WINDOW = 5, 300  # sign-in attempts per user name / client per 5 minutes
+MAX_TRACKED = 10_000  # names/clients with recent failures kept in memory (a flood of made-up names can't grow it)
 _failures: dict[str, deque] = defaultdict(deque)
 
 ACTIONS = {  # permission -> what the refusal message says
@@ -270,10 +271,24 @@ def secure_cookie(settings: Settings) -> bool:
 
 
 def _throttled(key: str) -> bool:
-    attempts = _failures[key]
+    attempts = _failures.get(key)
+    if not attempts:
+        return False
     while attempts and time.time() - attempts[0] > FAILURE_WINDOW:
         attempts.popleft()
+    if not attempts:
+        del _failures[key]  # nothing recent: forget the name
+        return False
     return len(attempts) >= MAX_FAILURES
+
+
+def _record_failure(*keys: str) -> None:
+    now = time.time()
+    if len(_failures) >= MAX_TRACKED:  # drop everything older than the window before tracking more
+        for key in [k for k, q in _failures.items() if not q or now - q[-1] > FAILURE_WINDOW]:
+            del _failures[key]
+    for key in keys:
+        _failures[key].append(now)
 
 
 def install_auth(app, settings: Settings) -> None:
@@ -296,10 +311,10 @@ def install_auth(app, settings: Settings) -> None:
         if _throttled(username.casefold()) or _throttled(client):
             services().audit.record(username or "?", "login.throttled", client)
             return _login_page("Too many attempts. Wait a few minutes and try again.", next_path)
-        user = services().users.authenticate(username, password)
+        # scrypt on a worker thread: it takes a moment, and the event loop serves every open page meanwhile
+        user = await run.io_bound(services().users.authenticate, username, password)
         if not user:
-            _failures[username.casefold()].append(time.time())
-            _failures[client].append(time.time())
+            _record_failure(username.casefold(), client)
             services().audit.record(username or "?", "login.failed", client)
             return _login_page("User name or password is wrong.", next_path)
         request.session.clear()
@@ -340,6 +355,8 @@ def install_auth(app, settings: Settings) -> None:
 
     @app.get("/logout", include_in_schema=False)
     async def logout(request: Request):
+        if request.headers.get("sec-fetch-site") == "cross-site":  # a link or image on another site
+            return RedirectResponse("/", status_code=303)  # can't sign anyone out
         name = request.session.get("user")
         request.session.clear()
         if name:

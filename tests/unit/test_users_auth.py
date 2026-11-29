@@ -149,13 +149,9 @@ def test_browser_sign_in_with_session_cookie_and_throttling(app_client):
     assert {"login", "login.failed", "logout", "login.throttled"} <= {e["action"] for e in svc.audit.recent()}
 
 
-def test_session_cookie_is_secure_only_when_the_app_is_served_over_https(app_client, monkeypatch):
-    from collections import defaultdict, deque
-
-    from webapp import auth
+def test_session_cookie_is_secure_only_when_the_app_is_served_over_https(app_client):
     from webapp.auth import install_auth, secure_cookie
     from webapp.settings import Settings
-    monkeypatch.setattr(auth, "_failures", defaultdict(deque))  # sign-in attempts other tests made from this client
     assert secure_cookie(Settings(public_url="https://autoplay.example.com"))
     assert not secure_cookie(Settings(public_url="http://10.0.0.5:8080")) and not secure_cookie(Settings())
     client, svc = app_client
@@ -166,4 +162,31 @@ def test_session_cookie_is_secure_only_when_the_app_is_served_over_https(app_cli
     https = TestClient(app, base_url="https://autoplay.example.com")
     done = https.post("/login", data={"username": "ann", "password": PASSWORD}, follow_redirects=False)
     assert done.status_code == 303 and "; secure" in done.headers["set-cookie"].lower()
+
+
+def test_a_link_on_another_site_cannot_sign_anyone_out(app_client):
+    client, svc = app_client
+    client.post("/login", data={"username": "ann", "password": PASSWORD}, follow_redirects=False)
+    assert client.get("/api/systems").status_code == 200
+    client.get("/logout", headers={"Sec-Fetch-Site": "cross-site"}, follow_redirects=False)
+    assert client.get("/api/systems").status_code == 200  # still signed in
+    client.get("/logout", headers={"Sec-Fetch-Site": "same-origin"}, follow_redirects=False)
+    assert client.get("/api/systems").status_code == 401  # the app's own Sign out link still works
+
+
+def test_the_failed_sign_in_record_forgets_old_entries(monkeypatch):
+    from webapp import auth
+    now = [1000.0]
+    monkeypatch.setattr(auth.time, "time", lambda: now[0])
+    auth._record_failure("ann", "10.0.0.1")
+    assert not auth._throttled("ann") and set(auth._failures) == {"ann", "10.0.0.1"}
+    now[0] += auth.FAILURE_WINDOW + 1
+    assert not auth._throttled("ann") and "ann" not in auth._failures  # nothing recent: forgotten
+    assert not auth._throttled("never-seen") and "never-seen" not in auth._failures  # asking adds nothing
+    monkeypatch.setattr(auth, "MAX_TRACKED", 3)
+    for name in ("a", "b", "c"):
+        auth._record_failure(name)
+    now[0] += auth.FAILURE_WINDOW + 1
+    auth._record_failure("d")  # full: the old entries go first
+    assert set(auth._failures) == {"d"}
 

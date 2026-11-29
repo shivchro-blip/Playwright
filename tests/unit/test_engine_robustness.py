@@ -229,3 +229,22 @@ def test_failure_screenshots_go_to_the_run_folder_when_there_is_one(tmp_path: Pa
     shots = list(tmp_path.rglob("Step Failure_*.png"))
     expected = tmp_path / "runs" / "r1" / "screenshots" if run_dir else tmp_path / "reports" / "screenshots"
     assert [p.parent for p in shots] == [expected]  # before: always ./reports, shared by every run
+
+
+# ───────────── async code never blocks the event loop with time.sleep ─────────────
+
+def test_no_blocking_sleep_inside_async_functions():
+    import ast
+    root = Path(__file__).resolve().parents[2]
+    found = []
+    for path in [*root.joinpath("utils").rglob("*.py"), *root.joinpath("webapp").rglob("*.py"),
+                 *root.joinpath("pages").rglob("*.py"), root / "tests" / "dynamic_test_suite.py"]:
+        tree = ast.parse(path.read_text(encoding="utf-8-sig"))  # as Python reads source: a BOM is fine
+        for fn in ast.walk(tree):
+            if isinstance(fn, ast.AsyncFunctionDef):
+                for node in ast.walk(fn):
+                    if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) \
+                            and node.func.attr == "sleep" and isinstance(node.func.value, ast.Name) \
+                            and node.func.value.id == "time":
+                        found.append(f"{path.relative_to(root)}:{node.lineno} in {fn.name}()")
+    assert found == []  # before: utils/auth_helper.py login_if_needed() stopped Playwright for 2 s

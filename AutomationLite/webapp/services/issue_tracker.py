@@ -24,6 +24,8 @@ from pathlib import Path
 from typing import Callable
 from urllib.parse import quote, urlsplit
 
+from webapp.services import outbound
+
 TRACE_LINES = 25
 TIMEOUT = 30
 
@@ -167,6 +169,10 @@ class IssueTracker:
         parts = urlsplit(url)
         if parts.scheme not in ("http", "https") or not parts.netloc:
             raise IssueError("The issue tracker address must be a full http(s) URL.")
+        try:
+            outbound.check(url)  # not the cloud metadata service, and only the allowed hosts when they are set
+        except outbound.OutboundError as e:
+            raise IssueError(f"The issue tracker address is not allowed: {e}.") from None
         request = urllib.request.Request(url, data=json.dumps(body).encode(), method="POST", headers={
             "Content-Type": "application/json", "User-Agent": "AutoPlay", **headers})
         try:

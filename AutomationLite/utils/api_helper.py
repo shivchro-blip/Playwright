@@ -1,3 +1,4 @@
+import asyncio
 import re
 import requests
 import logging
@@ -87,7 +88,7 @@ def dict_value(dictionaryContext, text: str):
     return value
 
 
-async def run_api_request(endpoint_key: str, dictionaryContext):
+async def run_api_request(endpoint_key: str, dictionaryContext, env=None):
     endpoints = load_api_endpoints()
     endpoint = endpoints.get(endpoint_key)
 
@@ -99,7 +100,7 @@ async def run_api_request(endpoint_key: str, dictionaryContext):
     raw_url = endpoint.get("url", "")
     url = ""
 
-    envConfig = os.getenv('envConfig')
+    envConfig = env or os.getenv('envConfig')  # a reusable test's own environment, else the run's
 
     if isinstance(raw_url, str):
         raw_url = replace_env(raw_url, envConfig)
@@ -126,9 +127,9 @@ async def run_api_request(endpoint_key: str, dictionaryContext):
         # Header and body values can hold tokens/credentials: log names only
         logger.info(f"url: {url}\nheaders: {list(headers)}\nbody keys: {list(body)}")
         if method == "GET":
-            res = requests.get(url, headers=headers, params=body, timeout=timeout)
+            res = await asyncio.to_thread(requests.get, url, headers=headers, params=body, timeout=timeout)
         elif method == "POST":
-            res = requests.post(url, headers=headers, json=body, timeout=timeout)
+            res = await asyncio.to_thread(requests.post, url, headers=headers, json=body, timeout=timeout)
         else:
             raise Exception(f"Unsupported method: {method}")
 

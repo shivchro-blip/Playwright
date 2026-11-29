@@ -238,3 +238,33 @@ def test_schedules_can_name_a_runner():
     assert validate(base).runner == "" and validate({**base, "runner": "lab1"}).to_dict()["runner"] == "lab1"
     with pytest.raises(ValueError, match="Run on"):
         validate({**base, "runner": "bad name!"})
+
+
+def test_refused_runner_tokens_are_forgotten_after_the_window(monkeypatch):
+    from collections import defaultdict, deque
+    from types import SimpleNamespace
+
+    from fastapi import HTTPException
+
+    from webapp import runner_api
+    monkeypatch.setattr(runner_api, "_failures", defaultdict(deque))
+    now = [1000.0]
+    monkeypatch.setattr(runner_api.time, "time", lambda: now[0])
+    stub = SimpleNamespace(runners=SimpleNamespace(by_token=lambda token: None, touch=lambda *a, **k: None))
+    monkeypatch.setattr(runner_api, "services", lambda: stub)
+
+    def status(ip: str) -> int:
+        request = SimpleNamespace(client=SimpleNamespace(host=ip), headers={"authorization": "Bearer apr_nope"})
+        with pytest.raises(HTTPException) as refused:
+            runner_api.runner_name(request)
+        return refused.value.status_code
+
+    assert {status("10.0.0.1") for _ in range(runner_api.MAX_FAILURES)} == {401}
+    assert status("10.0.0.1") == 429  # too many refused tokens from this client
+    now[0] += runner_api.WINDOW + 1
+    assert status("10.0.0.1") == 401 and len(runner_api._failures["10.0.0.1"]) == 1  # the old ones are gone
+    monkeypatch.setattr(runner_api, "MAX_TRACKED", 2)
+    status("10.0.0.2")
+    now[0] += runner_api.WINDOW + 1
+    status("10.0.0.3")  # full: everything older than the window goes first
+    assert set(runner_api._failures) == {"10.0.0.3"}

@@ -91,3 +91,19 @@ def test_an_oversize_sheet_is_refused(monkeypatch):
     monkeypatch.setattr(dt, "MAX_SHEET_BYTES", 50)
     with pytest.raises(DataSetError, match="too large"):
         dt.read_xlsx(xlsx([["set", "A"], ["a", "1"]]))
+
+
+@pytest.mark.parametrize("part", ["xl/worksheets/sheet1.xml", "xl/sharedStrings.xml"])
+def test_a_workbook_part_with_a_dtd_is_refused(part):
+    ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+    bomb = '<?xml version="1.0"?><!DOCTYPE x [<!ENTITY a "aaaaaaaaaa"><!ENTITY b "&a;&a;&a;&a;&a;&a;">]>'
+    good_sheet = f'<worksheet {ns}><sheetData><row r="1"><c r="A1" t="s"><v>0</v></c></row></sheetData></worksheet>'
+    parts = {"xl/worksheets/sheet1.xml": good_sheet, "xl/sharedStrings.xml": f"<sst {ns}><si><t>x</t></si></sst>"}
+    parts[part] = bomb + (f'<worksheet {ns}><sheetData><row r="1"><c r="A1"><v>&b;</v></c></row></sheetData>'
+                          f'</worksheet>' if part.endswith("sheet1.xml") else f"<sst {ns}><si><t>&b;</t></si></sst>")
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, "w") as z:
+        for name, text in parts.items():
+            z.writestr(name, text)
+    with pytest.raises(DataSetError, match="DTD"):
+        read_xlsx(out.getvalue())

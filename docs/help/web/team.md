@@ -12,7 +12,9 @@ On your own machine the app needs no login: it listens on `127.0.0.1` only and e
 
 2. Start the app with `AUTOPLAY_AUTH_ENABLED=true`. Sign-in is also **required automatically** when `AUTOPLAY_HOST` is not a loopback address (for example `0.0.0.0`): the app refuses to start without an admin. Behind a reverse proxy that does its own login you can opt out with `AUTOPLAY_INSECURE_NO_AUTH=true`.
 
-People sign in at `/login`. Sessions last 12 hours (signed, HttpOnly, SameSite=Lax cookie). Five wrong passwords for a name, or from one address, pause sign-in for 5 minutes. The header shows who is signed in, their role and **Sign out**.
+People sign in at `/login`. Sessions last 12 hours (signed, HttpOnly, SameSite=Lax cookie; also Secure when `AUTOPLAY_PUBLIC_URL` is an `https://` address). Five wrong passwords for a name, or from one address, pause sign-in for 5 minutes. Behind a reverse proxy on another machine, set `FORWARDED_ALLOW_IPS` to the proxy's address so the pause counts each person's own address, not the proxy's (a proxy on the same machine is trusted already). The header shows who is signed in, their role and **Sign out**; a link on another site can't sign anyone out.
+
+Notification webhooks and the issue tracker are never sent to cloud metadata or link-local addresses. To allow only some hosts at all, list them in `AUTOPLAY_OUTBOUND_HOSTS` (comma-separated; a name also allows its subdomains).
 
 ## Roles
 

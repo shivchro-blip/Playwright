@@ -29,6 +29,7 @@ logger = logging.getLogger(__name__)
 MAX_LINES, MAX_LINE = 5000, 20_000
 MAX_UPLOAD = 1024**3
 MAX_FAILURES, WINDOW = 20, 300  # refused tokens per client per 5 minutes
+MAX_TRACKED = 10_000  # clients with recent refusals kept in memory
 _failures: dict[str, deque] = defaultdict(deque)
 
 router = APIRouter(prefix="/runner-api", tags=["runner"], include_in_schema=False)
@@ -36,15 +37,21 @@ router = APIRouter(prefix="/runner-api", tags=["runner"], include_in_schema=Fals
 
 def runner_name(request: Request) -> str:
     client = request.client.host if request.client else "?"
-    recent = _failures[client]
-    while recent and time.time() - recent[0] > WINDOW:
+    now = time.time()
+    recent = _failures.get(client)
+    while recent and now - recent[0] > WINDOW:
         recent.popleft()
-    if len(recent) >= MAX_FAILURES:
+    if recent is not None and not recent:
+        del _failures[client]  # nothing recent: forget the client
+    elif recent and len(recent) >= MAX_FAILURES:
         raise HTTPException(429, "Too many refused tokens; wait a few minutes.")
     auth = request.headers.get("authorization", "")
     name = services().runners.by_token(auth[7:].strip()) if auth.lower().startswith("bearer ") else None
     if not name:
-        recent.append(time.time())
+        if len(_failures) >= MAX_TRACKED:  # drop everything older than the window before tracking more
+            for key in [k for k, q in _failures.items() if not q or now - q[-1] > WINDOW]:
+                del _failures[key]
+        _failures[client].append(now)
         raise HTTPException(401, "Send the runner token: Authorization: Bearer apr_...")
     services().runners.touch(name)
     return name
@@ -111,7 +118,7 @@ async def results(run_id: str, request: Request, name: str = Depends(runner_name
                 size += len(chunk)
                 if size > MAX_UPLOAD:
                     raise HTTPException(413, "The results archive is too large.")
-                out.write(chunk)
+                await run_in_threadpool(out.write, chunk)  # a disk write must not hold up every open page
         try:
             files = await run_in_threadpool(services().runs.remote_results, run, Path(tmp))
         except ArchiveError as e:

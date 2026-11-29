@@ -3,7 +3,7 @@ import os
 from dotenv import load_dotenv
 from utils.workspace import resolve_workspace_dir, resolve_systemdata_path
 import utils.page_components as page_components
-import time
+import asyncio
 import logging
 from utils.log_level import from_env as _log_level
 
@@ -108,7 +108,7 @@ async def login_if_needed(page, system_name, environment):
                 logger.info("No Landing Screen Login Button")
             else:
                 await page.locator(landFields["login"]).click()
-            time.sleep(2)
+            await asyncio.sleep(2)  # time.sleep would stop the event loop (and Playwright) for those 2 s
             if await is_logged_in(page):
                 return base_url
             # CHECK IF AUTO-LOGS IN, SKIP THIS!

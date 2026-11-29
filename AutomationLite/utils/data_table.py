@@ -56,6 +56,14 @@ def _column(ref: str) -> int:
     return n - 1
 
 
+def _xml(data: bytes):
+    """Parse one part of a workbook. Excel and the others never write a DTD; refusing one closes entity tricks
+    (expansion, external entities) whatever the XML parser underneath does with them."""
+    if b"<!DOCTYPE" in data or b"<!ENTITY" in data:
+        raise DataSetError("The Excel file is not a plain workbook (it declares a DTD).")
+    return ET.fromstring(data)
+
+
 def read_xlsx(content: bytes) -> list[list[str]]:
     """Rows of the first worksheet as text."""
     try:
@@ -71,11 +79,11 @@ def read_xlsx(content: bytes) -> list[list[str]]:
         if "xl/sharedStrings.xml" in z.namelist():
             if z.getinfo("xl/sharedStrings.xml").file_size > MAX_SHEET_BYTES:
                 raise DataSetError("The Excel file is too large.")
-            for si in ET.fromstring(z.read("xl/sharedStrings.xml")).findall("m:si", NS):
+            for si in _xml(z.read("xl/sharedStrings.xml")).findall("m:si", NS):
                 shared.append("".join(t.text or "" for t in si.iter(f"{{{NS['m']}}}t")))
         if z.getinfo(first).file_size > MAX_SHEET_BYTES:
             raise DataSetError("The Excel file is too large.")
-        root = ET.fromstring(z.read(first))
+        root = _xml(z.read(first))
     rows: list[list[str]] = []
     for row in root.iter(f"{{{NS['m']}}}row"):
         values: dict[int, str] = {}

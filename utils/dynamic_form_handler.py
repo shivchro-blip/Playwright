@@ -13,7 +13,6 @@ import utils.self_heal as self_heal
 import utils.element_identity as element_identity
 import utils.debug_pause as debug_pause
 import pytest
-import warnings
 import re
 import difflib
 import logging
@@ -172,11 +171,6 @@ async def get_table(row, col_name, table_id, page, button=None, Action=None, ind
         logger.info("Using index for element selection")
         element = element.nth(index)
     return element
-
-
-async def addWarn(msg):
-    logger.warning(f"Adding Warning - {msg}")
-    warnings.warn(UserWarning(f"Warning - {msg}"))
 
 
 async def addFail(msg):
