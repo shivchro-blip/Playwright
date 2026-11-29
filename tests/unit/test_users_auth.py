@@ -190,3 +190,11 @@ def test_the_failed_sign_in_record_forgets_old_entries(monkeypatch):
     auth._record_failure("d")  # full: the old entries go first
     assert set(auth._failures) == {"d"}
 
+
+
+def test_signing_in_never_redirects_off_the_app(app_client):
+    client, svc = app_client
+    for target in ("/\\evil.example/login", "/\t/evil.example"):
+        done = client.post("/login", data={"username": "ann", "password": PASSWORD, "next": target},
+                           follow_redirects=False)
+        assert done.status_code == 303 and done.headers["location"] == "/", target  # before: "/\\evil.example/login"

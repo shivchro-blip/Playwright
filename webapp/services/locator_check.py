@@ -12,6 +12,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from webapp.services import outbound
+
 MAX_MATCHES = 10
 HIGHLIGHT = "3px solid #2851E6"  # --accent: drawn into the screenshot, not the app
 SELECTED = "3px solid #B42318"  # --fail: the element `index` picks
@@ -142,6 +144,9 @@ def check_locator(url: str, cfg: dict, *, storage_state: Path | None = None, tim
     if parts.scheme not in ("http", "https") or not parts.netloc:
         result.error = "Enter a full http(s) URL (the page's path and the system's base_url make one)."
         return result
+    if outbound.blocked_page(url):
+        result.error = outbound.BLOCKED_MESSAGE
+        return result
 
     from playwright.sync_api import Error as PlaywrightError
     from playwright.sync_api import sync_playwright
@@ -152,8 +157,12 @@ def check_locator(url: str, cfg: dict, *, storage_state: Path | None = None, tim
             try:
                 state = str(storage_state) if storage_state and Path(storage_state).is_file() else None
                 context = browser.new_context(viewport={"width": 1280, "height": 800}, storage_state=state)
+                outbound.guard_context(context)  # no cloud metadata pages, also through a redirect or a frame
                 page = context.new_page()
                 page.goto(url, wait_until=wait_until, timeout=timeout_ms)
+                if outbound.page_shows_blocked(page):  # a redirect to it: nothing of the page goes back
+                    result.error = outbound.BLOCKED_MESSAGE
+                    return result
                 _inspect(page, cfg, result, capture_html=capture_html)
             finally:
                 browser.close()

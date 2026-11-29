@@ -16,10 +16,10 @@ jobs:
     runs-on: windows-latest  # Google Chrome is preinstalled on GitHub's Windows runners
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09  # v5.1.0
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6.3.0
         with:
           python-version: "3.14"
           cache: pip
@@ -36,7 +36,7 @@ jobs:
         run: python -m pytest tests/dynamic_test_suite.py -v -o addopts= -p no:cacheprovider --alluredir=allure-results
       - name: Upload results
         if: always()
-        uses: actions/upload-artifact@v5
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4  # v5.0.0
         with:
           name: google-results
           path: |

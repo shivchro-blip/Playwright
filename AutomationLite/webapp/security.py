@@ -26,7 +26,11 @@ logger = logging.getLogger(__name__)
 
 LOOPBACK_HOSTS = ("127.0.0.1", "localhost")
 WILDCARD_HOSTS = ("0.0.0.0", "::", "")
-SANDBOXED_RUN_PATHS = ("/allure-report/data/attachments/", "/allure-results/", "/report.html")
+SANDBOXED_RUN_PATHS = ("/allure-report/data/attachments/", "/allure-results/", "/report.html")  # (all are now)
+# The one document under /runs that may run scripts: the Allure report's own page (its scripts and data load from
+# it). Everything else - attachments, DOM snapshots, the built-in report, logs - is served sandboxed. Matched exactly,
+# so no other spelling of a path (another case, a backslash: one file on Windows and macOS) escapes the sandbox.
+ALLURE_APP_PAGE = re.compile(r"/runs/[^/\\]+/allure-report/(index\.html)?")
 CHECKPOINT_DIR = "checkpoints"
 
 
@@ -106,7 +110,7 @@ class RunArtifactHeadersMiddleware:
         if is_checkpoint_path(path[len(self.prefix):], self.root):  # saved browser states: never served
             await PlainTextResponse("Not found", status_code=404)(scope, receive, send)
             return
-        sandbox = any(p in path for p in SANDBOXED_RUN_PATHS)
+        sandbox = not ALLURE_APP_PAGE.fullmatch(path)  # before: a list of folders, by exact case and slash
 
         async def send_with_headers(message: Message) -> None:
             if message["type"] == "http.response.start":
@@ -120,6 +124,31 @@ class RunArtifactHeadersMiddleware:
         await self.app(scope, receive, send_with_headers)
 
 
+class FrameOptionsMiddleware:
+    """No page of this app may be shown inside another site's frame (clickjacking: a hidden frame over a lure, and the
+    click lands on Run or Delete). Run artifacts may be framed by the app itself: the Allure report shows its
+    attachments that way."""
+
+    def __init__(self, app: ASGIApp):
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        value = b"SAMEORIGIN" if scope.get("path", "").startswith("/runs/") else b"DENY"
+
+        async def send_with_header(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                headers = list(message.get("headers", []))
+                if not any(k.lower() == b"x-frame-options" for k, _ in headers):
+                    headers.append((b"x-frame-options", value))
+                message = {**message, "headers": headers}
+            await send(message)
+
+        await self.app(scope, receive, send_with_header)
+
+
 def install_security(app, settings: Settings) -> None:
     """Add the middleware to the FastAPI/NiceGUI app. Call before the app starts."""
     hosts = allowed_hosts(settings)
@@ -128,5 +157,6 @@ def install_security(app, settings: Settings) -> None:
                        "address can edit tests and start runs. Allowed hosts: %s", settings.host, ", ".join(hosts))
     # Added last = runs first: reject foreign hosts before anything else
     app.add_middleware(RunArtifactHeadersMiddleware, root=settings.resolved_runs_dir)
+    app.add_middleware(FrameOptionsMiddleware)
     app.add_middleware(OriginCheckMiddleware, hosts=extra_hosts(settings))
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)

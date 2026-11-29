@@ -189,6 +189,8 @@ class AutomationsPanel:
             error = ui.label("").classes("any-error")
 
             def save() -> None:
+                if not guard("schedule", "save automation"):  # again: the role may have changed since it opened
+                    return
                 do = []
                 if run_tests.value:
                     do.append({"type": "run_tests", "tags": [t.strip() for t in (tags.value or "").split(",")
