@@ -372,8 +372,9 @@ async def saveAction(page, dictionaryContext, action,element, locator = None):
                 logger.info(f" resulting regex is {result}")
                 dictionaryContext.set(variable, result)
                 logger.info(f"Extracted and saved '{result}' to '{variable}'")
-            else:
-                logger.info("No regex match found; saving raw value")
+            else:  # nothing is saved: a later DICT.<variable> stops the test there
+                logger.warning(f"saveAction: the regex {regex!r} found nothing in {saveValue!r}; "
+                               f"nothing was saved to '{variable}'")
         else:
             logger.info("No regex provided; skipping extraction")
             saveValue = saveValue.replace("Application ID:", "").strip()

@@ -113,7 +113,8 @@ async def customField_KeyboardTypeDate_CreateAction( field_value):
 
 async def customField_SaveField_CreateAction(pomFields, field_value):
     logger.info(f"customField_SaveField_CreateAction: field_value: {field_value} ")
-    variableName, screenFieldName, regex = field_value.split('|')
+    # "<variable>|<field>|<regex>": the regex is everything after the second "|", so it may use "|" itself
+    variableName, screenFieldName, regex = (field_value.split('|', 2) + [""])[:3]
     logger.info(f"customField_SaveField_CreateAction: variableName={variableName}, screenFieldName={screenFieldName}, regex={regex}")
     fieldConfig = await actionHelper.getFieldConfig(pomFields, screenFieldName)
     action = {

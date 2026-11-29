@@ -151,6 +151,7 @@ class JourneysPanel:
             self.on_watch(run.id)
 
     async def edit(self, journey_id: str | None) -> None:
+        client = ui.context.client
         if not self.system:
             ui.notify("Pick a system first.", type="warning")
             return
@@ -188,30 +189,33 @@ class JourneysPanel:
                     .props('data-testid="jr-save"').classes("any-primary")
         choice = await dialog
         dialog.delete()
-        if choice == "delete" and existing:
-            from webapp.ui.generator import confirm
-            if not guard("edit", "delete a journey", existing.id, system=existing.system) or not await confirm(
-                    f"Delete the journey '{existing.name}'? Its test cases and runs are not touched.", "Delete",
-                    "negative"):
+        # go on in the page's layout: the button that opened the dialog may have been redrawn meanwhile (a run
+        # finished), and a notice or a confirm made in its place would fail
+        with client.layout:
+            if choice == "delete" and existing:
+                from webapp.ui.generator import confirm
+                if not guard("edit", "delete a journey", existing.id, system=existing.system) or not await confirm(
+                        f"Delete the journey '{existing.name}'? Its test cases and runs are not touched.", "Delete",
+                        "negative"):
+                    return
+                self.svc.journeys.store.delete(existing.id)
+                audit("journey.delete", existing.id)
+                self.body.refresh()
                 return
-            self.svc.journeys.store.delete(existing.id)
-            audit("journey.delete", existing.id)
+            if choice != "save" or not guard("edit", "save a journey", self.system, system=self.system):
+                return
+            try:
+                journey = validate({"id": existing.id if existing and name.value.strip() == existing.name else "",
+                                    "name": name.value, "system": self.system, "criticality": crit.value,
+                                    "owner": owner.value, "description": desc.value, "tests": tests.value or [],
+                                    "monitor_safe": safe.value})
+                saved = self.svc.journeys.store.save(journey, replaces=existing.id if existing else None)
+            except JourneyError as e:
+                ui.notify(str(e), type="negative", multi_line=True)
+                return
+            audit("journey.save", saved.id, tests=len(saved.tests))
+            ui.notify(f"Saved {saved.name}", type="positive")
             self.body.refresh()
-            return
-        if choice != "save" or not guard("edit", "save a journey", self.system, system=self.system):
-            return
-        try:
-            journey = validate({"id": existing.id if existing and name.value.strip() == existing.name else "",
-                                "name": name.value, "system": self.system, "criticality": crit.value,
-                                "owner": owner.value, "description": desc.value, "tests": tests.value or [],
-                                "monitor_safe": safe.value})
-            saved = self.svc.journeys.store.save(journey, replaces=existing.id if existing else None)
-        except JourneyError as e:
-            ui.notify(str(e), type="negative", multi_line=True)
-            return
-        audit("journey.save", saved.id, tests=len(saved.tests))
-        ui.notify(f"Saved {saved.name}", type="positive")
-        self.body.refresh()
 
     def detail(self, journey_id: str) -> None:
         found = next((o for o in self.svc.journeys.overview(self.system) if o.journey.id == journey_id), None)

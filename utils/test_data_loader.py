@@ -1,5 +1,6 @@
 import json
 import os
+import sys
 import logging
 import asyncio
 import time
@@ -24,6 +25,33 @@ def _normalize_selected_tags(selected_tags):
     return normalized
 
 workspaceDir = resolve_workspace_dir()
+
+# (file, why) for each test file or test case of the selected system that could not be used. The suite reports each
+# as a failing test (tests/dynamic_test_suite.py), so one broken file no longer stops every other test from running.
+LOAD_ERRORS: list[tuple[str, str]] = []
+
+
+def read_test_cases(file_path):
+    """(test cases, problems) of one test file. A file saved with a BOM (some Windows editors) reads as without one;
+    a file that is not valid JSON, or not an object with a "testCases" list, gives no test cases and one problem; a
+    test case with no testCaseID is left out with a problem (the runner names each test by its ID)."""
+    try:
+        with open(file_path, "r", encoding="utf-8-sig") as file:
+            test_data = json.load(file)
+    except (OSError, ValueError) as e:
+        return [], [f"not valid JSON ({e})"]
+    cases = test_data.get("testCases", []) if isinstance(test_data, dict) else None
+    if not isinstance(cases, list):
+        return [], ['must be an object with a "testCases" list']
+    good, problems = [], []
+    for n, case in enumerate(cases, 1):
+        if not isinstance(case, dict):
+            problems.append(f"test case #{n} is not an object")
+        elif not str(case.get("testCaseID") or "").strip():
+            problems.append(f"test case #{n} has no testCaseID")
+        else:
+            good.append(case)
+    return good, problems
 
 # Set up logging configuration
 logging.basicConfig(
@@ -54,6 +82,7 @@ def load_test_cases_from_json(file_path, selected_tags, selected_modules, select
 
 def load_test_cases_from_folder(folder_path, selected_tags=[], selected_modules=[], selected_env=[]):
     logger.warning("~~~ Loading Test Cases From Folder ~~~")
+    LOAD_ERRORS.clear()  # the problems of this load
     test_cases = []
     skipped_no_tags = []
     skipped_no_steps = []
@@ -70,32 +99,36 @@ def load_test_cases_from_folder(folder_path, selected_tags=[], selected_modules=
                 if not file_name.endswith(".json"):
                     continue  # Skip non-JSON files
                 logger.info("-> Reading Test File: %s", file_name)
-                file_path = os.path.join(dirpath, file_name)    
-                with open(file_path, "r", encoding="utf-8") as file:
-                    test_data = json.load(file)
-                    for test_case in test_data.get("testCases", []):
-                        test_case_id = test_case.get('testCaseID', 'Unknown')
-                        test_tags = test_case.get('tags', [])
-                        logger.info("  -> Found Test Case: %s | Tags: %s", test_case_id, test_tags)
+                file_path = os.path.join(dirpath, file_name)
+                cases, problems = read_test_cases(file_path)
+                rel = os.path.relpath(file_path, os.path.join(folder_path, "MasterRegressionSuite")).replace(os.sep, "/")
+                for problem in problems:
+                    logger.error("[ERROR] %s: %s", rel, problem)
+                    print(f"[ERROR] Test file {rel}: {problem}", file=sys.stderr)
+                    LOAD_ERRORS.append((rel, problem))
+                for test_case in cases:
+                    test_case_id = test_case.get('testCaseID', 'Unknown')
+                    test_tags = test_case.get('tags', [])
+                    logger.info("  -> Found Test Case: %s | Tags: %s", test_case_id, test_tags)
+                    
+                    test_case['filename'] = file_name
+                    logger.info(f"TEST CASE FILE NAME: {test_case.get('filename')}")
+                    
+                    if not test_case.get("steps"):
+                        logger.error("[ERROR] Test Case '%s' has NO STEPS!", test_case_id)
+                        skipped_no_steps.append(test_case_id)
+                        continue
                         
-                        test_case['filename'] = file_name
-                        logger.info(f"TEST CASE FILE NAME: {test_case.get('filename')}")
+                    foundTag = allow_all or any(
+                        str(tag or "").strip().casefold() in normalized_tag_set
+                        for tag in test_tags
+                    )
+                    if foundTag:
+                        test_cases.append(test_case)
+                    else:
+                        logger.debug("No matching tag found for Test Case: %s", test_case_id)
+                        skipped_no_tags.append((test_case_id, test_tags))
                         
-                        if not test_case.get("steps"):
-                            logger.error("[ERROR] Test Case '%s' has NO STEPS!", test_case_id)
-                            skipped_no_steps.append(test_case_id)
-                            continue
-                            
-                        foundTag = allow_all or any(
-                            str(tag or "").strip().casefold() in normalized_tag_set
-                            for tag in test_tags
-                        )
-                        if foundTag:
-                            test_cases.append(test_case)
-                        else:
-                            logger.debug("No matching tag found for Test Case: %s", test_case_id)
-                            skipped_no_tags.append((test_case_id, test_tags))
-                            
         # Print a high-level summary using WARNING level so it's always visible
         summary = [
             "\n" + "="*60,
@@ -124,13 +157,11 @@ def load_test_cases_from_folder(folder_path, selected_tags=[], selected_modules=
         
         if not test_cases:
             logger.warning(f"[DEBUG LOG] ZERO tests loaded from {folder_path} but the directory exists! Tags matched: {normalized_tags}")
-            import sys
             print(f"[ERROR] ZERO tests loaded from {folder_path} but the directory exists! Tags matched: {normalized_tags}", file=sys.stderr)
             
     else:
         logger.warning(f"[DEBUG LOG] Directory does not exist: {folder_path}")
         logger.error("Test Directory %s not found.", folder_path)
-        import sys
         print(f"[ERROR] Test Directory does not exist: {folder_path}", file=sys.stderr)
         
     return test_cases
@@ -157,10 +188,11 @@ def load_all_test_cases(root_folder_OLD, selected_tags=[], selected_modules=[], 
                 logger.info("-> Reading Test File: %s", file_path)
 
                 try:
-                    with open(file_path, "r", encoding="utf-8") as file:
-                        test_data = json.load(file)
+                    cases, problems = read_test_cases(file_path)
+                    for problem in problems:  # the selected system's files report these as failing tests
+                        logger.error("[ERROR] %s: %s", file_path, problem)
 
-                    for test_case in test_data.get("testCases", []):
+                    for test_case in cases:
                         test_id = test_case.get("testCaseID", "<No ID>")
                         test_tags = test_case.get("tags", [])
                         test_steps = test_case.get("steps", [])

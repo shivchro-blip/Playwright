@@ -11,14 +11,19 @@ Checks (exit code 1 if any ERROR):
   ERROR  a test step fills a field that the screen's POM does not define
   ERROR  test case metadata: testCaseID must equal the file name, tags must be ["NYBE", <code>, "smoke", <testCaseID>]
   ERROR  description empty or cut off (ends with "and", "complete", "...", ",")
+  WARN   a test step calls a common action that <workspace>/Tests/com does not define
+  WARN   a POM field's autoGen rule is not in <workspace>/Data/rand_gen_rules.json (or is not "name" / "name(...)")
   INFO   POMs that no test uses
 
 Usage:
-  python check_pom.py <Pages/NYBE folder> <MasterRegressionSuite folder> [--order alpha|reverse]
+  python check_pom.py <Pages/NYBE folder> <MasterRegressionSuite folder> [--order alpha|reverse] [--strict]
 --order picks which duplicate "wins" when simulating the loader, so a duplicate shows the failure it would cause.
+--strict counts the warnings as errors. (The workspace is the folder that holds Pages/; the warnings are skipped
+when it has no Tests/com or Data/rand_gen_rules.json.)
 """
 import json
 import os
+import re
 import sys
 from collections import defaultdict
 
@@ -61,6 +66,18 @@ def steps_with_screen(node):
             yield from steps_with_screen(v)
 
 
+def common_actions_called(node):
+    """Every "commonAction" name a test file calls."""
+    if isinstance(node, dict):
+        if isinstance(node.get("commonAction"), str):
+            yield node["commonAction"]
+        for v in node.values():
+            yield from common_actions_called(v)
+    elif isinstance(node, list):
+        for v in node:
+            yield from common_actions_called(v)
+
+
 def step_fields(step):
     keys = list((step.get("formData") or {}).keys())
     keys += [d.get("field") for d in step.get("do", []) if isinstance(d, dict) and d.get("field")]
@@ -84,13 +101,80 @@ def check_metadata(fn, doc, errors):
             errors.append(f"{fn}: description is empty or cut off: '{desc[-40:]}'")
 
 
+def workspace_of(pages_dir):
+    """<workspace> for <workspace>/Pages/<SYSTEM>."""
+    return os.path.dirname(os.path.dirname(os.path.abspath(pages_dir)))
+
+
+def defined_common_actions(workspace):
+    """The common action names of <workspace>/Tests/com (every .json there), or None when there is no such folder."""
+    folder = os.path.join(workspace, "Tests", "com")
+    if not os.path.isdir(folder):
+        return None
+    names = set()
+    for dirpath, _, filenames in os.walk(folder):
+        for fn in filenames:
+            if fn.endswith(".json"):
+                try:
+                    names |= set(load(os.path.join(dirpath, fn)).get("commonActions") or {})
+                except (OSError, ValueError, AttributeError):
+                    pass  # the runner skips an unreadable file too
+    return names
+
+
+def autogen_rules(workspace):
+    """The rule names of <workspace>/Data/rand_gen_rules.json, or None when it is missing or unreadable."""
+    path = os.path.join(workspace, "Data", "rand_gen_rules.json")
+    try:
+        return set(load(path).get("rand_gen_rules") or {})
+    except (OSError, ValueError, AttributeError):
+        return None
+
+
+def autogen_problems(pages_dir, rules):
+    """One line per POM field whose autoGen the runner could not resolve."""
+    out = []
+    for dirpath, _, filenames in os.walk(pages_dir):
+        for fn in sorted(filenames):
+            if not fn.endswith(".json"):
+                continue
+            try:
+                fields = load(os.path.join(dirpath, fn)).get("fields") or {}
+            except (OSError, ValueError, AttributeError):
+                continue  # reported as an invalid POM
+            rel = os.path.relpath(os.path.join(dirpath, fn), pages_dir).replace(os.sep, "/")
+            for name, cfg in fields.items():
+                rule = cfg.get("autoGen") if isinstance(cfg, dict) else None
+                if not rule:
+                    continue
+                match = re.match(r"^(\w+)(\(.*\))?$", str(rule).strip(), re.S)
+                if not match:
+                    out.append(f"{rel}: field '{name}' autoGen '{rule}' is not \"name\" or \"name(...)\"")
+                elif match.group(1) not in rules:
+                    out.append(f"{rel}: field '{name}' autoGen rule '{match.group(1)}' is not in rand_gen_rules.json")
+    return out
+
+
 def main(argv):
+    argv = list(argv)
+    if any(a in ("-h", "--help") for a in argv[1:]):
+        print(__doc__)
+        return 0
     order = "alpha"
     if "--order" in argv:
         i = argv.index("--order")
-        order = argv[i + 1]
+        order = argv[i + 1] if i + 1 < len(argv) else ""
         del argv[i:i + 2]
+    strict = "--strict" in argv
+    argv = [a for a in argv if a != "--strict"]
+    if len(argv) != 3 or order not in ("alpha", "reverse"):
+        print(__doc__.strip().split("Usage:", 1)[1].strip(), file=sys.stderr)
+        return 2
     pages_dir, tests_dir = argv[1], argv[2]
+    workspace = workspace_of(pages_dir)
+    actions = defined_common_actions(workspace)
+    rules = autogen_rules(workspace)
+    warnings = []
     poms, errors = scan_poms(pages_dir, order)
     used = set()
     for dirpath, _, filenames in os.walk(tests_dir):
@@ -104,6 +188,10 @@ def main(argv):
                 errors.append(f"invalid test file {fn}: {e}")
                 continue
             check_metadata(fn, doc, errors)
+            if actions is not None:
+                for name in common_actions_called(doc):
+                    if name not in actions:
+                        warnings.append(f"{fn}: common action '{name}' is not defined in Tests/com")
             for step in steps_with_screen(doc):
                 screen = step["screen"]
                 used.add(screen)
@@ -113,13 +201,17 @@ def main(argv):
                 for field in step_fields(step):
                     if field not in poms[screen]:
                         errors.append(f"{fn}: screen '{screen}' has no field '{field}'")
+    if rules is not None:
+        warnings += autogen_problems(pages_dir, rules)
     for e in sorted(set(errors)):
         print("ERROR ", e)
+    for w in sorted(set(warnings)):
+        print("WARN  ", w)
     unused = sorted(set(poms) - used)
     if unused:
         print("INFO   POMs no test uses:", ", ".join(unused))
-    print(f"{len(poms)} screens, {len(set(errors))} error(s)")
-    return 1 if errors else 0
+    print(f"{len(poms)} screens, {len(set(errors))} error(s), {len(set(warnings))} warning(s)")
+    return 1 if errors or (strict and warnings) else 0
 
 
 if __name__ == "__main__":

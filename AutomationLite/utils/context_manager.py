@@ -1,9 +1,14 @@
 import uuid
 import json
 import os
+import re
+import sys
 from datetime import datetime, timedelta
 import threading
-import inspect
+
+# Values under keys like these are written to the context log as "***": the log is a plain file on disk
+SECRET_KEY = re.compile(r"token|passw|secret|api[_-]?key|authori[sz]ation|cookie|session|credential|otp", re.I)
+MASK = "***"
 
 class ContextManager:
    def __init__(self):
@@ -11,12 +16,14 @@ class ContextManager:
        self.context_dict = {}
        self.log_file_path = None
        self.lock = threading.Lock()  # Safe for concurrent writes in same process
+       self._log = []  # the entries of the log file, so a write needs no read
 
    def start_root(self, testCaseId):
        self.root_id = f"{testCaseId}_{uuid.uuid4().hex[:6]}"
        os.makedirs("logs", exist_ok=True)
        self.log_file_path = f"logs/context_log_{self.root_id}.json"
-       with open(self.log_file_path, "w") as f:
+       self._log = []
+       with open(self.log_file_path, "w", encoding="utf-8") as f:
            json.dump({"root_id": self.root_id, "log": []}, f, indent=2)
 
    def get_root(self):
@@ -39,33 +46,34 @@ class ContextManager:
            "timestamp": datetime.now().isoformat(),
            "action": action,
            "key": key,
-           "value": value,
+           "value": MASK if value is not None and SECRET_KEY.search(str(key)) else value,
            "root_id": self.root_id,
            "caller": self._get_caller()
        }
        if self.log_file_path:
            with self.lock:
                try:
-                   with open(self.log_file_path, "r+", encoding="utf-8") as f:
-                       data = json.load(f)
-                       data["log"].append(log_entry)
-                       f.seek(0)
-                       json.dump(data, f, indent=2)
-                       f.truncate()
+                   self._log.append(log_entry)
+                   # the whole text first: a value JSON can't hold is written as its str(), and a failure can't
+                   # leave a half-written file behind
+                   text = json.dumps({"root_id": self.root_id, "log": self._log}, indent=2, default=str)
+                   with open(self.log_file_path, "w", encoding="utf-8") as f:
+                       f.write(text)
                except Exception as e:
                    print(f"[ContextManager] Logging error: {e}")
 
    def _get_caller(self):
-       stack = inspect.stack()
-       # Skip current and _log_operation calls
-       for frame in stack[2:]:
-           if "self" in frame.frame.f_locals:
-               return {
-                   "function": frame.function,
-                   "file": os.path.basename(frame.filename),
-                   "line": frame.lineno
-               }
-       return {"function": "unknown", "file": "unknown", "line": 0}
+       # who called set() or get(): _get_caller <- _log_operation <- set/get <- the caller. (inspect.stack() started
+       # one frame short, so every entry named set/get itself, and it read the source of every frame on the stack.)
+       try:
+           frame = sys._getframe(3)
+       except ValueError:
+           return {"function": "unknown", "file": "unknown", "line": 0}
+       return {
+           "function": frame.f_code.co_name,
+           "file": os.path.basename(frame.f_code.co_filename),
+           "line": frame.f_lineno
+       }
 
 
    def populateDictionary(self):

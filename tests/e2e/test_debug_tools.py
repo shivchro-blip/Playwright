@@ -45,9 +45,18 @@ def click_on_picture(page, p, port: int, selector: str) -> None:
     finally:
         remote.close()
     assert box, f"{selector} is not on the paused page"
-    picture = page.get_by_test_id("fix-picture")
-    shown = picture.bounding_box()
-    natural = picture.locator("img").first.evaluate("e => [e.naturalWidth, e.naturalHeight]")
+    # the picture arrives after the dialog opens, and the dialog grows in: measure the image once it has loaded and
+    # stopped moving, or the click lands beside the element
+    img = page.get_by_test_id("fix-picture").locator("img").first
+    expect(img).to_be_visible()
+    page.wait_for_function("e => e.complete && e.naturalWidth > 0", arg=img.element_handle())
+    shown, before = img.bounding_box(), None
+    for _ in range(50):  # at most ~7 s
+        if shown == before:
+            break
+        page.wait_for_timeout(150)
+        before, shown = shown, img.bounding_box()
+    natural = img.evaluate("e => [e.naturalWidth, e.naturalHeight]")
     x = shown["x"] + (box["x"] + box["width"] / 2) * shown["width"] / natural[0]
     y = shown["y"] + (box["y"] + box["height"] / 2) * shown["height"] / natural[1]
     page.mouse.click(x, y)
@@ -159,6 +168,8 @@ def test_fix_the_locator_on_the_live_page_then_run_again_and_mark_the_run(worksp
         expect(picked).to_be_visible(timeout=60_000)
         expect(picked).to_contain_text("notes")
         dialog.get_by_test_id("fix-use-picked").click()
+        # the click is answered on the server: read the file once the app says it saved it
+        expect(page.get_by_text("Saved the new locator for 'missing'")).to_be_visible()
         saved = json.loads(page_file.read_text(encoding="utf-8"))
         assert "notes" in json.dumps(saved["fields"]["missing"]) and saved["fields"]["missing"]["type"] == "text"
         dialog.get_by_test_id("fix-close").click()
@@ -185,6 +196,7 @@ def test_add_a_field_from_the_live_page_before_the_failed_one(workspace: Path, t
         banner = page.get_by_test_id("debug-banner")
         expect(banner).to_be_visible(timeout=120_000)
         port = int(banner.get_attribute("data-cdp"))
+        first_pause = banner.get_attribute("data-seq")
         banner.get_by_test_id("debug-fix").click()
         dialog = page.get_by_role("dialog", name="Fix on the live page")
         click_on_picture(page, p, port, "#notes")  # well inside the picture
@@ -192,8 +204,10 @@ def test_add_a_field_from_the_live_page_before_the_failed_one(workspace: Path, t
         dialog.get_by_test_id("fix-new-name").fill("extraNotes")
         dialog.get_by_test_id("fix-new-value").fill("a second note")
         dialog.get_by_test_id("fix-add").click()
-        # the run went on with the new field, and met the wrong locator again: a new pause, and the file shows it
-        expect(page.get_by_test_id("debug-banner")).to_be_visible()
+        # the run went on with the new field, and met the wrong locator again: a new pause (not the banner of the
+        # first one, still on the screen for a moment), and the file shows it
+        expect(page.locator(f'[data-testid="debug-banner"]:not([data-seq="{first_pause}"])')).to_be_visible(
+            timeout=120_000)
         saved = json.loads(test_file.read_text(encoding="utf-8"))["testCases"][0]["steps"][0]["formData"]
         assert list(saved) == ["searchBox", "notes", "extraNotes", "missing"] and saved["extraNotes"] == "a second note"
         page.get_by_test_id("debug-abort").click()

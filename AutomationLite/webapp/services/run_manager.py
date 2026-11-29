@@ -146,6 +146,7 @@ class Run:
     _log_published: float = field(default=0.0, repr=False)
     # While the test waits after a failure (utils/debug_pause.py): what failed and where; None otherwise. Memory only.
     paused: dict | None = field(default=None, repr=False)
+    last_pause: dict | None = field(default=None, repr=False)  # the latest pause, kept once the test went on
 
     def scrub(self, text: str) -> str:
         for value in self._secrets.values():
@@ -280,6 +281,7 @@ def pytest_environment(run: Run, workspace: Path) -> dict[str, str]:
     if level:  # one choice for every framework logger, ahead of any per-module level in .env
         env.update({k: str(level) for k in ("TestSuiteLoggerLevel", "PageLoggerLevel", "FormHandlerLoggerLevel")})
     env["checkpointsDir"] = str(run.dir / "checkpoints")  # used when saveCheckpoints is on
+    env["runDir"] = str(run.dir)  # failure screenshots and traces go here, not to a folder every run shares
     if is_truthy(cfg.options.get("debugOnFailure")):  # only a run that asked for it can pause (utils/debug_pause.py)
         env["debugDir"] = str(run.dir / "debug")
     else:
@@ -511,6 +513,10 @@ class RunManager:
         False when the run is not waiting (it may have gone on, or ended, in the meantime)."""
         run = self._runs.get(run_id)
         paused = run.paused if run else None
+        if run and run.active and not paused and do == "abort":
+            # "End the test" a moment after the test was resumed: it is not waiting yet, but the person still wants it
+            # ended, so the abort waits for its next pause (utils/debug_pause.py ends the same test there)
+            paused = run.last_pause
         if not run or not run.active or not paused or do not in DEBUG_COMMANDS:
             return False
         if do == "skip" and not paused.get("can_skip"):
@@ -520,7 +526,8 @@ class RunManager:
         folder = run.dir / "debug"
         folder.mkdir(parents=True, exist_ok=True)
         tmp = folder / "command.json.tmp"
-        tmp.write_text(json.dumps({"do": do, "seq": paused.get("seq")}), encoding="utf-8")
+        # with the test: an "abort" that arrives once the test went on to its next pause still ends it there
+        tmp.write_text(json.dumps({"do": do, "seq": paused.get("seq"), "test": paused.get("test")}), encoding="utf-8")
         tmp.replace(folder / "command.json")
         return True
 
@@ -908,7 +915,7 @@ class RunManager:
                         run.paused["deadline_at"] = time.time() + float(evt.get("deadline_in") or 0)
                 self._append(run, f"[webapp] {evt.get('info')}")
             else:
-                run.paused = None
+                run.last_pause, run.paused = run.paused or run.last_pause, None
                 self._append(run, f"[webapp] Resumed ({evt.get('do')}).")
             self._publish(run, "paused" if run.paused else "resumed")
         elif kind == "retry":

@@ -148,7 +148,7 @@ async def action_handler(page, dictionaryContext, action_type, locator=None, ele
 
 async def runCommonAction(browser, page, commonAction):
     logger.info(f"Executing Common Action: {commonAction}")
-    commonActions = json.load(open(os.path.join(workspaceDir, "Tests", "com", "commonActions.json"), "r", encoding="utf-8"))["commonActions"]
+    commonActions = json.load(open(os.path.join(workspaceDir, "Tests", "com", "commonActions.json"), "r", encoding="utf-8-sig"))["commonActions"]
     comActSteps = commonActions.get(commonAction['commonAction'])
     if not comActSteps:
         logger.error(f"[ERROR] Common Action '{commonAction['commonAction']}' not found in commonActions.json!")
@@ -162,7 +162,7 @@ async def runCommonAction(browser, page, commonAction):
         if not os.path.exists(screen_config_path):
             logger.error(f"ERROR: Screen config not found: {screen_config_path}")
             continue
-        with open(screen_config_path, "r", encoding="utf-8") as file:
+        with open(screen_config_path, "r", encoding="utf-8-sig") as file:
             screen_config = json.load(file)
         logger.info(f"DEBUG: Loaded JSON for {screen_name} -> {json.dumps(screen_config, indent=2)}")
         # Local import to prevent circular import issues

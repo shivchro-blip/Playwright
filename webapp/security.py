@@ -11,6 +11,8 @@
 from __future__ import annotations
 
 import logging
+import re
+from pathlib import Path
 from urllib.parse import urlsplit
 
 from starlette.datastructures import Headers
@@ -25,6 +27,7 @@ logger = logging.getLogger(__name__)
 LOOPBACK_HOSTS = ("127.0.0.1", "localhost")
 WILDCARD_HOSTS = ("0.0.0.0", "::", "")
 SANDBOXED_RUN_PATHS = ("/allure-report/data/attachments/", "/allure-results/", "/report.html")
+CHECKPOINT_DIR = "checkpoints"
 
 
 def extra_hosts(settings: Settings) -> list[str]:
@@ -70,19 +73,37 @@ class OriginCheckMiddleware:
         return parts.netloc.lower() == host.lower() or (parts.hostname or "") in self.hosts
 
 
+def is_checkpoint_path(rel: str, root: Path | None = None) -> bool:
+    """Is this path under /runs a saved browser state (runs/<run>/checkpoints/...)? Those hold session cookies.
+    Whatever way the path is written: any case, either slash, and (as Windows reads names) trailing dots and spaces
+    or a ":stream" suffix; with `root`, also by the real path (a Windows short name like CHECKP~1)."""
+    for segment in re.split(r"[\\/]+", rel):
+        if segment.split(":", 1)[0].rstrip(". ").lower() == CHECKPOINT_DIR:
+            return True
+    if root is not None:
+        try:
+            real = (Path(root) / rel.replace("\\", "/").lstrip("/")).resolve()
+            inside = real.relative_to(Path(root).resolve())
+        except (OSError, ValueError):
+            return False
+        return any(part.lower() == CHECKPOINT_DIR for part in inside.parts)
+    return False
+
+
 class RunArtifactHeadersMiddleware:
     """Security headers for files under /runs (reports, console logs, raw results)."""
 
-    def __init__(self, app: ASGIApp, prefix: str = "/runs/"):
+    def __init__(self, app: ASGIApp, prefix: str = "/runs/", root: Path | None = None):
         self.app = app
         self.prefix = prefix
+        self.root = root
 
     async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
         path = scope.get("path", "")
         if scope["type"] != "http" or not path.startswith(self.prefix):
             await self.app(scope, receive, send)
             return
-        if "/checkpoints/" in path:  # saved browser states hold session cookies: never served
+        if is_checkpoint_path(path[len(self.prefix):], self.root):  # saved browser states: never served
             await PlainTextResponse("Not found", status_code=404)(scope, receive, send)
             return
         sandbox = any(p in path for p in SANDBOXED_RUN_PATHS)
@@ -106,6 +127,6 @@ def install_security(app, settings: Settings) -> None:
         logger.warning("Listening on %r WITHOUT login (AUTOPLAY_INSECURE_NO_AUTH): anyone who can reach this "
                        "address can edit tests and start runs. Allowed hosts: %s", settings.host, ", ".join(hosts))
     # Added last = runs first: reject foreign hosts before anything else
-    app.add_middleware(RunArtifactHeadersMiddleware)
+    app.add_middleware(RunArtifactHeadersMiddleware, root=settings.resolved_runs_dir)
     app.add_middleware(OriginCheckMiddleware, hosts=extra_hosts(settings))
     app.add_middleware(TrustedHostMiddleware, allowed_hosts=hosts)

@@ -47,8 +47,9 @@ def register() -> None:
         ui.add_head_html(SHORTCUT_JS)
         tab_defs = [(name, ico) for name, ico, _ in TABS]
         control_tab_ref: list = [None]  # the Control tab, once the header has made it (the run strip asks)
+        # in the browser itself: a skip link must work at once, not after a round trip to the server
         with ui.element("a").classes("any-skip").props('href="#any-main" data-testid="skip-link"') \
-                .on("click.prevent", lambda: ui.run_javascript("document.getElementById('any-main').focus()")):
+                .on("click.prevent", js_handler="() => document.getElementById('any-main')?.focus()"):
             ui.label("Skip to main content")
         with ui.header().classes(replace="any-nav"):
             with ui.element("div").classes("any-brand"):

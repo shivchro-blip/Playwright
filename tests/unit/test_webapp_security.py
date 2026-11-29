@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 from starlette.testclient import WebSocketDenialResponse
 from starlette.websockets import WebSocket, WebSocketDisconnect
 
-from webapp.security import install_security
+from webapp.security import install_security, is_checkpoint_path
 from webapp.services.env_config import FIELD_KEYS, EnvConfigService, format_value, is_secret
 from webapp.services.run_manager import RunConfig, RunManager
 from webapp.services.test_catalog import TestCatalogService as CatalogService
@@ -199,3 +199,23 @@ def test_saved_browser_states_are_never_served():
     c = _client()  # a checkpoint holds session cookies: the files must not be reachable under /runs
     for path in ("/runs/20261031-1/checkpoints/TC-1/2.json", "/runs/x/checkpoints/", "/runs/x/a/checkpoints/b.json"):
         assert c.get(path).status_code == 404
+
+
+@pytest.mark.parametrize("path", [
+    "/runs/x/Checkpoints/TC-1/2.json",       # Windows and macOS open the same folder for any case
+    "/runs/x/CHECKPOINTS/TC-1/2.json",
+    "/runs/x\\checkpoints\\TC-1\\2.json",     # a backslash is a folder separator on Windows
+    "/runs/x/checkpoints./TC-1/2.json",      # Windows drops trailing dots and spaces from a name
+    "/runs/x/checkpoints%20/TC-1/2.json",
+    "/runs/x/checkpoints::$INDEX_ALLOCATION/TC-1/2.json",  # the folder itself, as an NTFS stream
+])
+def test_saved_browser_states_are_not_served_by_another_spelling(path: str):
+    assert _client().get(path).status_code == 404
+
+
+def test_checkpoint_paths_are_found_by_the_real_folder(tmp_path: Path):
+    (tmp_path / "r1" / "checkpoints" / "t").mkdir(parents=True)
+    (tmp_path / "r1" / "allure-results").mkdir(parents=True)
+    assert is_checkpoint_path("r1/checkpoints/t/1.json", tmp_path)
+    assert not is_checkpoint_path("r1/allure-results/checkpoints-step.png", tmp_path)
+    assert not is_checkpoint_path("r1/report.html", tmp_path) and not is_checkpoint_path("r1/checkpointsX/a.json")

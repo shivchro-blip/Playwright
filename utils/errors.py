@@ -47,12 +47,15 @@ async def attach_allure_failure_details(page=None, action=None, name="Failure Sc
             return
 
         timestamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-        os.makedirs("reports/screenshots", exist_ok=True)
-        os.makedirs("reports/traces", exist_ok=True)
+        # a run started by the web app keeps them in its own folder (runDir): runs side by side would share one, and
+        # "Clear all" could not tell them apart; a run from the command line uses ./reports as before
+        base = os.getenv("runDir") or "reports"
+        os.makedirs(f"{base}/screenshots", exist_ok=True)
+        os.makedirs(f"{base}/traces", exist_ok=True)
 
         if retry_trace.tracing_on():
             # 1. Stop and save trace immediately
-            trace_path = f"reports/traces/{name}_{timestamp}_trace.zip"
+            trace_path = f"{base}/traces/{name}_{timestamp}_trace.zip"
             try:
                 await page.context.tracing.stop(path=trace_path)
                 page._trace_path = trace_path
@@ -60,7 +63,7 @@ async def attach_allure_failure_details(page=None, action=None, name="Failure Sc
                 logger.warning(f"[WARN] Failed to stop/save trace: {e}")
 
         # 2. Screenshot
-        screenshot_path = f"reports/screenshots/{name}_{timestamp}.png"
+        screenshot_path = f"{base}/screenshots/{name}_{timestamp}.png"
         await page.screenshot(path=screenshot_path, full_page=True)
         allure.attach.file(screenshot_path, name=name, attachment_type=allure.attachment_type.PNG)
 

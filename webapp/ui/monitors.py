@@ -158,6 +158,7 @@ class MonitorsPanel:
 
     async def edit(self, mid: str | None) -> None:
         svc = self.svc
+        client = ui.context.client
         existing = svc.monitors.store.get(mid) if mid else None
         systems = svc.systems.systems()
         if not systems:
@@ -233,29 +234,32 @@ class MonitorsPanel:
                     .props('data-testid="mon-save"').classes("any-primary")
         choice = await dialog
         dialog.delete()
-        if choice == "delete" and existing:
-            from webapp.ui.generator import confirm
-            if not guard("schedule", "delete a monitor", existing.id) or not await confirm(
-                    f"Delete the monitor '{existing.name}'? Its history is kept on disk.", "Delete", "negative"):
+        # go on in the page's layout: the button that opened the dialog may have been redrawn meanwhile (a check
+        # finished), and a notice or a confirm made in its place would fail
+        with client.layout:
+            if choice == "delete" and existing:
+                from webapp.ui.generator import confirm
+                if not guard("schedule", "delete a monitor", existing.id) or not await confirm(
+                        f"Delete the monitor '{existing.name}'? Its history is kept on disk.", "Delete", "negative"):
+                    return
+                svc.monitors.store.delete(existing.id)
+                audit("monitor.delete", existing.id)
+                self.body.refresh()
                 return
-            svc.monitors.store.delete(existing.id)
-            audit("monitor.delete", existing.id)
+            if choice != "save" or not guard("schedule", "save a monitor", name.value or ""):
+                return
+            channels = [{"type": k, "url_env": (key.value or "").strip()} for k, (on, key) in hooks.items() if on.value]
+            if email_on.value:
+                channels.append({"type": "email", "to": email_to.value or ""})
+            try:
+                monitor = validate({"id": existing.id if existing and name.value.strip() == existing.name else "",
+                                    "name": name.value, "system": system.value, "env": env.value, "every": every.value,
+                                    "journeys": journeys.value or [], "enabled": enabled.value, "channels": channels},
+                                   svc.journeys.store)
+                saved = svc.monitors.store.save(monitor, replaces=existing.id if existing else None)
+            except (MonitorError, ValueError) as e:
+                ui.notify(str(e), type="negative", multi_line=True)
+                return
+            audit("monitor.save", saved.id, env=saved.env, journeys=len(saved.journeys))
+            ui.notify(f"Saved {saved.name}", type="positive")
             self.body.refresh()
-            return
-        if choice != "save" or not guard("schedule", "save a monitor", name.value or ""):
-            return
-        channels = [{"type": k, "url_env": (key.value or "").strip()} for k, (on, key) in hooks.items() if on.value]
-        if email_on.value:
-            channels.append({"type": "email", "to": email_to.value or ""})
-        try:
-            monitor = validate({"id": existing.id if existing and name.value.strip() == existing.name else "",
-                                "name": name.value, "system": system.value, "env": env.value, "every": every.value,
-                                "journeys": journeys.value or [], "enabled": enabled.value, "channels": channels},
-                               svc.journeys.store)
-            saved = svc.monitors.store.save(monitor, replaces=existing.id if existing else None)
-        except (MonitorError, ValueError) as e:
-            ui.notify(str(e), type="negative", multi_line=True)
-            return
-        audit("monitor.save", saved.id, env=saved.env, journeys=len(saved.journeys))
-        ui.notify(f"Saved {saved.name}", type="positive")
-        self.body.refresh()

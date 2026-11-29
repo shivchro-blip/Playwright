@@ -6,7 +6,8 @@ browser, its page and everything it saved earlier (DICT values, the login) still
 to do. The same wait is used to stop *before* a step (debugPauseBefore: "all", or step numbers like "3,5"), to walk
 a new test one step at a time. The web app and this process talk through files in <debugDir>:
 
-    command.json      written by the web app: {"do": ..., "seq": N}
+    command.json      written by the web app: {"do": ..., "seq": N, "test": <test id>} (an "abort" for an earlier
+                      pause of the same test still ends the test at its next pause)
     paused.png        the page when the step failed
 
 and through events on stdout (@@AUTOPLAY@@ lines, the way webapp/pytest_events.py does):
@@ -243,6 +244,23 @@ async def _save_state(page, test_id: str, step_abs_no: int) -> str:
             "(with whatever this step already did).")
 
 
+def _earlier_or_this(sent, seq: int) -> bool:
+    """Was a command sent for this pause or an earlier one?"""
+    try:
+        return int(sent) <= seq
+    except (TypeError, ValueError):
+        return False
+
+
+def _pending_abort(command_file: Path, test_id: str) -> bool:
+    """Does the command file hold an "end the test" for this test that no pause has read yet?"""
+    try:
+        data = json.loads(command_file.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    return isinstance(data, dict) and data.get("do") == "abort" and bool(test_id) and data.get("test") == test_id
+
+
 async def _wait_for_command(page, seq: int, minutes: float, clock: dict, test_id: str = "", step_abs_no: int = 0) -> str:
     """The person's command for pause number seq; 'abort' when nobody can answer any more."""
     command_file = _folder() / "command.json"
@@ -257,6 +275,8 @@ async def _wait_for_command(page, seq: int, minutes: float, clock: dict, test_id
             do = data.get("do")
             if data.get("seq") == seq and do in COMMANDS:
                 return do
+            if do == "abort" and test_id and data.get("test") == test_id and _earlier_or_this(data.get("seq"), seq):
+                return do  # "end the test", sent while the test went on to this pause: still meant
             if data.get("seq") == seq and do == "savestate":
                 _emit(phase="note", seq=seq, info=await _save_state(page, test_id, step_abs_no),
                       deadline_in=max(clock["deadline"] - time.monotonic(), 0))
@@ -287,7 +307,8 @@ async def _pause(*, reason: str, message: str, page, step_no: int, of: int, kind
     global _seq
     folder = _folder()
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / "command.json").unlink(missing_ok=True)
+    if not _pending_abort(folder / "command.json", test_id):  # a retry or skip was for an earlier pause; an abort
+        (folder / "command.json").unlink(missing_ok=True)       # of this test still stands
     summary["pauses"] += 1
     notice = ""
     minutes = _timeout_minutes()

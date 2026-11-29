@@ -47,7 +47,13 @@ async def open_fix_dialog(run, paused: dict, on_fixed: Callable[[str, str, str],
     except Exception as e:  # noqa: BLE001 - the browser ended, or is not Chromium: say so
         ui.notify(f"Could not look at the paused browser: {str(e).splitlines()[0]}", type="negative")
         return
-    state: dict = {"picked": None, "busy": False}
+    state: dict = {"picked": None, "busy": False, "asked": 0}
+
+    def ask() -> int:
+        """Number this check, suggestion or pick: the newest one owns the results, so a slower, older answer (a
+        suggestion still being worked out when the person clicks the picture) does not replace it."""
+        state["asked"] += 1
+        return state["asked"]
 
     def field_cfg() -> dict | None:
         try:
@@ -67,7 +73,10 @@ async def open_fix_dialog(run, paused: dict, on_fixed: Callable[[str, str, str],
         if on_fixed:
             on_fixed(system, screen, test_id)
 
-    with ui.dialog().props("maximized=false") as dialog, ui.card().classes("any-app any-dialog any-details").props(
+    # at the page's layout, not in the panel that opened it: that panel redraws (a run event, or the Generator reopening
+    # the test this dialog just fixed) and would take the open dialog with it
+    with ui.context.client.layout, ui.dialog().props("maximized=false") as dialog, \
+            ui.card().classes("any-app any-dialog any-details").props(
             'role="dialog" aria-label="Fix on the live page"'):
         with ui.element("div").classes("any-details-head"):
             with ui.element("div").classes("min-w-0"):
@@ -122,12 +131,17 @@ async def open_fix_dialog(run, paused: dict, on_fixed: Callable[[str, str, str],
             if not cfg:
                 ui.notify(f"Page {screen} has no field '{field}' to check.", type="warning")
                 return
+            asked = ask()
             try:
-                show_check(await nrun.io_bound(paused_page.check, port, url, dict(cfg)))
+                res = await nrun.io_bound(paused_page.check, port, url, dict(cfg))
             except Exception as e:  # noqa: BLE001
-                with results:
-                    results.clear()
-                    text("pre", str(e).splitlines()[0], "any-pre is-error").props('data-testid="fix-check-result"')
+                if asked == state["asked"]:
+                    with results:
+                        results.clear()
+                        text("pre", str(e).splitlines()[0], "any-pre is-error").props('data-testid="fix-check-result"')
+                return
+            if asked == state["asked"]:
+                show_check(res)
 
         def use(cfg: dict, field_type: str = "") -> None:
             if not guard("edit", "fix a page from a paused run", f"{system}/{screen}", system=system):
@@ -141,10 +155,14 @@ async def open_fix_dialog(run, paused: dict, on_fixed: Callable[[str, str, str],
 
         async def do_suggest() -> None:
             cfg = field_cfg() or {}
+            asked = ask()
             try:
                 fixes = await nrun.io_bound(paused_page.suggest, port, url, field, cfg, taken())
             except Exception as e:  # noqa: BLE001
-                ui.notify(str(e).splitlines()[0], type="negative")
+                if asked == state["asked"]:
+                    ui.notify(str(e).splitlines()[0], type="negative")
+                return
+            if asked != state["asked"]:  # the person did something else meanwhile
                 return
             with results:
                 results.clear()
@@ -227,8 +245,11 @@ async def open_fix_dialog(run, paused: dict, on_fixed: Callable[[str, str, str],
             if state["busy"]:
                 return
             state["busy"] = True
+            asked = ask()
             try:
                 picked = await session.pick(float(e.image_x), float(e.image_y), taken())
+                if asked != state["asked"]:
+                    return
                 if picked is None:
                     ui.notify("Nothing to use there: click a box, a button or a choice.", type="info")
                 else:
@@ -238,6 +259,6 @@ async def open_fix_dialog(run, paused: dict, on_fixed: Callable[[str, str, str],
             finally:
                 state["busy"] = False
 
-        dialog.on("hide", lambda: background_tasks.create(session.close(), name="fix-detach"))
+        dialog.on("hide", lambda: (background_tasks.create(session.close(), name="fix-detach"), dialog.delete()))
     dialog.open()
     await refresh()
