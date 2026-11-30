@@ -1,18 +1,17 @@
-"""Page from HTML: sample pages built like the OPA site (tests/unit/fixtures/generic_pages, made-up content)
+"""Page from HTML: sample pages built like the OPA site (tests/unit/fixtures/sample_pages.html, made-up content)
 must give what a person wrote by hand."""
 import json
-from pathlib import Path
 
 import pytest
 
 from webapp.services import html_page as hp
+from tests.unit.sample_pages import sample
 from webapp.services import page_conventions as pc
 
-FIXTURES = Path(__file__).parent / "fixtures" / "generic_pages"
 
 
 def page(name: str) -> hp.PageDraft:
-    return hp.build((FIXTURES / f"{name}.html").read_text(encoding="utf-8"))
+    return hp.build(sample(name))
 
 
 def by_name(draft: hp.PageDraft) -> dict[str, hp.FieldDraft]:

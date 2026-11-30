@@ -1,0 +1,160 @@
+<!--
+  Sample pages for the "Page from HTML" tests: ONE file, made-up content, no real site's data.
+  Each page starts with a marker line  <!-- page: NAME -->  and runs to the next marker. Tests read one by name
+  (tests/unit/sample_pages.py: sample("company_details")). To cover a new case, add a page here with a new marker.
+  The markup follows the Oracle OPA layout the built-in profile recognises (rn_OpaControl, data-attributeid).
+-->
+<!-- page: company_details -->
+<div id="main-content" class="container-fluid">
+ <div class="page-header"><h2>Company Details</h2></div>
+ <form id="interview-form" class="rn_Interview acme-form COMPANY_SCRN"><div id="controls-div">
+   <div class="rn_OpaControl required" data-attributeid="LSI_ACM_HasParent" data-opaid="a1">
+    <label for="f1">Is the company owned by a parent company?</label>
+    <div class="radio"><input id="boolRadioY_f1" class="radio-inline" type="radio" name="f1" value="false"><label for="boolRadioY_f1">Yes</label>
+     <input id="boolRadioN_f1" class="radio-inline" type="radio" name="f1" value="false"><label for="boolRadioN_f1">No</label></div>
+   </div>
+   <div class="rn_OpaControl optional" data-opaid="g1" data-hidden="1">
+    <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_ParentName" data-opaid="a2"><label for="fnm">Parent company name</label><input id="fnm" class="form-control" type="text" name="hidden-fnm" value=""></div>
+    <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_ParentIDNum" data-opaid="a3"><label for="fid">Parent company ID number (EIN or taxpayer ID number (TIN))</label><input id="fid" class="form-control" type="text" name="hidden-fid" value=""></div>
+    <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_ParentAdd1" data-opaid="a4"><label for="fa1">Address Line 1</label><input id="fa1" class="form-control" type="text" name="hidden-fa1" value=""></div>
+    <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_ParentAddCity" data-opaid="a5"><label for="fc">City</label><input id="fc" class="form-control" type="text" name="hidden-fc" value=""></div>
+   </div>
+   <div class="rn_OpaControl required" data-attributeid="LSI_ACM_HasAgent" data-opaid="a6">
+    <label for="tp">Do you have an agent?</label>
+    <div class="radio"><input id="boolRadioY_tp" class="radio-inline" type="radio" name="tp" value="false"><label for="boolRadioY_tp">Yes</label>
+     <input id="boolRadioN_tp" class="radio-inline" type="radio" name="tp" value="false"><label for="boolRadioN_tp">No</label></div>
+   </div>
+   <div class="rn_OpaControl optional" data-opaid="g50" data-hidden="1">
+    <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_AgentEin" data-opaid="a7"><label for="ein">Agent's or firm's EIN (if known)</label><input id="ein" class="form-control optional" type="text" name="hidden-ein" value="" placeholder="#########"></div>
+    <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_AgentDate" data-opaid="a8"><label>Date</label><input id="pd" class="form-control hasDatepicker" type="text" name="hidden-pd" value="" placeholder="MM/DD/YYYY"></div>
+    <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_AgentEmail" data-opaid="a9"><label for="em">Agent's E-mail address</label><input id="em" class="form-control optional" type="text" name="hidden-em" value=""></div>
+    <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_AgentPhone" data-opaid="a10"><label for="ph">Agent's telephone number</label><input id="ph" class="form-control" type="text" name="hidden-ph" value="" placeholder="###-###-####"></div>
+   </div>
+  </div>
+  <div id="button-container" class="button_Container"><a id="btnBack" class="btn btn-default" name="btnBack">Back</a>
+   <input id="btnNext" class="btn btn-primary" type="button" name="btnNext" value="Save &amp; Continue"><a id="btnSave" class="btn btn-link" name="btnSave" href="#">Exit Application</a></div>
+ </form>
+</div>
+<!-- page: consent_statements -->
+<div id="controls-div">
+ <div class="rn_OpaControl optional" data-opaid="global_global_g_0"><label class="Normal">Account Statement</label></div>
+ <div class="rn_OpaControl required" data-attributeid="LSI_ACM_HasBalance" data-opaid="global_global_a_LSI_ACM_HasBalance">
+  <label for="global_global_a_LSI_ACM_HasBalance_1">Do you currently have an outstanding balance?</label>
+  <div class="radio">
+   <input id="boolRadioY_global_global_a_LSI_ACM_HasBalance_1" class="radio-inline" type="radio" name="n1" value="false" aria-required="true">
+   <label for="boolRadioY_global_global_a_LSI_ACM_HasBalance_1">Yes</label>
+   <input id="boolRadioN_global_global_a_LSI_ACM_HasBalance_1" class="radio-inline" type="radio" name="n1" value="false" aria-required="true">
+   <label for="boolRadioN_global_global_a_LSI_ACM_HasBalance_1">No</label>
+  </div>
+ </div>
+ <div class="rn_OpaControl optional" data-opaid="global_global_g_2" data-hidden="1">
+  <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_BalanceOverdue" data-opaid="x4">
+   <label for="g4">My balance is overdue by sixty days or more.</label>
+   <div class="radio">
+    <input id="boolRadioY_g4" class="radio-inline" type="radio" name="hidden-g4" value=""><label for="boolRadioY_g4">Yes</label>
+    <input id="boolRadioN_g4" class="radio-inline" type="radio" name="hidden-g4" value=""><label for="boolRadioN_g4">No</label>
+   </div>
+  </div>
+  <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_BalancePlan" data-opaid="x5">
+   <label for="g5">I am paying my balance through an approved payment plan.</label>
+   <div class="radio">
+    <input id="boolRadioY_g5" class="radio-inline" type="radio" name="hidden-g5" value=""><label for="boolRadioY_g5">Yes</label>
+    <input id="boolRadioN_g5" class="radio-inline" type="radio" name="hidden-g5" value=""><label for="boolRadioN_g5">No</label>
+   </div>
+  </div>
+ </div>
+ <div class="rn_OpaControl optional" data-opaid="global_global_g_8">
+  <div class="rn_OpaControl Heading-5 optional"><label class="Heading5">Safety Awareness Statement</label></div>
+  <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_CompletedTraining" data-opaid="x6">
+   <input id="checkboxOneInput_dv" class="boolean-checkbox" type="checkbox" name="dv" value="false">
+   <label class="checkbox_label showCaption" for="checkboxOneInput_dv">I certify that I have completed the safety training.</label>
+  </div>
+ </div>
+ <div class="rn_OpaControl optional" data-opaid="global_global_g_13">
+  <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_AttestApplicant" data-opaid="x7">
+   <input id="checkboxOneInput_ae" class="boolean-checkbox" type="checkbox" name="ae" value="false">
+   <label class="checkbox_label showCaption" for="checkboxOneInput_ae">I affirm that the statements made in this form are true and correct.</label>
+  </div>
+ </div>
+</div>
+<!-- page: membership -->
+<div id="main-content" class="container-fluid">
+ <div class="page-header"><h2>Membership</h2></div>
+ <form id="interview-form" class="rn_Interview acme-form MEMBERSHIP">
+  <div id="controls-div">
+   <div class="rn_OpaControl required" data-attributeid="LSI_ACM_MembershipType" data-opaid="a1">
+    <label for="a1">Membership Type:</label>
+    <div class="rn_RadioControl vertical"><div class="radio_button_container">
+     <input id="r_in" type="radio" name="n1" value="MEM_INREGION" aria-required="true"><label class="radio_label" for="r_in">Within the region</label>
+     <input id="r_out" type="radio" name="n1" value="MEM_OUTREGION" aria-required="true"><label class="radio_label" for="r_out">Outside the region</label>
+    </div></div>
+   </div>
+   <div class="rn_OpaControl required" data-attributeid="LSI_ACM_MembershipRegion" data-opaid="a2">
+    <label for="st">Region:</label>
+    <select id="st" class="form-control" name="st" aria-required="true"><option value="">- Select One -</option><option value="N">North</option><option value="S">South</option><option value="E">East</option></select>
+   </div>
+   <div class="rn_OpaControl optional" data-opaid="g8" data-hidden="1">
+    <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_MembershipCountry" data-opaid="a3">
+     <label for="co">Country:</label>
+     <select id="co" class="form-control" name="hidden-co"><option value="">- Select One -</option><option value="AF">Afghanistan</option><option value="CA">Canada</option></select>
+    </div>
+    <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_MembershipOther" data-opaid="a4" data-hidden="1">
+     <label for="ot">Other</label><input id="ot" class="form-control" type="text" name="hidden-ot" value="">
+    </div>
+   </div>
+   <div class="rn_OpaControl required" data-attributeid="LSI_ACM_MembershipDocType" data-opaid="a5">
+    <label for="dt">Document Type</label>
+    <select id="dt" class="form-control" name="dt" aria-required="true"><option value="">- Select One -</option><option value="PROOFADDR">Proof of Address</option><option value="REFLET">Reference Letter</option></select>
+   </div>
+   <div class="rn_OpaControl required" data-attributeid="LSI_ACM_MembershipDoc_Upload" data-opaid="a6">
+    <label for="up">Upload Document</label>
+    <textarea id="up" name="up" aria-required="true" data-hidden="1"></textarea>
+    <label id="file_button1" class="fileUpload_button" for="file_up">Choose a File</label>
+    <input id="file_up" class="fileUpload_control do-not-ignore" type="file" name="file_up" value="" aria-required="true" data-hidden="1">
+   </div>
+  </div>
+  <div id="button-container" class="button_Container">
+   <a id="btnBack" class="btn btn-default" name="btnBack">Back</a>
+   <input id="btnNext" class="btn btn-primary" type="button" name="btnNext" value="Save &amp; Continue">
+   <a id="btnSave" class="btn btn-link" name="btnSave" href="#">Exit Application</a>
+  </div>
+ </form>
+</div>
+<!-- page: person_details -->
+<div id="controls-div">
+ <div class="rn_OpaControl optional" data-opaid="g0"><label class="Normal">Please enter the person's details</label></div>
+ <div class="rn_OpaControl optional" data-opaid="g1">
+  <div class="rn_OpaControl required" data-attributeid="CDI_PersonFirstName" data-opaid="a1"><label for="fn">First Name</label><input id="fn" class="form-control FIRST_NAME" type="text" name="fn" value="" aria-required="true"></div>
+  <div class="rn_OpaControl optional" data-attributeid="CDI_PersonMiddleInitial" data-opaid="a2"><label for="mi">M.I.</label><input id="mi" class="form-control MIDDLE_INITIAL" type="text" name="mi" value=""></div>
+  <div class="rn_OpaControl required" data-attributeid="CDI_PersonLastName" data-opaid="a3"><label for="ln">Last Name</label><input id="ln" class="form-control LAST_NAME" type="text" name="ln" value="" aria-required="true"></div>
+  <div class="rn_OpaControl optional" data-attributeid="CDI_PersonSuffix" data-opaid="a4"><label for="sf">Suffix</label><select id="sf" class="form-control NAME_SUFFIX" name="sf"><option value="">- Select One -</option><option value="I">I</option><option value="JR">JR</option></select></div>
+ </div>
+ <div class="rn_OpaControl optional" data-attributeid="CDI_PersonSSN" data-opaid="a5">
+  <label for="s1">SSN</label>
+  <input id="s1-ssn1" class="form-control" name="x_9f3a-ssn1" value="" maxlength="3"> -
+  <input id="s1-ssn2" class="form-control" name="x_9f3a-ssn2" value="" maxlength="2"> -
+  <input id="s1-ssn3" class="form-control" name="x_9f3a-ssn3" value="" maxlength="4">
+ </div>
+ <div class="rn_OpaControl required" data-attributeid="CDI_PersonDOB" data-opaid="a6">
+  <label>Date of Birth</label>
+  <select id="y" class="dmyyear form-control" name="dob_y" aria-required="true"><option value="YYYY">YYYY</option><option value="2026">2026</option></select>
+  <select id="m" class="dmymonth form-control" name="dob_m" aria-required="true"><option value="MM">MM</option><option value="1">Jan</option></select>
+  <select id="d" class="dmyday form-control" name="dob_d" aria-required="true"><option value="DD">DD</option></select>
+ </div>
+</div>
+<!-- page: signer_table -->
+<div id="controls-div">
+ <div class="rn_OpaControl required" data-attributeid="LSI_ACM_Signer_ID" data-opaid="a1">
+  <table class="form-table multi-select"><thead><tr></tr></thead><tbody><tr>
+   <td><input id="radio_label_input_select_22072_a" type="radio" name="n" value="22072" aria-required="true"><label class="radio_label" for="radio_label_input_select_22072_a" title="Select One"></label></td>
+   <td><label>Title: DirectorName: Jane ExampleAddress: 1 Example Street</label></td></tr></tbody></table>
+ </div>
+ <div class="rn_OpaControl optional" data-opaid="g1">
+  <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_SignCheck" data-opaid="a2">
+   <input id="checkboxOneInput_a" class="boolean-checkbox" type="checkbox" name="ck" value="false"><label class="checkbox_label showCaption" for="checkboxOneInput_a"></label>
+  </div>
+  <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_SignText" data-opaid="a3">
+   <label for="at"></label><textarea id="at" name="at" readonly>I certify that I am the authorised person</textarea>
+  </div>
+ </div>
+</div>

@@ -9,8 +9,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from tests.e2e.test_debug_tools import click_until
 from tests.e2e.test_ui import running_app
-
-FIXTURES = Path(__file__).resolve().parents[1] / "unit" / "fixtures" / "generic_pages"
+from tests.unit.sample_pages import sample
 
 
 def write(path: Path, data) -> None:
@@ -30,7 +29,7 @@ def open_generator(page, section: str) -> None:
 
 def test_from_html_builds_the_fields_and_steps_and_adds_them_to_the_page(workspace: Path, tmp_path: Path):
     write(workspace / "Pages" / "SMOKE" / "OpaPage.json", {"path": "/index.html", "fields": {}})
-    html = (FIXTURES / "company_details.html").read_text(encoding="utf-8")
+    html = sample("company_details")
     problems: list[str] = []
     with running_app(tmp_path) as url, sync_playwright() as p:
         browser = p.chromium.launch()
@@ -77,7 +76,7 @@ def test_from_html_adds_the_steps_to_the_open_test(workspace: Path, tmp_path: Pa
     write(workspace / "Pages" / "SMOKE" / "OpaPage.json", {"path": "/index.html", "fields": {}})
     write(workspace / "Tests" / "SMOKE" / "MasterRegressionSuite" / "Opa.json",
           {"testCases": [smoke_test("TC-OPA-1")]})
-    html = (FIXTURES / "membership.html").read_text(encoding="utf-8")
+    html = sample("membership")
     with running_app(tmp_path) as url, sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1440, "height": 1100})
