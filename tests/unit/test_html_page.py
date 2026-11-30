@@ -1,4 +1,5 @@
-"""Page from HTML: sample pages built like the OPA site (tests/unit/fixtures/generic_pages, made-up content) must give what a person wrote by hand."""
+"""Page from HTML: sample pages built like the OPA site (tests/unit/fixtures/generic_pages, made-up content)
+must give what a person wrote by hand."""
 import json
 from pathlib import Path
 
