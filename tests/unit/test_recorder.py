@@ -215,16 +215,16 @@ def services(root: Path):
     pom = PomService(root, root)
     return pom, CaseService(root, pom)
 
-WIZARD = RecordOptions(break_on=("Save & Continue", "Next"), id_attribute="data-attribute-id", id_prefix="LSI_DTF17_")
+WIZARD = RecordOptions(break_on=("Save & Continue", "Next"), id_attribute="data-attribute-id", id_prefix="LSI_ACM_")
 
 
 def wizard_recording():
     return parse_codegen(codegen(
-        'page.get_by_test_id("LSI_DTF17_BusAct").locator("textarea").click()',
-        'page.get_by_test_id("LSI_DTF17_BusAct").locator("textarea").fill("describe it")',
-        'page.get_by_test_id("LSI_DTF17_HomeBased").get_by_role("button", name="No").click()',
+        'page.get_by_test_id("LSI_ACM_BusAct").locator("textarea").click()',
+        'page.get_by_test_id("LSI_ACM_BusAct").locator("textarea").fill("describe it")',
+        'page.get_by_test_id("LSI_ACM_HomeBased").get_by_role("button", name="No").click()',
         'page.get_by_role("button", name="Save & Continue").click()',
-        'page.get_by_test_id("LSI_DTF17_TaxCrime").get_by_role("button", name="No", exact=True).click()',
+        'page.get_by_test_id("LSI_ACM_TaxCrime").get_by_role("button", name="No", exact=True).click()',
         'page.get_by_role("button", name="Next month").click()',
         'page.get_by_role("button", name="Save & Continue").click()',
         'page.get_by_role("button", name="Submit Application").click()'), WIZARD)
@@ -242,24 +242,24 @@ def test_wizard_splits_at_navigation_buttons():
 
 def test_wizard_uses_the_site_id_for_locators_and_names():
     first = wizard_recording().screens[0]
-    assert first.fields["BusAct"] == {"locator": "[data-attribute-id='LSI_DTF17_BusAct'] textarea", "type": "text"}
-    assert first.fields["HomeBased"]["locator"] == "[data-attribute-id='LSI_DTF17_HomeBased'] button:has-text('No')"
+    assert first.fields["BusAct"] == {"locator": "[data-attribute-id='LSI_ACM_BusAct'] textarea", "type": "text"}
+    assert first.fields["HomeBased"]["locator"] == "[data-attribute-id='LSI_ACM_HomeBased'] button:has-text('No')"
     exact = wizard_recording().screens[1].fields["TaxCrime"]["locator"]
-    assert exact == "[data-attribute-id='LSI_DTF17_TaxCrime'] button:text-is('No')"
+    assert exact == "[data-attribute-id='LSI_ACM_TaxCrime'] button:text-is('No')"
 
 
 def test_id_attribute_without_wizard_mode_keeps_one_page():
-    rec = parse_codegen(codegen('page.get_by_test_id("LSI_DTF17_Zip").locator("input").fill("78701")',
+    rec = parse_codegen(codegen('page.get_by_test_id("LSI_ACM_Zip").locator("input").fill("78701")',
                                 'page.get_by_role("button", name="Save & Continue").click()'),
-                        RecordOptions(id_attribute="data-attribute-id", id_prefix="LSI_DTF17_"))
+                        RecordOptions(id_attribute="data-attribute-id", id_prefix="LSI_ACM_"))
     assert rec.screens == [] and list(rec.fields) == ["Zip", "saveContinueButton"]
 
 
 def test_save_wizard_writes_a_page_per_screen_and_one_step_each(tmp_path: Path):
     pom, tests = services(tmp_path)
-    names = ["DTF17_Business", "DTF17_Tax", "DTF17_Submit"]
+    names = ["ACM_Business", "ACM_Tax", "ACM_Submit"]
     saved = save_wizard(pom, tests, "PORTAL", wizard_recording(), page_names=names,
-                        base_url="https://shop.test", test_id="TC_DTF17_REC", test_file="Rec.json", env="dev")
+                        base_url="https://shop.test", test_id="TC_ACM_REC", test_file="Rec.json", env="dev")
     assert [p[0] for p in saved.pages] == names
     page1, _ = pom.load("PORTAL", saved.pages[0][1])
     page2, _ = pom.load("PORTAL", saved.pages[1][1])

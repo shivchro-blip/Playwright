@@ -46,7 +46,7 @@ def test_from_html_builds_the_fields_and_steps_and_adds_them_to_the_page(workspa
         expect(page.get_by_text("Paste the page's HTML first.")).to_be_visible()
         dialog.get_by_test_id("html-input").fill(html)
         dialog.get_by_test_id("html-build").click()
-        expect(dialog.get_by_test_id("html-found")).to_have_text("12 fields found - conventions: OPA (NYBE)")
+        expect(dialog.get_by_test_id("html-found")).to_have_text("12 fields found - conventions: OPA")
         notes = dialog.get_by_test_id("html-notes")
         expect(notes).to_contain_text("probably revealed by HasParent")
         expect(notes).to_contain_text("probably revealed by HasAgent")

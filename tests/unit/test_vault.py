@@ -42,8 +42,8 @@ def test_azure_keyvault_command_uses_dashes_and_the_prefix(monkeypatch):
     monkeypatch.setattr("shutil.which", lambda exe: f"/usr/bin/{exe}")
     vault = Vault(lookup(SECRET_PROVIDER="azure-keyvault", SECRET_AZURE_VAULT="kv-qa", SECRET_NAME_PREFIX="qa-"))
     assert vault.blocker() == ""
-    assert vault.argv("NYBE_PASSWORD") == [
-        "/usr/bin/az", "keyvault", "secret", "show", "--vault-name", "kv-qa", "--name", "qa-NYBE-PASSWORD",
+    assert vault.argv("APP_PASSWORD") == [
+        "/usr/bin/az", "keyvault", "secret", "show", "--vault-name", "kv-qa", "--name", "qa-APP-PASSWORD",
         "--query", "value", "-o", "tsv"]
 
 

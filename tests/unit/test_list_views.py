@@ -9,7 +9,7 @@ from webapp.services.pom_service import PomService
 
 
 def test_folder_of():
-    assert folder_of("CE200/TC_1.json") == "CE200" and folder_of("a/b/c.json") == "a/b"
+    assert folder_of("AREA_B/TC_1.json") == "AREA_B" and folder_of("a/b/c.json") == "a/b"
     assert folder_of("TC_1.json") == "" and folder_of("a\\b.json") == "a"
 
 
@@ -26,13 +26,13 @@ def test_in_folder():
 
 
 def test_a_tag_equal_to_the_tests_own_id_is_not_shown():
-    assert visible_tags("TC_1", ["NYBE", "TC_1", "smoke"]) == ["NYBE", "smoke"]
+    assert visible_tags("TC_1", ["SYS", "TC_1", "smoke"]) == ["SYS", "smoke"]
     assert visible_tags("TC_1", ["tc_1"]) == [] and visible_tags("TC_1", ["TC_10"]) == ["TC_10"]
 
 
 def test_the_picker_drops_only_tags_that_are_just_one_tests_id():
-    tests = [("TC_1", ["NYBE", "TC_1"]), ("TC_2", ["NYBE", "TC_2", "TC_1"])]  # TC_1 also tags TC_2: a real group
-    assert picker_tags(["NYBE", "TC_1", "TC_2"], tests) == ["NYBE", "TC_1"]
+    tests = [("TC_1", ["SYS", "TC_1"]), ("TC_2", ["SYS", "TC_2", "TC_1"])]  # TC_1 also tags TC_2: a real group
+    assert picker_tags(["SYS", "TC_1", "TC_2"], tests) == ["SYS", "TC_1"]
     assert picker_tags([], tests) == []
 
 

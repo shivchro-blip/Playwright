@@ -328,7 +328,7 @@ def test_tags_follow_the_selected_system(workspace: Path, tmp_path: Path):
     """The saved tag (smoke) belongs to SMOKE; picking another system must not keep it selected."""
     (workspace / "Tests" / "OTHER" / "MasterRegressionSuite").mkdir(parents=True)
     (workspace / "Tests" / "OTHER" / "MasterRegressionSuite" / "Other.json").write_text(json.dumps({"testCases": [
-        {"testCaseID": "TC-OTHER-001", "system": "OTHER", "tags": ["OTHER", "wcb"],
+        {"testCaseID": "TC-OTHER-001", "system": "OTHER", "tags": ["OTHER", "beta"],
          "steps": [{"screen": "SmokeHome", "formData": {}}]}]}), encoding="utf-8")
     data = json.loads((workspace / "Data" / "systemData.json").read_text(encoding="utf-8"))
     data["systems"]["OTHER"] = {"dev": {"base_url": "http://127.0.0.1:1", "logged_in_check": "h1"}}

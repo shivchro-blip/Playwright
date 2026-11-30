@@ -174,12 +174,12 @@ Rename and Tidy each ask you to **Preview** first: it lists the files that would
 
 Tick **Add** for the fields to put on the open page and **Step** for the fields in the first step; the names can be changed, and the steps follow. **Add steps to the open test** appends the first step and the common action that moves on to the test case you have open (save the page first, so the step can find it). Everything the builder could not decide is listed above the fields: required fields no rule fits, a list with Add New links, a page without buttons.
 
-How a site is built is a profile of data, not code. The built-in **OPA (NYBE)** profile (`data-attributeid`, `boolRadioY_`, `label.radio_label`, `hasDatepicker`, `fileUpload_button`) is used when the HTML looks like that site; change it, or add one for another site, in `Data/pageConventions.json`:
+How a site is built is a profile of data, not code. The built-in **OPA** (Oracle Policy Automation) profile (`data-attributeid`, `boolRadioY_`, `label.radio_label`, `hasDatepicker`, `fileUpload_button`) is used when the HTML looks like that site; change it, or add one for another site, in `Data/pageConventions.json`:
 
 ```json
 {"*":    {"required_class": "mandatory"},
- "NYBE": {"autogen_by_label": [["\\bnickname\\b", "name"]],
-          "buttons": {"save & continue": "Save and continue"}}}
+ "MYSYSTEM": {"autogen_by_label": [["\\bnickname\\b", "name"]],
+              "buttons": {"save & continue": "Save and continue"}}}
 ```
 
 `"*"` applies to every system, a system's entry wins over it, and both win over the built-in profile. A list replaces the built-in list (copy the entries you want to keep); an object is merged key by key. The keys are `id_attribute`, `name_strip`, `required_class`, `hidden_attr`, `yes_no`, `radio_label_class`, `checkbox_label_class`, `datepicker_class`, `upload`, `split_inputs`, `parts`, `date_autogen`, `autogen_by_label`, `buttons` and `default_common_action`. A file with a mistake is reported and the built-in profile is used.

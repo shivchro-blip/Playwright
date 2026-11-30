@@ -13,7 +13,7 @@ ALL_FOLDERS = "*"  # the filter value for "every folder" (not empty: a select tr
 
 
 def folder_of(rel: str) -> str:
-    """'CE200/TC_1.json' -> 'CE200'; 'a/b/c.json' -> 'a/b'; a file in the top folder -> ''."""
+    """'sub/TC_1.json' -> 'sub'; 'a/b/c.json' -> 'a/b'; a file in the top folder -> ''."""
     return rel.replace("\\", "/").rpartition("/")[0]
 
 

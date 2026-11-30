@@ -7,7 +7,7 @@ memory for that run only (it is hidden from the console like a typed value) and 
 Set it up in the workspace .env (or the environment):
 
     SECRET_PROVIDER=azure-keyvault      # needs the Azure CLI, signed in (az login)
-    SECRET_AZURE_VAULT=my-vault         # the secret for NYBE_PASSWORD is read as NYBE-PASSWORD (Key Vault names
+    SECRET_AZURE_VAULT=my-vault         # the secret for APP_PASSWORD is read as APP-PASSWORD (Key Vault names
     SECRET_NAME_PREFIX=                 #   cannot have underscores); the prefix is put in front of that
 
     SECRET_PROVIDER=command             # any program that prints the secret: Windows Credential Manager through

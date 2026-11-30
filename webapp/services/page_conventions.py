@@ -1,12 +1,12 @@
 """How a site's pages are built, as data: the conventions the "page from HTML" builder follows.
 
 A profile says which attribute is the site's own id, how its Yes/No radios, checkboxes, date pickers and uploads are
-clicked, how its fields are named, and which autoGen rule suits which label. The built-in OPA profile is the one the
-NYBE pages follow (`rn_OpaControl`, `data-attributeid`, `boolRadioY_`); it is chosen when the pasted HTML looks like
-it. A workspace changes or adds to it, per system, in `Data/pageConventions.json`:
+clicked, how its fields are named, and which autoGen rule suits which label. The built-in OPA profile is the one
+Oracle Policy Automation pages follow (`rn_OpaControl`, `data-attributeid`, `boolRadioY_`); it is chosen when the
+pasted HTML looks like it. A workspace changes or adds to it, per system, in `Data/pageConventions.json`:
 
-    {"NYBE": {"name_strip": "^(?:LSI|CDI)_(?:[A-Z0-9]{2,8}_)?",
-              "autogen_by_label": [["\\\\bnickname\\\\b", "name"]]},
+    {"MYSYSTEM": {"name_strip": "^(?:LSI|CDI)_(?:[A-Z0-9]{2,8}_)?",
+                  "autogen_by_label": [["\\\\bnickname\\\\b", "name"]]},
      "*": {"required_class": "mandatory"}}
 
 "*" applies to every system; a system's entry wins over "*"; both win over the built-in profile. A list value
@@ -60,7 +60,7 @@ GENERIC: dict = {
 }
 
 OPA: dict = {
-    "name": "OPA (NYBE)",
+    "name": "OPA",
     "detect": ["rn_OpaControl", "data-opaid"],
     "id_attribute": "data-attributeid",
     "name_strip": r"^(?:LSI|CDI)_(?:[A-Z0-9]{2,8}_)?",

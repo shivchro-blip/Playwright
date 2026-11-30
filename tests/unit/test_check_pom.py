@@ -15,7 +15,7 @@ def write(path, data):
 
 
 def case(name, steps, desc="Sign in and start the interview."):
-    return {"testCases": [{"testCaseID": name, "tags": ["NYBE", "AAA", "smoke", name], "description": desc,
+    return {"testCases": [{"testCaseID": name, "tags": ["SYS", "AAA", "smoke", name], "description": desc,
                            "steps": steps}]}
 
 
@@ -25,51 +25,62 @@ def run(pages, tests, capsys, order="alpha"):
 
 
 def test_clean_tree_passes(tmp_path, capsys):
-    write(tmp_path / "pages" / "A" / "Home.json", {"fields": {"go": {"locator": "#go", "type": "click"}}})
-    write(tmp_path / "tests" / "AAA" / "TC_NYBE_AAA_001.json",
-          case("TC_NYBE_AAA_001", [{"screen": "Home", "formData": {"go": "click", "CUSTOMFIELD_WAIT|2": "1"}}]))
-    code, out = run(tmp_path / "pages", tmp_path / "tests", capsys)
+    write(tmp_path / "Pages" / "SYS" / "A" / "Home.json", {"fields": {"go": {"locator": "#go", "type": "click"}}})
+    write(tmp_path / "tests" / "AAA" / "TC_SYS_AAA_001.json",
+          case("TC_SYS_AAA_001", [{"screen": "Home", "formData": {"go": "click", "CUSTOMFIELD_WAIT|2": "1"}}]))
+    code, out = run(tmp_path / "Pages" / "SYS", tmp_path / "tests", capsys)
     assert code == 0 and "0 error(s)" in out
 
 
 def test_duplicate_screen_name_is_reported_for_either_folder_order(tmp_path, capsys):
-    write(tmp_path / "pages" / "A" / "Attestation.json", {"fields": {"one": {"locator": "#1"}}})
-    write(tmp_path / "pages" / "B" / "Attestation.json", {"fields": {"two": {"locator": "#2"}}})
-    write(tmp_path / "tests" / "AAA" / "TC_NYBE_AAA_001.json",
-          case("TC_NYBE_AAA_001", [{"screen": "Attestation", "formData": {"one": "click"}}]))
+    write(tmp_path / "Pages" / "SYS" / "A" / "Attestation.json", {"fields": {"one": {"locator": "#1"}}})
+    write(tmp_path / "Pages" / "SYS" / "B" / "Attestation.json", {"fields": {"two": {"locator": "#2"}}})
+    write(tmp_path / "tests" / "AAA" / "TC_SYS_AAA_001.json",
+          case("TC_SYS_AAA_001", [{"screen": "Attestation", "formData": {"one": "click"}}]))
     for order in ("alpha", "reverse"):
-        code, out = run(tmp_path / "pages", tmp_path / "tests", capsys, order)
+        code, out = run(tmp_path / "Pages" / "SYS", tmp_path / "tests", capsys, order)
         assert code == 1 and "duplicate screen name 'Attestation'" in out
 
 
 def test_missing_screen_and_field(tmp_path, capsys):
-    write(tmp_path / "pages" / "A" / "Home.json", {"fields": {"go": {"locator": "#go"}}})
-    write(tmp_path / "tests" / "AAA" / "TC_NYBE_AAA_001.json",
-          case("TC_NYBE_AAA_001", [{"screen": "Home", "formData": {"nope": "click"}},
+    write(tmp_path / "Pages" / "SYS" / "A" / "Home.json", {"fields": {"go": {"locator": "#go"}}})
+    write(tmp_path / "tests" / "AAA" / "TC_SYS_AAA_001.json",
+          case("TC_SYS_AAA_001", [{"screen": "Home", "formData": {"nope": "click"}},
                                    {"screen": "Ghost", "formData": {}}]))
-    code, out = run(tmp_path / "pages", tmp_path / "tests", capsys)
+    code, out = run(tmp_path / "Pages" / "SYS", tmp_path / "tests", capsys)
     assert code == 1
     assert "no field 'nope'" in out and "screen 'Ghost' has no POM" in out
 
 
 def test_metadata_rules(tmp_path, capsys):
-    write(tmp_path / "pages" / "A" / "Home.json", {"fields": {}})
-    bad = case("TC-NYBE-AAA-001", [], desc="Start the interview and")
-    bad["testCases"][0]["tags"] = ["NYBE", "AAA", "smoke"]
-    write(tmp_path / "tests" / "AAA" / "TC_NYBE_AAA_001.json", bad)
-    code, out = run(tmp_path / "pages", tmp_path / "tests", capsys)
+    write(tmp_path / "Pages" / "SYS" / "A" / "Home.json", {"fields": {}})
+    bad = case("TC-SYS-AAA-001", [], desc="Start the interview and")
+    bad["testCases"][0]["tags"] = ["SYS", "AAA", "smoke"]
+    write(tmp_path / "tests" / "AAA" / "TC_SYS_AAA_001.json", bad)
+    code, out = run(tmp_path / "Pages" / "SYS", tmp_path / "tests", capsys)
     assert code == 1
     assert "does not match the file name" in out and "tags" in out and "cut off" in out
 
 
-def test_repo_nybe_workspace_is_consistent(capsys):
-    pages = ROOT / "workspace" / "Pages" / "NYBE"
-    tests = ROOT / "workspace" / "Tests" / "NYBE" / "MasterRegressionSuite"
-    if not (pages.is_dir() and tests.is_dir()):
-        return
-    for order in ("alpha", "reverse"):
-        code, out = run(pages, tests, capsys, order)
-        assert code == 0, out
+def follows_the_convention(tests: Path) -> bool:
+    """One test case per file, named after its testCaseID: the layout check_pom expects."""
+    files = list(tests.rglob("*.json"))
+    for f in files:
+        cases = json.loads(f.read_text(encoding="utf-8-sig")).get("testCases", [])
+        if len(cases) != 1 or cases[0].get("testCaseID") != f.stem:
+            return False
+    return bool(files)
+
+
+def test_repo_workspace_is_consistent(capsys):
+    """Every system of the repo's workspace that follows that layout passes the check, whichever duplicate wins."""
+    for pages in sorted((ROOT / "workspace" / "Pages").glob("*/")):
+        tests = ROOT / "workspace" / "Tests" / pages.name / "MasterRegressionSuite"
+        if not (pages.is_dir() and tests.is_dir() and follows_the_convention(tests)):
+            continue
+        for order in ("alpha", "reverse"):
+            code, out = run(pages, tests, capsys, order)
+            assert code == 0, f"{pages.name}: {out}"
 
 
 def test_usage_instead_of_a_crash(capsys):
@@ -80,17 +91,17 @@ def test_usage_instead_of_a_crash(capsys):
 
 
 def workspace_tree(ws, actions, rules):
-    write(ws / "Pages" / "NYBE" / "Home.json", {"fields": {
+    write(ws / "Pages" / "SYS" / "Home.json", {"fields": {
         "go": {"locator": "#go", "type": "click"},
         "regNo": {"locator": "#reg", "type": "text", "autoGen": "employerRegNum"},
         "age": {"locator": "#age", "type": "text", "autoGen": "getIntBetween(18, 99)"},
         "odd": {"locator": "#odd", "type": "text", "autoGen": "not a rule!"}}})
-    write(ws / "Tests" / "NYBE" / "MasterRegressionSuite" / "AAA" / "TC_NYBE_AAA_001.json",
-          case("TC_NYBE_AAA_001", [{"screen": "Home", "formData": {"go": "click"}},
+    write(ws / "Tests" / "SYS" / "MasterRegressionSuite" / "AAA" / "TC_SYS_AAA_001.json",
+          case("TC_SYS_AAA_001", [{"screen": "Home", "formData": {"go": "click"}},
                                    {"commonAction": "Save and continue"}, {"commonAction": "Next"}]))
     write(ws / "Tests" / "com" / "commonActions.json", {"commonActions": actions})
     write(ws / "Data" / "rand_gen_rules.json", {"rand_gen_rules": rules})
-    return ws / "Pages" / "NYBE", ws / "Tests" / "NYBE" / "MasterRegressionSuite"
+    return ws / "Pages" / "SYS", ws / "Tests" / "SYS" / "MasterRegressionSuite"
 
 
 def test_undefined_common_actions_and_autogen_rules_are_warned(tmp_path, capsys):

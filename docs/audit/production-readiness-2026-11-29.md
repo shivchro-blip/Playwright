@@ -1,4 +1,4 @@
-# Production-readiness audit — AutoPlay framework, web app and NYBE workspace
+# Production-readiness audit — AutoPlay framework, web app and project workspace
 
 Audited: `main` @ `2316995` (merge of #77), 29 Nov 2026. Scope: test engine (`tests/dynamic_test_suite.py`,
 `utils/`), web app (`webapp/`: auth, REST and runner APIs, artifacts, subprocesses, integrations), data (workspace
@@ -17,7 +17,7 @@ closed.**
 | CI green on `main` | **Fails today** (3 e2e tests, every OS, since at least run #171). Fixed here: 2 product defects (focus return, lost "End the test") and 2 test races. |
 | No known crash, hang or silent-wrong-result paths in the engine | 9 found, 9 fixed (below). |
 | Security: no exploitable path for a signed-in non-admin | 1 medium (checkpoint cookies on Windows/macOS) fixed; guard-rail and cookie hardening done. |
-| Repo workspace runnable from a clean checkout | **No**: NYBE common actions, system data and one autoGen rule are not committed (DATA-01..03). Needs your real files. |
+| Repo workspace runnable from a clean checkout | **No**: the project's common actions, system data and one autoGen rule are not committed (DATA-01..03). Needs your real files. |
 | Process | PRs #75–#77 merged on red checks. Turn on branch protection with required checks. |
 
 ## Findings
@@ -51,13 +51,13 @@ realistic security/a11y gap; Low = hardening, edge cases, hygiene.
 
 ### Open — outside the code
 
-The NYBE workspace items (DATA-01..03) are out of scope by the owner's decision: that workspace is kept locally, not in the repository. Branch protection (PROC-01) is a repository setting.
+The project-workspace items (DATA-01..03) are out of scope by the owner's decision: that workspace is kept locally, not in the repository. Branch protection (PROC-01) is a repository setting.
 
 | ID | Sev | Area | Finding | Recommendation |
 |---|---|---|---|---|
-| DATA-01 | High | Repo workspace | `workspace/Tests/com/commonActions.json` is `{}` but the NYBE tests call 6 common actions 552 times (`Save and continue` 363, `Next` 90, `Validate address` 68, `Submit application` 22, `Proceed to payment` 5, `Proceed` 4). From a clean checkout every NYBE test fails at its first common action. | Commit your real `commonActions.json` (or keep the NYBE suite out of the repo). `python tools/check_pom.py workspace/Pages/NYBE workspace/Tests/NYBE/MasterRegressionSuite --strict` now fails until it is there. |
-| DATA-02 | High | Repo workspace | autoGen rule `employerRegNum` (used by `NYS/BusinessTransfers.AcquiredRegNumber`, filled with null in `TC_NYBE_NYS100_001`) is not in the committed `rand_gen_rules.json` → `Unknown autoGen rule`. | Commit the rule from your local file. |
-| DATA-03 | High | Repo workspace | `Data/systemData.json` has only `GOOGLE`; NYBE runs stop with "Missing login data for system 'NYBE'". | Commit the NYBE entry (URLs only; credentials stay in `.env`/vault). |
+| DATA-01 | High | Repo workspace | `workspace/Tests/com/commonActions.json` is `{}` but the project's tests call 6 common actions 552 times (`Save and continue` 363, `Next` 90, `Validate address` 68, `Submit application` 22, `Proceed to payment` 5, `Proceed` 4). From a clean checkout every project test fails at its first common action. | Commit your real `commonActions.json` (or keep the project suite out of the repo). `python tools/check_pom.py workspace/Pages/<SYSTEM> workspace/Tests/<SYSTEM>/MasterRegressionSuite --strict` now fails until it is there. |
+| DATA-02 | High | Repo workspace | autoGen rule `employerRegNum` (used by a project POM field, filled with null in one of the project's tests) is not in the committed `rand_gen_rules.json` → `Unknown autoGen rule`. | Commit the rule from your local file. |
+| DATA-03 | High | Repo workspace | `Data/systemData.json` has only `GOOGLE`; the project's runs stop with "Missing login data for system '<SYSTEM>'". | Commit the project's entry (URLs only; credentials stay in `.env`/vault). |
 | PROC-01 | High | Process | #75–#77 were merged with failing required-looking checks. | Branch protection on `main`: require Lint, Tests (3 jobs), Dependency audit. |
 
 ### Fixed in the follow-up change set
@@ -89,8 +89,8 @@ on every REST route, scoped grants; Host allowlist and Origin check (incl. webso
 run ownership, size limits); zip extraction (zip-slip, links, size); every subprocess uses an argv list, git refs
 are validated; SQL is parameterised (ruff S608 hits are false positives); no raw-HTML sinks, help markdown is
 sanitised; run options allow-listed and newline-sanitised, start URL scheme checked, credentials refused as options;
-vault runs no shell; no secrets committed; `pip-audit` clean in CI. NYBE POMs/tests: 82 screens, 0 errors in
-`check_pom` (unused: `AddressVerification`, `CE200H_SelectApplicationName`). Suite collection 0.5 s for 69 NYBE tests,
+vault runs no shell; no secrets committed; `pip-audit` clean in CI. The project's POMs/tests: 82 screens, 0 errors in
+`check_pom` (unused: two screens). Suite collection 0.5 s for 69 project tests,
 identical before and after.
 
 ## Verification
