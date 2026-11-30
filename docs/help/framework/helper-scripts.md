@@ -28,6 +28,43 @@ python tools\compact_html.py page.html --keep-chrome      # keep the header, nav
 
 Copy the form (or the popup's `modal-content`), not the whole page, to get the smallest result.
 
+## `capture_pages.py`: capture an application page by page, with no HTML to copy
+
+For a long flow (an application with many "Save & Continue" pages). It opens a **visible** Chromium window. You sign
+in and move through the application yourself; on each page you answer its questions the way the test should
+(Yes or No, tick boxes) and press Enter in the terminal. The tool reads the page as it is and writes the page object
+and the test steps. It never clicks or types in the application unless you pass `--fill`.
+
+```powershell
+python tools\capture_pages.py --system NYBE --folder NYS --code NYS100H --test-id TC_NYBE_NYS100H_001
+```
+
+| Written | Where |
+|---|---|
+| The page object | `workspace\Pages\<SYSTEM>\<FOLDER>\<PageName>.json`; a page that already exists only gets the fields it lacks |
+| The step | `workspace\Tests\<SYSTEM>\MasterRegressionSuite\<CODE>\<TEST-ID>.json`, a new test case or appended to yours |
+
+The page name is the heading (type a name when a page has none). The step holds no data:
+
+- a required text box uses its autoGen rule (`null`); when no rule fits the label the tool picks one (a number, a year,
+  a percent, a word) and says so;
+- a required dropdown picks its first real option (`index=N`, skipping "- Select One -"); an address chooser picks
+  "Other";
+- a list of records picks its first row;
+- a Yes/No question or a checkbox is clicked as you left it (No when unanswered; an unticked box is left alone);
+- `Validate address` follows a page that has that button, then the page's common action (`Save and continue` unless the
+  page has another button, such as `Submit application`).
+
+Only fields that are visible and editable at that moment are used, so read-only and hidden fields stay out. To capture
+what an answer reveals, reveal it and type `m`: the new fields join the page object and the same step.
+
+At the prompt: **Enter** captures the page, a **name** captures it under that name, **m** adds what is newly shown on
+the same page, **u** undoes the last capture's steps, **q** quits. Options: `--url` (open this address first),
+`--module`, `--prefix-steps FILE` (a JSON list of steps, for example the login steps, put first in a new test case),
+`--fill` (also fill each captured page with generated values so the flow can move on; the page's own button is still
+yours to press) and `--workspace`. Run it with the project's Python, from the folder that holds `tools` and `workspace`,
+then check the result with `python tools\check_pom.py workspace\Pages\<SYSTEM> workspace\Tests\<SYSTEM>\MasterRegressionSuite --strict`.
+
 ## `fix_legal_names.py`: clean legal-name test data
 
 The default `legalName*` rules built names from `faker.name()`, which can add titles, suffixes, periods and

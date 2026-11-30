@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Capture form</title>
+<style>label.radio_label, label.checkbox_label{display:inline-block;min-width:16px;min-height:16px;}</style></head>
+<body>
+<div id="main-content" class="container-fluid">
+ <div class="page-header"><h2>Company Profile</h2></div>
+ <form id="interview-form" class="rn_Interview">
+  <div id="controls-div">
+   <div class="rn_OpaControl required" data-attributeid="LSI_ACM_HasParent" data-opaid="a1">
+    <label for="hp">Is the company owned by a parent company?</label>
+    <div class="radio">
+     <input id="boolRadioY_hp" class="radio-inline" type="radio" name="hp" value="true" aria-required="true"><label for="boolRadioY_hp">Yes</label>
+     <input id="boolRadioN_hp" class="radio-inline" type="radio" name="hp" value="true" aria-required="true"><label for="boolRadioN_hp">No</label>
+    </div>
+   </div>
+   <div class="rn_OpaControl required" data-attributeid="LSI_ACM_FirstName" data-opaid="a2"><label for="fn">First Name</label><input id="fn" class="form-control" type="text" name="fn" aria-required="true"></div>
+   <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_Nickname" data-opaid="a3"><label for="nn">Nickname</label><input id="nn" class="form-control" type="text" name="nn"></div>
+   <div class="rn_OpaControl required" data-attributeid="LSI_ACM_Staff" data-opaid="a4"><label for="sf">Number of staff</label><input id="sf" class="form-control" type="text" name="sf" aria-required="true"></div>
+   <div class="rn_OpaControl required" data-attributeid="LSI_ACM_Region" data-opaid="a5"><label for="rg">Region</label>
+    <select id="rg" class="form-control" name="rg" aria-required="true"><option value="">- Select One -</option><option value="0">Select</option><option value="N">North</option><option value="S">South</option></select></div>
+   <div class="rn_OpaControl required" data-attributeid="LSI_ACM_BookAddr" data-opaid="a6"><label for="ba">Select an Address for Records</label>
+    <select id="ba" class="form-control" name="ba" aria-required="true"><option value="46181">100 Example Street</option><option value="0" selected>Other</option></select></div>
+   <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_Locked" data-opaid="a7"><label for="lk">Locked value</label><input id="lk" class="form-control" type="text" name="lk" value="" disabled readonly></div>
+   <div class="rn_OpaControl optional" data-opaid="g9" data-hidden="1" style="display:none"><div class="rn_OpaControl required" data-attributeid="LSI_ACM_ParentName" data-opaid="a8"><label for="pn">Parent company name</label><input id="pn" class="form-control" type="text" name="hidden-pn" value="" aria-required="true"></div></div>
+   <div class="rn_OpaControl required" data-attributeid="LSI_ACM_Contact_ID" data-opaid="a9">
+    <table class="form-table multi-select"><caption>Contacts</caption><thead><tr><th>Contacts</th></tr></thead><tbody>
+     <tr><td><input id="radio_label_input_select_1_a" type="radio" name="r1" value="1" aria-required="true"><label class="radio_label" for="radio_label_input_select_1_a" title="Select One"></label></td><td><label>Contact one</label></td></tr>
+     <tr><td><input id="radio_label_input_select_2_a" type="radio" name="r1" value="2" aria-required="true"><label class="radio_label" for="radio_label_input_select_2_a" title="Select One"></label></td><td><label>Contact two</label></td></tr>
+    </tbody></table>
+   </div>
+   <div class="rn_OpaControl optional" data-attributeid="LSI_ACM_Attest" data-opaid="a10">
+    <input id="checkboxOneInput_at" class="boolean-checkbox" type="checkbox" name="at" value="false" title="I attest">
+    <label class="checkbox_label showCaption" for="checkboxOneInput_at">I attest</label>
+   </div>
+   <div class="address"><button id="addresvalidate" class="btn btn-primary" type="button" title="Address Validate" disabled>Validate Address</button></div>
+   <button class="btn btn-default" type="button">Use Physical Address</button>
+  </div>
+  <div id="button-container" class="button_Container"><a id="btnBack" class="btn btn-default" name="btnBack">Back</a>
+   <input id="btnNext" class="btn btn-primary" type="button" name="btnNext" value="Save &amp; Continue"></div>
+ </form>
+</div>
+</body></html>
