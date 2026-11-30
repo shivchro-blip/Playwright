@@ -9,8 +9,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from tests.e2e.test_debug_tools import click_until
 from tests.e2e.test_ui import running_app
-
-FIXTURES = Path(__file__).resolve().parents[1] / "unit" / "fixtures" / "opa_pages"
+from tests.unit.sample_pages import sample
 
 
 def write(path: Path, data) -> None:
@@ -30,7 +29,7 @@ def open_generator(page, section: str) -> None:
 
 def test_from_html_builds_the_fields_and_steps_and_adds_them_to_the_page(workspace: Path, tmp_path: Path):
     write(workspace / "Pages" / "SMOKE" / "OpaPage.json", {"path": "/index.html", "fields": {}})
-    html = (FIXTURES / "business_associations.html").read_text(encoding="utf-8")
+    html = sample("company_details")
     problems: list[str] = []
     with running_app(tmp_path) as url, sync_playwright() as p:
         browser = p.chromium.launch()
@@ -49,17 +48,17 @@ def test_from_html_builds_the_fields_and_steps_and_adds_them_to_the_page(workspa
         dialog.get_by_test_id("html-build").click()
         expect(dialog.get_by_test_id("html-found")).to_have_text("12 fields found - conventions: OPA (NYBE)")
         notes = dialog.get_by_test_id("html-notes")
-        expect(notes).to_contain_text("probably revealed by Franchise")
-        expect(notes).to_contain_text("probably revealed by HasTaxPrep")
+        expect(notes).to_contain_text("probably revealed by HasParent")
+        expect(notes).to_contain_text("probably revealed by HasAgent")
         expect(dialog.get_by_test_id("html-screen")).to_have_value("OpaPage")  # the page the fields are added to
         steps = dialog.get_by_test_id("html-steps")
-        expect(steps.first).to_contain_text('"Franchise_No": "click"')
-        expect(steps.first).not_to_contain_text("Franchise_Yes")
-        expect(steps.nth(1)).to_contain_text('"Franchise_Yes": "click"')
-        expect(steps.nth(1)).to_contain_text('"PreparerDate": null')
-        dialog.get_by_label("Franchise_Yes in the step").click()  # the ticks change the first step
-        expect(dialog.get_by_label("Franchise_Yes in the step")).to_have_attribute("aria-checked", "true")
-        expect(steps.first).to_contain_text('"Franchise_Yes": "click"')  # one answer per question: first one wins
+        expect(steps.first).to_contain_text('"HasParent_No": "click"')
+        expect(steps.first).not_to_contain_text("HasParent_Yes")
+        expect(steps.nth(1)).to_contain_text('"HasParent_Yes": "click"')
+        expect(steps.nth(1)).to_contain_text('"AgentDate": null')
+        dialog.get_by_label("HasParent_Yes in the step").click()  # the ticks change the first step
+        expect(dialog.get_by_label("HasParent_Yes in the step")).to_have_attribute("aria-checked", "true")
+        expect(steps.first).to_contain_text('"HasParent_Yes": "click"')  # one answer per question: first one wins
         dialog.get_by_test_id("html-add").click()
         expect(dialog).to_be_hidden()
         page.get_by_role("button", name="Save").click()
@@ -67,17 +66,17 @@ def test_from_html_builds_the_fields_and_steps_and_adds_them_to_the_page(workspa
         browser.close()
     assert problems == []
     fields = json.loads((workspace / "Pages" / "SMOKE" / "OpaPage.json").read_text(encoding="utf-8"))["fields"]
-    assert list(fields)[:3] == ["Franchise_Yes", "Franchise_No", "FranName"] and len(fields) == 12
-    assert fields["PreparerDate"] == {"locator": "[data-attributeid='LSI_DTF17_PreparerDate'] input", "type": "text",
+    assert list(fields)[:3] == ["HasParent_Yes", "HasParent_No", "ParentName"] and len(fields) == 12
+    assert fields["AgentDate"] == {"locator": "[data-attributeid='LSI_ACM_AgentDate'] input", "type": "text",
                                       "typeKeys": True, "autoGen": "getDateBetween(-30, 0, '%m/%d/%Y')"}
-    assert fields["Franchise_No"]["locator"].endswith("label[for^='boolRadioN_']")
+    assert fields["HasParent_No"]["locator"].endswith("label[for^='boolRadioN_']")
 
 
 def test_from_html_adds_the_steps_to_the_open_test(workspace: Path, tmp_path: Path):
     write(workspace / "Pages" / "SMOKE" / "OpaPage.json", {"path": "/index.html", "fields": {}})
     write(workspace / "Tests" / "SMOKE" / "MasterRegressionSuite" / "Opa.json",
           {"testCases": [smoke_test("TC-OPA-1")]})
-    html = (FIXTURES / "experience.html").read_text(encoding="utf-8")
+    html = sample("membership")
     with running_app(tmp_path) as url, sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1440, "height": 1100})
@@ -111,8 +110,8 @@ def test_from_html_adds_the_steps_to_the_open_test(workspace: Path, tmp_path: Pa
     steps = json.loads((workspace / "Tests" / "SMOKE" / "MasterRegressionSuite" / "Opa.json").read_text(
         encoding="utf-8"))["testCases"][0]["steps"]
     assert steps[1] == {"screen": "OpaPage", "formData": {
-        "ExperienceType_WithinTheUnitedStates": "click", "ExperienceState": "NY", "ExperienceDocType": "CCURTRN",
-        "ExperienceDocUpload": None}}
+        "MembershipType_WithinTheRegion": "click", "MembershipRegion": "N", "MembershipDocType": "PROOFADDR",
+        "MembershipDocUpload": None}}
     assert steps[2] == {"commonAction": "Save and continue"}
 
 
