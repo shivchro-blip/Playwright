@@ -30,40 +30,83 @@ Copy the form (or the popup's `modal-content`), not the whole page, to get the s
 
 ## `capture_pages.py`: capture an application page by page, with no HTML to copy
 
-For a long flow (an application with many "Save & Continue" pages). It opens a **visible** Chromium window. You sign
-in and move through the application yourself; on each page you answer its questions the way the test should
-(Yes or No, tick boxes) and press Enter in the terminal. The tool reads the page as it is and writes the page object
-and the test steps. It never clicks or types in the application unless you pass `--fill`.
+For a long flow (an application with many "Save & Continue" pages). Instead of copying each page's HTML out of the
+browser, you walk through the application once and the tool writes the page objects and the test steps as you go.
+It opens a **visible** Chromium window; you sign in and move through the application yourself, so your credentials
+never pass through the tool. It never clicks or types in the application unless you pass `--fill`.
+
+### How to use it
+
+Run it with the project's Python, from the folder that holds `tools` and `workspace`:
 
 ```powershell
-python tools\capture_pages.py --system NYBE --folder NYS --code NYS100H --test-id TC_NYBE_NYS100H_001
+python tools\capture_pages.py --system MYSYSTEM --folder Forms --code APP100 --test-id TC_MYSYSTEM_APP100_001 --url https://your-test-site
 ```
+
+1. A Chromium window opens (on `--url` when you give one). Sign in and open the first page yourself.
+2. On each page, answer its questions the way the test should: click Yes or No, tick the boxes. Leave the text boxes
+   empty; the step uses generated data for them.
+3. Press **Enter** in the terminal. The tool prints the page file it wrote and the step.
+4. Click the page's own **Save & Continue** and repeat on the next page. If required fields stop you from moving on,
+   start the tool with `--fill`: it then also fills each captured page with generated values (the page's own button is
+   still yours to press).
+
+At the prompt:
+
+| Type | What it does |
+|---|---|
+| **Enter** | Captures the page as it is now. |
+| a **name** | Captures it under that name (use this when a page has no heading). |
+| **m** | The same page with more shown: after an answer reveals new fields, reveal them and type `m`. The new fields join the page object and that page's step, with no second step or second common action. |
+| **u** | Undoes the last capture's steps (its page file is kept). |
+| **q** | Quits and prints the `check_pom` command to run. |
+
+### What it writes
 
 | Written | Where |
 |---|---|
-| The page object | `workspace\Pages\<SYSTEM>\<FOLDER>\<PageName>.json`; a page that already exists only gets the fields it lacks |
-| The step | `workspace\Tests\<SYSTEM>\MasterRegressionSuite\<CODE>\<TEST-ID>.json`, a new test case or appended to yours |
+| The page object | `workspace\Pages\<SYSTEM>\<FOLDER>\<PageName>.json`. A page that already exists (any folder under the system) only gets the fields it lacks; existing fields are never changed, and a field whose locator differs is reported. |
+| The steps | `workspace\Tests\<SYSTEM>\MasterRegressionSuite\<CODE>\<TEST-ID>.json`: a new test case with the tags `[<SYSTEM>, <CODE>, "smoke", <TEST-ID>]`, or appended to the one that is there. |
 
-The page name is the heading (type a name when a page has none). The step holds no data:
+The page name is the page's heading. The step holds no data:
 
 - a required text box uses its autoGen rule (`null`); when no rule fits the label the tool picks one (a number, a year,
-  a percent, a word) and says so;
-- a required dropdown picks its first real option (`index=N`, skipping "- Select One -"); an address chooser picks
-  "Other";
-- a list of records picks its first row;
-- a Yes/No question or a checkbox is clicked as you left it (No when unanswered; an unticked box is left alone);
+  a percent, a description or a word) and says so in a note;
+- a required dropdown picks its first real option (`index=N`, skipping "- Select One -", "Select" and the value 0); a
+  chooser of saved addresses picks "Other", because the saved addresses depend on earlier data;
+- a list of records to pick from picks its first row;
+- a Yes/No question or a checkbox is clicked as you left it (a question you did not answer is No; an unticked box is
+  left alone);
 - `Validate address` follows a page that has that button, then the page's common action (`Save and continue` unless the
   page has another button, such as `Submit application`).
 
-Only fields that are visible and editable at that moment are used, so read-only and hidden fields stay out. To capture
-what an answer reveals, reveal it and type `m`: the new fields join the page object and the same step.
+Shortcut buttons such as "Use Physical Address" become fields of the page (never steps).
 
-At the prompt: **Enter** captures the page, a **name** captures it under that name, **m** adds what is newly shown on
-the same page, **u** undoes the last capture's steps, **q** quits. Options: `--url` (open this address first),
-`--module`, `--prefix-steps FILE` (a JSON list of steps, for example the login steps, put first in a new test case),
-`--fill` (also fill each captured page with generated values so the flow can move on; the page's own button is still
-yours to press) and `--workspace`. Run it with the project's Python, from the folder that holds `tools` and `workspace`,
-then check the result with `python tools\check_pom.py workspace\Pages\<SYSTEM> workspace\Tests\<SYSTEM>\MasterRegressionSuite --strict`.
+### What to check afterwards
+
+- **The notes.** Every rule the tool guessed is listed with its field; change it in the page file when the field needs
+  something else.
+- **The last page's action.** A page without a button row gets `Save and continue`; check the final page's action
+  yourself (it may be `Submit application`).
+- **The result.** Run `python tools\check_pom.py workspace\Pages\<SYSTEM> workspace\Tests\<SYSTEM>\MasterRegressionSuite --strict`
+  (the tool prints this command when you quit).
+
+### What it leaves out
+
+Only fields that are visible and editable at that moment are used, so read-only, disabled and hidden fields stay out
+until you reveal them and type `m`. `--fill` does not choose a file for an upload (do that by hand). Fields inside
+iframes and pages that are not forms (a page of buttons, a list to start from) are not captured; write those by hand.
+
+### Options
+
+| Option | Meaning |
+|---|---|
+| `--system`, `--folder`, `--code`, `--test-id` | Required: the system, the folder under `Pages/<SYSTEM>` for new pages, the test's folder and second tag, and the test case ID. |
+| `--url URL` | Open this address first (otherwise open the application yourself). |
+| `--module NAME` | The `module` of a new test case (default `licenses`). |
+| `--prefix-steps FILE` | A JSON list of steps (for example the login steps, with `ENV.<KEY>` values) put first in a new test case. |
+| `--fill` | Also fill each captured page with generated values. |
+| `--workspace DIR` | The workspace (default: `AUTOPLAY_WORKSPACE`, or `workspace`). |
 
 ## `fix_legal_names.py`: clean legal-name test data
 

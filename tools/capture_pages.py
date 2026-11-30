@@ -17,7 +17,7 @@ The tool never clicks, types into or submits the application unless you pass --f
 fields of the step with generated values; you still press the page's own Save & Continue.
 
 Usage (from the folder that holds `tools` and `workspace`, with the project's Python):
-    python tools/capture_pages.py --system NYBE --folder NYS --code NYS100H --test-id TC_NYBE_NYS100H_001
+    python tools/capture_pages.py --system MYSYSTEM --folder Forms --code APP100 --test-id TC_MYSYSTEM_APP100_001
 Options:
     --url URL            open this address first (otherwise open the application yourself)
     --module NAME        "module" of a new test case (default: licenses)
@@ -398,7 +398,7 @@ def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(prog="capture_pages.py", description="Capture an application page by page.")
     ap.add_argument("--system", required=True)
     ap.add_argument("--folder", required=True, help="folder under Pages/<system> for new pages")
-    ap.add_argument("--code", required=True, help="the test's folder and second tag, for example NYS100H")
+    ap.add_argument("--code", required=True, help="the test's folder and second tag, for example APP100")
     ap.add_argument("--test-id", required=True)
     ap.add_argument("--module", default="licenses")
     ap.add_argument("--url", default="")
