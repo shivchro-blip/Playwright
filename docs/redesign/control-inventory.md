@@ -124,8 +124,8 @@ Environment: NiceGUI 3.18 / FastAPI 0.162 / Playwright 1.64.1, headless Chromium
   - History: search filter and pager count, row selection and details, delete confirm, console.
   - Help: topic switch and search.
 - **Run payload:** the UI-started run's `RunConfig` and `expected`, as saved in `run.json`, are identical to the baseline captured with the old UI. The pytest command line built for that config is identical too. `git diff main -- webapp/services webapp/api.py utils tests/dynamic_test_suite.py` is empty, so no backend code changed.
-- **Run states:** idle, running, passed, failed and cancelled, captured at 1440×900 and 390×844 (`screenshots/control-*.png`). There are also 1024 and 768 captures, and no page-level horizontal overflow at 1024, 768 or 390 on any tab.
-- **Focus:** keyboard Tab through the Control page reaches every control, and each one shows a 2px ring (`screenshots/focus-run-button.png`).
+- **Run states:** idle, running, passed, failed and cancelled, captured at 1440×900 and 390×844. It was also checked at 1024 and 768, with no page-level horizontal overflow at 1024, 768 or 390 on any tab.
+- **Focus:** keyboard Tab through the Control page reaches every control, and each one shows a 2px ring.
 - **Contrast:** every text/background token pair is at least 4.5:1. The lowest is muted text on chips, at 5.09.
 
 ## Other pages (in scope after the brief was extended)
@@ -139,7 +139,7 @@ Environment: NiceGUI 3.18 / FastAPI 0.162 / Playwright 1.64.1, headless Chromium
 ## Deviations from the brief
 
 1. **No package.json / React / MUI.** The stack is NiceGUI (Quasar). The theme is CSS tokens plus `ui.colors` plus NiceGUI `default_props`. Fonts and icons are vendored from the npm packages (`@fontsource/ibm-plex-*` 5.3.0, OFL; `lucide-static` 1.63.0, ISC) into `webapp/static/`.
-2. **Tests selection checkboxes (updated after review).** At first they were read-only, because selection was decided only by the Tags filter. They now select tests, using the existing `test_ids` support. Only tag-matched tests can be checked, because the suite filters by tags first. With everything checked the run payload is the same as before. Verified with real runs: a subset run sent and ran exactly the checked IDs; select all / none and disabled unmatched rows also checked (`screenshots/control-tests-subset-1440.png`).
+2. **Tests selection checkboxes (updated after review).** At first they were read-only, because selection was decided only by the Tags filter. They now select tests, using the existing `test_ids` support. Only tag-matched tests can be checked, because the suite filters by tags first. With everything checked the run payload is the same as before. Verified with real runs: a subset run sent and ran exactly the checked IDs; select all / none and disabled unmatched rows also checked.
 3. **"All tags" placeholder → "Select tags".** An empty tag list runs nothing, so "All tags" would be wrong.
 4. **No REST calls to compare.** The UI talks to Python over the NiceGUI websocket. The run payload (RunConfig plus command) was compared instead.
 5. **Cancel is hidden while no run is active.** `cancel_run` does nothing in that case.
