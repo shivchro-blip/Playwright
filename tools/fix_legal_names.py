@@ -1,6 +1,6 @@
 """Replace the legal-name generators in rand_gen_rules.json with short, clean ones.
 
-Usage:  python fix_legal_names.py "C:\\NYBE\\playwrightweb\\workspace\\Data\\rand_gen_rules.json"
+Usage:  python fix_legal_names.py "C:\\path\\to\\playwrightweb\\workspace\\Data\\rand_gen_rules.json"
 A backup is saved next to the file as rand_gen_rules.json.bak. Safe to run more than once.
 
 New names look like  JENNIFER WARD LLC  /  MARK OBRIEN CORPORATION: one first name and one last name (letters

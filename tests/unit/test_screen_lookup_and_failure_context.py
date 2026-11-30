@@ -33,13 +33,13 @@ def test_scan_finds_every_page_by_file_name_in_any_folder(tmp_path):
 
 
 def test_duplicate_names_are_reported_and_the_last_in_sorted_order_is_used(tmp_path):
-    write(tmp_path / "CE200" / "Attestation.json", {"fields": {"IAgree": {}}})
-    write(tmp_path / "DTF17" / "Attestation.json", {"fields": {"AttestCheck": {}}})
-    write(tmp_path / "DTF17" / "Other.json")
+    write(tmp_path / "AREA_A" / "Attestation.json", {"fields": {"IAgree": {}}})
+    write(tmp_path / "AREA_B" / "Attestation.json", {"fields": {"AttestCheck": {}}})
+    write(tmp_path / "AREA_B" / "Other.json")
     paths, duplicates = pc.scan_screens(str(tmp_path))
-    assert duplicates == {"Attestation": [str(tmp_path / "CE200" / "Attestation.json"),
-                                          str(tmp_path / "DTF17" / "Attestation.json")]}
-    assert paths["Attestation"] == str(tmp_path / "DTF17" / "Attestation.json")  # last wins, as before
+    assert duplicates == {"Attestation": [str(tmp_path / "AREA_A" / "Attestation.json"),
+                                          str(tmp_path / "AREA_B" / "Attestation.json")]}
+    assert paths["Attestation"] == str(tmp_path / "AREA_B" / "Attestation.json")  # last wins, as before
 
 
 def test_order_does_not_depend_on_how_the_os_lists_folders(tmp_path, monkeypatch):
@@ -68,19 +68,19 @@ def test_folder_paths_keeps_returning_name_to_path(tmp_path):
 
 
 def test_duplicate_message_names_the_screen_the_files_and_the_remedy(tmp_path):
-    files = [str(tmp_path / "CE200" / "Attestation.json"), str(tmp_path / "DTF17" / "Attestation.json")]
+    files = [str(tmp_path / "AREA_A" / "Attestation.json"), str(tmp_path / "AREA_B" / "Attestation.json")]
     message = pc.duplicate_message("Attestation", files, str(tmp_path))
     assert "'Attestation'" in message and "2 page files" in message
-    assert str(Path("CE200") / "Attestation.json") in message and str(Path("DTF17") / "Attestation.json") in message
+    assert str(Path("AREA_A") / "Attestation.json") in message and str(Path("AREA_B") / "Attestation.json") in message
     assert "unique" in message and "prefix" in message
 
 
 def test_the_app_lists_screens_in_the_same_order_as_the_runner(tmp_path):
-    write(tmp_path / "Pages" / "SYS" / "CE200" / "Attestation.json")
-    write(tmp_path / "Pages" / "SYS" / "DTF17" / "Attestation.json")
-    write(tmp_path / "Pages" / "SYS" / "DTF17" / "Home.json")
+    write(tmp_path / "Pages" / "SYS" / "AREA_A" / "Attestation.json")
+    write(tmp_path / "Pages" / "SYS" / "AREA_B" / "Attestation.json")
+    write(tmp_path / "Pages" / "SYS" / "AREA_B" / "Home.json")
     index = PomService(tmp_path, tmp_path).screen_index("SYS")
-    assert index == {"Attestation": "DTF17/Attestation.json", "Home": "DTF17/Home.json"}
+    assert index == {"Attestation": "AREA_B/Attestation.json", "Home": "AREA_B/Home.json"}
 
 
 # ───────────── failure context ─────────────
@@ -103,13 +103,13 @@ def failure_text(message="boom"):
 
 
 def test_a_failure_names_the_screen_the_page_and_the_action():
-    dfh.set_failure_context(screen="DOSAE_Experience", page=FakePage())
+    dfh.set_failure_context(screen="AREA_Experience", page=FakePage())
     actions = [{"type": "click", "field": "ExpWithinUsa"},
                {"type": "select", "field": "ExperienceState", "value": "CA"}]
     dfh.set_failure_context(actions=actions)
     dfh.set_failure_context(action=actions[1])
     text = failure_text("could not select")
-    assert "[Current Page = DOSAE_Experience https://example.test/app/interview]" in text
+    assert "[Current Page = AREA_Experience https://example.test/app/interview]" in text
     assert "[Current Action = select ExperienceState]" in text
     assert "['click ExpWithinUsa', 'select ExperienceState']]" in text  # the bracket is closed now
     assert "Failure Message: could not select" in text

@@ -9,15 +9,16 @@ Checks (exit code 1 if any ERROR):
   ERROR  a POM or test file is not valid JSON
   ERROR  a test step uses a screen that has no POM
   ERROR  a test step fills a field that the screen's POM does not define
-  ERROR  test case metadata: testCaseID must equal the file name, tags must be ["NYBE", <code>, "smoke", <testCaseID>]
+  ERROR  test case metadata: testCaseID must equal the file name, tags must be [<SYSTEM>, <code>, "smoke", <testCaseID>]
   ERROR  description empty or cut off (ends with "and", "complete", "...", ",")
   WARN   a test step calls a common action that <workspace>/Tests/com does not define
   WARN   a POM field's autoGen rule is not in <workspace>/Data/rand_gen_rules.json (or is not "name" / "name(...)")
   INFO   POMs that no test uses
 
 Usage:
-  python check_pom.py <Pages/NYBE folder> <MasterRegressionSuite folder> [--order alpha|reverse] [--strict]
+  python check_pom.py <Pages/SYSTEM folder> <MasterRegressionSuite folder> [--order alpha|reverse] [--strict]
 --order picks which duplicate "wins" when simulating the loader, so a duplicate shows the failure it would cause.
+<SYSTEM> is the name of the Pages folder.
 --strict counts the warnings as errors. (The workspace is the folder that holds Pages/; the warnings are skipped
 when it has no Tests/com or Data/rand_gen_rules.json.)
 """
@@ -87,15 +88,15 @@ def step_fields(step):
             yield base
 
 
-def check_metadata(fn, doc, errors):
+def check_metadata(fn, doc, errors, system):
     stem = fn[:-5]
     for tc in doc.get("testCases", []):
         tid = tc.get("testCaseID")
         tags = tc.get("tags") or []
         if tid != stem:
             errors.append(f"{fn}: testCaseID '{tid}' does not match the file name")
-        if len(tags) != 4 or tags[0] != "NYBE" or tags[2] != "smoke" or tags[3] != tid:
-            errors.append(f"{fn}: tags {tags} should be [\"NYBE\", <code>, \"smoke\", \"{tid}\"]")
+        if len(tags) != 4 or tags[0] != system or tags[2] != "smoke" or tags[3] != tid:
+            errors.append(f"{fn}: tags {tags} should be [\"{system}\", <code>, \"smoke\", \"{tid}\"]")
         desc = (tc.get("description") or "").strip()
         if not desc or desc.endswith(("and", "complete", "...", ",", ":")):
             errors.append(f"{fn}: description is empty or cut off: '{desc[-40:]}'")
@@ -187,7 +188,7 @@ def main(argv):
             except (OSError, ValueError) as e:
                 errors.append(f"invalid test file {fn}: {e}")
                 continue
-            check_metadata(fn, doc, errors)
+            check_metadata(fn, doc, errors, os.path.basename(os.path.abspath(pages_dir)))
             if actions is not None:
                 for name in common_actions_called(doc):
                     if name not in actions:

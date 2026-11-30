@@ -10,7 +10,7 @@ from webapp.services.run_manager import RunConfig, RunManager
 
 
 def test_names_and_paths_are_safe(tmp_path):
-    assert checkpoints.safe_name("TC_DTF17_001/C Corp:1") == "TC_DTF17_001_C_Corp_1"
+    assert checkpoints.safe_name("TC_ABC_001/C Corp:1") == "TC_ABC_001_C_Corp_1"
     assert checkpoints.safe_name("../..") == "test"
     assert checkpoints.checkpoint_path(tmp_path, "TC-1", 3) == tmp_path / "TC-1" / "3.json"
 

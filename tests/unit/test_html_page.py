@@ -231,7 +231,7 @@ def test_untidy_html_is_read_without_failing():
 # ───────────── conventions ─────────────
 
 def test_the_opa_profile_is_chosen_when_the_html_looks_like_the_site():
-    assert pc.detect('<div class="rn_OpaControl">')["name"] == "OPA (NYBE)"
+    assert pc.detect('<div class="rn_OpaControl">')["name"] == "OPA"
     assert pc.detect("<form></form>")["name"] == "Generic"
 
 
@@ -258,7 +258,7 @@ def test_a_bad_conventions_file_falls_back_to_the_built_in_profile_and_says_why(
     (tmp_path / "Data").mkdir()
     (tmp_path / "Data" / "pageConventions.json").write_text(content, encoding="utf-8")
     profile, notes = pc.load(tmp_path, "ACME", '<div class="rn_OpaControl">')
-    assert profile["name"] == "OPA (NYBE)" and profile["autogen_by_label"] == pc.GENERIC["autogen_by_label"]
+    assert profile["name"] == "OPA" and profile["autogen_by_label"] == pc.GENERIC["autogen_by_label"]
     assert any(why in n for n in notes)
 
 

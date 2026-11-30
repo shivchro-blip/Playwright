@@ -11,7 +11,7 @@ from webapp.services.run_manager import Run, RunConfig, TestResult
 
 
 def run_and_result(tmp_path):
-    run = Run(id="20261105-100000-ab12", config=RunConfig(system="S", env="dev", tags=["smoke", "wcb"]),
+    run = Run(id="20261105-100000-ab12", config=RunConfig(system="S", env="dev", tags=["smoke", "beta"]),
               dir=tmp_path, status="failed")
     result = TestResult("n", "TC-1", "chromium", "failed", 3.0, "boom", retries=1)
     point = FailurePoint(screen="Applicant", action="FILL", field_name="Zip", step_no=4)
@@ -32,7 +32,7 @@ def test_the_write_up_has_the_failure_the_run_and_links(tmp_path):
     assert issue.title == "[AutoPlay] TC-1 failed at Applicant > Zip (FILL)"
     for needle in ("| Test case | TC-1 |", "S / dev", "Retries", "Locator expected to be visible", "line 24",
                    "(15 more lines)", "https://autoplay.example.com/runs/20261105-100000-ab12/report.html",
-                   "Screenshot 1", "tags: smoke, wcb"):
+                   "Screenshot 1", "tags: smoke, beta"):
         assert needle in issue.markdown, needle
     assert "line 25" not in issue.markdown
     assert "||Test case|TC-1|" in issue.wiki and "{code}" in issue.wiki and "[Run report|https://" in issue.wiki

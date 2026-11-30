@@ -2,7 +2,7 @@
 
 Small scripts for the people who write pages and tests. They use only Python, so there is nothing to install.
 Run every command in PowerShell from the folder that contains `tools` and `workspace` (for example
-`C:\NYBE\playwrightweb`).
+`C:\path\to\playwrightweb`).
 
 ## `compact_html.py`: shrink a page's HTML before you share it
 
@@ -37,7 +37,7 @@ apostrophes and made long names that the portal's name check refused. This rewri
 `legalNameLtd`, `legalNameIncorp` and `legalNameInc`.
 
 ```powershell
-python tools\fix_legal_names.py "C:\NYBE\playwrightweb\workspace\Data\rand_gen_rules.json"
+python tools\fix_legal_names.py "C:\path\to\playwrightweb\workspace\Data\rand_gen_rules.json"
 ```
 
 Your other rules, the address list and your spacing are left as they are. A backup is saved next to the file as
