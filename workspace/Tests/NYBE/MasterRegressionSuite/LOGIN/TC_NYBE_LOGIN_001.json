@@ -1,10 +1,10 @@
 {
   "testCases": [
     {
-      "testCaseID": "TC-NYBE-LOGIN-001",
+      "testCaseID": "TC_NYBE_LOGIN_001",
       "description": "Open NY Business Express, sign in through NY.gov, then open the dropdown and the Test Dashboard.",
       "system": "NYBE", "env": "dev", "module": "login",
-      "tags": ["smoke"],
+      "tags": ["NYBE", "LOGIN", "smoke", "TC_NYBE_LOGIN_001"],
       "steps": [
         { "screen": "NYBEHome", "do": [ { "field": "loginRegisterLink", "click": true } ] },
         { "screen": "NYBELoginRegister", "do": [ { "field": "loginHereButton", "click": true } ] },
