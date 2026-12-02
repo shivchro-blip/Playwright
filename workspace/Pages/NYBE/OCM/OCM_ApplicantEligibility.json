@@ -1,0 +1,62 @@
+{
+  "fields": {
+    "Under21_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_Applicant21'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "Under21_No": {
+      "locator": "[data-attributeid='LSI_OCM_Applicant21'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "FelonyFraudConviction_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantHasPriorSubstanceConviction'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "FelonyFraudConviction_No": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantHasPriorSubstanceConviction'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "FelonyFraudConvictionUpload": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantPriorConviction_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "FelonyEmploymentConviction_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantHasPriorConviction'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "FelonyEmploymentConviction_No": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantHasPriorConviction'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "FelonyEmploymentConvictionUpload": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantHasPriorSubstanceConviction_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "ApplicantIsPublicallyTraded_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantIsPublicallyTraded'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "ApplicantIsPublicallyTraded_No": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantIsPublicallyTraded'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "MajorityDirectorsUsCitizens_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_OfficersAreUSCitizen51'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "MajorityDirectorsUsCitizens_No": {
+      "locator": "[data-attributeid='LSI_OCM_OfficersAreUSCitizen51'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "OfficersUsCitizens_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_OfficersAreUSCitizen'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "OfficersUsCitizens_No": {
+      "locator": "[data-attributeid='LSI_OCM_OfficersAreUSCitizen'] label[for^='boolRadioN_']",
+      "type": "click"
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "fields": {
+    "PurposeAdultUseCultivation": {
+      "locator": "[data-attributeid='LSI_OCM_LocPurposeCultivation'] label.checkbox_label",
+      "type": "click"
+    },
+    "PurposeAdultUseProcessing": {
+      "locator": "[data-attributeid='LSI_OCM_LocPurposeProcessing'] label.checkbox_label",
+      "type": "click"
+    },
+    "PurposeAdultUseDistributor": {
+      "locator": "[data-attributeid='LSI_OCM_LocPurposeDistributor'] label.checkbox_label",
+      "type": "click"
+    },
+    "PurposeAdultUseRetailDispensary": {
+      "locator": "[data-attributeid='LSI_OCM_LocPurposeRetail'] label.checkbox_label",
+      "type": "click"
+    },
+    "PurposeAdultUseNursery": {
+      "locator": "[data-attributeid='LSI_OCM_LocPurposeNursery'] label.checkbox_label",
+      "type": "click"
+    },
+    "PurposeCultivation": {
+      "locator": "[data-attributeid='LSI_OCM_LocPurposeROCultivation'] label.checkbox_label",
+      "type": "click"
+    },
+    "PurposeProcessing": {
+      "locator": "[data-attributeid='LSI_OCM_LocPurposeROProcessing'] label.checkbox_label",
+      "type": "click"
+    },
+    "PurposeDistribution": {
+      "locator": "[data-attributeid='LSI_OCM_LocPurposeRODistribution'] label.checkbox_label",
+      "type": "click"
+    },
+    "PurposeCoLocatedDispensary": {
+      "locator": "[data-attributeid='LSI_OCM_LocPurposeROCoLocatedDispensary'] label.checkbox_label",
+      "type": "click"
+    },
+    "PurposeMedicalDispensary": {
+      "locator": "[data-attributeid='LSI_OCM_LocPurposeROMedicalDispensary'] label.checkbox_label",
+      "type": "click"
+    },
+    "GpsLatitude": {
+      "locator": "[data-attributeid='LSI_OCM_LocGPSLAT'] input",
+      "type": "text"
+    },
+    "GpsLongitude": {
+      "locator": "[data-attributeid='LSI_OCM_LocGPSLONG'] input",
+      "type": "text"
+    },
+    "ControlOwnership": {
+      "locator": "[data-attributeid='LSI_OCM_LocationOwnLease'] label.radio_label:text-is('Ownership')",
+      "type": "click"
+    },
+    "ControlLeaseAgreement": {
+      "locator": "[data-attributeid='LSI_OCM_LocationOwnLease'] label.radio_label:text-is('Lease Agreement')",
+      "type": "click"
+    },
+    "DeedLeaseUpload": {
+      "locator": "[data-attributeid='LSI_OCM_LocDeedLease_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "LandlordName": {
+      "locator": "[data-attributeid='LSI_OCM_LocLandLordName'] input",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "PropertyOwnerName": {
+      "locator": "[data-attributeid='LSI_OCM_LocOwnerName'] input",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "OtherInterestedPersons_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_LocHasPersonsList'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "OtherInterestedPersons_No": {
+      "locator": "[data-attributeid='LSI_OCM_LocHasPersonsList'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "OtherInterestedPersonsUpload": {
+      "locator": "[data-attributeid='LSI_OCM_LocPersonsList_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "CertificateOfOccupancy_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_LocHasCertificateOfOccupancy'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "CertificateOfOccupancy_No": {
+      "locator": "[data-attributeid='LSI_OCM_LocHasCertificateOfOccupancy'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "CertificateOfOccupancyUpload": {
+      "locator": "[data-attributeid='LSI_OCM_LocCertificateOfOccupancy_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "OtherLicenses_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_LocHasOtherLicenses'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "OtherLicenses_No": {
+      "locator": "[data-attributeid='LSI_OCM_LocHasOtherLicenses'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "OtherLicensesUpload": {
+      "locator": "[data-attributeid='LSI_OCM_LocOtherLicenses_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "OtherBusinessActivities_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_LocHasOtherBusinessActivities'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "OtherBusinessActivities_No": {
+      "locator": "[data-attributeid='LSI_OCM_LocHasOtherBusinessActivities'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "OtherBusinessActivitiesDescription": {
+      "locator": "[data-attributeid='LSI_OCM_LocOtherBusinessActivities'] textarea",
+      "type": "text",
+      "autoGen": "desc"
+    },
+    "CoLocated_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_LocIsCoLocated'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "CoLocated_No": {
+      "locator": "[data-attributeid='LSI_OCM_LocIsCoLocated'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "AddCoLocatedLicense": {
+      "locator": ".CRC2 tfoot button.crc2_addbutton",
+      "type": "click"
+    },
+    "LaborPeaceAgreement_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_LocHasSignedLaborPeaceAgreement'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "LaborPeaceAgreement_No": {
+      "locator": "[data-attributeid='LSI_OCM_LocHasSignedLaborPeaceAgreement'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "LaborOrganizationName": {
+      "locator": "[data-attributeid='LSI_OCM_LocLaborOrganization'] input",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "LaborPeaceAgreementUpload": {
+      "locator": "[data-attributeid='LSI_OCM_LocLaborPeaceAgreement_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "LaborPeaceAgreementAttest": {
+      "locator": "[data-attributeid='LSI_OCM_LocAttestsOngoingLaborPeaceAgreement'] label.checkbox_label",
+      "type": "click"
+    },
+    "SitePlan_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_LocSitePlan'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "SitePlan_No": {
+      "locator": "[data-attributeid='LSI_OCM_LocSitePlan'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "SitePlanUpload": {
+      "locator": "[data-attributeid='LSI_OCM_LocSitePlan_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "FacilityRegistrationNumber": {
+      "locator": "[data-attributeid='LSI_OCM_LocROFacilityRegNumber'] input",
+      "type": "text"
+    },
+    "UtilityServiceRequestUpload": {
+      "locator": "[data-attributeid='LSI_OCM_LocROUtilityServiceRequest_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "UtilityServiceRequestAlreadySubmitted": {
+      "locator": "[data-attributeid='LSI_OCM_LocROUtilityServiceRequestAlreadySubmitted'] label.checkbox_label",
+      "type": "click"
+    }
+  }
+}
