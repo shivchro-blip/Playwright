@@ -33,8 +33,7 @@
 		{ "screen": "EntityInformation", "do": [
 		  { "field": "legalNameCorporation", "use": null },
 		  { "field": "dbaName", "use": null },
-		  { "field": "ein", "use": null },
-		  { "field": "CUSTOMFIELD_PAUSE", "value": "" }
+		  { "field": "ein", "use": null }
 		] },
 		{ "commonAction": "Save and continue" },
 		{ "commonAction": "Next" },
