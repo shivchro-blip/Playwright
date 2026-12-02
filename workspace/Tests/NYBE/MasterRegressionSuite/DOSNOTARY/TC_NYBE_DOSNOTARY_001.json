@@ -2,7 +2,7 @@
   "testCases": [
     {
       "testCaseID": "TC_NYBE_DOSNOTARY_001",
-      "description": "Sign in through NY.gov, open the Test Dashboard and start the DOSNOTARY interview (DOS Traditional Notary Public Commission).",
+      "description": "Sign in through NY.gov, open the Test Dashboard and start the DOSNOTARY interview (DOS Electronic Notary Public Commission).",
       "system": "NYBE",
       "env": "dev",
       "module": "licenses",
@@ -69,7 +69,127 @@
               "value": "DOSNOTARY"
             }
           ]
+        },		
+        { "screen": "CE200H_SelectApplicationName",
+		  "formData": { "GoBack": "click", "NameNotListed": "click", "StartApplication": "click" } }, 
+        {
+          "commonAction": "Next"
+        },
+		{ "screen": "IndividualInformation",
+		  "formData": {
+			"FirstName": null,
+			"LastName": null,
+			"SsnArea": null,
+			"SsnGroup": null,
+			"SsnSerial": null,
+			"DobYear": null,
+			"DobMonth": null,
+			"DobDay": null
+		  } },
+		{ "commonAction": "Save and continue" },
+		{ "screen": "IndividualMailingAddress", "formData": { "AddressLine1": null, "City": null, "Zip": null, "County": null,"Phone": null, "Email": null } },
+		{ "commonAction": "Validate address" },		
+		{ "commonAction": "Save and continue" },				
+		{ "screen": "DOSNOTARY_ApplicantInformation",
+		  "formData": {			
+			"SsnArea": null,
+			"SsnGroup": null,
+			"SsnSerial": null
+		  } },
+		{ "commonAction": "Save and continue" },
+		{ "screen": "DOSNOTARY_ResidenceAndBusinessAddress",
+		  "formData": {
+			"ResidenceInNY_Yes": "click",
+			"HasBusinessAddress_Yes": "click"
+		  } },
+		{ "commonAction": "Save and continue" },
+		{ "screen": "DOSNOTARY_ResidenceAndBusinessAddress",
+		  "formData": {
+			"ResidenceAddressLine1": null,
+			"ResidenceCity": null,
+			"ResidenceZip": null,
+			"ResidenceCounty": null
+		  } },
+		{ "commonAction": "Validate address" },
+		{ "commonAction": "Save and continue" },
+		{ "screen": "DOSNOTARY_ResidenceAndBusinessAddress",
+		  "formData": {
+			"BusinessAddressName": null,
+			"BusinessAddressLine1": null,
+			"BusinessCity": null,
+			"BusinessZip": null,
+			"BusinessCounty": null
+		  } },
+		{ "commonAction": "Validate address" },
+		{ "commonAction": "Save and continue" },		
+		{ "screen": "DOSNOTARY_BackgroundQuestions",
+		  "formData": {
+			"ConvictedOfCrime_No": "click",
+			"PendingCharges_No": "click",
+			"LicenseDenied_No": "click",
+			"CountyClerkEmployee_No": "click",
+			"NysBarMember_No": "click",
+			"UnifiedCourtClerk_No": "click"
+		  } },
+		{ "commonAction": "Save and continue" },
+		{ "screen": "DOSNOTARY_NotaryExam",
+		  "formData": {
+			"ExamPassed_Yes": "click",
+			"ExamYear": null,
+			"ExamMonth": null,
+			"ExamDay": null,
+			"ExamLocation": "Albany",
+			"ExamProofUpload": null
+		} },
+		{ "commonAction": "Save and continue" },
+		{ "screen": "DOSNOTARY_OathOfOffice",
+		  "formData": { "OathOfOfficeUpload": null } },
+		{ "commonAction": "Save and continue" },
+		{ "screen": "DOSNOTARY_Attestations",
+		  "formData": {
+			"AttestationName": null,
+			"AttestationEmail": null
+		  } },
+		{ "commonAction": "Save and continue" },
+		{ "commonAction": "Next" },
+        {
+          "commonAction": "Proceed to payment"
+        },
+        {
+          "screen": "PaymentDetails",
+          "formData": {
+            "checkoutButton": "click"
+          }
+        },
+        {
+          "screen": "PaymentDetails",
+          "formData": {
+            "cardNumber": null,
+            "expirationDate": null,            
+            "firstName": null,
+            "lastName": null,
+            "addressLine1": null,
+            "city": null,
+            "state": null,
+            "zipCode": null,
+            "email": null,
+            "phone": null
+          }
+        },
+        {
+          "screen": "PaymentDetails",
+          "do": [
+            {
+              "field": "submitPayment",
+              "click": true
+            },
+            {
+              "field": "submitPayment",
+              "wait": 5
+            }
+          ]
         }
+		
       ]
     }
   ]

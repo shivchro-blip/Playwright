@@ -1,3 +1,70 @@
 {
-  "commonActions": {}
+  "commonActions": {
+    "Save and continue": {
+      "steps": [
+        { "screen": "NavButtons", "do": [
+          { "field": "saveAndContinue", "click": true },
+          { "field": "saveAndContinue", "wait": 1 },
+		  { "field": "CUSTOMFIELD_WAITWHILELOADING", "value": "loader" },
+		  { "field": "CUSTOMFIELD_WAITWHILELOADING", "value": "loader" },
+		  { "field": "CUSTOMFIELD_WAITWHILELOADING", "value": "loader" },
+          { "field": "CUSTOMFIELD_WAITWHILELOADING", "value": "loader" }
+        ] }
+      ]
+    },
+    "Back": {
+      "steps": [
+        {
+          "screen": "NavButtons",
+          "do": [
+            {
+              "field": "back",
+              "click": true
+            }
+          ]
+        }
+      ]
+    },
+    "Next": {
+      "steps": [
+        { "screen": "NavButtons", "do": [
+          { "field": "next", "click": true },
+          { "field": "next", "wait": 1 },
+          { "field": "CUSTOMFIELD_WAITWHILELOADING", "value": "loader" }
+        ] }
+      ]
+    },
+    "Exit application": {
+      "steps": [
+        {
+          "screen": "NavButtons",
+          "do": [
+            {
+              "field": "exitApplication",
+              "click": true
+            }
+          ]
+        }
+      ]
+    },
+  "Validate address": {
+  "params": { "choice": "0" },
+  "steps": [
+    { "screen": "NavButtons", "do": [ { "field": "validateAddress", "click": true } ] },
+    { "screen": "AddressVerification", "do": [
+      { "field": "addressChoice", "value": "{{choice}}" },
+      { "field": "useSelectedAddress", "click": true }
+    ] }
+  ]
+	},
+  "Proceed to payment": {
+      "steps": [
+        { "screen": "NavButtons", "do": [
+          { "field": "proceedToPayment", "click": true },
+          { "field": "proceedToPayment", "wait": 1 },
+          { "field": "CUSTOMFIELD_WAITWHILELOADING", "value": "loader" }
+        ] }
+      ]
+    }
+ }
 }

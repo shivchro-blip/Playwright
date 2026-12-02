@@ -1,0 +1,11 @@
+{
+  "fields": {
+    "QualExperience": { "locator": "[data-attributeid='LSI_AEB_LicensureReason'] input[value='QUAL_EXP'] + label.radio_label", "type": "click" },
+    "QualNysEducation": { "locator": "[data-attributeid='LSI_AEB_LicensureReason'] input[value='QUAL_NYSEDU'] + label.radio_label", "type": "click" },
+    "QualPreviousNysLicense": { "locator": "[data-attributeid='LSI_AEB_LicensureReason'] input[value='QUAL_PREVNYSLIC'] + label.radio_label", "type": "click" },
+    "QualEducationOutsideNys": { "locator": "[data-attributeid='LSI_AEB_LicensureReason'] input[value='QUAL_EDUONYS'] + label.radio_label", "type": "click" },
+    "QualEndorsement": { "locator": "[data-attributeid='LSI_AEB_LicensureReason'] input[value='QUAL_ENDOR'] + label.radio_label", "type": "click" },
+	"QualBarberOperator": { "locator": "[data-attributeid='LSI_AEB_LicensureReason'] input[value='QUAL_NYSBOLIC'] + label.radio_label", "type": "click" },
+    "QualNailTraineeship": { "locator": "[data-attributeid='LSI_AEB_LicensureReason'] input[value='QUAL_NAILTRAIN'] + label.radio_label", "type": "click" }
+  }
+}

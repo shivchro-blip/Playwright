@@ -1,0 +1,64 @@
+{
+  "path": "",
+  "fields": {
+    "SsnArea": {
+      "locator": "[data-attributeid='CDI_HHESSN'] input[name$='-ssn1']",
+      "type": "text",
+      "typeKeys": true,
+      "autoGen": "getIntBetween(101, 666)"
+    },
+    "SsnGroup": {
+      "locator": "[data-attributeid='CDI_HHESSN'] input[name$='-ssn2']",
+      "type": "text",
+      "typeKeys": true,
+      "autoGen": "getIntBetween(11, 99)"
+    },
+    "SsnSerial": {
+      "locator": "[data-attributeid='CDI_HHESSN'] input[name$='-ssn3']",
+      "type": "text",
+      "typeKeys": true,
+      "autoGen": "getIntBetween(1001, 9999)"
+    },
+    "Phone": {
+      "locator": "[data-attributeid='CDI_HHEPhone'] input",
+      "type": "text",
+      "autoGen": "phone"
+    },
+    "AddressLine1": {
+      "locator": "[data-attributeid='CDI_HHEAddHomeLine1'] input",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "AddressLine2": {
+      "locator": "[data-attributeid='CDI_HHEAddHomeLine2'] input",
+      "type": "text"
+    },
+    "City": {
+      "locator": "[data-attributeid='CDI_HHEAddCity'] input",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "Country": {
+      "locator": "[data-attributeid='CDI_HHEAddHomeCountry'] select",
+      "type": "select"
+    },
+    "State": {
+      "locator": "[data-attributeid='CDI_HHEAddState'] select",
+      "type": "select"
+    },
+    "Zip": {
+      "locator": "[data-attributeid='CDI_HHEAddHomeZip'] input",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "ZipPlus4": {
+      "locator": "[data-attributeid='CDI_HHEHomeAddZip4'] input",
+      "type": "text"
+    },
+    "County": {
+      "locator": "[data-attributeid='CDI_HHEAddHomeCounty'] select",
+      "type": "select",
+      "autoGen": "county"
+    }
+  }
+}

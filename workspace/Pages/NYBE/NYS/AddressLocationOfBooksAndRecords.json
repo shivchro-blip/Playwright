@@ -1,0 +1,57 @@
+{
+  "path": "",
+  "fields": {
+    "BookRecordAddress": {
+      "locator": "[data-attributeid='LSI_NYS100_BookRecordID'] select",
+      "type": "select"
+    },
+    "AttnCo": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDLocCo'] input",
+      "type": "text"
+    },
+    "AddressLine1": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDLocAddLine1'] input",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "AddressLine2": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDLocAddLine2'] input",
+      "type": "text"
+    },
+    "City": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDLocCity'] input",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "Country": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDLocCountry'] select",
+      "type": "select"
+    },
+    "State": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDLocState'] select",
+      "type": "select"
+    },
+    "Zip": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDLocZip'] input",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "ZipPlus4": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDLocZipEx'] input",
+      "type": "text"
+    },
+    "County": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDLocCounty'] select",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "PhoneNumber": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDLocPhoneNum'] input",
+      "type": "text",
+      "autoGen": "phone"
+    },
+	"UsePhysicalAddress": { "locator": "button:text-is('Use Physical Address')", "type": "click" },
+	"UseMailingAddress": { "locator": "button:text-is('Use Mailing Address')", "type": "click" },
+	"UseAgentAddress": { "locator": "button:text-is('Use Agent C/O Address')", "type": "click" }
+  }
+}

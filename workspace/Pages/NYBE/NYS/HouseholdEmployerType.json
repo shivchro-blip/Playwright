@@ -1,0 +1,9 @@
+{
+  "path": "",
+  "fields": {
+    "HouseholdEmployerType": {
+      "locator": "[data-attributeid='CDI_HouseholdEmployerType'] select",
+      "type": "select"
+    }
+  }
+}

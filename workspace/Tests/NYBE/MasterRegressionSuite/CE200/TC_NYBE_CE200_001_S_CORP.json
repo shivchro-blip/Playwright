@@ -303,7 +303,7 @@
 		} },
 		{ "commonAction": "Save and continue" },
 		{ "commonAction": "Next" },
-		{ "screen": "Attestation", "formData": {			
+		{ "screen": "CE200_Attestation", "formData": {			
 			"IAgree": "click"
 		} },
 		{ "commonAction": "Save and continue" },

@@ -1,0 +1,29 @@
+{
+  "path": "",
+  "fields": {
+    "LegalEntityChange_Yes": {
+      "locator": "[data-attributeid='LSI_NYS100_LegalEntityChange'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "LegalEntityChange_No": {
+      "locator": "[data-attributeid='LSI_NYS100_LegalEntityChange'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "LegalEntityChngDte": {
+      "locator": "[data-attributeid='LSI_NYS100_LegalEntityChngDte'] input",
+      "type": "text",
+      "typeKeys": true,
+      "autoGen": "getDateBetween(-30, 0, '%m/%d/%Y')"
+    },
+    "PrevEmpRegNum": {
+      "locator": "[data-attributeid='LSI_NYS100_PrevEmpRegNum'] input",
+      "type": "text",
+      "autoGen": "employerRegNum"
+    },
+    "PreviosuFein": {
+      "locator": "[data-attributeid='LSI_NYS100_PreviosuFein'] input",
+      "type": "text",
+      "autoGen": "fein"
+    }
+  }
+}

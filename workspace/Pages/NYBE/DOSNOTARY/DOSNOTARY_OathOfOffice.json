@@ -1,0 +1,13 @@
+{
+  "fields": {
+    "Heading": {
+      "locator": ".page-header h2",
+      "type": "text"
+    },
+    "OathOfOfficeUpload": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_OathOfOfficeUpload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    }
+  }
+}

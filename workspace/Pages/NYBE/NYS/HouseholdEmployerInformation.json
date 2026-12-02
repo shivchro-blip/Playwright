@@ -1,0 +1,48 @@
+{
+  "path": "",
+  "fields": {
+    "Ein": {
+      "locator": "[data-attributeid='CDI_Ein'] input",
+      "type": "text",
+      "autoGen": "fein"
+    },
+    "EmployerRegNumber": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDEmplyrRegNum'] input",
+      "type": "text",
+      "autoGen": "employerRegNum"
+    },
+    "FirstName": {
+      "locator": "[data-attributeid='CDI_HHEFirstName'] input",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "MiddleInitial": {
+      "locator": "[data-attributeid='CDI_HHEMiddleInitial'] input",
+      "type": "text"
+    },
+    "LastName": {
+      "locator": "[data-attributeid='CDI_HHELastName'] input",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "Suffix": {
+      "locator": "[data-attributeid='CDI_HHESuffix'] select",
+      "type": "select"
+    },
+    "Phone": {
+      "locator": "[data-attributeid='CDI_BusPhone1'] input",
+      "type": "text",
+      "autoGen": "phone"
+    },
+    "Email": {
+      "locator": "[data-attributeid='CDI_BusEmail1'] input",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "Fax": {
+      "locator": "[data-attributeid='CDI_BusFax1'] input",
+      "type": "text",
+      "autoGen": "phone"
+    }
+  }
+}

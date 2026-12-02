@@ -299,8 +299,7 @@
 		} },
 		{ "commonAction": "Save and continue" },
 		{ "commonAction": "Next" },
-		{ "screen": "Attestation", "formData": {
-			"CUSTOMFIELD_CONFIRMTEXT": "AttestationText|you are attesting to the fact that all information provided is true",
+		{ "screen": "CE200_Attestation", "formData": {			
 			"IAgree": "click"
 		} },
 		{ "commonAction": "Save and continue" },
