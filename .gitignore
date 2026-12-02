@@ -82,3 +82,6 @@ AutomationLite/workspace/reports/
 AutomationLite/workspace/.history/
 AutomationLite/workspace/logs/
 AutomationLite/workspace/Data/session.json
+
+# Office lock files (created while a workbook is open)
+~$*
