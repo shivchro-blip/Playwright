@@ -118,9 +118,6 @@
           "commonAction": "Next"
         },
         {
-          "commonAction": "Next"
-        },
-        {
           "commonAction": "Save and continue"
         },
         {
@@ -146,11 +143,32 @@
           "commonAction": "Save and continue"
         },
         {
+          "screen": "DOSAE_Experience",
+          "formData": {
+            "ExpWithinUsa": "click",
+            "ExperienceState": "index=2",
+            "DocumentType": "index=1",
+            "DocumentUpload": null
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
           "screen": "HealthCertification",
           "formData": {
             "HealthExamDate": null,
             "PhysicianFullName": null,
             "PhysicianAddress": null
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "DOSAEB_SpecialTestingArrangements",
+          "formData": {
+            "PracticalArrangements_No": "click"
           }
         },
         {

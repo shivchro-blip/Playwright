@@ -1,0 +1,38 @@
+{
+  "fields": {
+    "WrittenArrangements_Yes": {
+      "locator": "[data-attributeid='LSI_AEB_TestingIsSAWritten'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "WrittenArrangements_No": {
+      "locator": "[data-attributeid='LSI_AEB_TestingIsSAWritten'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "WrittenArrangementsRequested": {
+      "locator": "[data-attributeid='LSI_AEB_TestingSAWRequested'] textarea",
+      "type": "text"
+    },
+    "WrittenSupportingDocUpload": {
+      "locator": "[data-attributeid='LSI_AEB_TestingSAWSupportingDoc_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "PracticalArrangements_Yes": {
+      "locator": "[data-attributeid='LSI_AEB_TestingIsSAPractical'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "PracticalArrangements_No": {
+      "locator": "[data-attributeid='LSI_AEB_TestingIsSAPractical'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "PracticalArrangementsRequested": {
+      "locator": "[data-attributeid='LSI_AEB_TestingSAPRequested'] textarea",
+      "type": "text"
+    },
+    "PracticalSupportingDocUpload": {
+      "locator": "[data-attributeid='LSI_AEB_TestingSAPSupportingDoc_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    }
+  }
+}
