@@ -1,0 +1,29 @@
+{
+  "fields": {
+    "AffirmOnline": {
+      "locator": "[data-attributeid='LSI_AEB_BARVRMethodOfAffirmation'] input[value='VERAEBO_ONLN'] + label.radio_label",
+      "type": "click"
+    },
+    "AffirmUpload": {
+      "locator": "[data-attributeid='LSI_AEB_BARVRMethodOfAffirmation'] input[value='VERAEBO_PAPR'] + label.radio_label",
+      "type": "click"
+    },
+    "BarberShopUid": {
+      "locator": "[data-attributeid='LSI_AEB_BARVRBarberShopID'] .AEB_UID input.form-control[type='text']",
+      "type": "text"
+    },
+    "BarberShopUidLookup": {
+      "locator": "[data-attributeid='LSI_AEB_BARVRBarberShopID'] button.AEB_UID_Validate_Button",
+      "type": "click"
+    },
+    "BarberShopUidResult": {
+      "locator": "[data-attributeid='LSI_AEB_BARVRBarberShopID'] .AEB_UID_Validation_Result",
+      "type": "text"
+    },
+    "AffirmationUpload": {
+      "locator": "[data-attributeid='LSI_AEB_BARVRBarberShopOwnerAffirmation_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    }
+  }
+}
