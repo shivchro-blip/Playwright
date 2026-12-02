@@ -65,10 +65,12 @@ At the prompt:
 
 | Written | Where |
 |---|---|
-| The page object | `workspace\Pages\<SYSTEM>\<FOLDER>\<PageName>.json`. A page that already exists (any folder under the system) only gets the fields it lacks; existing fields are never changed, and a field whose locator differs is reported. |
+| The page object | `workspace\Pages\<SYSTEM>\<FOLDER>\<FOLDER>_<PageName>.json`. A page that already exists (any folder under the system) only gets the fields it lacks; existing fields are never changed, and a field whose locator differs is reported. |
 | The steps | `workspace\Tests\<SYSTEM>\MasterRegressionSuite\<CODE>\<TEST-ID>.json`: a new test case with the tags `[<SYSTEM>, <CODE>, "smoke", <TEST-ID>]`, or appended to the one that is there. |
 
-The page name is the page's heading. The step holds no data:
+The page name is the page's heading with the folder in front (`DOSNOTARY_ApplicantInformation`), the same in the file
+name and in the step's `screen`, so a screen name says which flow it belongs to. Pass `--no-prefix` to use the heading
+alone. The step holds no data:
 
 - a required text box uses its autoGen rule (`null`); when no rule fits the label the tool picks one (a number, a year,
   a percent, a description or a word) and says so in a note;
@@ -106,6 +108,7 @@ iframes and pages that are not forms (a page of buttons, a list to start from) a
 | `--module NAME` | The `module` of a new test case (default `licenses`). |
 | `--prefix-steps FILE` | A JSON list of steps (for example the login steps, with `ENV.<KEY>` values) put first in a new test case. |
 | `--fill` | Also fill each captured page with generated values. |
+| `--no-prefix` | Name pages by their heading only (default: `<FOLDER>_<PageName>`). |
 | `--workspace DIR` | The workspace (default: `AUTOPLAY_WORKSPACE`, or `workspace`). |
 
 ## `fix_legal_names.py`: clean legal-name test data

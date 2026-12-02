@@ -35,14 +35,14 @@ def test_a_page_becomes_a_page_object_and_generic_steps(page, settings):
     page.get_by_label("Yes").check(force=True)  # answered the way the test should
     page.get_by_text("I attest").click()
     result = capture_pages.capture(page, settings)
-    assert result.name == "CompanyProfile"
+    assert result.name == "Forms_CompanyProfile"
     assert result.steps == [
-        {"screen": "CompanyProfile", "formData": {
+        {"screen": "Forms_CompanyProfile", "formData": {
             "HasParent_Yes": "click", "FirstName": None, "Staff": None, "Region": "index=2",
             "BookAddr": "Other", "ContactID": "click", "Attest": "click"}},
         {"commonAction": "Validate address"},
         {"commonAction": "Save and continue"}]
-    pom = settings.workspace / "Pages/ACME/Forms/CompanyProfile.json"
+    pom = settings.workspace / "Pages/ACME/Forms/Forms_CompanyProfile.json"
     fields = json.loads(pom.read_text(encoding="utf-8"))["fields"]
     assert fields["Staff"]["autoGen"] == "getIntBetween(1, 6)"  # no rule fits "Number of staff": a guess, reported
     assert fields["ContactID"]["locator"].endswith("tbody tr:first-child label.radio_label")  # first row, no data
@@ -70,13 +70,13 @@ def test_the_steps_go_into_the_test_case_and_can_be_undone(page, settings):
 
 
 def test_an_existing_page_object_is_never_overwritten(page, settings):
-    pom = settings.workspace / "Pages" / "ACME" / "Other" / "CompanyProfile.json"
+    pom = settings.workspace / "Pages" / "ACME" / "Other" / "Forms_CompanyProfile.json"
     pom.parent.mkdir(parents=True)
     pom.write_text(json.dumps({"fields": {"FirstName": {"locator": "#mine", "type": "text"}}}), encoding="utf-8")
     result = capture_pages.capture(page, settings)
     fields = json.loads(pom.read_text(encoding="utf-8"))["fields"]
     assert fields["FirstName"]["locator"] == "#mine" and "Region" in fields  # kept, and the new ones added
-    assert result.pom_path == pom and not (settings.workspace / "Pages/ACME/Forms/CompanyProfile.json").exists()
+    assert result.pom_path == pom and not (settings.workspace / "Pages/ACME/Forms/Forms_CompanyProfile.json").exists()
     assert any("FirstName" in n and "kept the existing" in n for n in result.notes)
 
 
@@ -96,7 +96,7 @@ def test_a_page_with_no_heading_needs_a_name(page, settings):
     result = capture_pages.capture(page, settings)
     assert result.steps == [] and any("no heading" in n for n in result.notes)
     named = capture_pages.capture(page, settings, name="MyPage")
-    assert named.steps and (settings.workspace / "Pages/ACME/Forms/MyPage.json").exists()
+    assert named.steps and (settings.workspace / "Pages/ACME/Forms/Forms_MyPage.json").exists()
 
 
 def test_more_shown_on_the_same_page_joins_its_step(page, settings):
@@ -107,7 +107,7 @@ def test_more_shown_on_the_same_page_joins_its_step(page, settings):
     assert more.steps[0]["formData"]["ParentName"] is None and list(more.steps[0]["formData"])[-1] == "ParentName"
     steps = json.loads(settings.test_path.read_text(encoding="utf-8"))["testCases"][0]["steps"]
     assert len(steps) == 3  # still one screen step, the address validation and the common action
-    pom = settings.workspace / "Pages/ACME/Forms/CompanyProfile.json"
+    pom = settings.workspace / "Pages/ACME/Forms/Forms_CompanyProfile.json"
     assert "ParentName" in json.loads(pom.read_text(encoding="utf-8"))["fields"]
 
 
@@ -118,6 +118,13 @@ def test_the_prompt_loop_captures_undoes_and_quits(site_url, settings, monkeypat
     assert capture_pages.run(settings, f"{site_url}/capture_form.html") == 0
     steps = json.loads(settings.test_path.read_text(encoding="utf-8"))["testCases"][0]["steps"]
     assert [s.get("screen") or s["commonAction"] for s in steps] == [
-        "CompanyProfile", "Validate address", "Save and continue"]
+        "Forms_CompanyProfile", "Validate address", "Save and continue"]
     out = capsys.readouterr().out
     assert "removed the steps of the last capture" in out and "check_pom.py" in out
+
+
+def test_page_names_start_with_the_folder_unless_told_not_to(page, settings):
+    assert capture_pages.screen_name(settings, "Heading") == "Forms_Heading"
+    assert capture_pages.screen_name(settings, "Forms_Heading") == "Forms_Heading"  # never twice
+    settings.prefix = False
+    assert capture_pages.capture(page, settings).name == "CompanyProfile"

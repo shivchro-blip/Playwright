@@ -4,7 +4,7 @@ You sign in and move through the application yourself, in a visible browser. On 
 way the test should answer them (Yes or No, tick boxes), then press Enter here. The tool reads the page as it is
 now and writes:
 
-  * the page object  workspace/Pages/<SYSTEM>/<FOLDER>/<PageName>.json   (an existing file only gets new fields)
+  * the page object  workspace/Pages/<SYSTEM>/<FOLDER>/<FOLDER>_<PageName>.json  (an existing one only gets new fields)
   * the step         appended to workspace/Tests/<SYSTEM>/MasterRegressionSuite/<CODE>/<TEST-ID>.json
 
 The step has no hardcoded data: required text fields use an autoGen rule (null), a required dropdown picks its
@@ -23,6 +23,7 @@ Options:
     --module NAME        "module" of a new test case (default: licenses)
     --prefix-steps FILE  a JSON list of steps (for example the login steps) put first in a new test case
     --fill               also fill each captured page with generated values, so the flow can move on
+    --no-prefix          name pages by their heading only (default: <FOLDER>_<PageName>)
     --workspace DIR      the workspace (default: AUTOPLAY_WORKSPACE or ./workspace)
 At the prompt: Enter = capture this page, a name = capture it under that name, m = the same page with more shown
 (adds the new fields to its step), u = undo the last capture's steps, q = quit.
@@ -74,6 +75,7 @@ class Settings:
     module: str = "licenses"
     prefix_steps: list = field(default_factory=list)
     fill: bool = False
+    prefix: bool = True  # page names start with the folder: <FOLDER>_<PageName>
 
     @property
     def test_path(self) -> Path:
@@ -88,6 +90,13 @@ class Result:
     steps: list = field(default_factory=list)
     added_fields: list = field(default_factory=list)
     notes: list = field(default_factory=list)
+
+
+def screen_name(st: Settings, base: str) -> str:
+    """The page's name as the test and the file know it: the folder first (DOSNOTARY_ApplicantInformation)."""
+    if not st.prefix or base.startswith(f"{st.folder}_"):
+        return base
+    return f"{st.folder}_{base}"
 
 
 def read_json(path: Path) -> dict:
@@ -319,6 +328,7 @@ def capture(page, st: Settings, name: str = "", rand=None, merge: tuple = ()) ->
     if not result.name:
         result.notes.append("The page has no heading: pass a name (type it at the prompt).")
         return result
+    result.name = screen_name(st, result.name)
     save_pom(st, result.name, fields, result)
     action = draft.common_action or DEFAULT_ACTION
     if page.locator("button[title='Address Validate']").count():
@@ -404,13 +414,15 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--url", default="")
     ap.add_argument("--prefix-steps", default="")
     ap.add_argument("--fill", action="store_true")
+    ap.add_argument("--no-prefix", action="store_true")
     ap.add_argument("--workspace", default="")
     args = ap.parse_args(argv[1:])
     workspace = Path(args.workspace or os.getenv("AUTOPLAY_WORKSPACE") or ROOT / "workspace")
     prefix = read_json(Path(args.prefix_steps)) if args.prefix_steps else []
     if isinstance(prefix, dict):
         prefix = prefix.get("steps", [])
-    st = Settings(workspace, args.system, args.folder, args.code, args.test_id, args.module, prefix, args.fill)
+    st = Settings(workspace, args.system, args.folder, args.code, args.test_id, args.module, prefix, args.fill,
+                  not args.no_prefix)
     return run(st, args.url)
 
 
