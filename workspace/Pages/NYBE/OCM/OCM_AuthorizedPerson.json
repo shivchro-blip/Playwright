@@ -1,0 +1,22 @@
+{
+  "fields": {
+    "AuthorizedPerson": {
+      "locator": "[data-attributeid='LSI_OCM_AuthorizePerson_PrefillID'] tbody tr:first-child label.radio_label",
+      "type": "click"
+    },
+    "AddPrincipal": {
+      "locator": "[data-attributeid='LSI_OCM_AuthorizePerson_PrefillID'] a.add-new-instance",
+      "type": "click"
+    },
+    "PhotoIdFrontUpload": {
+      "locator": "[data-attributeid='LSI_OCM_AuthorizePersonPhotoIDFront_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "PhotoIdBackUpload": {
+      "locator": "[data-attributeid='LSI_OCM_AuthorizePersonPhotoIDBack_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    }
+  }
+}

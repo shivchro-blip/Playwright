@@ -1,0 +1,12 @@
+{
+  "fields": {
+    "ServiceOfProcessIndividual": {
+      "locator": "[data-attributeid='LSI_OCM_ServiceOfProcessIndividual'] tbody tr:first-child label.radio_label",
+      "type": "click"
+    },
+    "AddPrincipal": {
+      "locator": "[data-attributeid='LSI_OCM_ServiceOfProcessIndividual'] a.add-new-instance",
+      "type": "click"
+    }
+  }
+}

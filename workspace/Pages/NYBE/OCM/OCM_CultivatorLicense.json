@@ -1,0 +1,96 @@
+{
+  "fields": {
+    "OtherLicenseType_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_CultApplicantHasOtherLicenseType'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "OtherLicenseType_No": {
+      "locator": "[data-attributeid='LSI_OCM_CultApplicantHasOtherLicenseType'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "CannabisInterest_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_CultHasTPIOfCannabisInterest'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "CannabisInterest_No": {
+      "locator": "[data-attributeid='LSI_OCM_CultHasTPIOfCannabisInterest'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "OtherLicenseInterest_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_CultApplicantHasTPIOtherLicense'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "OtherLicenseInterest_No": {
+      "locator": "[data-attributeid='LSI_OCM_CultApplicantHasTPIOtherLicense'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "ConditionalCultivator_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantIsLicensedAUCC'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "ConditionalCultivator_No": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantIsLicensedAUCC'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "ConditionalCultivatorLicenseNumber": {
+      "locator": "[data-attributeid='LSI_OCM_ExistingAUCCLicenseNumber'] input",
+      "type": "text"
+    },
+    "ConditionalCultivatorOwner": {
+      "locator": "[data-attributeid='LSI_OCM_ExistingAUCCLicensedIndividual'] tbody tr:first-child label.radio_label",
+      "type": "click"
+    },
+    "AddConditionalCultivatorOwner": {
+      "locator": "[data-attributeid='LSI_OCM_ExistingAUCCLicensedIndividual'] a.add-new-instance",
+      "type": "click"
+    },
+    "ExistingLicenseOutdoor": {
+      "locator": "[data-attributeid='LSI_OCM_CultLicenseTypeExisting'] label.radio_label:has-text('Outdoor license')",
+      "type": "click"
+    },
+    "ExistingLicenseMixedLight": {
+      "locator": "[data-attributeid='LSI_OCM_CultLicenseTypeExisting'] label.radio_label:has-text('Mixed-light license')",
+      "type": "click"
+    },
+    "ExistingLicenseCombination": {
+      "locator": "[data-attributeid='LSI_OCM_CultLicenseTypeExisting'] label.radio_label:has-text('Combination license')",
+      "type": "click"
+    },
+    "LicenseTypeIndoor": {
+      "locator": "[data-attributeid='LSI_OCM_CultLicenseType'] label.radio_label:has-text('Indoor license')",
+      "type": "click"
+    },
+    "LicenseTier1Indoor": {
+      "locator": "[data-attributeid='LSI_OCM_CultLicenseTier'] label.radio_label:has-text('Tier 1 Indoor')",
+      "type": "click"
+    },
+    "LicenseTier2Indoor": {
+      "locator": "[data-attributeid='LSI_OCM_CultLicenseTier'] label.radio_label:has-text('Tier 2 Indoor')",
+      "type": "click"
+    },
+    "WorkforceTraining_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantHasWorkforceTraining'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "WorkforceTraining_No": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantHasWorkforceTraining'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "WorkforceComplianceProgram": {
+      "locator": "[data-attributeid='LSI_OCM_WFTComplianceProgram'] label.checkbox_label",
+      "type": "click"
+    },
+    "WorkforceProgramNumber": {
+      "locator": "[data-attributeid='LSI_OCM_WFTComplianceProgramNumber'] input",
+      "type": "text"
+    },
+    "WorkforceProgramOwner": {
+      "locator": "[data-attributeid='LSI_OCM_WFTComplianceProgramIndividual'] tbody tr:first-child label.radio_label",
+      "type": "click"
+    },
+    "AddWorkforceProgramOwner": {
+      "locator": "[data-attributeid='LSI_OCM_WFTComplianceProgramIndividual'] a.add-new-instance",
+      "type": "click"
+    }
+  }
+}

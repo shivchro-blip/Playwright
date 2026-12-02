@@ -1,0 +1,9 @@
+{
+  "fields": {
+    "IndoorSquareFeet": {
+      "locator": "[data-attributeid='LSI_OCM_LocCultSqFootIndoor'] input",
+      "type": "text",
+      "autoGen": "getIntBetween(1001, 5000)"
+    }
+  }
+}

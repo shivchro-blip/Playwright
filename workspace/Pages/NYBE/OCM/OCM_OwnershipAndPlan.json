@@ -1,0 +1,36 @@
+{
+  "fields": {
+    "CapTableUpload": {
+      "locator": "[data-attributeid='LSI_OCM_CapTable_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "OwnershipChangesExplain": {
+      "locator": "[data-attributeid='LSI_OCM_OwnershipChangesExplain'] textarea",
+      "type": "text",
+      "autoGen": "desc"
+    },
+    "HasOwnershipChangesUpload": {
+      "locator": "[data-attributeid='LSI_OCM_OwnershipChangesHasUpload'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnershipChangesUpload": {
+      "locator": "[data-attributeid='LSI_OCM_OwnershipChanges_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "InoperablePlan_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_HasBusinessInoperablePlan'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "InoperablePlan_No": {
+      "locator": "[data-attributeid='LSI_OCM_HasBusinessInoperablePlan'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "InoperablePlanUpload": {
+      "locator": "[data-attributeid='LSI_OCM_BusinessInoperablePlan_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    }
+  }
+}
