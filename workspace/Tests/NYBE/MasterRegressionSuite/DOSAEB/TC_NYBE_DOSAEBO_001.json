@@ -69,6 +69,153 @@
               "value": "DOSAEBO"
             }
           ]
+        },
+        {
+          "screen": "CE200H_SelectApplicationName",
+          "formData": {
+            "GoBack": "click",
+            "NameNotListed": "click",
+            "StartApplication": "click"
+          }
+        },
+        {
+          "commonAction": "Next"
+        },
+        {
+          "screen": "IndividualInformation",
+          "formData": {
+            "FirstName": null,
+            "LastName": null,
+            "SsnArea": null,
+            "SsnGroup": null,
+            "SsnSerial": null,
+            "DobYear": null,
+            "DobMonth": null,
+            "DobDay": null
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "IndividualMailingAddress",
+          "formData": {
+            "AddressLine1": null,
+            "City": null,
+            "Zip": null,
+            "County": null,
+            "Phone": null,
+            "Email": null
+          }
+        },
+        {
+          "commonAction": "Validate address"
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "commonAction": "Next"
+        },
+        {
+          "commonAction": "Next"
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "DOSAEB_BackgroundQuestions",
+          "formData": {
+            "BGHasPriorConvictions_No": "click",
+            "BGHasPriorCriminalCharges_No": "click",
+            "BGHasLicenseRevoked_No": "click"
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "DOSAEB_Qualifications",
+          "formData": {
+            "QualExperience": "click",
+            "InfectionControlCourseUpload": null,
+            "ICCCurriculumCode": null
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "HealthCertification",
+          "formData": {
+            "HealthExamDate": null,
+            "PhysicianFullName": null,
+            "PhysicianAddress": null
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "ApplicantStatements",
+          "formData": {
+            "ChildSupportObligation_No": "click",
+            "BarberApprenticeAffirmation": "click"
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "Questionnaire",
+          "formData": {
+            "OrganDonor": "ORGAN_SKIP",
+            "RegisterToVote": "VOTE_SKIP"
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "commonAction": "Next"
+        },
+        {
+          "commonAction": "Proceed to payment"
+        },
+        {
+          "screen": "PaymentDetails",
+          "formData": {
+            "checkoutButton": "click"
+          }
+        },
+        {
+          "screen": "PaymentDetails",
+          "formData": {
+            "cardNumber": null,
+            "expirationDate": null,
+            "cvv": null,
+            "firstName": null,
+            "lastName": null,
+            "addressLine1": null,
+            "city": null,
+            "state": null,
+            "zipCode": null,
+            "email": null,
+            "phone": null
+          }
+        },
+        {
+          "screen": "PaymentDetails",
+          "do": [
+            {
+              "field": "submitPayment",
+              "click": true
+            },
+            {
+              "field": "submitPayment",
+              "wait": 5
+            }
+          ]
         }
       ]
     }
