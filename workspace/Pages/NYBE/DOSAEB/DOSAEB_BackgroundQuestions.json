@@ -1,0 +1,67 @@
+{
+  "fields": {
+    "BGHasPriorConvictions_Yes": {
+      "locator": "[data-attributeid='LSI_AEB_BGHasPriorConvictions'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "BGHasPriorConvictions_No": {
+      "locator": "[data-attributeid='LSI_AEB_BGHasPriorConvictions'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "BGPriorConvictionsExplain": {
+      "locator": "[data-attributeid='LSI_AEB_BGPriorConvictionsExplain'] textarea",
+      "type": "text"
+    },
+    "BGPriorConvictionsDocType": {
+      "locator": "[data-attributeid='LSI_AEB_BGPriorConvictionsDocType'] select",
+      "type": "select"
+    },
+    "BGPriorConvictionsDocUpload": {
+      "locator": "[data-attributeid='LSI_AEB_BGPriorConvictionsDoc_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "BGHasPriorCriminalCharges_Yes": {
+      "locator": "[data-attributeid='LSI_AEB_BGHasPriorCriminalCharges'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "BGHasPriorCriminalCharges_No": {
+      "locator": "[data-attributeid='LSI_AEB_BGHasPriorCriminalCharges'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "BGPriorCriminalChargesExplain": {
+      "locator": "[data-attributeid='LSI_AEB_BGPriorCriminalChargesExplain'] textarea",
+      "type": "text"
+    },
+    "BGPriorCriminalChargesDocType": {
+      "locator": "[data-attributeid='LSI_AEB_BGPriorCriminalChargesDocType'] select",
+      "type": "select"
+    },
+    "BGPriorCriminalChargesDocUpload": {
+      "locator": "[data-attributeid='LSI_AEB_BGPriorCriminalChargesDoc_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "BGHasLicenseRevoked_Yes": {
+      "locator": "[data-attributeid='LSI_AEB_BGHasLicenseRevoked'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "BGHasLicenseRevoked_No": {
+      "locator": "[data-attributeid='LSI_AEB_BGHasLicenseRevoked'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "BGLicenseRevokedExplain": {
+      "locator": "[data-attributeid='LSI_AEB_BGLicenseRevokedExplain'] textarea",
+      "type": "text"
+    },
+    "BGLicenseRevokedDocType": {
+      "locator": "[data-attributeid='LSI_AEB_BGLicenseRevokedDocType'] select",
+      "type": "select"
+    },
+    "BGLicenseRevokedDocUpload": {
+      "locator": "[data-attributeid='LSI_AEB_BGLicenseRevokedDoc_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    }
+  }
+}
