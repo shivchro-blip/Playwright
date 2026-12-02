@@ -1,0 +1,114 @@
+{
+  "fields": {
+    "LicensedBarberEmployed_Yes": {
+      "locator": "[data-attributeid='LSI_AEB_BusActHaveLicensedBarberEmployed'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "LicensedBarberEmployed_No": {
+      "locator": "[data-attributeid='LSI_AEB_BusActHaveLicensedBarberEmployed'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "TradeNameFiled_Yes": {
+      "locator": "[data-attributeid='LSI_AEB_BusActTradeNameHasNYSDOSFiling'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "TradeNameFiled_No": {
+      "locator": "[data-attributeid='LSI_AEB_BusActTradeNameHasNYSDOSFiling'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "PartnershipFiled_Yes": {
+      "locator": "[data-attributeid='LSI_AEB_BusActPartnershipHasNYSDOSFiling'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "PartnershipFiled_No": {
+      "locator": "[data-attributeid='LSI_AEB_BusActPartnershipHasNYSDOSFiling'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "LimitedPartnershipFiled_Yes": {
+      "locator": "[data-attributeid='LSI_AEB_BusActLLPHasNYSDOSFiling'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "LimitedPartnershipFiled_No": {
+      "locator": "[data-attributeid='LSI_AEB_BusActLLPHasNYSDOSFiling'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "CorporationFiled_Yes": {
+      "locator": "[data-attributeid='LSI_AEB_BusActCorpHasNYSDOSFiling'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "CorporationFiled_No": {
+      "locator": "[data-attributeid='LSI_AEB_BusActCorpHasNYSDOSFiling'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "OutOfStateCorporationFiled_Yes": {
+      "locator": "[data-attributeid='LSI_AEB_BusActOoSCorpHasNYSDOSFiling'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "OutOfStateCorporationFiled_No": {
+      "locator": "[data-attributeid='LSI_AEB_BusActOoSCorpHasNYSDOSFiling'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "LlcFiled_Yes": {
+      "locator": "[data-attributeid='LSI_AEB_BusActLLCHasNYSDOSFiling'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "LlcFiled_No": {
+      "locator": "[data-attributeid='LSI_AEB_BusActLLCHasNYSDOSFiling'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "HasLiabilityInsurance": {
+      "locator": "[data-attributeid='LSI_AEB_BusActHasLiabilityInsurance'] label.checkbox_label",
+      "type": "click"
+    },
+    "LiabilityInsuranceUpload": {
+      "locator": "[data-attributeid='LSI_AEB_BusActLiabilityInsurance_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "SpecialtyCosmetology": {
+      "locator": "[data-attributeid='LSI_AEB_BusActSpecialtyOfferedIsCosmetology'] label.checkbox_label",
+      "type": "click"
+    },
+    "SpecialtyEsthetics": {
+      "locator": "[data-attributeid='LSI_AEB_BusActSpecialtyOfferedIsEsthetics'] label.checkbox_label",
+      "type": "click"
+    },
+    "SpecialtyNaturalHairStyling": {
+      "locator": "[data-attributeid='LSI_AEB_BusActSpecialtyOfferedIsNaturalHairStyling'] label.checkbox_label",
+      "type": "click"
+    },
+    "SpecialtyWaxing": {
+      "locator": "[data-attributeid='LSI_AEB_BusActSpecialtyOfferedIsWaxing'] label.checkbox_label",
+      "type": "click"
+    },
+    "SpecialtyNailSpecialty": {
+      "locator": "[data-attributeid='LSI_AEB_BusActSpecialtyOfferedIsNailSpecialty'] label.checkbox_label",
+      "type": "click"
+    },
+    "NailFulltimeEmployees": {
+      "locator": "[data-attributeid='LSI_AEB_BusActNumberFulltimeEmployed'] select",
+      "type": "select"
+    },
+    "WageBondCoverage": {
+      "locator": "[data-attributeid='LSI_AEB_BusActHasAdequateWageBondCoverage'] label.checkbox_label",
+      "type": "click"
+    },
+    "WageBondUpload": {
+      "locator": "[data-attributeid='LSI_AEB_BusActWageBondCoverage_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "AddWageBondDocument": {
+      "locator": "[data-opaid^='global_global_e_55217a8c'] button.add-instance",
+      "type": "click"
+    },
+    "RemoveWageBondDocument": {
+      "locator": "[data-opaid^='global_global_e_55217a8c'] button.remove-instance",
+      "type": "click"
+    },
+    "MajorSpecialty": {
+      "locator": "[data-attributeid='LSI_AEB_BusActSpecialtyService50'] select",
+      "type": "select"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "fields": {
+    "ExpWithinUsa": { "locator": "[data-attributeid='LSI_AEB_ExperienceType'] input[value='EXP_INUSA'] + label.radio_label", "type": "click" },
+    "ExpOutsideUsa": { "locator": "[data-attributeid='LSI_AEB_ExperienceType'] input[value='EXP_OUTUSA'] + label.radio_label", "type": "click" },
+    "ExperienceState": { "locator": "[data-attributeid='LSI_AEB_ExperienceState'] select", "type": "select" },
+    "ExperienceCountry": { "locator": "[data-attributeid='LSI_AEB_ExperienceCountry'] select", "type": "select" },
+    "ExperienceOther": { "locator": "[data-attributeid='LSI_AEB_ExperienceOther'] input", "type": "text" },
+    "DocumentType": { "locator": "[data-attributeid='LSI_AEB_ExperienceDocType'] select", "type": "select" },
+    "DocumentUpload": { "locator": "[data-attributeid='LSI_AEB_ExperienceDoc_Upload'] label.fileUpload_button", "type": "fileChooserDocument", "autoGen": "document" },
+    "AddAnotherDocument": { "locator": "[data-opaid^='global_global_e_fa0e37ed'] button.add-instance", "type": "click" },
+    "RemoveDocument": { "locator": "[data-opaid^='global_global_e_fa0e37ed'] button.remove-instance", "type": "click" }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "fields": {
+    "PaidRemuneration_Yes": {
+      "locator": "[data-attributeid='LSI_NYS100_RemunPay'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "PaidRemuneration_No": {
+      "locator": "[data-attributeid='LSI_NYS100_RemunPay'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "ExplainWhy": {
+      "locator": "[data-attributeid='LSI_NYS100_BusExpltn'] textarea",
+      "type": "textarea",
+      "autoGen": "desc"
+    },
+    "BeganBusinessDate": {
+      "locator": "[data-attributeid='LSI_NYS100AG_BBNY'] input.hasDatepicker",
+      "type": "text",
+      "typeKeys": true,
+      "autoGen": "getDateBetween(-365, -365, '%m/%d/%Y')"
+    },
+    "FirstQuarter": {
+      "locator": "[data-attributeid='LSI_NYS100AG_FirstQuarter'] select",
+      "type": "select"
+    },
+    "QuarterYear": {
+      "locator": "[data-attributeid='LSI_NYS100AG_CalYear'] input",
+      "type": "text",
+      "autoGen": "getIntBetween(2025, 2027)"
+    },
+    "WithholdTax_Yes": {
+      "locator": "[data-attributeid='LSI_NYS100AG_TaxWithHold'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "WithholdTax_No": {
+      "locator": "[data-attributeid='LSI_NYS100AG_TaxWithHold'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "FirstPayrollDate": {
+      "locator": "[data-attributeid='LSI_NYS100AG_PayrollDate'] input.hasDatepicker",
+      "type": "text",
+      "typeKeys": true,
+      "autoGen": "getDateBetween(-30, -30, '%m/%d/%Y')"
+    },
+    "TotalEmployees": {
+      "locator": "[data-attributeid='LSI_NYS100AG_BusTotEmp'] input",
+      "type": "text",
+      "autoGen": "getIntBetween(1, 50)"
+    },
+    "OtherWorkers_Yes": {
+      "locator": "[data-attributeid='LSI_NYS100_ConsiderNotEmp'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "OtherWorkers_No": {
+      "locator": "[data-attributeid='LSI_NYS100_ConsiderNotEmp'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "ServicesPerformed": {
+      "locator": "[data-attributeid='LSI_NYS100_ServicesPerformed'] textarea",
+      "type": "textarea",
+      "autoGen": "desc"
+    },
+    "VoluntaryCoverage_Yes": {
+      "locator": "[data-attributeid='LSI_NYS100AG_NoLiaUnemploy'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "VoluntaryCoverage_No": {
+      "locator": "[data-attributeid='LSI_NYS100AG_NoLiaUnemploy'] label[for^='boolRadioN_']",
+      "type": "click"
+    }
+  }
+}

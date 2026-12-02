@@ -1,4 +1,4 @@
-{
+﻿{
   "testCases": [
     {
       "testCaseID": "TC_NYBE_DTF17_004_LIMITED_LIABILITY_COMPANY",
@@ -303,7 +303,7 @@
 		} },
 		{ "commonAction": "Save and continue" },
 		{ "commonAction": "Next" },
-		{ "screen": "Attestation", "formData": {
+		{ "screen": "CE200_Attestation", "formData": {
 			"CUSTOMFIELD_CONFIRMTEXT": "AttestationText|you are attesting to the fact that all information provided is true",
 			"IAgree": "click"
 		} },
@@ -313,3 +313,4 @@
     }
   ]
 }
+

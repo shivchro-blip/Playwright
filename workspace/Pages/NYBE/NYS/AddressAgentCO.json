@@ -1,0 +1,59 @@
+{
+  "path": "",
+  "fields": {
+    "MailToAgent_Yes": {
+      "locator": "[data-attributeid='LSI_NYS100_DOL_LSIAgtMail_b'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "MailToAgent_No": {
+      "locator": "[data-attributeid='LSI_NYS100_DOL_LSIAgtMail_b'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "AttnCo": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDAgtCo'] input",
+      "type": "text",
+      "autoGen": "fullname"
+    },
+    "AddressLine1": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDAgtAddLine1'] input",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "AddressLine2": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDAgtAddLine2'] input",
+      "type": "text"
+    },
+    "City": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDAgtCity'] input",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "Country": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDAgtCountry'] select",
+      "type": "select"
+    },
+    "State": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDAgtState'] select",
+      "type": "select"
+    },
+    "Zip": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDAgtZip'] input",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "ZipPlus4": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDAgtZipExt'] input",
+      "type": "text"
+    },
+    "County": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDAgtCounty'] select",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "PhoneNumber": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDAgtPhoneNum'] input",
+      "type": "text",
+      "autoGen": "phone"
+    }
+  }
+}

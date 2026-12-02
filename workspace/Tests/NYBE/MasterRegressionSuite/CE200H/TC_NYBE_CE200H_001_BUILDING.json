@@ -1,4 +1,4 @@
-{
+﻿{
   "testCases": [
     {
       "testCaseID": "TC_NYBE_CE200H_001_BUILDING",
@@ -233,7 +233,7 @@
           "commonAction": "Next"
         },
         {
-          "screen": "Attestation",
+          "screen": "CE200_Attestation",
           "formData": {
             "CUSTOMFIELD_CONFIRMTEXT": "AttestationText|you are attesting to the fact that all information provided is true",
             "IAgree": "click"
@@ -249,3 +249,4 @@
     }
   ]
 }
+

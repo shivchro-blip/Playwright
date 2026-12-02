@@ -1,0 +1,97 @@
+{
+  "fields": {
+    "ResidenceInNY_Yes": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_ResidenceNYS'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "ResidenceInNY_No": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_ResidenceNYS'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "HasBusinessAddress_Yes": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_BusinessAddress'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "HasBusinessAddress_No": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_BusinessAddress'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "ResidenceAddressLine1": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Residence_AddressLine1'] input",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "ResidenceAddressLine2": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Residence_AddressLine2'] input",
+      "type": "text"
+    },
+    "ResidenceCity": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Residence_City'] input",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "ResidenceCountry": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Residence_Country'] select",
+      "type": "select"
+    },
+    "ResidenceState": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Residence_State'] select",
+      "type": "select"
+    },
+    "ResidenceZip": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Residence_ZipCode'] input",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "ResidenceZipPlus4": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Residence_ZipPlus'] input",
+      "type": "text"
+    },
+    "ResidenceCounty": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Residence_County'] select",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "BusinessAddressName": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Business_AddressName'] input",
+      "type": "text",
+      "autoGen": "legalNameInc"
+    },
+    "BusinessAddressLine1": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Business_AddressLine1'] input",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "BusinessAddressLine2": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Business_AddressLine2'] input",
+      "type": "text"
+    },
+    "BusinessCity": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Business_City'] input",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "BusinessCountry": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Business_Country'] select",
+      "type": "select"
+    },
+    "BusinessState": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Business_State'] select",
+      "type": "select"
+    },
+    "BusinessZip": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Business_ZipCode'] input",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "BusinessZipPlus4": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Business_ZipPlus'] input",
+      "type": "text"
+    },
+    "BusinessCounty": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Business_County'] select",
+      "type": "select",
+      "autoGen": "county"
+    }
+  }
+}

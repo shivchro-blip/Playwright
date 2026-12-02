@@ -257,15 +257,13 @@
 		} },
 		{ "commonAction": "Save and continue" },
 		{ "screen": "BusinessLiability", "formData": {		   
-		   "RemunerationYes": "click",
-		   "BeganBusinessDate": null,
-		   "FirstQuarter": "January - March",
-		   "QuarterYear": null,
+		   "RemunerationNo": "click",
+		   "RemunerationExplanation":  null,		   
 		   "WithholdTaxYes": "click",
 		   "FirstPayrollDate": null,
 		   "TotalEmployees": null,
 		   "OtherWorkersYes": "click",
-		   "ServicesPerformed": "Seasonal contractors who set up and take down the shop displays."
+		   "ServicesPerformed": null
 		} },
 		{ "commonAction": "Save and continue" },
 		{ "screen": "BusinessTransfers", "formData": {		   
@@ -287,7 +285,74 @@
 		   "AcquiredFein": null
 		} },
 		{ "commonAction": "Save and continue" },
-		{ "commonAction": "Submit application" } 
+		{ "commonAction": "Save and continue" },
+		{ "screen": "ChangeOfLegalEntity",
+		  "formData": { "LegalEntityChange_Yes": "click", "LegalEntityChngDte": null, "PrevEmpRegNum": null, "PreviosuFein": null } },
+		{ "commonAction": "Save and continue" },
+		{ "screen": "NYSAddressAndContactInfo",
+		  "formData": {
+			"MailingAddress": "click",
+			"EmailAddress": "click",
+			"TelephoneNumber": "click"
+		  } },
+		{ "commonAction": "Save and continue" },			
+		{ "screen": "AddressLocationOfBooksAndRecords",
+		  "formData": {
+			"BookRecordAddress": "Other",
+			"AddressLine1": null,
+			"City": null,
+			"Zip": null,
+			"County": null,
+			"PhoneNumber": null
+		  } },
+		{ "commonAction": "Validate address" },  
+		{ "commonAction": "Save and continue" },
+		{ "screen": "AddressNoticeOfPotentialCharges",
+		  "formData": {
+			"NoticeAddress": "Other",
+			"AddressLine1": null,
+			"City": null,
+			"Zip": null,
+			"County": null,
+			"PhoneNumber": null
+		  } },
+		{ "commonAction": "Validate address" },
+		{ "commonAction": "Save and continue" },
+		{ "screen": "AddressAgentCO",
+		  "formData": {
+			"MailToAgent_Yes": "click",
+			"AttnCo": null,
+			"AddressLine1": null,
+			"City": null,
+			"Zip": null,
+			"County": null,
+			"PhoneNumber": null
+		  } },
+		{ "commonAction": "Validate address" },
+		{ "commonAction": "Save and continue" },
+		{ "commonAction": "Save and continue" },	
+		{ "commonAction": "Save and continue" },
+		{ "screen": "PhysicalLocation",
+		  "formData": {
+			"NumberOfEmployees": null,
+			"PrincipalActivity": "index=2",
+			"EstablishmentType": null,
+			"ProductSoldOrService": null,
+			"PercentOfRevenue": null
+		  } },
+		{ "commonAction": "Save and continue" },		
+		{ "screen": "SubmitterInformation",
+		  "formData": {
+			"FirstName": null,
+			"LastName": null,
+			"OfficialPosition": null,
+			"Phone": null,
+			"Email": null,
+			"Attest": "click"
+		  } },
+		{ "commonAction": "Save and continue" },		
+		{ "commonAction": "Next" },
+		{ "commonAction": "Submit application" }
       ]
     }
   ]

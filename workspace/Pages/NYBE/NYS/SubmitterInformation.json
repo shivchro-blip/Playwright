@@ -1,0 +1,47 @@
+{
+  "path": "",
+  "fields": {
+    "FirstName": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDSubFname'] input",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "MiddleInitial": {
+      "locator": "[data-attributeid='LSI_NYS100_LSISubMname'] input",
+      "type": "text"
+    },
+    "LastName": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDDolSubLname'] input",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "Suffix": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDDolSubSuffix'] select",
+      "type": "select"
+    },
+    "OfficialPosition": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDSubOffPosition'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "Phone": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDSubPhoneNum'] input",
+      "type": "text",
+      "autoGen": "phone"
+    },
+    "Email": {
+      "locator": "[data-attributeid='LSI_NYS100_ACDSubEmail'] input",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "SubmitterComments": {
+      "locator": "[data-attributeid='LSI_NYS100_SubmitterComments'] textarea",
+      "type": "textarea",
+      "autoGen": "desc"
+    },
+    "Attest": {
+      "locator": "[data-attributeid='LSI_NYS100_SubmitterAttest'] label.checkbox_label",
+      "type": "click"
+    }
+  }
+}

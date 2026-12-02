@@ -1,0 +1,69 @@
+{
+  "fields": {
+    "FirstName": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Applicant_FirstName'] input",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "MiddleName": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Applicant_MiddleName'] input",
+      "type": "text"
+    },
+    "LastName": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Applicant_LastName'] input",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "Suffix": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Applicant_Suffix'] select",
+      "type": "select"
+    },
+    "DobYear": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Applicant_DOB'] select.dmyyear",
+      "type": "select",
+      "autoGen": "getIntBetween(1960, 2006)"
+    },
+    "DobMonth": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Applicant_DOB'] select.dmymonth",
+      "type": "select",
+      "autoGen": "getIntBetween(1, 13)"
+    },
+    "DobDay": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Applicant_DOB'] select.dmyday",
+      "type": "select",
+      "autoGen": "getIntBetween(1, 29)"
+    },
+    "SsnArea": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Applicant_SSN'] input[name$='-ssn1']",
+      "type": "text",
+      "typeKeys": true,
+      "autoGen": "getIntBetween(101, 666)"
+    },
+    "SsnGroup": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Applicant_SSN'] input[name$='-ssn2']",
+      "type": "text",
+      "typeKeys": true,
+      "autoGen": "getIntBetween(11, 99)"
+    },
+    "SsnSerial": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Applicant_SSN'] input[name$='-ssn3']",
+      "type": "text",
+      "typeKeys": true,
+      "autoGen": "getIntBetween(1001, 9999)"
+    },
+    "NoSsn": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Applicant_NoSSN'] label.checkbox_label",
+      "type": "click"
+    },
+    "Itin": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Applicant_ITIN'] input",
+      "type": "text",
+      "autoGen": "getIntBetween(900000000, 999999999)"
+    },
+    "Fein": {
+      "locator": "[data-attributeid='LSI_DOSENOTARY_Applicant_FEIN'] input",
+      "type": "text",
+      "autoGen": "fein"
+    }
+  }
+}

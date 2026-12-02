@@ -1,4 +1,4 @@
-{
+﻿{
   "testCases": [
     {
       "testCaseID": "TC_NYBE_DTF17_003_INDIVIDUAL_SOLE_PROPRIETOR",
@@ -330,7 +330,7 @@
           "commonAction": "Next"
         },
         {
-          "screen": "Attestation",
+          "screen": "CE200_Attestation",
           "formData": {
             "CUSTOMFIELD_CONFIRMTEXT": "AttestationText|you are attesting to the fact that all information provided is true",
             "IAgree": "click"
@@ -346,3 +346,4 @@
     }
   ]
 }
+
