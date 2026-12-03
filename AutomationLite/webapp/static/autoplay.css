@@ -822,6 +822,7 @@
 .any-run-step-kind { color: var(--muted, #667085); font-size: 12px; }
 .any-run-step-time { color: var(--muted, #667085); font-variant-numeric: tabular-nums; text-align: right; }
 .any-run-step-error { grid-column: 2 / -1; color: var(--fail, #b42318); font-size: 12px; }
+.any-run-step-fields { grid-column: 2 / -1; color: var(--muted, #667085); font-size: 12px; overflow-wrap: anywhere; }
 
 /* Command palette (Ctrl+K) */
 .any-nav .any-nav-search.q-btn { border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 8px; }
