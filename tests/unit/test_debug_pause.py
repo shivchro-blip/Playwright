@@ -32,20 +32,22 @@ def pause_env(tmp_path, monkeypatch):
     monkeypatch.setattr(dp, "_emit", lambda **payload: events.append(payload))
     dp.begin_step()
     dp.clear_resume()
-    dp.summary.update(pauses=0, retries=0, restarts=0, skips=0, aborts=0)
+    dp.summary.update(pauses=0, retries=0, restarts=0, skips=0, aborts=0, jumps=0)
+    dp.set_window(1)
     return tmp_path / "debug", events
 
 
 def operator(folder: Path, events: list[dict], *answers):
-    """The web app: answer each pause in turn with a command."""
+    """The web app: answer each pause in turn with a command ("jump" comes as ("jump", step number))."""
     already = len([e for e in events if e["phase"] == "paused"])  # pauses of earlier calls in the same test
 
     async def run():
-        for n, do in enumerate(answers, 1):
+        for n, answer in enumerate(answers, 1):
+            do, extra = (answer, {}) if isinstance(answer, str) else (answer[0], {"to": answer[1]})
             while len([e for e in events if e["phase"] == "paused"]) < already + n:
                 await asyncio.sleep(0.01)
             seq = [e for e in events if e["phase"] == "paused"][-1]["seq"]
-            (folder / "command.json").write_text(json.dumps({"do": do, "seq": seq}), encoding="utf-8")
+            (folder / "command.json").write_text(json.dumps({"do": do, "seq": seq, **extra}), encoding="utf-8")
     return run()
 
 
@@ -398,3 +400,69 @@ def test_a_pause_request_is_ignored_when_pausing_is_off(tmp_path, monkeypatch):
     monkeypatch.setenv("debugDir", str(tmp_path))
     (tmp_path / "pause_request").write_text("1")
     assert not dp.stop_before(1)
+
+
+def test_jump_leaves_out_the_steps_done_by_hand_and_goes_on_from_the_step_asked(pause_env, monkeypatch):
+    monkeypatch.setenv("debugPauseBefore", "2")
+    folder, events = pause_env
+    dp._flags.update(go=False, skip_once=None)
+    decision, _ = asyncio.run(breakpoint_once(folder, events, ("jump", 4)))
+    assert [s["screen"] for s in decision.steps] == ["S4"] and decision.offset == 3  # S2 and S3 were done by hand
+    assert dp.summary["jumps"] == 1 and dp.stop_before(4) is False  # step 4 is the one they chose: no second stop
+    summary = json.loads((folder / "summary.json").read_text())
+    assert summary["jumps"] == 1
+    # jumping to the very step it waits before is the same as running it
+    decision, _ = asyncio.run(breakpoint_once(folder, events, ("jump", 2)))
+    assert [s["screen"] for s in decision.steps] == ["S2", "S3", "S4"] and decision.offset == 1
+
+
+def test_jump_counts_steps_of_the_whole_test_when_the_run_started_from_a_later_step(pause_env, monkeypatch):
+    monkeypatch.setenv("debugPauseBefore", "all")
+    folder, events = pause_env
+    dp._flags.update(go=False, skip_once=None)
+    dp.set_window(5)  # a run from step 5: its list holds steps 5 to 8 of the test
+    decision, _ = asyncio.run(breakpoint_once(folder, events, ("jump", 7), step_no=1))
+    assert [s["screen"] for s in decision.steps] == ["S3", "S4"] and decision.offset == 2
+    assert dp.stop_before(3) is False  # test step 7 is run without asking again
+
+
+def test_jump_after_a_failure_goes_on_from_the_step_asked_and_forgets_the_half_done_step(pause_env):
+    folder, events = pause_env
+    dp._resume.update(actions=3, sub=(0, 2))
+    decision, _, _ = asyncio.run(pause_once(folder, events, ("jump", 3)))
+    assert [s["screen"] for s in decision.steps] == ["S3", "S4"] and decision.offset == 2
+    assert dp.take_action_resume() == 0 and dp._resume["sub"] is None  # nothing of the failed step is resumed
+
+
+def test_a_jump_to_a_step_the_test_does_not_have_is_said_and_the_pause_stays(pause_env):
+    folder, events = pause_env
+    decision, _ = asyncio.run(breakpoint_once(folder, events, ("jump", 9), ("jump", 0), ("jump", 3)))
+    paused = [e for e in events if e["phase"] == "paused"]
+    assert len(paused) == 3 and paused[0]["notice"] == ""
+    assert "Step 9 is not in this test" in paused[1]["notice"] and "steps 1 to 4" in paused[1]["notice"]
+    assert "Step 0 is not in this test" in paused[2]["notice"]
+    assert [s["screen"] for s in decision.steps] == ["S3", "S4"]
+
+
+def test_a_jump_without_a_usable_step_is_refused_not_a_crash(pause_env):
+    folder, events = pause_env
+
+    async def run():
+        async def answer():
+            while not [e for e in events if e["phase"] == "paused"]:
+                await asyncio.sleep(0.01)
+            seq = events[0]["seq"]
+            (folder / "command.json").write_text(json.dumps({"do": "jump", "seq": seq, "to": "soon"}),
+                                                 encoding="utf-8")
+            while len([e for e in events if e["phase"] == "paused"]) < 2:
+                await asyncio.sleep(0.01)
+            (folder / "command.json").write_text(json.dumps({"do": "abort", "seq": events[-1]["seq"]}),
+                                                 encoding="utf-8")
+        fresh = [{"screen": f"S{i}"} for i in range(1, 5)]
+        decision, _ = await asyncio.gather(
+            dp.on_breakpoint(page=FakePage(), step_no=2, step={"screen": "S2"}, of=4, kind="page", label="S2",
+                             reload_steps=lambda: fresh, test_id="TC-1"), answer())
+        return decision
+
+    assert asyncio.run(run()) is None
+    assert "is not in this test" in [e for e in events if e["phase"] == "paused"][1]["notice"]

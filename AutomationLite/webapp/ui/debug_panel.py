@@ -56,21 +56,27 @@ def debug_banner(run: Run, jump: Jump | None = None, has_unsaved: Callable[[], b
     headless = is_truthy(run.config.options.get("headlessMode"))
     port = int(paused.get("cdp_port") or 0)
     step_abs = int(paused.get("step_abs") or paused.get("step") or 0)
+    span = svc.runs.jump_range(paused)  # the steps "Jump to step" can go on from; None while signing in
 
-    async def act(do: str) -> None:
+    async def act(do: str, to: int | None = None) -> None:
         if not guard("run", "resume a paused run", run.id, system=system, env=run.config.env):
             return
-        if do in ("retry", "restep", "skip", "go") and has_unsaved and has_unsaved() and not await _confirm(
+        if do in ("retry", "restep", "skip", "go", "jump") and has_unsaved and has_unsaved() and not await _confirm(
                 "You have unsaved changes in the Generator. They are not on disk, so the run will not see them. "
                 "Resume without them?", "Resume anyway"):
             return
-        if not svc.runs.debug_command(run.id, do):
+        if do == "jump" and not (span and to is not None and span[0] <= to <= span[1]):
+            ui.notify("Type a step number between %s and %s." % span if span else "No step to jump to here.",
+                      type="warning")
+            return
+        if not svc.runs.debug_command(run.id, do, to):
             ui.notify("The run is not waiting any more.", type="warning")
             return
-        audit("run.debug", run.id, do=do, test_id=test_id)
+        audit("run.debug", run.id, do=do, test_id=test_id, **({"to": to} if do == "jump" else {}))
         words = {"abort": "Ending the test: the failure stands..." if not before_step else "Ending the test...",
                  "skip": "Skipping and going on...", "restep": "Running the step again from its first field...",
                  "retry": "Running again, in the same browser...", "go": "Running to the end without stopping...",
+                 "jump": f"Going on from step {to}, in the same browser...",
                  "savestate": "Saving the browser's state...", "extend": "Waiting longer..."}
         ui.notify(words[do], type="info")
 
@@ -157,6 +163,19 @@ def debug_banner(run: Run, jump: Jump | None = None, has_unsaved: Callable[[], b
                             ui.button("Skip this field", color=None, on_click=lambda: act("skip")) \
                                 .props('flat unelevated no-caps data-testid="debug-skip"').classes("any-btn is-38") \
                                 .tooltip("Leave this field out and carry on with the next")
+                if span:
+                    first, last = span
+                    jump_to = ui.number(label="Jump to step", value=min(max(step_abs + 1, first), last), min=first,
+                                        max=last, step=1, precision=0) \
+                        .props(f'dense outlined data-testid="in-jump-to" aria-label="Step to carry on from ({first} '
+                               f'to {last})"').classes("w-36") \
+                        .tooltip("Did some steps by hand in the browser? Type the step the test should carry on "
+                                 "from. The steps before it are left out.")
+                    ui.button("Continue from this step", icon=icon("chevron-right"), color=None,
+                              on_click=lambda: act("jump", int(jump_to.value) if jump_to.value is not None else None)) \
+                        .props('flat unelevated no-caps data-testid="debug-jump"').classes("any-btn is-38") \
+                        .tooltip("Leave out every step before this one (you did them by hand) and carry on from "
+                                 "it, in the same browser")
                 ui.button("End the test", icon=icon("square-solid"), color=None, on_click=lambda: act("abort")) \
                     .props('flat unelevated no-caps data-testid="debug-abort"').classes("any-btn is-38 is-danger") \
                     .tooltip("The test fails here and the browser closes")

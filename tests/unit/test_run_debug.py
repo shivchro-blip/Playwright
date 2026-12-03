@@ -184,3 +184,38 @@ def test_pause_request_needs_a_running_run_started_with_pause_on_failure(tmp_pat
     run.paused = None
     run.status = "passed"
     assert "not running" in m.request_pause("r2") and "not running" in m.request_pause("nope")
+
+
+def test_jump_goes_on_from_a_step_in_the_test_and_is_not_for_signing_in(tmp_path):
+    m = manager(tmp_path)
+    run = running(m, debugOnFailure=True, debugPauseBefore="5")
+    m._handle_event(run, json.dumps({"event": "debug", "phase": "paused", "seq": 3, "reason": "step", "test": "TC-1",
+                                     "step": 5, "step_abs": 5, "of": 12, "kind": "page", "label": "Address",
+                                     "can_skip": True, "deadline_in": 600}))
+    assert m.jump_range(run.paused) == (1, 12)
+    assert m.debug_command("r1", "jump", 10)
+    assert json.loads((run.dir / "debug" / "command.json").read_text()) == {"do": "jump", "seq": 3, "test": "TC-1",
+                                                                            "to": 10}
+    (run.dir / "debug" / "command.json").unlink()  # the app reads it and removes it; start clean
+    for bad in (None, 0, 13, "10", True, 4.5):
+        assert not m.debug_command("r1", "jump", bad), bad  # outside the test, or not a step number
+        assert not (run.dir / "debug" / "command.json").exists()  # and nothing is sent
+    assert m.debug_command("r1", "jump", 1) and m.debug_command("r1", "jump", 12)
+
+    signing_in = running(m, "r2", debugOnFailure=True)
+    m._handle_event(signing_in, json.dumps({"event": "debug", "phase": "paused", "seq": 1, "reason": "failure",
+                                            "step": 1, "step_abs": 1, "of": 12, "kind": "login",
+                                            "label": "Sign-in", "error": "no login"}))
+    assert m.jump_range(signing_in.paused) is None and not m.debug_command("r2", "jump", 3)
+    assert m.jump_range(None) is None
+
+
+def test_a_run_that_started_from_a_later_step_can_jump_within_its_own_steps(tmp_path):
+    m = manager(tmp_path)
+    run = running(m, debugOnFailure=True)
+    # run from step 5: the test's steps 5 to 8, paused before the second of them (test step 6)
+    m._handle_event(run, json.dumps({"event": "debug", "phase": "paused", "seq": 1, "reason": "step", "step": 2,
+                                     "step_abs": 6, "of": 4, "kind": "page", "label": "Address", "can_skip": True}))
+    assert m.jump_range(run.paused) == (5, 8)
+    assert not m.debug_command("r1", "jump", 4) and not m.debug_command("r1", "jump", 9)
+    assert m.debug_command("r1", "jump", 8)

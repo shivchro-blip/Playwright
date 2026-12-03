@@ -83,6 +83,7 @@ A step that fails normally ends the test and closes the browser. With **Pause on
 | **Continue in Studio** | Opens the Generator's Studio on this paused browser (Chromium browsers, not in Lite). Capture the next pages from where the test stopped, so you do not run steps 1 to N again for every page: pick elements, run each step on the live page, save the page, and its steps are **inserted into this test case** after the paused step. Stay in the Studio to capture the next page. The steps you captured have already run in this browser, so when you are done press **End the test** instead of resuming. |
 | **Run '<field>' again** | Reads the test case, pages, common actions and reusable tests from disk again, runs the failed field again, and carries on, in the same browser. Fields before it do not run again. |
 | **Run the step again** | The same, from the step's first field. Fields that clicked or submitted something run twice. |
+| **Jump to step** (type the step number, then **Continue from this step**) | For when you did some steps **by hand** in the paused browser. The test leaves out every step before the number you typed and carries on from that step, in the same browser. Example: pause before step 5, do steps 5 to 9 yourself, type 10 and press **Continue from this step**. The number is the step's number in the test case (the one in the title: "Paused before step 5"), and the box starts at the next step. It works at a stop before a step and after a failure; the step you choose is not stopped at again. It is not offered while the sign-in is paused. |
 | **Skip this field** | Leaves the failed field out and carries on with the next. |
 | **End the test** | The failure stands: the test fails as usual and the browser closes. |
 
@@ -90,7 +91,7 @@ A step that fails normally ends the test and closes the browser. With **Pause on
 
 **Waiting fast.** A run with Pause on failure gives up on a missing element after 5 seconds instead of 30 (`AUTOPLAY_DEBUG_FAST_FAIL_MS`), so the pause comes sooner; you decide what to do from there.
 
-**Step through.** Type step numbers (`3,5`) or `all` in **Pause before steps** (Control), tick **Pause before every step** in *From step...*, or choose **Step through** in the test case's **More** menu. The test waits *before* those steps: **Run this step**, **Skip this step**, **Run to the end** (no more stops), or **End the test**. Edits you save are read again before the step runs.
+**Step through.** Type step numbers (`3,5`) or `all` in **Pause before steps** (Control), tick **Pause before every step** in *From step...*, or choose **Step through** in the test case's **More** menu. The test waits *before* those steps: **Run this step**, **Skip this step**, **Run to the end** (no more stops), **Jump to step** (carry on from a later step after you did the steps in between by hand), or **End the test**. Edits you save are read again before the step runs.
 
 **Fix on the live page** (Chromium browsers: chrome, msedge, chromium). The paused browser is looked at in place, on this machine only, without moving the page:
 

@@ -57,7 +57,7 @@ RUNNER_SILENCE_SECONDS = 90  # a remote run whose runner has not called in this 
 WATCH_INTERVAL = 15  # seconds between checks for lost runners
 
 
-DEBUG_COMMANDS = ("retry", "restep", "skip", "go", "abort", "savestate", "extend")  # utils/debug_pause.py
+DEBUG_COMMANDS = ("retry", "restep", "skip", "go", "abort", "jump", "savestate", "extend")  # utils/debug_pause.py
 
 
 def is_truthy(value: object) -> bool:
@@ -508,9 +508,26 @@ class RunManager:
             self._kill_tree(proc)
         return True
 
-    def debug_command(self, run_id: str, do: str) -> bool:
-        """Tell a run that waits after a failure what to do: retry, restep, skip or abort (utils/debug_pause.py).
-        False when the run is not waiting (it may have gone on, or ended, in the meantime)."""
+    @staticmethod
+    def jump_range(paused: dict | None) -> tuple[int, int] | None:
+        """The first and last step number (in the test case) a paused run can jump to, or None when it cannot jump
+        (it is not waiting, or waits for the sign-in, which is no step)."""
+        if not paused or paused.get("kind") == "login":
+            return None
+        try:
+            step, step_abs, total = (int(paused.get(k) or 0) for k in ("step", "step_abs", "of"))
+        except (TypeError, ValueError):
+            return None
+        if step < 1 or total < 1:
+            return None
+        first = (step_abs or step) - step + 1  # the test's first step in this run (a run from step 5 starts at 5)
+        return first, first + total - 1
+
+    def debug_command(self, run_id: str, do: str, to: int | None = None) -> bool:
+        """Tell a run that waits after a failure what to do: retry, restep, skip, jump or abort
+        (utils/debug_pause.py). `to` is the step number "jump" carries on from (the steps before it were done by
+        hand). False when the run is not waiting (it may have gone on, or ended, in the meantime) or the command is
+        not valid."""
         run = self._runs.get(run_id)
         paused = run.paused if run else None
         if run and run.active and not paused and do == "abort":
@@ -523,11 +540,18 @@ class RunManager:
             return False
         if do == "go" and paused.get("reason") != "step":  # "run to the end" is for stopping before steps
             return False
+        if do == "jump":
+            span = self.jump_range(paused)
+            if span is None or isinstance(to, bool) or not isinstance(to, int) or not span[0] <= to <= span[1]:
+                return False
         folder = run.dir / "debug"
         folder.mkdir(parents=True, exist_ok=True)
         tmp = folder / "command.json.tmp"
         # with the test: an "abort" that arrives once the test went on to its next pause still ends it there
-        tmp.write_text(json.dumps({"do": do, "seq": paused.get("seq"), "test": paused.get("test")}), encoding="utf-8")
+        command = {"do": do, "seq": paused.get("seq"), "test": paused.get("test")}
+        if do == "jump":
+            command["to"] = to
+        tmp.write_text(json.dumps(command), encoding="utf-8")
         tmp.replace(folder / "command.json")
         return True
 
