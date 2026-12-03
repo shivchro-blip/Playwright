@@ -249,3 +249,43 @@ def test_continue_in_studio_adds_the_next_page_to_the_paused_test_case(workspace
     assert [s["screen"] for s in steps] == ["SmokeHome", "NextPage"]
     assert list(steps[1]["formData"].values()) == ["typed while paused"]
     assert (workspace / "Pages" / "SMOKE" / "NextPage.json").is_file()
+
+
+JUMP_TESTS = {"testCases": [{
+    "testCaseID": "TC-SMOKE-011-Jump", "description": "Step 2 has a wrong locator: only a jump past it can pass.",
+    "system": "SMOKE", "module": "smoke", "environment": ["dev"], "tags": ["E2E", "jumptest"],
+    "steps": [{"screen": "SmokeHome", "formData": {"searchBox": "one"}},
+              {"screen": "SmokeHome", "formData": {"missing": "two"}},
+              {"screen": "SmokeHome", "formData": {"notes": "three"}}]}]}
+
+
+def test_jump_to_step_skips_the_steps_done_by_hand_and_goes_on_in_the_same_browser(workspace: Path, tmp_path: Path):
+    """Pause before step 1, say "continue from step 3": step 2 (which cannot pass) is never run, and the test passes."""
+    folder = workspace / "Tests" / "SMOKE" / "MasterRegressionSuite"
+    (folder / "JumpTests.json").write_text(json.dumps(JUMP_TESTS), encoding="utf-8")
+    with running_app(tmp_path) as url, sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1440, "height": 1000})
+        page.goto(url, wait_until="networkidle")
+        page.get_by_label("Remove tag smoke").click()
+        page.locator("#sel-tags").click()
+        page.locator(".q-menu .q-item", has_text="jumptest").click()
+        page.keyboard.press("Escape")
+        page.get_by_text("Browser & artifacts").click()
+        page.get_by_test_id("in-pause-before").fill("1")  # turns Pause on failure on
+        page.get_by_test_id("run-button").click()
+        expect(page.locator(".any-headline")).to_have_text("Paused: waiting for you", timeout=180_000)
+        banner = page.get_by_test_id("debug-banner")
+        expect(banner).to_contain_text("Paused before step 1")
+        jump_to = page.get_by_test_id("in-jump-to")
+        expect(jump_to).to_have_value("2")  # the step after the one it waits before
+        jump_to.fill("9")  # not a step of this test: said, and the run keeps waiting
+        page.get_by_test_id("debug-jump").click()
+        expect(page.get_by_text("Type a step number between 1 and 3.")).to_be_visible()
+        expect(banner).to_be_visible()
+        jump_to.fill("3")
+        page.get_by_test_id("debug-jump").click()
+        expect(page.locator(".any-headline")).to_have_text("Passed", timeout=180_000)
+        browser.close()
+    log = console(tmp_path)
+    assert "JUMPING to step 3" in log

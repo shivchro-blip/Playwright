@@ -22,6 +22,8 @@ What happens on each command (run_steps in tests/dynamic_test_suite.py does the 
     restep   the same, from the step's first field
     skip     the same, leaving the failed field out (before a step: leaving the whole step out)
     go       before a step: run it and everything after it without stopping again
+    jump     {"to": N}: leave out every step before step N (the person did them by hand in this browser) and carry on
+             from step N, in the same browser (step N is not stopped at again, whatever debugPauseBefore says)
     abort    the failure stands (or the test ends): the test fails the usual way and the browser closes
 and, without ending the pause:
     savestate  save the browser's state as the start point of this step (Run from step... can use it later)
@@ -48,7 +50,7 @@ PREFIX = "@@AUTOPLAY@@ "  # webapp/pytest_events.PREFIX; utils never imports the
 POLL_SECONDS = 0.3
 DEFAULT_TIMEOUT_MINUTES = 30
 DEFAULT_FAST_FAIL_MS = 5000  # how long a debug run waits for a missing element before pausing
-COMMANDS = ("retry", "restep", "skip", "go", "abort")  # these end a pause
+COMMANDS = ("retry", "restep", "skip", "go", "abort", "jump")  # these end a pause
 SIDE_COMMANDS = ("savestate", "extend")  # these do something and keep waiting
 ERROR_CHARS = 600
 
@@ -61,7 +63,8 @@ _resume: dict = {"sub": None, "actions": 0}  # what the next run of the failed s
 _flags: dict = {"go": False, "skip_once": None}  # "go": stop pausing before steps; "skip_once": no stop before this step
 _window = {"first": 1}  # the test's first step number in this run (a run from step 5 starts at 5)
 _cdp = {"port": 0}  # the browser's remote debugging port, when it has one
-summary: dict = {"pauses": 0, "retries": 0, "restarts": 0, "skips": 0, "aborts": 0, "saved": 0}
+summary: dict = {"pauses": 0, "retries": 0, "restarts": 0, "skips": 0, "aborts": 0, "saved": 0, "jumps": 0}
+_jump = {"to": 0}  # the step number (in the test case) the last "jump" command asked to carry on from
 
 
 def enabled() -> bool:
@@ -274,6 +277,11 @@ async def _wait_for_command(page, seq: int, minutes: float, clock: dict, test_id
                 continue
             do = data.get("do")
             if data.get("seq") == seq and do in COMMANDS:
+                if do == "jump":
+                    try:
+                        _jump["to"] = int(data.get("to"))
+                    except (TypeError, ValueError):
+                        _jump["to"] = 0  # no usable step: _pause says so and keeps waiting
                 return do
             if do == "abort" and test_id and data.get("test") == test_id and _earlier_or_this(data.get("seq"), seq):
                 return do  # "end the test", sent while the test went on to this pause: still meant
@@ -345,9 +353,26 @@ async def _pause(*, reason: str, message: str, page, step_no: int, of: int, kind
             if not fresh or len(fresh) < step_no:
                 notice = (f"The test now has {len(fresh or [])} steps; step {step_no}, where it stopped, is gone. "
                           "Put it back, or abort.")
+            elif do == "jump" and not 1 <= _jump["to"] - _window["first"] + 1 <= len(fresh):
+                first = _window["first"]
+                notice = (f"Step {_jump['to']} is not in this test: it has steps {first} to {first + len(fresh) - 1}. "
+                          "Pick a step in that range, or go on another way.")
             else:
                 return do, list(fresh)
         logger.warning("[debug] %s", notice)
+
+
+def _jump_decision(fresh: list) -> Decision:
+    """Carry on from the step the person asked for (_pause checked it is in the test): the steps before it are left out
+    because they were done by hand in this browser, and it is not stopped at again."""
+    target = _jump["to"]
+    first = target - _window["first"]  # how many steps of the list come before it
+    clear_resume()
+    _flags["skip_once"] = target
+    summary["jumps"] = summary.get("jumps", 0) + 1
+    _write_summary()
+    logger.warning("[debug] JUMPING to step %s: the steps before it are left out, in the same browser", target)
+    return Decision(steps=list(fresh[first:]), offset=first)
 
 
 async def on_failure(error: BaseException, *, page, step_no: int, step: dict, of: int, kind: str, label: str,
@@ -364,6 +389,8 @@ async def on_failure(error: BaseException, *, page, step_no: int, step: dict, of
             pass
         return None
     do, fresh = paused
+    if do == "jump":
+        return _jump_decision(fresh)
     sub = where["sub"]
     if do == "skip":
         _resume.update(sub=sub, actions=where["completed"] + 1)
@@ -390,6 +417,8 @@ async def on_breakpoint(*, page, step_no: int, step: dict, of: int, kind: str, l
         return None
     do, fresh = paused
     clear_resume()
+    if do == "jump":
+        return _jump_decision(fresh)
     if do == "skip":  # this step is left out
         summary["skips"] += 1
         _write_summary()
