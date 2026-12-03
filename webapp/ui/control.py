@@ -22,6 +22,7 @@ from webapp.ui.debug_panel import debug_banner, debug_note
 from webapp.ui.failure_panel import failure_panel
 from webapp.ui.run_actions import cancel_run, pause_run, rerun_test
 from webapp.ui.test_details import open_test_details, result_rows
+from webapp.ui.test_steps_dialog import open_test_steps
 from webapp.ui.plan_dialog import open_plan
 from webapp.ui.run_confirm import confirm_big_run
 from webapp.ui.theme import icon, svg
@@ -416,7 +417,7 @@ class ControlPanel:
                          @change="() => $parent.$emit('toggle_all')">
                 </span></q-th>''')
             table.add_slot("body-cell-run", '''
-                <q-td :props="props" class="any-col-check"><span class="any-check-hit">
+                <q-td :props="props" class="any-col-check"><span class="any-check-hit" @click.stop>
                   <input type="checkbox" class="any-check" :checked="props.value" :disabled="!props.row.match"
                          :title="props.row.match ? '' : 'Not matched by the selected tags or the folder'"
                          :aria-label="(props.value ? 'Selected: ' : 'Not selected: ') + props.row.test_id"
@@ -432,7 +433,17 @@ class ControlPanel:
                 </div></q-td>''')
             table.add_slot("body-cell-file", f'''
                 <q-td :props="props"><span class="any-file">{svg("braces")}{{{{ props.value }}}}</span></q-td>''')
-            table.add_slot("body-cell-steps", '<q-td :props="props" class="any-num">{{ props.value }}</q-td>')
+            table.add_slot("body-cell-steps", f'''
+                <q-td :props="props" class="any-num">
+                  <button type="button" class="any-details-chip"
+                          :aria-label="'Show the ' + props.value + ' steps of ' + props.row.test_id"
+                          title="Show the steps of this test case"
+                          @click.stop="() => $parent.$emit('show_steps', props.row)"
+                  >{svg("list-checks")}{{{{ props.value }}}}</button>
+                </q-td>''')
+            table.classes("is-clickable")  # a click on a test case shows its steps
+            table.on("rowClick", lambda e: self._show_steps(e.args[1]))
+            table.on("show_steps", lambda e: self._show_steps(e.args))
         self._update_counts()
 
     def _build_run(self) -> None:
@@ -723,6 +734,9 @@ class ControlPanel:
         value = int(self.workers.value or WORKERS_MIN)
         self.workers_minus.set_enabled(value > WORKERS_MIN)
         self.workers_plus.set_enabled(value < WORKERS_MAX)
+
+    def _show_steps(self, row: dict) -> None:
+        open_test_steps(self.system_select.value, row)
 
     def _open_details(self, row: dict) -> None:
         run = self._run()
