@@ -1,0 +1,71 @@
+# AutoPlay user training
+
+Training material for new AutoPlay users. All screenshots were taken from the running app (NiceGUI web UI) against a small demo site. None are mock-ups.
+
+| File | What it is |
+|---|---|
+| [AutoPlay_User_Training.pptx](AutoPlay_User_Training.pptx) | Training deck, 86 slides, modules 1–13 (16:9) |
+| [AutoPlay_User_Training.pdf](AutoPlay_User_Training.pdf) | The same deck as PDF |
+| [AutoPlay_Application_User_Guide.md](AutoPlay_Application_User_Guide.md) ([PDF](AutoPlay_Application_User_Guide.pdf)) | Step-by-step guide: install, start, find your way around, build a test, run it, read results, fix failures |
+| [AutoPlay_Console_Feature_Reference.md](AutoPlay_Console_Feature_Reference.md) ([PDF](AutoPlay_Console_Feature_Reference.pdf)) | Every run and console control, button by button |
+| [AutoPlay_End_to_End_Workflow_Diagram.png](AutoPlay_End_to_End_Workflow_Diagram.png) | One-page workflow, from setup to report |
+| [AutoPlay_Source_and_Evidence_Appendix.md](AutoPlay_Source_and_Evidence_Appendix.md) ([PDF](AutoPlay_Source_and_Evidence_Appendix.pdf)) | How the material was made: runs, sources read, screenshot inventory, what was verified and what was not |
+| [images/](images/) | The 49 annotated screenshots used everywhere above |
+
+Note: there is no tab called "Console". Tests run on the **Control** tab, and the console is its **Console output** panel.
+
+## Updating the material
+
+Edit the source, rebuild, and commit the source and the outputs together.
+
+| To change | Edit | Then |
+|---|---|---|
+| Slide text, order or layout | `source/build.js` | Rebuild the deck and its PDF |
+| A screenshot | Replace `images/<name>.png`, and its legend in `source/manifest.json` if markers changed | Rebuild the deck; the guides pick the image up |
+| Guide, reference or appendix text | The `.md` file | Rebuild its PDF |
+| Screenshot inventory in the appendix | `source/appendix.py` | Paste its output into the appendix |
+
+### Rebuild the deck
+
+Node.js 18 or later.
+
+```bash
+cd docs/training/source
+npm install
+node build.js
+```
+
+`build.js` writes `../AutoPlay_User_Training.pptx` (or the path given as its first argument) and applies the theme colours with `apply_theme.js`.
+
+### Deck PDF and workflow diagram
+
+LibreOffice:
+
+```bash
+cd docs/training
+soffice --headless --convert-to pdf AutoPlay_User_Training.pptx
+```
+
+The workflow diagram is the workflow slide of that PDF as an image. Check the slide number in the PDF first (it was 79):
+
+```bash
+pdftoppm -png -r 220 -singlefile -f 79 -l 79 AutoPlay_User_Training.pdf AutoPlay_End_to_End_Workflow_Diagram
+```
+
+### Guide PDFs
+
+Uses the project's Playwright plus the `markdown` package:
+
+```bash
+pip install markdown
+python docs/training/source/md2pdf.py docs/training
+```
+
+### New screenshots
+
+`source/demo/` holds what the screenshots were taken against:
+
+- `site/`: the demo portal (`index.html`, `register.html`), served with `python -m http.server 8765`
+- `workspace/`: the DEMO system workspace (pages, the TC-DEMO-001 test, journeys). Copy the folder somewhere outside the repo, copy `env.example` to `.env` next to it, set `AUTOPLAY_WORKSPACE` to the copy and `AUTOPLAY_DOTENV_PATH` to that `.env`, then start the app with `python -m webapp`
+
+`source/shoot.py` takes screenshots from a Playwright page with numbered red markers drawn from element boxes (`shot(page, name, [(locator, "label"), ...])`), and records each legend in `legend.json`. Output goes to `source/shots/` (ignored by git) or `SHOTS_DIR`. `annotate()` does the same on an existing image. Copy finished images into `images/` and their legends into `manifest.json` (`w`, `h`, `legend`).

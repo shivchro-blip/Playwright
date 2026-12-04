@@ -1,0 +1,436 @@
+{
+ "a01_top_bar": {
+  "w": 1600,
+  "h": 112,
+  "legend": []
+ },
+ "c01_control_overview": {
+  "w": 1600,
+  "h": 1523,
+  "legend": [
+   "Top bar: tabs, Search, AI, Runners, Activity, Clear all, API",
+   "Run setup: target, execution, browser & artifacts",
+   "Tests: pick what to run, then Plan or Run",
+   "Current run: status, progress, results",
+   "Console output (the 'console')",
+   "Run history"
+  ]
+ },
+ "c01b_tests_panel": {
+  "w": 1600,
+  "h": 350,
+  "legend": [
+   "System",
+   "Environment",
+   "Tags filter",
+   "Selected count",
+   "Selected only",
+   "Steps popup",
+   "Run formula",
+   "Plan",
+   "Run"
+  ]
+ },
+ "c02_browser_artifacts": {
+  "w": 320,
+  "h": 580,
+  "legend": [
+   "Headless",
+   "Maximized window",
+   "Slow-mo (ms)",
+   "Page wait until",
+   "Record video",
+   "Pause on failure",
+   "Pause before steps",
+   "Playwright trace",
+   "Snapshots",
+   "Accessibility scan",
+   "Step pictures",
+   "Self-heal locators"
+  ]
+ },
+ "c03_steps_popup": {
+  "w": 1100,
+  "h": 304,
+  "legend": []
+ },
+ "c04_plan_dialog": {
+  "w": 832,
+  "h": 260,
+  "legend": []
+ },
+ "c05_run_live": {
+  "w": 1230,
+  "h": 880,
+  "legend": [
+   "Status: Running",
+   "Pause",
+   "Cancel",
+   "Live counters",
+   "Progress bar",
+   "Per-test status",
+   "'live' badge",
+   "Run becomes Queue"
+  ]
+ },
+ "c06_test_details": {
+  "w": 1100,
+  "h": 290,
+  "legend": []
+ },
+ "c07_what_went_wrong": {
+  "w": 1230,
+  "h": 520,
+  "legend": [
+   "Run status",
+   "Duration bar (red = failed)",
+   "Where: page > field (action)",
+   "Why: error message",
+   "Details",
+   "Open test case",
+   "Re-run",
+   "Show in log"
+  ]
+ },
+ "c08_report": {
+  "w": 1100,
+  "h": 575,
+  "legend": []
+ },
+ "c08b_failure_details": {
+  "w": 1100,
+  "h": 920,
+  "legend": []
+ },
+ "c09_console_toolbar": {
+  "w": 1201,
+  "h": 434,
+  "legend": [
+   "Show: Everything / Warnings and errors / Errors only",
+   "Find text",
+   "Previous match",
+   "Next match",
+   "Wrap lines",
+   "Copy",
+   "Console log (full file)"
+  ]
+ },
+ "c10_recovered_pass": {
+  "w": 1230,
+  "h": 360,
+  "legend": []
+ },
+ "c11_pause_on_failure": {
+  "w": 1230,
+  "h": 770,
+  "legend": [
+   "Paused: the browser is still open",
+   "Failed step, field and error",
+   "Picture of the page when it stopped",
+   "Open test case",
+   "Open page (POM)",
+   "Continue in Studio",
+   "Fix on the live page",
+   "Save state here",
+   "Run the field again",
+   "Run the step again",
+   "Skip this field",
+   "Jump to step (number)",
+   "Continue from this step",
+   "End the test",
+   "Files saved since the pause (re-read)"
+  ]
+ },
+ "c12_clean_pass": {
+  "w": 1230,
+  "h": 790,
+  "legend": []
+ },
+ "g01_generator_pages_empty": {
+  "w": 1600,
+  "h": 1000,
+  "legend": [
+   "System: which system's Pages/ and Tests/ you edit",
+   "Recorder switch (off by default)",
+   "Test cases section",
+   "Pages section (page objects / POM)",
+   "Data sets section",
+   "Common actions section",
+   "Studio (capture pages live)",
+   "Search pages",
+   "+ New page",
+   "Reload the list from disk"
+  ]
+ },
+ "g02_new_page_dialog": {
+  "w": 528,
+  "h": 342,
+  "legend": [
+   "Folder (optional)",
+   "Page name = file name = screen name",
+   "Create writes Pages/DEMO/HomePage.json"
+  ]
+ },
+ "g03_page_editor": {
+  "w": 1224,
+  "h": 795,
+  "legend": [
+   "Form / JSON view of the same file",
+   "Maintain: rename/move fields safely",
+   "Revert to the saved file",
+   "History of this file",
+   "Save (writes the JSON file)",
+   "Page settings: path, title and error checks",
+   "Shared components",
+   "From HTML: paste HTML, get fields",
+   "From page: scan the live page",
+   "+ Field: add one by hand",
+   "Learn identities (for self-healing)"
+  ]
+ },
+ "g04_page_settings": {
+  "w": 1224,
+  "h": 795,
+  "legend": [
+   "path: added to the system base_url",
+   "fullpath: absolute URL instead",
+   "titleContains: check the page title",
+   "errorLocators / errorContains: fail on error messages"
+  ]
+ },
+ "g05_scan_dialog": {
+  "w": 1600,
+  "h": 1000,
+  "legend": [
+   "Page URL to open (headless Chromium)",
+   "Scan page",
+   "Proposed field name (rename it here)",
+   "Detected type",
+   "Proposed locator (unique on the page)",
+   "Add selected fields"
+  ]
+ },
+ "g06_page_fields": {
+  "w": 1224,
+  "h": 851,
+  "legend": [
+   "Field name (used by test steps)",
+   "Type: text, select, checkbox, button, link...",
+   "Locator (CSS, text=, role...)",
+   "Index: which match when several",
+   "autoGen rule: generated test data",
+   "Check locator on the live page",
+   "Save writes RegistrationPage.json"
+  ]
+ },
+ "g07_field_all_keys": {
+  "w": 656,
+  "h": 776,
+  "legend": [
+   "Every key of the field as JSON (here: contains = expected text)",
+   "Apply"
+  ]
+ },
+ "g08_page_json": {
+  "w": 1224,
+  "h": 851,
+  "legend": [
+   "JSON view: the file exactly as saved"
+  ]
+ },
+ "g10_new_test_dialog": {
+  "w": 528,
+  "h": 422,
+  "legend": [
+   "Test case ID (unique in the system)",
+   "File: an existing test file, or + New file...",
+   "New file name (under Tests/DEMO/MasterRegressionSuite)",
+   "Create"
+  ]
+ },
+ "g11_test_editor": {
+  "w": 1224,
+  "h": 795,
+  "legend": [
+   "Form / JSON",
+   "Check: list problems",
+   "More: revert, file history, timeline, copy, quarantine, delete",
+   "Run just this test",
+   "Debug: run, pause if a step fails",
+   "From step...: run part of the test",
+   "Save",
+   "How a run from here will go",
+   "Problems: errors block saving, warnings do not",
+   "Test case ID",
+   "Tags: Control runs tests by tag",
+   "+ Page step",
+   "+ Common action step",
+   "+ Reusable test step",
+   "Plain words: describe steps in English"
+  ]
+ },
+ "g12_steps": {
+  "w": 1190,
+  "h": 760,
+  "legend": [
+   "Page used by step 1",
+   "Field + action (link: Click)",
+   "Page used by step 2",
+   "Generate a value: the field's autoGen rule",
+   "Select option, value NY",
+   "Click a checkbox / button",
+   "Verify text: checks 'contains'",
+   "Open the page in Pages",
+   "Move / duplicate / remove step",
+   "Add: Page / Common action / Reusable test / Plain words"
+  ]
+ },
+ "g13_check": {
+  "w": 1224,
+  "h": 795,
+  "legend": [
+   "Check",
+   "Result of the check"
+  ]
+ },
+ "g14_saved": {
+  "w": 1224,
+  "h": 795,
+  "legend": [
+   "Save writes Tests/DEMO/MasterRegressionSuite/RegistrationTests.json"
+  ]
+ },
+ "g15_test_json": {
+  "w": 1224,
+  "h": 851,
+  "legend": [
+   "The same test case as stored JSON"
+  ]
+ },
+ "g16_inline_run": {
+  "w": 1600,
+  "h": 680,
+  "legend": [
+   "Run just this test",
+   "Inline result panel",
+   "Open in Control",
+   "Details",
+   "Console (this run's output)",
+   "Run status chip in the top bar"
+  ]
+ },
+ "g20_studio": {
+  "w": 1600,
+  "h": 700,
+  "legend": [
+   "Environment",
+   "Page address",
+   "Open",
+   "Live picture: click what the test uses",
+   "Step being built + Steps list",
+   "Recorder switch"
+  ]
+ },
+ "g21_data_sets": {
+  "w": 1600,
+  "h": 250,
+  "legend": []
+ },
+ "g22_common_actions": {
+  "w": 1600,
+  "h": 250,
+  "legend": []
+ },
+ "g23_recorder": {
+  "w": 1600,
+  "h": 250,
+  "legend": []
+ },
+ "h01_history": {
+  "w": 1600,
+  "h": 1640,
+  "legend": [
+   "Flaky tests (Timeline, Quarantine)",
+   "Filter runs: system, status, search",
+   "Trends",
+   "Selected run",
+   "Re-run",
+   "Delete run",
+   "Report",
+   "Compare with another run",
+   "Console log",
+   "Options the run used",
+   "Why it failed + what to try"
+  ]
+ },
+ "j01_new_journey": {
+  "w": 640,
+  "h": 450,
+  "legend": []
+ },
+ "j02_journeys": {
+  "w": 1600,
+  "h": 308,
+  "legend": []
+ },
+ "j03_confidence": {
+  "w": 1600,
+  "h": 548,
+  "legend": []
+ },
+ "j04_map": {
+  "w": 1600,
+  "h": 395,
+  "legend": []
+ },
+ "j05_releases": {
+  "w": 1600,
+  "h": 588,
+  "legend": []
+ },
+ "j06_monitors": {
+  "w": 1600,
+  "h": 408,
+  "legend": []
+ },
+ "j07_impact": {
+  "w": 1600,
+  "h": 508,
+  "legend": []
+ },
+ "j08_schedules": {
+  "w": 1600,
+  "h": 408,
+  "legend": []
+ },
+ "j09_automations": {
+  "w": 1600,
+  "h": 688,
+  "legend": []
+ },
+ "j10_help": {
+  "w": 1600,
+  "h": 788,
+  "legend": []
+ },
+ "x01_search_palette": {
+  "w": 680,
+  "h": 548,
+  "legend": []
+ },
+ "x02_ai_assist": {
+  "w": 640,
+  "h": 506,
+  "legend": []
+ },
+ "x03_runners": {
+  "w": 1100,
+  "h": 310,
+  "legend": []
+ },
+ "x04_clear_all": {
+  "w": 640,
+  "h": 342,
+  "legend": []
+ }
+}
