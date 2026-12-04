@@ -1,0 +1,84 @@
+{
+  "fields": {
+    "OtherLicenseType_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_DistApplicantHasOtherLicenseType'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "OtherLicenseType_No": {
+      "locator": "[data-attributeid='LSI_OCM_DistApplicantHasOtherLicenseType'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "CannabisInterest_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_DistHasTPIOfCannabisInterest'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "CannabisInterest_No": {
+      "locator": "[data-attributeid='LSI_OCM_DistHasTPIOfCannabisInterest'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "ConditionalCultivator_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantIsLicensedAUCC'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "ConditionalCultivator_No": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantIsLicensedAUCC'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "ConditionalCultivatorLicenseNumber": {
+      "locator": "[data-attributeid='LSI_OCM_ExistingAUCCLicenseNumber'] input",
+      "type": "text"
+    },
+    "ConditionalCultivatorOwner": {
+      "locator": "[data-attributeid='LSI_OCM_ExistingAUCCLicensedIndividual'] tbody tr:first-child label.radio_label",
+      "type": "click"
+    },
+    "AddConditionalCultivatorOwner": {
+      "locator": "[data-attributeid='LSI_OCM_ExistingAUCCLicensedIndividual'] a.add-new-instance",
+      "type": "click"
+    },
+    "ConditionalProcessor_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantIsLicensedAUCP'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "ConditionalProcessor_No": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantIsLicensedAUCP'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "ConditionalProcessorLicenseNumber": {
+      "locator": "[data-attributeid='LSI_OCM_ExistingAUCPLicenseNumber'] input",
+      "type": "text"
+    },
+    "ConditionalProcessorOwner": {
+      "locator": "[data-attributeid='LSI_OCM_ExistingAUCPLicensedIndividual'] tbody tr:first-child label.radio_label",
+      "type": "click"
+    },
+    "AddConditionalProcessorOwner": {
+      "locator": "[data-attributeid='LSI_OCM_ExistingAUCPLicensedIndividual'] a.add-new-instance",
+      "type": "click"
+    },
+    "WorkforceTraining_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantHasWorkforceTraining'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "WorkforceTraining_No": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantHasWorkforceTraining'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "WorkforceComplianceProgram": {
+      "locator": "[data-attributeid='LSI_OCM_WFTComplianceProgram'] label.checkbox_label",
+      "type": "click"
+    },
+    "WorkforceProgramNumber": {
+      "locator": "[data-attributeid='LSI_OCM_WFTComplianceProgramNumber'] input",
+      "type": "text"
+    },
+    "WorkforceProgramOwner": {
+      "locator": "[data-attributeid='LSI_OCM_WFTComplianceProgramIndividual'] tbody tr:first-child label.radio_label",
+      "type": "click"
+    },
+    "AddWorkforceProgramOwner": {
+      "locator": "[data-attributeid='LSI_OCM_WFTComplianceProgramIndividual'] a.add-new-instance",
+      "type": "click"
+    }
+  }
+}

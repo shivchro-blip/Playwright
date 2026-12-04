@@ -1,0 +1,18 @@
+{
+  "fields": {
+    "InventoryTrackingSystem": {
+      "locator": "[data-attributeid='LSI_OCM_LocDispInventoryTrackingSystem'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "InventoryTrackingContractUpload": {
+      "locator": "[data-attributeid='LSI_OCM_LocDispInventoryTrackingSystemContractInvoice'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "AttestDriversAgeLicense": {
+      "locator": "[data-attributeid='LSI_OCM_LocDispAttestsDriversAgeLicense'] label.checkbox_label",
+      "type": "click"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "fields": {
+    "username": {
+      "locator": "#username",
+      "type": "text"
+    },
+    "password": {
+      "locator": "#password",
+      "type": "text"
+    },
+    "loginButton": {
+      "locator": "#loginbutton",
+      "type": "button"
+    },
+    "loginHelpLink": {
+      "locator": "a.ssolink:text-is('Login Help')",
+      "type": "link"
+    },
+    "backLink": {
+      "locator": "#backid a.ssolink",
+      "type": "link"
+    },
+    "wrongCredentialsMessage": {
+      "locator": "#wrongcred",
+      "type": "text"
+    },
+    "missingCredentialsMessage": {
+      "locator": "#missingcred",
+      "type": "text"
+    },
+    "helpForgotUsername": {
+      "locator": "label[for='fgu']",
+      "type": "click"
+    },
+    "helpForgotPassword": {
+      "locator": "label[for='fgp']",
+      "type": "click"
+    },
+    "helpEmail": {
+      "locator": "#email_help",
+      "type": "text"
+    },
+    "helpUsername": {
+      "locator": "#username_help",
+      "type": "text"
+    },
+    "helpSubmitButton": {
+      "locator": "#continue_btn",
+      "type": "button"
+    },
+    "helpCancelButton": {
+      "locator": "#cancel_btn",
+      "type": "button"
+    },
+    "helpEmailSentMessage": {
+      "locator": "#email_sent_msg",
+      "type": "text"
+    },
+    "helpOkButton": {
+      "locator": "#ok_btn",
+      "type": "button"
+    }
+  }
+}
