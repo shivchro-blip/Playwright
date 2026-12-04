@@ -1,0 +1,36 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_OPA_LOGIN_001",
+      "description": "Open the OPA admin console and sign in.",
+      "system": "OPA",
+      "env": "dev",
+      "module": "login",
+      "tags": [
+        "OPA",
+        "LOGIN",
+        "smoke",
+        "TC_OPA_LOGIN_001"
+      ],
+      "steps": [
+        {
+          "screen": "OPA_Login",
+          "do": [
+            {
+              "field": "username",
+              "value": "ENV.OPA_DEV_USERNAME"
+            },
+            {
+              "field": "password",
+              "value": "ENV.OPA_DEV_PASSWORD"
+            },
+            {
+              "field": "loginButton",
+              "click": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
