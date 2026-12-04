@@ -1,0 +1,7 @@
+{
+  "name": "autoplay-training-deck",
+  "private": true,
+  "description": "Builds docs/training/AutoPlay_User_Training.pptx",
+  "scripts": { "build": "node build.js" },
+  "dependencies": { "jszip": "^3.10.2", "pptxgenjs": "^4.0.1" }
+}

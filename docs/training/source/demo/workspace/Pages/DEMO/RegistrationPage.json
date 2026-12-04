@@ -1,0 +1,187 @@
+{
+  "path": "/register.html",
+  "titleContains": "Register",
+  "fields": {
+    "firstName": {
+      "locator": "#firstName",
+      "type": "text",
+      "identity": {
+        "fingerprint": {
+          "tag": "input",
+          "id": "firstName",
+          "name": "firstName",
+          "label": "First name"
+        },
+        "locators": [
+          {
+            "locator": "input[name='firstName']"
+          },
+          {
+            "role": "textbox",
+            "name": "First name"
+          },
+          {
+            "label": "First name"
+          }
+        ],
+        "verified": "2026-12-04T10:34:18"
+      },
+      "autoGen": "name"
+    },
+    "lastName": {
+      "locator": "#lastName",
+      "type": "text",
+      "identity": {
+        "fingerprint": {
+          "tag": "input",
+          "id": "lastName",
+          "name": "lastName",
+          "label": "Last name"
+        },
+        "locators": [
+          {
+            "locator": "input[name='lastName']"
+          },
+          {
+            "role": "textbox",
+            "name": "Last name"
+          },
+          {
+            "label": "Last name"
+          }
+        ],
+        "verified": "2026-12-04T10:34:18"
+      },
+      "autoGen": "name"
+    },
+    "email": {
+      "locator": "#email",
+      "type": "text",
+      "identity": {
+        "fingerprint": {
+          "tag": "input",
+          "type": "email",
+          "id": "email",
+          "name": "email",
+          "label": "Email address"
+        },
+        "locators": [
+          {
+            "locator": "input[name='email']"
+          },
+          {
+            "role": "textbox",
+            "name": "Email address"
+          },
+          {
+            "label": "Email address"
+          }
+        ],
+        "verified": "2026-12-04T10:34:18"
+      },
+      "autoGen": "email"
+    },
+    "phone": {
+      "locator": "#phone",
+      "type": "text",
+      "identity": {
+        "fingerprint": {
+          "tag": "input",
+          "id": "phone",
+          "name": "phone",
+          "label": "Phone"
+        },
+        "locators": [
+          {
+            "locator": "input[name='phone']"
+          },
+          {
+            "role": "textbox",
+            "name": "Phone"
+          },
+          {
+            "label": "Phone"
+          }
+        ],
+        "verified": "2026-12-04T10:34:18"
+      },
+      "autoGen": "phone"
+    },
+    "state": {
+      "locator": "#state",
+      "type": "select",
+      "identity": {
+        "fingerprint": {
+          "tag": "select",
+          "id": "state",
+          "name": "state",
+          "label": "State",
+          "text": "- Select One - New York California Texas"
+        },
+        "locators": [
+          {
+            "locator": "select[name='state']"
+          },
+          {
+            "role": "combobox",
+            "name": "State"
+          },
+          {
+            "label": "State"
+          }
+        ],
+        "verified": "2026-12-04T10:34:18"
+      }
+    },
+    "acceptTerms": {
+      "locator": "#terms",
+      "type": "checkbox",
+      "identity": {
+        "fingerprint": {
+          "tag": "input",
+          "type": "checkbox",
+          "id": "terms",
+          "name": "terms",
+          "label": "I accept the terms"
+        },
+        "locators": [
+          {
+            "locator": "input[name='terms']"
+          },
+          {
+            "role": "checkbox",
+            "name": "I accept the terms"
+          },
+          {
+            "label": "I accept the terms"
+          }
+        ],
+        "verified": "2026-12-04T10:34:18"
+      }
+    },
+    "submitButton": {
+      "locator": "#submitBtn",
+      "type": "button",
+      "identity": {
+        "fingerprint": {
+          "tag": "button",
+          "type": "submit",
+          "id": "submitBtn",
+          "text": "Submit registration"
+        },
+        "locators": [
+          {
+            "role": "button",
+            "name": "Submit registration"
+          }
+        ],
+        "verified": "2026-12-04T10:34:18"
+      }
+    },
+    "successMessage": {
+      "type": "text",
+      "locator": "#done",
+      "contains": "Registration complete"
+    }
+  }
+}

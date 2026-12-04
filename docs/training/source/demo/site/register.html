@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Demo Portal - Register</title>
+<style>body{font-family:Arial,sans-serif;margin:40px;color:#1d2433}label{display:block;margin:12px 0 4px}input,select{padding:8px;width:280px}button{margin-top:16px;background:#1f4fd1;color:#fff;border:0;padding:10px 18px;border-radius:6px}#done{display:none;color:#0a7d33}</style></head>
+<body><h1>Customer registration</h1>
+<form id="regForm" onsubmit="event.preventDefault();document.getElementById('regForm').style.display='none';document.getElementById('done').style.display='block';">
+<label for="firstName">First name</label><input id="firstName" name="firstName" required>
+<label for="lastName">Last name</label><input id="lastName" name="lastName" required>
+<label for="email">Email address</label><input id="email" name="email" type="email" required>
+<label for="phone">Phone</label><input id="phone" name="phone">
+<label for="state">State</label><select id="state" name="state"><option value="">- Select One -</option><option value="NY">New York</option><option value="CA">California</option><option value="TX">Texas</option></select>
+<label><input type="checkbox" id="terms" name="terms" style="width:auto"> I accept the terms</label>
+<button type="submit" id="submitBtn">Submit registration</button>
+</form>
+<h2 id="done">Registration complete</h2>
+</body></html>

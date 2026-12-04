@@ -1,0 +1,15 @@
+{
+  "journeys": [
+    {
+      "id": "customer-registration",
+      "name": "Customer registration",
+      "system": "DEMO",
+      "criticality": "critical",
+      "owner": "QA team",
+      "description": "A new customer registers on the Demo Portal and sees the confirmation.",
+      "tests": [
+        "TC-DEMO-001-Registration"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "systems": {
+    "DEMO": {
+      "dev": {
+        "base_url": "http://127.0.0.1:8765",
+        "logged_in_check": "h1"
+      }
+    }
+  }
+}

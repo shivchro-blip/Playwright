@@ -1,0 +1,26 @@
+{
+  "path": "/index.html",
+  "fields": {
+    "registerLink": {
+      "locator": "#startRegistration",
+      "type": "link",
+      "identity": {
+        "fingerprint": {
+          "tag": "a",
+          "id": "startRegistration",
+          "text": "Register a customer"
+        },
+        "locators": [
+          {
+            "role": "link",
+            "name": "Register a customer"
+          },
+          {
+            "locator": "a.btn"
+          }
+        ],
+        "verified": "2026-12-04T10:32:34"
+      }
+    }
+  }
+}

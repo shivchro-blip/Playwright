@@ -1,0 +1,38 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC-DEMO-001-Registration",
+      "system": "DEMO",
+      "env": "dev",
+      "module": "registration",
+      "tags": [
+        "DEMO",
+        "smoke"
+      ],
+      "description": "Open the Demo Portal, register a customer with generated data and check the confirmation.",
+      "steps": [
+        {
+          "screen": "HomePage",
+          "formData": {
+            "registerLink": "click"
+          }
+        },
+        {
+          "screen": "RegistrationPage",
+          "formData": {
+            "firstName": null,
+            "lastName": null,
+            "email": null,
+            "phone": null,
+            "state": "NY",
+            "acceptTerms": "click",
+            "submitButton": "click",
+            "successMessage": {
+              "type": "confirmtext"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
