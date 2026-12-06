@@ -1,0 +1,695 @@
+{
+ "l01_control_overview": {
+  "w": 1600,
+  "h": 1500,
+  "legend": [
+   "Top bar: three tabs, Search, Clear all",
+   "Run setup: system, environment, tags, browser, artifacts",
+   "Tests: choose what to run, then Plan or Run",
+   "Current run: status, counters, results",
+   "Console output",
+   "Run history"
+  ]
+ },
+ "l02_run_setup": {
+  "w": 350,
+  "h": 1004,
+  "legend": [
+   "System",
+   "Environment",
+   "Tags",
+   "Browsers",
+   "Parallel workers",
+   "Retry failed tests",
+   "Also run on",
+   "Console log level",
+   "Browser & artifacts",
+   "Login credentials",
+   "Save as defaults"
+  ]
+ },
+ "l03_browser_artifacts": {
+  "w": 330,
+  "h": 600,
+  "legend": [
+   "Headless",
+   "Maximized window",
+   "Slow-mo (ms)",
+   "Page wait until",
+   "Record video",
+   "Pause on failure",
+   "Pause before steps",
+   "Playwright trace",
+   "Snapshots",
+   "Accessibility scan",
+   "Step pictures",
+   "Self-heal locators"
+  ]
+ },
+ "l04_tests_panel": {
+  "w": 1270,
+  "h": 340,
+  "legend": [
+   "Selected count",
+   "Selected only",
+   "Reload tests",
+   "Select all",
+   "Steps chip",
+   "Run formula",
+   "Plan",
+   "Run"
+  ]
+ },
+ "l05_steps_popup": {
+  "w": 1100,
+  "h": 304,
+  "legend": []
+ },
+ "l06_plan_dialog": {
+  "w": 832,
+  "h": 259,
+  "legend": []
+ },
+ "l07_current_run": {
+  "w": 1300,
+  "h": 310,
+  "legend": [
+   "Status",
+   "Run ID (copy icon), target, tags",
+   "Delete run\u2026",
+   "Report",
+   "Counters",
+   "Test time",
+   "Duration bar",
+   "Results table",
+   "Details"
+  ]
+ },
+ "l08_console_toolbar": {
+  "w": 1200,
+  "h": 160,
+  "legend": [
+   "Show filter",
+   "Find",
+   "Previous match",
+   "Next match",
+   "Wrap lines",
+   "Copy",
+   "Console log"
+  ]
+ },
+ "l09_test_details": {
+  "w": 1144,
+  "h": 310,
+  "legend": [
+   "Test name and result",
+   "Test ID, browser, duration, run ID",
+   "Timeline",
+   "Close",
+   "Steps: each page with result and time",
+   "Test log (expand)"
+  ]
+ },
+ "l10_report": {
+  "w": 1140,
+  "h": 590,
+  "legend": [
+   "Run ID and result",
+   "Summary: totals, time, environment",
+   "Trend of recent runs for this system and environment",
+   "Tests: one row per test and browser"
+  ]
+ },
+ "l11_what_went_wrong": {
+  "w": 1250,
+  "h": 170,
+  "legend": [
+   "Failed test, screen > field (action), error",
+   "Details",
+   "Open test case",
+   "Re-run",
+   "Show in log"
+  ]
+ },
+ "l12_show_in_log": {
+  "w": 1200,
+  "h": 430,
+  "legend": [
+   "Show: Everything",
+   "Find, filled in by Show in log",
+   "Match counter"
+  ]
+ },
+ "l13_console_errors_only": {
+  "w": 1200,
+  "h": 430,
+  "legend": [
+   "Show: Errors only",
+   "Find: submitButton",
+   "Match counter",
+   "Lines the filter hides"
+  ]
+ },
+ "l14_failure_details_top": {
+  "w": 1144,
+  "h": 770,
+  "legend": [
+   "Test name and result",
+   "Failed at: screen and action",
+   "Page when it failed",
+   "Steps with result and time",
+   "Error text"
+  ]
+ },
+ "l15_failure_details_bottom": {
+  "w": 1144,
+  "h": 620,
+  "legend": [
+   "Traceback",
+   "Screenshots taken at the failure",
+   "DOM snapshot",
+   "Action JSON",
+   "Test log"
+  ]
+ },
+ "l16_pause_on_failure": {
+  "w": 1229,
+  "h": 665,
+  "legend": [
+   "Panel title: the browser is still open",
+   "Step, field and error",
+   "Picture of the page when it stopped",
+   "Headless note",
+   "Open test case",
+   "Open page <Page>",
+   "Fix on the live page",
+   "Save state here",
+   "Run '<field>' again",
+   "Run the step again",
+   "Skip this field",
+   "Jump to step",
+   "Continue from this step",
+   "End the test",
+   "Time left and files saved since the pause"
+  ]
+ },
+ "l17_fix_live_top": {
+  "w": 1148,
+  "h": 420,
+  "legend": [
+   "Which test, page and field is paused",
+   "Refresh the picture",
+   "Check the field's locator",
+   "Suggest fixes (ranked replacements)",
+   "Live picture: click the element the test should use"
+  ]
+ },
+ "l18_fix_live_suggestion": {
+  "w": 1148,
+  "h": 190,
+  "legend": [
+   "Candidates found on the live page",
+   "Name, match %, locator, why it matches",
+   "Use: put it into the field"
+  ]
+ },
+ "l19_debugged_pass": {
+  "w": 1300,
+  "h": 330,
+  "legend": [
+   "Passed after a pause",
+   "Test time includes the time spent paused",
+   "Banner: a run that paused is not a clean result",
+   "Duration includes the pause"
+  ]
+ },
+ "l20_history_list": {
+  "w": 1600,
+  "h": 780,
+  "legend": [
+   "Flaky tests: changed result at least twice",
+   "Timeline",
+   "Quarantine",
+   "System filter",
+   "Status filter",
+   "Search by id, tag or test ID",
+   "Trends",
+   "Reload",
+   "Tick runs to compare",
+   "Debugged runs are labelled"
+  ]
+ },
+ "l21_history_run_detail": {
+  "w": 1600,
+  "h": 780,
+  "legend": [
+   "Run ID, result, duration",
+   "Re-run",
+   "Delete run\u2026",
+   "Report",
+   "Compare",
+   "Console log",
+   "System, environment, tags, browsers, workers, exit code",
+   "Options this run used",
+   "Why it failed: cause and what to try",
+   "Results table",
+   "Console output (last 300 lines)"
+  ]
+ },
+ "l22_trends": {
+  "w": 1148,
+  "h": 584,
+  "legend": [
+   "Filters: system, environment, period",
+   "Pass rate by day (green passed, red failed)",
+   "Slowest tests: average, max, last",
+   "Where tests fail: screen > field (action)"
+  ]
+ },
+ "l23_compare": {
+  "w": 1168,
+  "h": 388,
+  "legend": [
+   "Run being compared (the newer one)",
+   "Compare with (before): pick the earlier run",
+   "Show unchanged tests",
+   "Summary: 1 fixed",
+   "Change, test, before and after, times"
+  ]
+ },
+ "l30_generator_header": {
+  "w": 1600,
+  "h": 130,
+  "legend": [
+   "System: which system's files",
+   "Edits are saved straight to the workspace JSON files",
+   "Test cases",
+   "Pages",
+   "Data sets",
+   "Common actions"
+  ]
+ },
+ "l31_pages_list": {
+  "w": 385,
+  "h": 310,
+  "legend": [
+   "Search pages",
+   "New page",
+   "Reload from disk",
+   "Page, field count, how many tests use it"
+  ]
+ },
+ "l32_page_editor": {
+  "w": 1195,
+  "h": 810,
+  "legend": [
+   "Page name and file",
+   "Form or JSON view",
+   "Maintain",
+   "Revert",
+   "History",
+   "Save",
+   "Where this page is used",
+   "Page settings: URL, title and error checks",
+   "Components: shared groups of fields",
+   "From HTML",
+   "From page",
+   "Add a field",
+   "Learn identities",
+   "Field name used in steps",
+   "Type",
+   "Locator",
+   "Index",
+   "autoGen rule",
+   "All keys, check, identity, remove"
+  ]
+ },
+ "l33_maintain_menu": {
+  "w": 380,
+  "h": 320,
+  "legend": [
+   "Rename page",
+   "Rename a field",
+   "Tidy up this page",
+   "Move fields into a component",
+   "Check all locators on the live page"
+  ]
+ },
+ "l34_from_page_dialog": {
+  "w": 1160,
+  "h": 404,
+  "legend": [
+   "Environment: whose base URL to use",
+   "Page URL to open and scan",
+   "Advanced overrides",
+   "Scan page: opens headless Chromium and lists what a person can use"
+  ]
+ },
+ "l35_from_html_dialog": {
+  "w": 1160,
+  "h": 340,
+  "legend": [
+   "Paste the page's HTML (nothing leaves the machine)",
+   "Build: fields, locators, autoGen rules and a step"
+  ]
+ },
+ "l36_new_page_dialog": {
+  "w": 508,
+  "h": 311,
+  "legend": [
+   "Folder (optional: type a new one)",
+   "Page name",
+   "Create"
+  ]
+ },
+ "l37_page_settings": {
+  "w": 1195,
+  "h": 420,
+  "legend": [
+   "path: appended to the environment's base URL",
+   "fullpath: a full URL instead",
+   "titleLocator / titleContains: check the page title",
+   "errorLocators / errorContains: error messages to look for"
+  ]
+ },
+ "l38_field_all_keys": {
+  "w": 620,
+  "h": 530,
+  "legend": [
+   "Field name",
+   "Keys a field can have (role, name, nested, tableId, waitForNewTab, ...)",
+   "All of the field's keys as JSON (type, locator, contains ...)",
+   "Repeats with the step's index",
+   "Cancel",
+   "Apply"
+  ]
+ },
+ "l40_test_editor": {
+  "w": 1195,
+  "h": 1240,
+  "legend": [
+   "Form or JSON view",
+   "Check: validate the test without running it",
+   "More",
+   "Run this test now",
+   "Debug: run with Pause on failure",
+   "Run from a chosen step",
+   "Save",
+   "Where it runs, and Change in Control",
+   "Test case ID",
+   "System",
+   "Environment",
+   "Module",
+   "Data set: runs once per set",
+   "Tags: Control picks tests by tag",
+   "Description",
+   "Add a Page step",
+   "Add a Common action step",
+   "Add a Reusable test step",
+   "Plain words",
+   "Step: page it uses",
+   "Open page, move up/down, duplicate, remove",
+   "Field",
+   "Action",
+   "Value or what the action does",
+   "Repeat count",
+   "Add a field to the step"
+  ]
+ },
+ "l41_check_toast": {
+  "w": 1195,
+  "h": 835,
+  "legend": [
+   "Check",
+   "Result of the check (a toast)"
+  ]
+ },
+ "l42_inline_run": {
+  "w": 1195,
+  "h": 470,
+  "legend": [
+   "Result, test, environment, browser, run ID",
+   "Open in Control",
+   "Dismiss the result",
+   "Test row: result, time",
+   "Details",
+   "Steps: each page with result and time",
+   "Console of this run"
+  ]
+ },
+ "l50_data_sets_editor": {
+  "w": 1600,
+  "h": 590,
+  "legend": [
+   "Search data files",
+   "New data file",
+   "Form or JSON view",
+   "Export as CSV",
+   "Import from CSV or Excel",
+   "Earlier versions",
+   "Delete data file",
+   "Save",
+   "Warning when no test case uses this file",
+   "Column key (one per value used as DATA.<key>)",
+   "defaults row: used when a set's cell is empty",
+   "One row per set: set name, then its values",
+   "Add a set or a column"
+  ]
+ },
+ "l51_common_actions_editor": {
+  "w": 1600,
+  "h": 520,
+  "legend": [
+   "Search common actions",
+   "New common action",
+   "Common action, step count, how many tests call it",
+   "Check",
+   "Rename",
+   "Earlier versions",
+   "Delete",
+   "Save",
+   "Warning when no test calls it",
+   "Values a test can change (found in the steps)",
+   "Steps run in order, like a test case's steps",
+   "JSON editor for the steps"
+  ]
+ },
+ "l60_search_palette": {
+  "w": 760,
+  "h": 597,
+  "legend": [
+   "Search box",
+   "Selected result: Enter opens it",
+   "Result and its type: page",
+   "Result and its type: test case",
+   "Type of each result",
+   "Keys: arrows move, Enter opens, Esc closes"
+  ]
+ },
+ "l61_clear_all": {
+  "w": 700,
+  "h": 361,
+  "legend": [
+   "Title: what this does",
+   "Warning: it cannot be undone",
+   "What will be deleted, with sizes",
+   "What is kept: tests, pages, data sets, settings, .env",
+   "Cancel",
+   "Delete: the size is on the button"
+  ]
+ },
+ "n01_pages_empty": {
+  "w": 1600,
+  "h": 330,
+  "legend": [
+   "System: pages belong to one system",
+   "Pages section",
+   "New page (+)",
+   "The list is empty until you create a page"
+  ]
+ },
+ "n02_new_page_filled": {
+  "w": 508,
+  "h": 311,
+  "legend": [
+   "Folder: leave empty to use the system folder",
+   "Page name (this becomes HomePage.json)",
+   "Create: the file is written at once"
+  ]
+ },
+ "n03_page_created": {
+  "w": 1195,
+  "h": 420,
+  "legend": [
+   "New file: Pages/DEMO/HomePage.json",
+   "Not used by any test yet",
+   "Page settings: path and checks",
+   "From HTML",
+   "From page (scan the live page)",
+   "Field: add one by hand",
+   "Learn identities",
+   "Save"
+  ]
+ },
+ "n04_page_settings": {
+  "w": 1195,
+  "h": 560,
+  "legend": [
+   "path: appended to the system's base URL",
+   "fullpath: use a full URL instead",
+   "titleLocator / titleContains: prove the right page loaded",
+   "errorLocators / errorContains: error messages to look for"
+  ]
+ },
+ "n05_scan_results_home": {
+  "w": 1180,
+  "h": 604,
+  "legend": [
+   "Environment",
+   "Page URL: the base URL plus the path",
+   "Scan page",
+   "How many elements a person can use",
+   "Tick the elements to add",
+   "Field name: edit it before adding",
+   "Locator found for the element",
+   "Add selected fields"
+  ]
+ },
+ "n06_home_fields_saved": {
+  "w": 1195,
+  "h": 835,
+  "legend": [
+   "The field row: name, type, locator, index, autoGen",
+   "Save: writes Pages/DEMO/HomePage.json"
+  ]
+ },
+ "n09_page_settings_reg": {
+  "w": 1195,
+  "h": 560,
+  "legend": [
+   "path",
+   "titleContains: the title must contain this text"
+  ]
+ },
+ "n10_scan_results_reg": {
+  "w": 1180,
+  "h": 898,
+  "legend": [
+   "7 elements a person can use were found",
+   "Tick or untick each element",
+   "Proposed field names: edit them",
+   "Add selected fields"
+  ]
+ },
+ "n11_scan_renamed": {
+  "w": 1180,
+  "h": 898,
+  "legend": [
+   "Names changed to what the tests will use",
+   "Add selected fields"
+  ]
+ },
+ "n12_autogen_menu": {
+  "w": 680,
+  "h": 611,
+  "legend": [
+   "Rules that generate a value: name, email, phone, dates, numbers ...",
+   "The autoGen select of firstName"
+  ]
+ },
+ "n13_all_keys_contains": {
+  "w": 636,
+  "h": 519,
+  "legend": [
+   "Add the key contains: the text the field must show",
+   "Apply"
+  ]
+ },
+ "n14_learn_identities": {
+  "w": 1160,
+  "h": 663,
+  "legend": [
+   "7 of 8 fields found on the live page",
+   "Each found field gets fallback locators that find just it",
+   "Not found: successMessage only appears after Submit"
+  ]
+ },
+ "n15_check_locators": {
+  "w": 1160,
+  "h": 490,
+  "legend": [
+   "Check: resolves every field the way a run does",
+   "Problems only: hide the fields that are fine",
+   "Summary: found, hidden, time taken",
+   "successMessage exists but is hidden until Submit",
+   "Suggest fixes for a broken locator"
+  ]
+ },
+ "n20_tests_empty": {
+  "w": 1600,
+  "h": 330,
+  "legend": [
+   "Test cases section",
+   "New test case (+)",
+   "The list is empty until you create a test case"
+  ]
+ },
+ "n21_new_test_dialog": {
+  "w": 508,
+  "h": 392,
+  "legend": [
+   "Test case ID: unique, starts with TC-",
+   "File: pick one or create a new file",
+   "New file name (saved under MasterRegressionSuite)",
+   "Create"
+  ]
+ },
+ "n22_test_created": {
+  "w": 1195,
+  "h": 800,
+  "legend": [
+   "Test ID, file and position in the file",
+   "Warnings: a test without steps is skipped",
+   "ID, system, environment, module",
+   "Steps: none yet"
+  ]
+ },
+ "n23_test_meta": {
+  "w": 1195,
+  "h": 700,
+  "legend": [
+   "Module: groups tests (free text)",
+   "Data set: leave empty for now",
+   "Tags: Control runs the tests that carry a tag",
+   "Description"
+  ]
+ },
+ "n24_step_added": {
+  "w": 1195,
+  "h": 300,
+  "legend": [
+   "Add a Page step",
+   "Page this step works on: pick one from the list",
+   "Move up, move down, duplicate, remove the step",
+   "Add a field of that page"
+  ]
+ },
+ "n25_page_list": {
+  "w": 1195,
+  "h": 400,
+  "legend": [
+   "Pages of this system"
+  ]
+ },
+ "n26_step_field": {
+  "w": 1195,
+  "h": 400,
+  "legend": [
+   "Field: pick from the page's fields",
+   "Action: what to do with it",
+   "What the action does (or the value to use)",
+   "Repeat count",
+   "Remove the field"
+  ]
+ }
+}
