@@ -1,3 +1,4 @@
 node_modules/
 shots/
 __pycache__/
+toc_heads.json

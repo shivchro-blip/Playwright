@@ -11,6 +11,9 @@ Training material for new AutoPlay users. All screenshots were taken from the ru
 | [AutoPlay_End_to_End_Workflow_Diagram.png](AutoPlay_End_to_End_Workflow_Diagram.png) | One-page workflow, from setup to report |
 | [AutoPlay_Source_and_Evidence_Appendix.md](AutoPlay_Source_and_Evidence_Appendix.md) ([PDF](AutoPlay_Source_and_Evidence_Appendix.pdf)) | How the material was made: runs, sources read, screenshot inventory, what was verified and what was not |
 | [images/](images/) | The 49 annotated screenshots used everywhere above |
+| [lite/AutoPlay_Lite_User_Training.pptx](lite/AutoPlay_Lite_User_Training.pptx) ([PDF](lite/AutoPlay_Lite_User_Training.pdf)) | Separate deck for AutoPlay Lite (AutomationLite folder): everything from creating pages and test cases to running and debugging, 86 slides, 59 real screenshots in `lite/images/` |
+| [lite/AutoPlay_Lite_Demo.pptx](lite/AutoPlay_Lite_Demo.pptx) ([PDF](lite/AutoPlay_Lite_Demo.pdf)) | 15-slide demo deck for AutoPlay Lite with a say/do script in the speaker notes |
+| [lite/AutoPlay_Lite_User_Guide.docx](lite/AutoPlay_Lite_User_Guide.docx) | Word user guide for AutoPlay Lite: the full training as a 56-page document with contents, figures and numbered legends |
 
 Note: there is no tab called "Console". Tests run on the **Control** tab, and the console is its **Console output** panel.
 
@@ -36,6 +39,24 @@ node build.js
 ```
 
 `build.js` writes `../AutoPlay_User_Training.pptx` (or the path given as its first argument) and applies the theme colours with `apply_theme.js`.
+
+### Lite deck
+
+Same helpers as `build.js`, own content and screenshots (`lite/images/`, `source/manifest_lite.json`):
+
+```bash
+cd docs/training/source
+npm install
+node build_lite.js          # writes ../lite/AutoPlay_Lite_User_Training.pptx and lite_doc.json
+node build_lite_demo.js     # writes ../lite/AutoPlay_Lite_Demo.pptx (15 slides)
+node build_lite_doc.js      # writes ../lite/AutoPlay_Lite_User_Guide.docx from lite_doc.json
+cd ../lite
+soffice --headless --convert-to pdf AutoPlay_Lite_User_Training.pptx
+```
+
+The Lite screenshots were taken from the committed `AutomationLite/` folder started with `AUTOPLAY_WORKSPACE` pointing at a copy of `source/demo/workspace` and `AUTOPLAY_PORT` set to a free port, with `shoot.py` as in the next section.
+
+The Word guide has a static contents page with page numbers. After changing content, run `node build_lite_doc.js`, convert the .docx to PDF, run `python toc_pages.py <that pdf>` to refresh `toc_pages.json`, then run `node build_lite_doc.js` again.
 
 ### Deck PDF and workflow diagram
 
