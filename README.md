@@ -52,6 +52,8 @@ Sign-in is off on your own machine (`127.0.0.1`). For a shared server, create an
 
 It is generated from this code (`webapp/edition.py` switched to Lite, minus the left-out files): after changing the app, run `python tools/build_lite.py` and commit the folder. `python tools/build_lite.py --check` (and a unit test in CI) fails when the folder is out of date. To try the Lite screens without building: `AUTOPLAY_EDITION=lite python -m webapp`.
 
+Lite has no `webapp.cli_run`, so a pipeline runs pytest on `tests/dynamic_test_suite.py` directly. `AutomationLite/ci/github-actions-suite.yml` (source: `docs/ci/github-actions-lite.yml`) is a ready GitHub Actions workflow, and the Lite `README.md` explains the variables and the limits (see also *AutoPlay Lite in CI* in `docs/help/web/ci.md`).
+
 ## Running tests without the UI
 
 ```powershell

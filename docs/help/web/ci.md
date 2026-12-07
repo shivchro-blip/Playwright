@@ -37,6 +37,16 @@ A cloud runner can only reach systems that are reachable from the internet. For 
 
 Anything that can run Python works the same way: install the locked dependencies (`pip install --require-hashes -r requirements-lock.txt`), install a browser (`python -m playwright install chromium`; add `--with-deps` on Linux), set the secrets as environment variables, run `python -m webapp.cli_run ...`, and archive the run folder. Use the exit code to pass or fail the build.
 
+## AutoPlay Lite in CI
+
+AutoPlay Lite (`AutomationLite/`) has no `webapp.cli_run`, REST API or scheduler: the pipeline starts the tests with pytest on `tests/dynamic_test_suite.py` instead, with the same engine as the Control tab.
+
+```
+python -m pytest tests/dynamic_test_suite.py -v --alluredir=out/allure-results --junitxml=out/junit.xml
+```
+
+Set `systemConfig`, `envConfig` and `runTags` (and `runTestIds` for specific test IDs), `browsers`, `headlessMode=true`, `AUTOPLAY_WORKSPACE`, the login variables from `Data/systemData.json`, and `runDir` for the failure screenshots, traces and logs. The job fails when a test fails (exit `1`). The Lite folder has a ready workflow, `AutomationLite/ci/github-actions-suite.yml` (source: `docs/ci/github-actions-lite.yml`), and its `README.md` has the full list. What Lite does not have: the built-in `report.html` and `summary.md`, the job summary and failure annotations, `--timeout-minutes`, change impact and the Releases gate.
+
 ## Run only what a change reaches
 
 `python -m webapp.impact --base origin/main --run dev` runs only the test cases the pull request's workspace changes reach (pages, fields, test cases, common actions, data files), and `--fail-on-breaks` fails the build when a test case uses something the change removed. See the Change impact help page.
