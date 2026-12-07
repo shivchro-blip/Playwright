@@ -797,6 +797,13 @@ class ControlPanel:
             "debugPauseBefore": str(self.pause_before.value or "").strip() if self.debug.value else "",
         }
 
+    def run_settings(self) -> dict[str, object]:
+        """The browsers and options as they are on this tab now, for a run started from the Generator, so that run
+        goes the way a run started here would. The pause options are left out: they belong to the Generator's
+        Debug button and to this tab's own Run."""
+        options = {k: v for k, v in self._options().items() if k not in ("debugOnFailure", "debugPauseBefore")}
+        return {"browsers": list(self.browsers_select.value or []), "options": options}
+
     async def start_run(self) -> None:
         system, env = self.system_select.value, self.env_select.value
         if not all(guard("run", "start run", system=system, env=e)

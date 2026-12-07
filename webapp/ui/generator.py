@@ -434,12 +434,15 @@ class TestEditor:
         system = self.gen.system or ""
         defaults = self.svc.env.load()
         env = self.meta.get("env") or next(iter(self.svc.systems.environments(system)), "") if system else ""
-        browsers = [b.strip() for b in str(defaults.get("browsers") or "").split(",") if b.strip()] or ["chromium"]
-        headless = str(defaults.get("headlessMode") or "").strip().lower() in ("true", "1", "yes")
+        current = self.gen.run_settings() if self.gen.run_settings else None
+        browsers = (current or {}).get("browsers") or \
+            [b.strip() for b in str(defaults.get("browsers") or "").split(",") if b.strip()] or ["chromium"]
+        headless = (current["options"].get("headlessMode") if current else
+                    str(defaults.get("headlessMode") or "").strip().lower() in ("true", "1", "yes"))
         with ui.element("div").classes("any-settings-line").props('data-testid="tc-run-settings"'):
             text("span", f"Runs on {env or 'the default environment'} in {', '.join(browsers)}, "
-                         f"{'headless (no window)' if headless else 'with a visible window'}, using your saved "
-                         "defaults.", "any-muted text-xs")
+                         f"{'headless (no window)' if headless else 'with a visible window'}, using the settings "
+                         "on the Control tab.", "any-muted text-xs")
             if self.gen.go_control:
                 ui.button("Change in Control", color=None, on_click=self.gen.go_control) \
                     .props('flat dense no-caps data-testid="tc-change-settings"').classes("any-btn")
@@ -863,8 +866,14 @@ class TestEditor:
     def _start_run(self, test_id: str, tags: list[str], extra: dict | None = None) -> None:
         system = self.gen.system or ""
         env = self.meta.get("env") or next(iter(self.svc.systems.environments(system)), "")
+        # The same browsers and options the Control tab shows now, so a run from here matches a run from there; the
+        # saved defaults (.env) fill in what the Control tab does not set. `extra` (Debug, From step) comes last.
+        current = self.gen.run_settings() if self.gen.run_settings else None
         try:
-            run, vault_errors = self.svc.launch(system, env, tags, [test_id], extra_options=extra)
+            run, vault_errors = self.svc.launch(system, env, tags, [test_id],
+                                                browsers=(current or {}).get("browsers") or None,
+                                                extra_options={**(current or {}).get("options", {}), **(extra or {})}
+                                                or None)
         except (ValueError, RuntimeError) as e:
             ui.notify(str(e), type="negative")
             return
@@ -954,7 +963,8 @@ class TestEditor:
                     text("pre", "\n".join(lines), "any-pre")
 
     async def run_this(self) -> None:
-        """Run just this test case with the saved defaults (.env) for browser options."""
+        """Run just this test case with the browsers and options now on the Control tab (the saved defaults fill in
+        the rest)."""
         ready = await self._ready_to_run()
         if ready:
             self._start_run(*ready)
@@ -1886,9 +1896,10 @@ class PageEditor:
 # ───────────── tab ─────────────
 
 class GeneratorPanel:
-    def __init__(self, on_run: Callable[[str], None] | None = None, jump=None, go_control=None):
+    def __init__(self, on_run: Callable[[str], None] | None = None, jump=None, go_control=None, run_settings=None):
         self.svc = services()
         self.go_control = go_control  # shell callback: show the Control tab (where the run settings are)
+        self.run_settings = run_settings  # shell callback: the browsers and options on the Control tab right now
         try:  # who this is, for remembering what they had open (read at page build, where it can be read)
             self._browser = str(app.storage.browser.get("id") or "")
         except Exception:  # noqa: BLE001
@@ -2010,6 +2021,13 @@ class GeneratorPanel:
             return
         self.sections.set_value(self.studio_tab)
         await self.studio.continue_from_run(run)
+
+    def refresh_run_settings(self) -> None:
+        """The line under the test case toolbar follows the Control tab: say what a run from here will use now."""
+        try:
+            self.tests.settings_line.refresh()
+        except Exception:  # noqa: BLE001 - no test case open yet, or the editor is not built: nothing to redraw
+            pass
 
     async def show_default(self) -> None:
         """Default view when the Generator tab is opened: Pages, with the first page open in Form view.

@@ -146,9 +146,10 @@ class Services:
 
     def launch(self, system: str, env: str, tags: list[str], test_ids: list[str], *,
                browsers: list[str] | None = None, extra_options: dict | None = None, trigger: str = ""):
-        """The one way the app starts a run of chosen test cases with the saved settings (Generator Run and Run
-        from a step, journeys, monitors, change impact): browser and artifact options from .env, the saved
-        browsers, logins typed or from the secret store. Returns (run, secret store errors by key)."""
+        """The one way the app starts a run of chosen test cases (Generator Run and Run from a step, journeys,
+        monitors, change impact): browser and artifact options from .env and the saved browsers, unless the caller
+        passes `browsers` or `extra_options` (the Generator passes what the Control tab shows), logins typed or
+        from the secret store. Returns (run, secret store errors by key)."""
         from webapp.services.env_config import FIELDS
         from webapp.services.run_manager import RunConfig
 
