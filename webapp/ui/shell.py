@@ -118,6 +118,7 @@ def register() -> None:
                     opening[0] = False  # a jump opens its own target; this tab change was that jump's
                 else:
                     gen = panels["generator"]
+                    gen.refresh_run_settings()  # the settings line shows what the Control tab has now
                     gen.choose_default_section()
                     background_tasks.create(gen.open_default_page(), name="generator-default-page")
 
@@ -226,7 +227,8 @@ def register() -> None:
                     jump=jump, has_unsaved=has_unsaved,
                     on_fixed=lambda system, page, test: panels["generator"].refresh_after_fix(system, page, test))
             with ui.tab_panel(tab_elems["Generator"]).classes("any-app any-page"):
-                panels["generator"] = GeneratorPanel(on_run=watch, jump=jump, go_control=lambda: go("Control"))
+                panels["generator"] = GeneratorPanel(on_run=watch, jump=jump, go_control=lambda: go("Control"),
+                                                     run_settings=lambda: panels["control"].run_settings())
             with ui.tab_panel(tab_elems["History"]).classes("any-app any-page"):
                 panels["history"] = HistoryPanel(on_watch=watch)
             if not LITE:

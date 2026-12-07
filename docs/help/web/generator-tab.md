@@ -15,7 +15,7 @@ Every editor has a **Form / JSON** toggle. The form covers the common keys; the 
 4. Reorder with the arrows, duplicate or remove steps.
 5. **Check** lists problems, **Save** writes the file, **Run** runs just this test, **Debug** runs it and keeps the browser open if a step fails, **From step...** runs part of it. Less frequent actions are under **More**: go back to the saved version, the file's history, the test case's timeline, copy as a new test case, quarantine, the step format, and delete.
 
-A line under the toolbar says how a run from here will go (*Runs on dev in chromium, headless (no window), using your saved defaults*) with **Change in Control**.
+A line under the toolbar says how a run from here will go (*Runs on dev in chromium, headless (no window), using the settings on the Control tab*) with **Change in Control**. **Run**, **Debug** and **From step** use the browsers and Browser & artifacts options shown on the Control tab at that moment (what you changed there, saved or not), so a run from here goes the way a run from Control would. The pause options are the exception: they come from the Debug button, not from the Control toggles. Where the Control tab sets nothing, the saved defaults in `.env` apply.
 
 **Problems.** *Errors* (they block saving) are listed first and stay open; *warnings* (saving is allowed) are folded. A problem that names a step has **Go to step N**. A refused save leaves its reasons in the list.
 

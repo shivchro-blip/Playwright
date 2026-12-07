@@ -282,3 +282,27 @@ def test_a_run_from_the_generator_says_how_it_will_run_and_links_to_where_that_i
         page.get_by_test_id("tc-change-settings").click()
         expect(page.get_by_role("tab", name="Control")).to_have_attribute("aria-selected", "true")
         browser.close()
+
+
+def test_a_run_from_the_generator_uses_the_options_now_on_the_control_tab(workspace: Path, tmp_path: Path):
+    """The same test must not behave differently from Generator Run than from Control Run: Run (Debug, From step)
+    takes the browsers and options the Control tab shows now, saved as defaults or not."""
+    import json
+
+    with running_app(tmp_path) as url, sync_playwright() as p:
+        browser, page = open_app(p, url)
+        page.get_by_text("Browser & artifacts").click()
+        slowmo = page.locator("#num-slowmo")
+        slowmo.fill("120")
+        slowmo.press("Tab")  # a value the .env does not have
+        page.get_by_test_id("sw-heal").click()
+        open_test(page)
+        page.get_by_role("region", name="Test case editor").get_by_role("button", name="Run", exact=True).click()
+        expect(page.get_by_test_id("tc-run-status")).to_have_text("Passed", timeout=180_000)
+        browser.close()
+    data = json.loads(sorted((tmp_path / "runs").glob("*/run.json"))[-1].read_text(encoding="utf-8"))
+    options = data["config"]["options"]
+    assert options["slowmo"] == 120 and options["selfHeal"] is True
+    assert options["headlessMode"] is True  # still what Control shows (the saved default)
+    assert not options.get("debugOnFailure")  # the pause options belong to Debug, not to a plain Run
+    assert data["config"]["browsers"] == ["chromium"]
