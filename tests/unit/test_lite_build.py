@@ -39,6 +39,23 @@ def test_the_build_leaves_out_the_other_sections_and_the_apis(lite: Path):
     assert "LITE = True" in (lite / "webapp" / "edition.py").read_text(encoding="utf-8")
 
 
+def test_the_folder_comes_with_a_pipeline_workflow_that_does_not_need_the_left_out_cli(lite: Path):
+    """Lite has no webapp.cli_run: a pipeline runs pytest on the suite, and the README says how."""
+    import yaml
+
+    workflow = lite / "ci" / "github-actions-suite.yml"
+    text = workflow.read_text(encoding="utf-8")
+    assert "webapp.cli_run" not in text and "tests/dynamic_test_suite.py" in text
+    data = yaml.safe_load(text)
+    steps = data["jobs"]["suite"]["steps"]
+    assert any("pytest tests/dynamic_test_suite.py" in str(step.get("run", "")) for step in steps)
+    env = data["env"]
+    assert env["headlessMode"] == "true" and {"systemConfig", "envConfig", "runTags"} <= set(env)
+    readme = (lite / "README.md").read_text(encoding="utf-8")
+    assert "Run in a pipeline" in readme and "ci/github-actions-suite.yml" in readme
+    assert not (lite / "webapp" / "cli_run.py").exists()
+
+
 def test_every_module_of_the_built_tree_imports_without_the_left_out_files(lite: Path):
     code = ("import importlib, pkgutil, webapp\n"
             "bad = []\n"

@@ -1,0 +1,93 @@
+# Run your AutoPlay Lite tests in GitHub Actions: on commit, on a schedule, and on demand.
+#
+# Lite has no command-line runner, REST API or scheduler of its own: the pipeline starts the tests and
+# pytest does the work, with the same engine as the Control tab. Copy this file to
+# .github/workflows/test-suite.yml and change the lines marked  # <-- CHANGE.
+# Pass or fail: the job fails when a test fails (a quarantined test still runs, but its failure does not
+# fail the job). junit.xml and the Allure results are uploaded as an artifact; the failure screenshots are in
+# the same artifact (runDir).
+#
+# This file assumes the Lite folder is the root of the repository. If it sits inside a bigger repository
+# (for example in AutomationLite/), set the working-directory and the paths marked  # <-- NESTED.
+name: Test suite
+
+on:
+  push:
+    branches: [main]
+    paths:                       # run only when tests, pages or the framework change  # <-- CHANGE
+      - "workspace/**"
+      - "pages/**"
+      - "utils/**"
+      - "tests/dynamic_test_suite.py"
+  pull_request:
+    paths:
+      - "workspace/**"
+      - "pages/**"
+      - "utils/**"
+      - "tests/dynamic_test_suite.py"
+  schedule:
+    - cron: "30 5 * * 1-5"       # weekdays 05:30 UTC  # <-- CHANGE
+  workflow_dispatch:             # the Run workflow button, with choices
+    inputs:
+      system: {description: System, default: PORTAL}
+      env: {description: Environment, default: dev}
+      tags: {description: Tags (comma-separated), default: smoke}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: suite-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # What to run when nobody picked anything (push, pull request, schedule).  # <-- CHANGE
+  systemConfig: ${{ inputs.system || 'PORTAL' }}
+  envConfig: ${{ inputs.env || 'dev' }}
+  runTags: ${{ inputs.tags || 'smoke' }}
+  browsers: chromium
+  headlessMode: "true"           # a CI machine has no screen (.env.example has false)
+  # Where Data/, Pages/ and Tests/ live.  # <-- NESTED: ${{ github.workspace }}/AutomationLite/workspace
+  AUTOPLAY_WORKSPACE: ${{ github.workspace }}/workspace
+  PYTHONUTF8: "1"
+  # Logins: the variable names are username_env / password_env in Data/systemData.json; the values are
+  # repository secrets (Settings > Secrets and variables > Actions).  # <-- CHANGE
+  PORTAL_DEV_USERNAME: ${{ secrets.PORTAL_DEV_USERNAME }}
+  PORTAL_DEV_PASSWORD: ${{ secrets.PORTAL_DEV_PASSWORD }}
+
+jobs:
+  suite:
+    runs-on: ubuntu-latest       # or windows-latest, or a self-hosted runner inside your network  # <-- CHANGE
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: .     # <-- NESTED: AutomationLite
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements-lock.txt   # <-- NESTED: AutomationLite/requirements-lock.txt
+      - name: Install locked dependencies
+        run: python -m pip install --require-hashes -r requirements-lock.txt
+      - name: Install Playwright Chromium
+        run: python -m playwright install --with-deps chromium
+      - name: Run the tests
+        env:
+          runDir: ${{ runner.temp }}/out/run
+          reportsDir: ${{ runner.temp }}/out/allure-results
+        # add  -n 4  for four parallel workers, --reruns 1  to retry a failed test once
+        # run only some test cases: set runTestIds to a comma-separated list of test IDs
+        run: >
+          python -m pytest tests/dynamic_test_suite.py -v -p no:cacheprovider
+          --alluredir="$reportsDir" --junitxml="${{ runner.temp }}/out/junit.xml"
+      - name: Upload junit.xml, Allure results and failure screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: suite-results
+          path: ${{ runner.temp }}/out
+          retention-days: 14
