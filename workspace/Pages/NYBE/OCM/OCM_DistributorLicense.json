@@ -79,6 +79,18 @@
     "AddWorkforceProgramOwner": {
       "locator": "[data-attributeid='LSI_OCM_WFTComplianceProgramIndividual'] a.add-new-instance",
       "type": "click"
-    }
+    },
+	"UAProcessor_Yes": {
+	  "locator": "[data-attributeid='LSI_OCM_DistIsUAProcessor'] label[for^='boolRadioY_']",
+	  "type": "click"
+	},
+	"UAProcessor_No": {
+	  "locator": "[data-attributeid='LSI_OCM_DistIsUAProcessor'] label[for^='boolRadioN_']",
+	  "type": "click"
+	},
+	"UAProcessorNumber": {
+	  "locator": "[data-attributeid='LSI_OCM_DistUAProcessorNumber'] input",
+	  "type": "text"
+	}
   }
 }
