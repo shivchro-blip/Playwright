@@ -91,6 +91,70 @@
     "AddWorkforceProgramOwner": {
       "locator": "[data-attributeid='LSI_OCM_WFTComplianceProgramIndividual'] a.add-new-instance",
       "type": "click"
+    },
+    "MicroBusHasOtherLicense_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_MicroBusApplicantHasOtherLicenseType'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "MicroBusHasOtherLicense_No": {
+      "locator": "[data-attributeid='LSI_OCM_MicroBusApplicantHasOtherLicenseType'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "MicroBusTPICannabisInterest_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_MicroBusHasTPIOfCannabisInterest'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "MicroBusTPICannabisInterest_No": {
+      "locator": "[data-attributeid='LSI_OCM_MicroBusHasTPIOfCannabisInterest'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "MicroBusIsTPIOfOtherLicensed_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_MicroBusIsTPIOfOtherLicensed'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "MicroBusIsTPIOfOtherLicensed_No": {
+      "locator": "[data-attributeid='LSI_OCM_MicroBusIsTPIOfOtherLicensed'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "MicroBusCultivationOutdoor": {
+      "locator": "[data-attributeid='LSI_OCM_MicroBusCultivationType'] label.radio_label:has-text('Microbusiness Outdoor')",
+      "type": "click"
+    },
+    "MicroBusCultivationMixedLight": {
+      "locator": "[data-attributeid='LSI_OCM_MicroBusCultivationType'] label.radio_label:has-text('Microbusiness Mixed-Light')",
+      "type": "click"
+    },
+    "MicroBusCultivationIndoor": {
+      "locator": "[data-attributeid='LSI_OCM_MicroBusCultivationType'] label.radio_label:has-text('Microbusiness Indoor')",
+      "type": "click"
+    },
+    "MicroBusCultivationCombination": {
+      "locator": "[data-attributeid='LSI_OCM_MicroBusCultivationType'] label.radio_label:has-text('Microbusiness Combination')",
+      "type": "click"
+    },
+    "MicroBusActivityProcessing": {
+      "locator": "[data-attributeid='LSI_OCM_MicroBusAdditionalActivityTypeProcessing'] label.checkbox_label",
+      "type": "click"
+    },
+    "MicroBusActivityDistribution": {
+      "locator": "[data-attributeid='LSI_OCM_MicroBusAdditionalActivityTypeDistribution'] label.checkbox_label",
+      "type": "click"
+    },
+    "MicroBusActivityRetail": {
+      "locator": "[data-attributeid='LSI_OCM_MicroBusAdditionalActivityTypeRetail'] label.checkbox_label",
+      "type": "click"
+    },
+    "CAURD_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantIsLicensedCAURD'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "CAURD_No": {
+      "locator": "[data-attributeid='LSI_OCM_ApplicantIsLicensedCAURD'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "CAURDApplicationNumber": {
+      "locator": "[data-attributeid='LSI_OCM_ExistingCAURDLicenseNumber'] input",
+      "type": "text"
     }
   }
 }

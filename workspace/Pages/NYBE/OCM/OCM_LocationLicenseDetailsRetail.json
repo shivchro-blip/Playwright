@@ -1,0 +1,256 @@
+{
+  "fields": {
+    "PosSystem": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailPOSSytem'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "PosVendorContractUpload": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailPOSVendorContractInvoice'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "ActivitySalesNoDelivery": {
+      "locator": "[data-attributeid='LSI_OCM_LocActivitiesRetailSalesNoDelivery'] label.checkbox_label",
+      "type": "click"
+    },
+    "ActivitySalesWithDelivery": {
+      "locator": "[data-attributeid='LSI_OCM_LocActivitiesRetailSalesWithDelivery'] label.checkbox_label",
+      "type": "click"
+    },
+    "ActivityNonCannabisProducts": {
+      "locator": "[data-attributeid='LSI_OCM_LocActivitiesRetailSellNonCannabisProducts'] label.checkbox_label",
+      "type": "click"
+    },
+    "ActivityConsumptionFacility": {
+      "locator": "[data-attributeid='LSI_OCM_LocActivitiesRetailOperateConsumptionFacility'] label.checkbox_label",
+      "type": "click"
+    },
+    "CoAUpload": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailCoA_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "CoAConfirmation": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailCoAConfirmation'] label.checkbox_label",
+      "type": "click"
+    },
+    "AttestDriversOver21": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailAttestsDriversOver21'] label.checkbox_label",
+      "type": "click"
+    },
+    "SameBuildingConsumption_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailSameBuildingConsumption'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "SameBuildingConsumption_No": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailSameBuildingConsumption'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "ConsumptionAddressLine1": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailComsumptionAddressLine1'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "ConsumptionAddressCity": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailComsumptionAddressCity'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "ConsumptionAddressState": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailComsumptionAddressState'] select",
+      "type": "select"
+    },
+    "ConsumptionAddressZip": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailComsumptionAddressZip'] input",
+      "type": "text"
+    },
+    "NoticeToMunicipalityUpload": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNoticeToMunicipality_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "AddNearbyDispensary": {
+      "locator": ".CRC2 tfoot button.crc2_addbutton:has-text('Add Nearby Retail Dispensary')",
+      "type": "click"
+    },
+    "NearbyDispensaryName": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByOtherRDName'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "NearbyDispensaryStreet": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByOtherRDAddressLine1'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "NearbyDispensaryCity": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByOtherRDAddressCity'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "NearbyDispensaryState": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByOtherRDAddressState'] select",
+      "type": "select"
+    },
+    "NearbyDispensaryZip": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByOtherRDAddressZip'] input",
+      "type": "text"
+    },
+    "NearbyDispensaryDistance": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByOtherRDDistance'] input",
+      "type": "text"
+    },
+    "SaveNearbyDispensary": {
+      "locator": "button.save-close:visible",
+      "type": "click"
+    },
+    "AddNearbyWorship": {
+      "locator": ".CRC2 tfoot button.crc2_addbutton:has-text('Add Nearby House of Worship')",
+      "type": "click"
+    },
+    "NearbyWorshipName": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByHouseOfWorshipName'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "NearbyWorshipStreet": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByHouseOfWorshipAddressLine1'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "NearbyWorshipCity": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByHouseOfWorshipAddressCity'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "NearbyWorshipState": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByHouseOfWorshipAddressState'] select",
+      "type": "select"
+    },
+    "NearbyWorshipZip": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByHouseOfWorshipAddressZip'] input",
+      "type": "text"
+    },
+    "NearbyWorshipDistance": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByHouseOfWorshipDistance'] input",
+      "type": "text"
+    },
+    "SaveNearbyWorship": {
+      "locator": "button.save-close:visible",
+      "type": "click"
+    },
+    "AddNearbySchool": {
+      "locator": ".CRC2 tfoot button.crc2_addbutton:has-text('Add Nearby School')",
+      "type": "click"
+    },
+    "NearbySchoolName": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearBySchoolName'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "NearbySchoolStreet": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearBySchoolAddressLine1'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "NearbySchoolCity": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearBySchoolAddressCity'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "NearbySchoolState": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearBySchoolAddressState'] select",
+      "type": "select"
+    },
+    "NearbySchoolZip": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearBySchoolAddressZip'] input",
+      "type": "text"
+    },
+    "NearbySchoolDistance": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearBySchoolDistance'] input",
+      "type": "text"
+    },
+    "SaveNearbySchool": {
+      "locator": "button.save-close:visible",
+      "type": "click"
+    },
+    "AddNearbyFacility": {
+      "locator": ".CRC2 tfoot button.crc2_addbutton:has-text('Add Nearby Public Facility')",
+      "type": "click"
+    },
+    "NearbyFacilityName": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByMunicipalityFacilityName'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "NearbyFacilityStreet": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByMunicipalityFacilityAddressLine1'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "NearbyFacilityCity": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByMunicipalityFacilityAddressCity'] input",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "NearbyFacilityState": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByMunicipalityFacilityAddressState'] select",
+      "type": "select"
+    },
+    "NearbyFacilityZip": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByMunicipalityFacilityAddressZip'] input",
+      "type": "text"
+    },
+    "NearbyFacilityDistance": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailNearByMunicipalityFacilityDistance'] input",
+      "type": "text"
+    },
+    "SaveNearbyFacility": {
+      "locator": "button.save-close:visible",
+      "type": "click"
+    },
+    "DriveThru_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailOfferDriveThru'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "DriveThru_No": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailOfferDriveThru'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "HasHiredManagementStaff_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailHasHiredManagementStaff'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "HasHiredManagementStaff_No": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailHasHiredManagementStaff'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "ManagementListUpload": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailManagementList_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "AttestNoHireManagementStaff": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailAttestNoHireManagementStaff'] label.checkbox_label",
+      "type": "click"
+    },
+    "MedicalOnlyDispensary_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailROLocIsMedicalOnlyDispensery'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "MedicalOnlyDispensary_No": {
+      "locator": "[data-attributeid='LSI_OCM_LocRetailROLocIsMedicalOnlyDispensery'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "MedicalPatientPrioritizationUpload": {
+      "locator": "[data-attributeid='LSI_OCM_LocROMedicalPatientPrioritization_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "MedicalPatientPrioritizationAlreadySubmitted": {
+      "locator": "[data-attributeid='LSI_OCM_LocROMedicalPatientPrioritizationAlreadySumitted'] label.checkbox_label",
+      "type": "click"
+    }
+  }
+}
