@@ -1,0 +1,37 @@
+{
+  "fields": {
+    "UnresolvedLitigation": {
+      "locator": "[data-attributeid='LSI_OCMHMPFP22_Unresolved_Litigation'] textarea",
+      "type": "text",
+      "autoGen": "desc"
+    },
+    "MinorityOwnedBusiness_Yes": {
+      "locator": "[data-attributeid='LSI_OCMHMPFP22_Minority_Owned_Business'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "MinorityOwnedBusiness_No": {
+      "locator": "[data-attributeid='LSI_OCMHMPFP22_Minority_Owned_Business'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "MinorityOwnedUpload": {
+      "locator": "[data-attributeid='LSI_OCMHMPFP22_Minority_Owned_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "CapitalizationTableUpload": {
+      "locator": "[data-attributeid='LSI_OCMHMPFP22_Capitalization_Table_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "OrganizationChartUpload": {
+      "locator": "[data-attributeid='LSI_OCMHMPFP22_Organization_Chart_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "FloorPlanUpload": {
+      "locator": "[data-attributeid='LSI_OCMHMPFP22_Hemp_Floor_Plan_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    }
+  }
+}

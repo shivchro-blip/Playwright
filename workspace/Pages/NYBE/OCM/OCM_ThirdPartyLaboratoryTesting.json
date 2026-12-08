@@ -1,0 +1,44 @@
+{
+  "fields": {
+    "ThirdPartyLab": {
+      "locator": "[data-attributeid='LSI_HMPP21_ThirdPartyLab'] textarea",
+      "type": "text",
+      "autoGen": "desc"
+    },
+    "ThirdPartyLabCert_Yes": {
+      "locator": "[data-attributeid='LSI_OCMHMPFP22_ThirdPartyLab_Cert'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "ThirdPartyLabCert_No": {
+      "locator": "[data-attributeid='LSI_OCMHMPFP22_ThirdPartyLab_Cert'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "ThirdPartyLabCertUpload": {
+      "locator": "[data-attributeid='LSI_OCMHMPFP22_ThirdPartyLab_CertUpload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "AddAdditionalLab": {
+      "locator": "[data-opaid^='global_global_e_bd413ec6'] tfoot button.crc2_addbutton",
+      "type": "click"
+    },
+    "AdditionalLabName": {
+      "locator": "[data-attributeid='LSI_HMP_AddThirdPartyLabName'] input",
+      "type": "text",
+      "autoGen": "legalNameLLC"
+    },
+    "AdditionalLabCertUpload": {
+      "locator": "[data-attributeid='LSI_HMP_AddThirdPartyLab_CertUpload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "SaveAdditionalLab": {
+      "locator": "button.save-close:visible",
+      "type": "click"
+    },
+    "CancelAdditionalLab": {
+      "locator": ".modal-footer button.btn-default[data-dismiss='modal']:visible",
+      "type": "click"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "fields": {
+    "BusinessModel": {
+      "locator": "[data-attributeid='LSI_HMPP21_BusinessModel'] textarea",
+      "type": "text",
+      "autoGen": "desc"
+    },
+    "BusinessModelUpload": {
+      "locator": "[data-attributeid='LSI_HMPP21_BusinessModelUpload'] label.checkbox_label",
+      "type": "click"
+    },
+    "BusinessModelUploadFile": {
+      "locator": "[data-opaid='global_global_g_4'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "WhiteLabel_Yes": {
+      "locator": "[data-attributeid='LSI_HMPP21_WhiteLabel'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "WhiteLabel_No": {
+      "locator": "[data-attributeid='LSI_HMPP21_WhiteLabel'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "AnotherProcessor_Yes": {
+      "locator": "[data-attributeid='LSI_HMPP21_AnotherProcessor'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "AnotherProcessor_No": {
+      "locator": "[data-attributeid='LSI_HMPP21_AnotherProcessor'] label[for^='boolRadioN_']",
+      "type": "click"
+    }
+  }
+}
