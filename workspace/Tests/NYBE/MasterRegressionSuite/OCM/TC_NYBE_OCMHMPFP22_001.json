@@ -297,7 +297,177 @@
 		  },
 		  {
 			"commonAction": "Save and continue"
-		  }
+		  },
+        {
+          "screen": "OCM_AuthorizedPersonSubmittingtheApplication",
+          "formData": {
+            "AuthorizedPerson": "click",
+            "PhotoIdFrontUpload": null,
+            "PhotoIdBackUpload": null
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "OCM_PrimaryContact",
+          "formData": {
+            "HMPP21_ContactID": "Other",
+            "HMPP21_ContactTitle": "President",
+            "HMPP21_ContactFirstName": null,
+            "HMPP21_ContactLastName": null,
+            "HMPP21_ContactAddress1": null,
+            "HMPP21_ContactCity": null,
+            "HMPP21_ContactZip": null,
+            "HMPP21_ContactPhone": null,
+            "HMPP21_Email": null
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "OCM_CannabinoidHempProcessorBusinessOverview",
+          "formData": {
+            "BusinessModel": null,
+            "BusinessModelUpload": "click",
+            "BusinessModelUploadFile": null
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "OCM_HempProcessingLocations",
+          "formData": {
+            "ProcessorLocation": "click"
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "OCM_ProofOfHempGrowerStatus",
+          "formData": {
+            "AuthorizedHempGrower_Yes": "click",
+            "HempGrowerAuthorizationNumber": "HEMP-G-000001",
+            "HempGrownCounty": null,
+            "HempGrowerLetterUpload": null
+          }
+        },
+        {
+          "commonAction": "Next"
+        },
+        {
+          "screen": "OCM_OwnershipStructure",
+          "formData": {
+            "UnresolvedLitigation": null,
+            "MinorityOwnedBusiness_Yes": "click",
+            "MinorityOwnedUpload": null,
+            "CapitalizationTableUpload": null,
+            "OrganizationChartUpload": null,
+            "FloorPlanUpload": null
+          }
+        },
+        {
+          "commonAction": "Next"
+        },
+        {
+          "screen": "OCM_WorkersCompensationInsurance",
+          "formData": {
+            "WCBHasCoverage_Yes": "click"
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "OCM_WorkersCompensationInsuranceCoverage",
+          "formData": {
+            "CoverageNotListed": "click"
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "OCM_WorkersCompensationInsuranceCoverage",
+          "formData": {
+            "WorkersCompInsuranceUpload": null
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "OCM_ThirdPartyLaboratoryTesting",
+          "formData": {
+            "ThirdPartyLab": null,
+            "ThirdPartyLabCert_Yes": "click",
+            "ThirdPartyLabCertUpload": null,
+            "AddAdditionalLab": "click",
+            "AdditionalLabName": null,
+            "AdditionalLabCertUpload": null,
+            "SaveAdditionalLab": "click"
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "OCM_HempAttestations",
+          "formData": {
+            "AttestComplyLaw": "click",
+            "AttestExperience": "click",
+            "AttestSOPs": "click",
+            "AttestPHL33B": "click",
+            "AttestAgreeToConditions": "click"
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "commonAction": "Next"
+        },
+        {
+          "commonAction": "Proceed to payment"
+        },
+        {
+          "screen": "PaymentDetails",
+          "formData": {
+            "checkoutButton": "click"
+          }
+        },
+        {
+          "screen": "PaymentDetails",
+          "formData": {
+            "cardNumber": null,
+            "expirationDate": null,
+            "cvv": null,
+            "firstName": null,
+            "lastName": null,
+            "addressLine1": null,
+            "city": null,
+            "state": null,
+            "zipCode": null,
+            "email": null,
+            "phone": null
+          }
+        },
+        {
+          "screen": "PaymentDetails",
+          "do": [
+            {
+              "field": "submitPayment",
+              "click": true
+            },
+            {
+              "field": "submitPayment",
+              "wait": 5
+            }
+          ]
+        }
       ]
     }
   ]

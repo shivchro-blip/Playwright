@@ -1,0 +1,25 @@
+{
+  "fields": {
+    "WCBHasCoverage_Yes": {
+      "locator": "[data-attributeid='LSI_HMPP21_WCBHasCoverage'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "WCBHasCoverage_No": {
+      "locator": "[data-attributeid='LSI_HMPP21_WCBHasCoverage'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "WCBHasExempt_Yes": {
+      "locator": "[data-attributeid='LSI_HMPP21_WCBHasExempt'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "WCBHasExempt_No": {
+      "locator": "[data-attributeid='LSI_HMPP21_WCBHasExempt'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "WCBExemptionCertificateUpload": {
+      "locator": "[data-opaid='global_global_g_6'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    }
+  }
+}
