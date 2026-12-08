@@ -7,18 +7,17 @@
 """
 from __future__ import annotations
 
-import contextlib
 import hashlib
 import json
 import logging
-import os
 import threading
 import re
 import uuid
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 from webapp.services import history
+from webapp.services.private_files import path_lock, replace_file
 
 NAME_RE = re.compile(r"^[\w .()\-]+$")
 DEFAULT_INDENT = "  "
@@ -75,22 +74,6 @@ def current_hash(path: Path) -> str | None:
     return content_hash(path.read_text(encoding="utf-8-sig"))
 
 
-_path_locks: dict[str, threading.Lock] = {}
-_path_locks_guard = threading.Lock()
-
-
-@contextlib.contextmanager
-def path_lock(path: Path) -> Iterator[None]:
-    """Hold this file for a read-modify-write within this process. The app's UI, its API (worker threads), finished
-    runs and schedules can write the same file at the same moment: without it the second writer silently undoes the
-    first (both pass the hash check before either writes)."""
-    key = str(Path(path).resolve())
-    with _path_locks_guard:
-        lock = _path_locks.setdefault(key, threading.Lock())
-    with lock:
-        yield
-
-
 def atomic_write_text(path: Path, text: str) -> None:
     """Replace `path` with `text` in one step. The temporary file has a name of its own, so two writers never write
     into, or move, each other's half-written file (a shared `<name>.tmp` could end up as the saved file)."""
@@ -99,7 +82,7 @@ def atomic_write_text(path: Path, text: str) -> None:
     tmp = path.with_name(f"{path.name}.{uuid.uuid4().hex[:12]}.tmp")
     try:
         tmp.write_text(text, encoding="utf-8")
-        os.replace(tmp, path)
+        replace_file(tmp, path)
     except BaseException:
         tmp.unlink(missing_ok=True)
         raise
