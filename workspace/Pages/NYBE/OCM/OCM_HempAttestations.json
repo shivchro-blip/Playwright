@@ -13,11 +13,19 @@
       "type": "click"
     },
     "AttestPHL33B": {
-      "locator": "[data-attributeid='LSI_HMPP21_AttestPHL33B'] label.checkbox_label",
+      "locator": "[data-attributeid='LSI_HMPP21_AttestPHL33B'] label.checkbox_label, [data-attributeid='LSI_HMPR21_AttestPHL33B'] label.checkbox_label",
       "type": "click"
     },
     "AttestAgreeToConditions": {
       "locator": "[data-attributeid='LSI_HMPP21_AttestAgreeToConditions'] label.checkbox_label",
+      "type": "click"
+    },
+    "AttestStateandLocalLaw": {
+      "locator": "[data-attributeid='LSI_HMPR21_AttestStateandLocalLaw'] label.checkbox_label",
+      "type": "click"
+    },
+    "AttestConditions": {
+      "locator": "[data-attributeid='LSI_HMPR21_AttestConditions'] label.checkbox_label",
       "type": "click"
     }
   }

@@ -1,0 +1,21 @@
+{
+  "fields": {
+    "HasCOA_Yes": {
+      "locator": "[data-attributeid='LSI_HTMP22_TempRetailHasCOA'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "HasCOA_No": {
+      "locator": "[data-attributeid='LSI_HTMP22_TempRetailHasCOA'] label[for^='boolRadioN_']",
+      "type": "click"
+    },
+    "AttestNoCOA": {
+      "locator": "[data-attributeid='LSI_HTMP22_TempRetailAttestNoCOA'] label.checkbox_label",
+      "type": "click"
+    },
+    "CertificateOfAuthorityUpload": {
+      "locator": "[data-attributeid='LSI_HTMP22_TempRetailTaxCoA_Upload'] label.fileUpload_button",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    }
+  }
+}
