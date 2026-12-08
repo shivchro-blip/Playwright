@@ -873,7 +873,8 @@ class TestEditor:
             run, vault_errors = self.svc.launch(system, env, tags, [test_id],
                                                 browsers=(current or {}).get("browsers") or None,
                                                 extra_options={**(current or {}).get("options", {}), **(extra or {})}
-                                                or None)
+                                                or None,
+                                                typed_credentials=(current or {}).get("credentials") or None)
         except (ValueError, RuntimeError) as e:
             ui.notify(str(e), type="negative")
             return

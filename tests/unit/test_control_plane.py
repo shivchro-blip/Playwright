@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 import socket
 import sys
 import threading
@@ -187,3 +188,21 @@ def test_supervisor_starts_restarts_and_stops(tmp_path):
     store.update("a", running=False)
     sup.check()
     assert sup.state("a")["process"] == "stopped" and "ext" not in sup.states
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX permission bits")
+def test_service_tokens_are_created_private_not_made_private_afterwards(tmp_path, monkeypatch):
+    from webapp.services import private_files
+    created = []
+    real_open = os.open
+
+    def recording_open(path, flags, mode=0o777, *a, **k):
+        created.append((Path(path).name, mode))
+        return real_open(path, flags, mode, *a, **k)
+
+    monkeypatch.setattr(private_files.os, "open", recording_open)
+    store = TenantStore(tmp_path)
+    store.add(Tenant("team-a", "Team A", "http://127.0.0.1:8101/", managed=True, port=8101))
+    store.set_token(store.get("team-a"), "any_abcdefgh123")
+    assert any(name.startswith("secrets.env.") and mode == 0o600 for name, mode in created)
+    assert not list(tmp_path.glob("*.tmp")) and store.token(store.get("team-a")) == "any_abcdefgh123"

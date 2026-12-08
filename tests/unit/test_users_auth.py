@@ -129,6 +129,21 @@ def test_api_needs_sign_in_or_a_token_and_checks_roles(app_client):
     assert ("ann", "api.post", 201) in actions and ("vic", "denied", None) in actions
 
 
+def test_an_api_rerun_of_a_run_that_paused_on_failure_does_not_pause(app_client):
+    """A script asked for the re-run: Pause on failure would leave it waiting for nobody (the API refuses it on a new
+    run, and a re-run must not bring it back)."""
+    from webapp.services.run_manager import RunConfig
+    client, svc = app_client
+    admin = {"Authorization": f"Bearer {svc.users.new_token('ann')}"}
+    run = svc.runs.start(RunConfig(system="SMOKE", env="dev", tags=["smoke"],
+                                   options={"debugOnFailure": True, "debugPauseBefore": "2"}))
+    run.status = "failed"
+    again = client.post(f"/api/runs/{run.id}/rerun", headers=admin)
+    assert again.status_code == 201
+    options = again.json()["config"]["options"]
+    assert "debugOnFailure" not in options and "debugPauseBefore" not in options
+
+
 def test_browser_sign_in_with_session_cookie_and_throttling(app_client):
     client, svc = app_client
     page = client.get("/", follow_redirects=False)

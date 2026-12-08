@@ -32,11 +32,25 @@ def _parser() -> argparse.ArgumentParser:
                    help="Only this set of a test case's data file (default: every set)")
     p.add_argument("--headed", action="store_true", help="Show the browser (default: headless)")
     p.add_argument("--log-level", choices=LEVELS, default="INFO", help="Console log level (default: INFO)")
+    p.add_argument("--retries", type=int, default=None, metavar="N",
+                   help="Run a failed test again, up to N times (default: retryFailed from .env, else 0)")
     p.add_argument("--workspace", help="Workspace folder (default: AUTOPLAY_WORKSPACE or the repo's workspace)")
     p.add_argument("--out", help="Folder for run results (default: <workspace>/reports/runs)")
     p.add_argument("--timeout-minutes", type=float, default=0, help="Cancel the run after this long (0: no limit)")
     p.add_argument("--quiet", action="store_true", help="Do not stream the console")
     return p
+
+
+def _retries(given: int | None, saved: str | None) -> int:
+    """--retries if given, else the saved default (.env retryFailed), the same as a run from the app."""
+    if given is not None:
+        if given < 0:
+            raise SystemExit("--retries must be 0 or more")
+        return given
+    try:
+        return max(0, int(str(saved or "0").strip() or "0"))
+    except ValueError:
+        return 0
 
 
 def _split(value: str | None) -> list[str]:
@@ -68,6 +82,7 @@ def main(argv: list[str] | None = None) -> int:
     config = RunConfig(system=system, env=env, tags=tags, browsers=_split(args.browsers) or ["chromium"],
                        workers=max(1, args.workers), test_ids=list(args.test_id),
                        options={"headlessMode": not args.headed, "LOG_LEVEL": args.log_level,
+                                "retryFailed": _retries(args.retries, saved.get("retryFailed")),
                                 **({"runDataSet": args.data_set} if args.data_set else {})})
     try:
         run = manager.start(config)

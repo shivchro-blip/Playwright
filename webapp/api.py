@@ -516,7 +516,8 @@ def rerun(run_id: str, user=require("run", scoped=True)) -> dict:
         raise HTTPException(404, "Run not found")
     authorize(user, "run", run.config.system, run.config.env, f"/runs/{run_id}/rerun")
     try:
-        return runs.rerun(run_id).to_dict()
+        # a script or pipeline is not watching: a re-run of a run that paused on failure must not wait for nobody
+        return runs.rerun(run_id, without_pause=True).to_dict()
     except ValueError as e:  # stored config no longer valid (e.g. a removed run option)
         raise HTTPException(400, str(e)) from e
     except RuntimeError as e:

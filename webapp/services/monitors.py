@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Callable
 
 from webapp.services.events import publish_on
-from webapp.services.json_files import NAME_RE, ConflictError, read_json, write_json
+from webapp.services.json_files import NAME_RE, ConflictError, atomic_write_text, read_json, write_json
 from webapp.services.notifier import Message, validate_channel
 
 logger = logging.getLogger(__name__)
@@ -184,10 +184,7 @@ class History:
 
     def save(self, data: dict) -> None:
         data["checks"] = data["checks"][-MAX_CHECKS:]
-        self.path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = self.path.with_name(self.path.name + ".tmp")
-        tmp.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
-        tmp.replace(self.path)
+        atomic_write_text(self.path, json.dumps(data, indent=1, ensure_ascii=False))
 
 
 def record_check(data: dict, at: str, run_id: str, states: dict[str, str], where: dict[str, str]

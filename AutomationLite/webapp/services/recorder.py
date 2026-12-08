@@ -653,21 +653,20 @@ def save_profiles(workspace: Path, system: str, screen: str, profiles: dict[str,
     """What each recorded element looked like, where self-healing reads it (Data/locatorProfiles/<SYSTEM>.json),
     so a locator that stops matching later can be healed from the first run on."""
     from datetime import datetime
+    from webapp.services.json_files import atomic_write_text, path_lock
     path = Path(workspace) / "Data" / "locatorProfiles" / f"{system}.json"
-    try:
-        data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-    except (OSError, ValueError):
-        data = {}
-    stamp = datetime.now().isoformat(timespec="seconds")
-    for name, profile in profiles.items():
-        data.setdefault(screen, {})[renames.get(name, name)] = {**profile, "seen": stamp, "run": "recording"}
-    try:
-        path.parent.mkdir(parents=True, exist_ok=True)
-        tmp = path.with_name(path.name + ".tmp")
-        tmp.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
-        tmp.replace(path)
-    except OSError:
-        logger.warning("Could not save the recorded locator profiles", exc_info=True)
+    with path_lock(path):  # the same file a finishing run updates (webapp/services/heals.py)
+        try:
+            data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+        except (OSError, ValueError):
+            data = {}
+        stamp = datetime.now().isoformat(timespec="seconds")
+        for name, profile in profiles.items():
+            data.setdefault(screen, {})[renames.get(name, name)] = {**profile, "seen": stamp, "run": "recording"}
+        try:
+            atomic_write_text(path, json.dumps(data, indent=1, ensure_ascii=False))
+        except OSError:
+            logger.warning("Could not save the recorded locator profiles", exc_info=True)
 
 
 @dataclass

@@ -108,9 +108,14 @@ async def save_checkpoint(base: Path | str, test_id: str, step: int, page) -> Pa
         path = checkpoint_path(base, test_id, step)
         path.parent.mkdir(parents=True, exist_ok=True)
         tmp = path.with_suffix(".json.tmp")
-        tmp.write_text(json.dumps(data), encoding="utf-8")
+        tmp.unlink(missing_ok=True)
+        # session cookies: created readable by this account only, never world-readable even for a moment (writing
+        # first and calling chmod afterwards left a window in which another account could read the file)
+        fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(json.dumps(data))
         try:
-            tmp.chmod(0o600)
+            tmp.chmod(0o600)  # exactly that mode, whatever the umask did
         except OSError:
             pass
         tmp.replace(path)

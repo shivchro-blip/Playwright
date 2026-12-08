@@ -14,7 +14,10 @@ from webapp.ui.components import text
 from webapp.ui.theme import icon
 
 
-def open_plan(system: str | None, env: str | None, on_started: Callable[[str], None]) -> None:
+def open_plan(system: str | None, env: str | None, on_started: Callable[[str], None],
+              run_settings: Callable[[], dict] | None = None) -> None:
+    """The Plan dialog of the Control tab. `run_settings` gives the browsers, options and typed login values the
+    Control tab shows when Run is pressed, so a planned run goes the way the tab's own Run would."""
     svc = services()
     if not system or not env:
         ui.notify("Pick a system and an environment first.", type="warning")
@@ -77,7 +80,11 @@ def open_plan(system: str | None, env: str | None, on_started: Callable[[str], N
             if result is None or not result.chosen or not guard("run", "run a plan", system, system=system, env=env):
                 return
             try:
-                started = svc.start_tests(system, result.test_ids, env, trigger="plan")
+                current = run_settings() if run_settings else {}
+                started = svc.start_tests(system, result.test_ids, env, trigger="plan",
+                                          browsers=current.get("browsers") or None,
+                                          options=current.get("options") or None,
+                                          typed_credentials=current.get("credentials") or None)
             except Exception as e:  # noqa: BLE001 - the journeys' JourneyError, a full queue
                 ui.notify(str(e), type="negative")
                 return

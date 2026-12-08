@@ -12,10 +12,12 @@ import json
 import logging
 import threading
 import re
+import uuid
 from pathlib import Path
 from typing import Any
 
 from webapp.services import history
+from webapp.services.private_files import path_lock, replace_file
 
 NAME_RE = re.compile(r"^[\w .()\-]+$")
 DEFAULT_INDENT = "  "
@@ -72,25 +74,38 @@ def current_hash(path: Path) -> str | None:
     return content_hash(path.read_text(encoding="utf-8-sig"))
 
 
+def atomic_write_text(path: Path, text: str) -> None:
+    """Replace `path` with `text` in one step. The temporary file has a name of its own, so two writers never write
+    into, or move, each other's half-written file (a shared `<name>.tmp` could end up as the saved file)."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f"{path.name}.{uuid.uuid4().hex[:12]}.tmp")
+    try:
+        tmp.write_text(text, encoding="utf-8")
+        replace_file(tmp, path)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+
+
 def write_json(path: Path, data: Any, expected_hash: str | None, indent: str | None = None) -> str:
     """Write atomically. expected_hash: hash from the last read, or None for a new file.
-    Returns the new hash."""
+    Returns the new hash. The hash check and the write happen under one lock per file, so of two saves made from
+    the same version only the first succeeds; the other gets a ConflictError instead of overwriting it."""
     path = Path(path)
-    on_disk = current_hash(path)
-    if expected_hash is None and on_disk is not None:
-        raise ConflictError(f"{path.name} already exists.")
-    if expected_hash is not None and on_disk != expected_hash:
-        raise ConflictError(f"{path.name} was changed on disk since you opened it. Reload it first.")
-    if indent is None:
-        indent = detect_indent(path.read_text(encoding="utf-8-sig")) if on_disk else DEFAULT_INDENT
+    with path_lock(path):
+        on_disk = current_hash(path)
+        if expected_hash is None and on_disk is not None:
+            raise ConflictError(f"{path.name} already exists.")
+        if expected_hash is not None and on_disk != expected_hash:
+            raise ConflictError(f"{path.name} was changed on disk since you opened it. Reload it first.")
+        if indent is None:
+            indent = detect_indent(path.read_text(encoding="utf-8-sig")) if on_disk else DEFAULT_INDENT
 
-    text = json.dumps(data, indent=indent, ensure_ascii=False) + "\n"
-    if on_disk:
-        history.snapshot(path, path.read_text(encoding="utf-8-sig"))  # the version this save replaces
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
-    tmp.replace(path)
+        text = json.dumps(data, indent=indent, ensure_ascii=False) + "\n"
+        if on_disk:
+            history.snapshot(path, path.read_text(encoding="utf-8-sig"))  # the version this save replaces
+        atomic_write_text(path, text)
     note_write(path)
     return content_hash(text)
 

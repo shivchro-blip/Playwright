@@ -17,6 +17,7 @@ It streams the console, builds the same built-in report, and ends with the exit 
 | `--data-set NAME` | Only this set of a test case's data file; without it a test case with a data set runs once per set. |
 | `--headed` | Show the browser. Without it the run is headless. |
 | `--log-level` | `ERROR`, `WARNING`, `INFO` (default) or `DEBUG`; same as the Control tab's *Console log level*. |
+| `--retries N` | Run a failed test again, up to N times. Default: `retryFailed` in `.env` (the Control tab's *Retry failed tests* saved as default), else 0. |
 | `--workspace`, `--out` | Workspace folder (default `AUTOPLAY_WORKSPACE` or the repo's) and where run folders go. |
 | `--timeout-minutes N` | Cancel the run after N minutes. |
 | `--quiet` | Do not stream the console. |
