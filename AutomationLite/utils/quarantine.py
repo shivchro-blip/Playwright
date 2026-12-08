@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import re
 import time
+import uuid
 from pathlib import Path
 
 import pytest
@@ -41,10 +42,14 @@ def base_id(test_id: str) -> str:
 def save(workspace: Path | str, tests: dict[str, dict]) -> None:
     path = path_for(workspace)
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps({"tests": dict(sorted(tests.items()))}, indent=2, ensure_ascii=False) + "\n",
-                   encoding="utf-8")
-    tmp.replace(path)
+    tmp = path.with_name(f"{path.name}.{uuid.uuid4().hex[:12]}.tmp")  # never another writer's half-written file
+    try:
+        tmp.write_text(json.dumps({"tests": dict(sorted(tests.items()))}, indent=2, ensure_ascii=False) + "\n",
+                       encoding="utf-8")
+        tmp.replace(path)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
 
 
 def add(workspace: Path | str, test_id: str, reason: str = "") -> None:

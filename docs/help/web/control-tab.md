@@ -20,7 +20,7 @@
 
 **Login credentials** lists the env var names the selected system/environment needs and whether each is set in `.env`. Values are never shown.
 
-A variable that is **not** set in `.env` or the environment gets a box: type the value there and it is used for the next runs of this page session only. Values from `.env` always win, so the box is a fallback. Typed values are held in memory, never written to disk or to `.env`, masked in the console and test messages, and not sent to AI assist. A re-run of the same run reuses them; scheduled runs do not (they use `.env` only), and they are gone when the app restarts.
+A variable that is **not** set in `.env` or the environment gets a box: type the value there and it is used for the next runs of this page session only. Values from `.env` always win, so the box is a fallback. Typed values are held in memory, never written to disk or to `.env`, masked in the console and test messages, and not sent to AI assist. A re-run of the same run reuses them, and so do runs started from the Generator and from **Plan**; scheduled runs, journeys, monitors and change-impact runs do not (they use `.env` only), and they are gone when the app restarts.
 
 **Save as defaults** writes the current selections into `.env` so the app (and command-line runs) start with them. Credentials and other lines in `.env` are left untouched.
 
@@ -53,7 +53,8 @@ environment, and says why each one is in or left out:
 After the critical journeys' test cases, the rest are taken by risk per second of run time until the budget is spent;
 a test case's time is its median duration in recent runs (or the system's typical test time when it has none).
 **Left out** lists the rest with the reason ("over the budget", "nothing points to a risk"), and a risky test case
-that did not fit is named at the top. **Run these N** starts a run of exactly the planned test cases.
+that did not fit is named at the top. **Run these N** starts a run of exactly the planned test cases, with the
+browsers, Browser & artifacts options and typed logins this tab shows at that moment (as **Run** would).
 
 From CI, for a pull request within a time budget:
 
@@ -131,4 +132,4 @@ Only one run at a time is allowed by default, because local runs drive real brow
 
 ## Run one test from the Generator
 
-In **Generator → Test cases**, the **Run** button runs only the open test case (on its environment, with your saved browser options) and shows the run right there, without leaving the test case: **Open in Control** shows the same run here.
+In **Generator → Test cases**, the **Run** button runs only the open test case (on its environment, with the browsers, options and typed logins this tab shows) and shows the run right there, without leaving the test case: **Open in Control** shows the same run here.

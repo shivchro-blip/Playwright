@@ -39,6 +39,36 @@ from webapp.services.users import UserStore
 from webapp.settings import Settings, get_settings
 
 
+# The saved defaults (.env) a run started without the Control tab takes: what Control's Run setup and Browser &
+# artifacts set and "Save as defaults" writes. Retries and the log level are options of the pytest command, not
+# variables the suite reads from .env itself, so they must be passed here or a saved choice is silently ignored.
+SAVED_RUN_OPTIONS = ("headlessMode", "slowmo", "browserConfigMaximized", "browserConfigWidth", "browserConfigHeight",
+                     "pageWaitUntil", "recording", "tracing", "snapshots", "selfHeal", "a11yScan", "stepCapture",
+                     "retryFailed", "LOG_LEVEL")
+
+
+def saved_run_options(defaults: dict[str, str]) -> dict[str, object]:
+    """The SAVED_RUN_OPTIONS of a loaded .env. A hand-edited value the run would refuse (LOG_LEVEL=info, retries
+    that are not a number) is corrected or left out, so it can never stop a journey, monitor or plan from starting."""
+    from webapp.services.env_config import LEVELS
+    out: dict[str, object] = {}
+    for key in SAVED_RUN_OPTIONS:
+        if key not in defaults:
+            continue
+        value: object = defaults[key]
+        if key == "LOG_LEVEL":
+            value = str(value).strip().upper()
+            if value not in LEVELS:
+                continue
+        elif key == "retryFailed":
+            try:
+                value = max(0, int(str(value).strip() or "0"))
+            except ValueError:
+                continue
+        out[key] = value
+    return out
+
+
 @dataclass
 class Services:
     settings: Settings
@@ -131,35 +161,38 @@ class Services:
         return self._start_selection(system, tags, test_ids, env, browsers, trigger)
 
     def start_tests(self, system: str, test_ids: list[str], env: str, trigger: str = "",
-                    browsers: list[str] | None = None):
-        """One run with exactly these test cases of a system (the ones a change reaches, for example)."""
+                    browsers: list[str] | None = None, options: dict | None = None,
+                    typed_credentials: dict[str, str] | None = None):
+        """One run with exactly these test cases of a system (the ones a change reaches, for example). `options` and
+        `typed_credentials` are for a run a person starts from the Control tab (its Plan): what that tab shows."""
         from webapp.services.journeys import JourneyError
 
         if env not in self.systems.environments(system):
             raise JourneyError(f"{system} has no environment {env!r} in systemData.json.")
         tags, runnable = self.journeys.selection(system, test_ids)
-        return self._start_selection(system, tags, runnable, env, browsers, trigger)
+        return self._start_selection(system, tags, runnable, env, browsers, trigger, options, typed_credentials)
 
     def _start_selection(self, system: str, tags: list[str], test_ids: list[str], env: str,
-                         browsers: list[str] | None, trigger: str):
-        return self.launch(system, env, tags, test_ids, browsers=browsers, trigger=trigger)[0]
+                         browsers: list[str] | None, trigger: str, options: dict | None = None,
+                         typed_credentials: dict[str, str] | None = None):
+        return self.launch(system, env, tags, test_ids, browsers=browsers, extra_options=options, trigger=trigger,
+                           typed_credentials=typed_credentials)[0]
 
     def launch(self, system: str, env: str, tags: list[str], test_ids: list[str], *,
-               browsers: list[str] | None = None, extra_options: dict | None = None, trigger: str = ""):
+               browsers: list[str] | None = None, extra_options: dict | None = None, trigger: str = "",
+               typed_credentials: dict[str, str] | None = None):
         """The one way the app starts a run of chosen test cases (Generator Run and Run from a step, journeys,
         monitors, change impact): browser and artifact options from .env and the saved browsers, unless the caller
         passes `browsers` or `extra_options` (the Generator passes what the Control tab shows), logins typed or
         from the secret store. Returns (run, secret store errors by key)."""
-        from webapp.services.env_config import FIELDS
         from webapp.services.run_manager import RunConfig
 
         defaults = self.env.load()
-        options = {f.key: defaults[f.key] for f in FIELDS if f.group in ("Browser", "Artifacts")
-                   and f.key != "del_allure" and f.key in defaults}
+        options = saved_run_options(defaults)
         options.update(extra_options or {})
         browsers = browsers or [b.strip() for b in defaults.get("browsers", "").split(",") if b.strip()] \
             or ["chromium"]
-        credentials, _, vault_errors = self.prepare_credentials(system, [env])
+        credentials, _, vault_errors = self.prepare_credentials(system, [env], typed_credentials)
         run = self.runs.start(RunConfig(system=system, env=env, tags=tags, browsers=browsers,
                                         options=options, test_ids=test_ids),
                               expected=len(test_ids) * len(browsers), trigger=trigger, credentials=credentials)

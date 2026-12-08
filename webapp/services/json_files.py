@@ -7,13 +7,16 @@
 """
 from __future__ import annotations
 
+import contextlib
 import hashlib
 import json
 import logging
+import os
 import threading
 import re
+import uuid
 from pathlib import Path
-from typing import Any
+from typing import Any, Iterator
 
 from webapp.services import history
 
@@ -72,25 +75,54 @@ def current_hash(path: Path) -> str | None:
     return content_hash(path.read_text(encoding="utf-8-sig"))
 
 
+_path_locks: dict[str, threading.Lock] = {}
+_path_locks_guard = threading.Lock()
+
+
+@contextlib.contextmanager
+def path_lock(path: Path) -> Iterator[None]:
+    """Hold this file for a read-modify-write within this process. The app's UI, its API (worker threads), finished
+    runs and schedules can write the same file at the same moment: without it the second writer silently undoes the
+    first (both pass the hash check before either writes)."""
+    key = str(Path(path).resolve())
+    with _path_locks_guard:
+        lock = _path_locks.setdefault(key, threading.Lock())
+    with lock:
+        yield
+
+
+def atomic_write_text(path: Path, text: str) -> None:
+    """Replace `path` with `text` in one step. The temporary file has a name of its own, so two writers never write
+    into, or move, each other's half-written file (a shared `<name>.tmp` could end up as the saved file)."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_name(f"{path.name}.{uuid.uuid4().hex[:12]}.tmp")
+    try:
+        tmp.write_text(text, encoding="utf-8")
+        os.replace(tmp, path)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+
+
 def write_json(path: Path, data: Any, expected_hash: str | None, indent: str | None = None) -> str:
     """Write atomically. expected_hash: hash from the last read, or None for a new file.
-    Returns the new hash."""
+    Returns the new hash. The hash check and the write happen under one lock per file, so of two saves made from
+    the same version only the first succeeds; the other gets a ConflictError instead of overwriting it."""
     path = Path(path)
-    on_disk = current_hash(path)
-    if expected_hash is None and on_disk is not None:
-        raise ConflictError(f"{path.name} already exists.")
-    if expected_hash is not None and on_disk != expected_hash:
-        raise ConflictError(f"{path.name} was changed on disk since you opened it. Reload it first.")
-    if indent is None:
-        indent = detect_indent(path.read_text(encoding="utf-8-sig")) if on_disk else DEFAULT_INDENT
+    with path_lock(path):
+        on_disk = current_hash(path)
+        if expected_hash is None and on_disk is not None:
+            raise ConflictError(f"{path.name} already exists.")
+        if expected_hash is not None and on_disk != expected_hash:
+            raise ConflictError(f"{path.name} was changed on disk since you opened it. Reload it first.")
+        if indent is None:
+            indent = detect_indent(path.read_text(encoding="utf-8-sig")) if on_disk else DEFAULT_INDENT
 
-    text = json.dumps(data, indent=indent, ensure_ascii=False) + "\n"
-    if on_disk:
-        history.snapshot(path, path.read_text(encoding="utf-8-sig"))  # the version this save replaces
-    path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(text, encoding="utf-8")
-    tmp.replace(path)
+        text = json.dumps(data, indent=indent, ensure_ascii=False) + "\n"
+        if on_disk:
+            history.snapshot(path, path.read_text(encoding="utf-8-sig"))  # the version this save replaces
+        atomic_write_text(path, text)
     note_write(path)
     return content_hash(text)
 

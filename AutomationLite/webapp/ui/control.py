@@ -355,7 +355,7 @@ class ControlPanel:
                     self.run_helper = ui.label("Select at least one test and one browser").classes("any-helper")
                     ui.button("Plan", icon=icon("list-checks"), color=None,
                               on_click=lambda: open_plan(self.system_select.value, self.env_select.value,
-                                                         self.view_run)) \
+                                                         self.view_run, run_settings=self.run_settings)) \
                         .props('flat unelevated no-caps data-testid="plan-open"').classes("any-btn is-38") \
                         .tooltip("Run what matters: the test cases worth running in the time you have")
                     with ui.button(on_click=self.start_run, color=None) \
@@ -802,7 +802,8 @@ class ControlPanel:
         goes the way a run started here would. The pause options are left out: they belong to the Generator's
         Debug button and to this tab's own Run."""
         options = {k: v for k, v in self._options().items() if k not in ("debugOnFailure", "debugPauseBefore")}
-        return {"browsers": list(self.browsers_select.value or []), "options": options}
+        typed = {k: v for k, v in self.entered.items() if v}  # login values typed on this tab: memory only
+        return {"browsers": list(self.browsers_select.value or []), "options": options, "credentials": typed}
 
     async def start_run(self) -> None:
         system, env = self.system_select.value, self.env_select.value

@@ -18,6 +18,8 @@ from urllib.parse import urlsplit
 
 from dotenv import dotenv_values
 
+from webapp.services.private_files import PRIVATE, write_private
+
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{0,39}$")
 SERVICE_USER = "controlplane"
 
@@ -165,13 +167,9 @@ class TenantStore:
             else:
                 values[tenant.token_key] = token
             self.folder.mkdir(parents=True, exist_ok=True)
-            tmp = self.secrets_path.with_name("secrets.env.tmp")
-            tmp.write_text("".join(f"{k}={v}\n" for k, v in values.items() if v), encoding="utf-8")
-            try:
-                os.chmod(tmp, 0o600)
-            except OSError:
-                pass
-            tmp.replace(self.secrets_path)
+            # service tokens: created readable by this account only (writing first and calling chmod afterwards
+            # left a window in which another account on the machine could read them)
+            write_private(self.secrets_path, "".join(f"{k}={v}\n" for k, v in values.items() if v), PRIVATE)
 
 
 # ───────────── a new tenant ─────────────

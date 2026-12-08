@@ -15,6 +15,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from utils.self_heal import heal_key
+from webapp.services.json_files import atomic_write_text, path_lock
 from webapp.services.locator_suggest import KEYS as LOCATOR_KEYS
 from webapp.services.locator_suggest import signature
 from webapp.services.run_manager import query_runs
@@ -39,9 +40,7 @@ def read_records(results_dir: Path, kind: str) -> list[dict]:
 
 def _write(path: Path, data: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    tmp.replace(path)
+    atomic_write_text(path, json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
 def after_run(run, workspace: Path) -> int:
@@ -60,16 +59,18 @@ def after_run(run, workspace: Path) -> int:
             by_system.setdefault(str(p["system"]), []).append(p)
     for system, items in by_system.items():
         path = Path(workspace) / "Data" / "locatorProfiles" / f"{system}.json"
-        try:
-            data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
-        except (OSError, ValueError):
-            data = {}
-        for p in items:
-            data.setdefault(p["screen"], {})[p["field"]] = {**p["profile"], "seen": p.get("at", ""), "run": run.id}
-        try:
-            _write(path, data)
-        except OSError:
-            logger.warning("Could not save locator profiles for %s", system, exc_info=True)
+        with path_lock(path):  # runs finishing at the same time must not drop each other's profiles
+            try:
+                data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+            except (OSError, ValueError):
+                data = {}
+            for p in items:
+                data.setdefault(p["screen"], {})[p["field"]] = {**p["profile"], "seen": p.get("at", ""),
+                                                                "run": run.id}
+            try:
+                _write(path, data)
+            except OSError:
+                logger.warning("Could not save locator profiles for %s", system, exc_info=True)
     return len(heals)
 
 
@@ -107,12 +108,14 @@ class HealService:
                 "log": list(data.get("log") or [])}
 
     def _decide(self, key: str, decision: str, user: str) -> None:
-        data = self.decisions()
-        if key not in data[decision]:
-            data[decision].append(key)
-        data["log"].append({"key": key, "decision": decision, "by": user, "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
-        data["log"] = data["log"][-500:]
-        _write(self.decisions_path, data)
+        with path_lock(self.decisions_path):  # two people deciding at once must both be kept
+            data = self.decisions()
+            if key not in data[decision]:
+                data[decision].append(key)
+            data["log"].append({"key": key, "decision": decision, "by": user,
+                                "at": time.strftime("%Y-%m-%dT%H:%M:%S")})
+            data["log"] = data["log"][-500:]
+            _write(self.decisions_path, data)
 
     def pending(self, system: str | None = None) -> list[PendingHeal]:
         done = set(self.decisions()["accepted"]) | set(self.decisions()["rejected"])

@@ -8,6 +8,7 @@ and a new one (or one the app alone uses, with `mode`) is readable by this accou
 from __future__ import annotations
 
 import os
+import uuid
 from pathlib import Path
 
 PRIVATE = 0o600
@@ -23,8 +24,8 @@ def write_private(path: Path | str, text: str, mode: int | None = None) -> None:
             mode = path.stat().st_mode & 0o777
         except FileNotFoundError:
             mode = PRIVATE
-    tmp = path.with_name(path.name + ".tmp")
-    tmp.unlink(missing_ok=True)
+    # a name of its own: a shared "<name>.tmp" let a second writer delete or move the first one's half-written file
+    tmp = path.with_name(f"{path.name}.{uuid.uuid4().hex[:12]}.tmp")
     fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_EXCL, mode)  # never readable by others, not even for a moment
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as f:

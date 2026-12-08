@@ -31,7 +31,7 @@ from webapp.services.archives import extract_safely
 from webapp.services.cleanup import looks_like_run_folder, remove_tree, tree_size
 from webapp.services.env_config import LEVELS, RUN_OPTION_KEYS, format_value, is_secret
 from webapp.services.events import EventBus
-from webapp.services.json_files import NAME_RE
+from webapp.services.json_files import NAME_RE, atomic_write_text
 from webapp.services.masking import Masker
 from webapp.services.results_index import ResultsIndex
 from webapp.services.run_artifacts import RunArtifacts
@@ -42,6 +42,7 @@ logger = logging.getLogger(__name__)
 
 MAX_LOG_LINES = 20_000
 MAX_QUEUED = 20  # runs waiting for a free slot
+PAUSE_OPTIONS = ("debugOnFailure", "debugPauseBefore")  # only for a run a person is watching
 ENV_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")
 SUITE = "tests/dynamic_test_suite.py"
 ACTIVE = ("queued", "running")
@@ -545,14 +546,13 @@ class RunManager:
             if span is None or isinstance(to, bool) or not isinstance(to, int) or not span[0] <= to <= span[1]:
                 return False
         folder = run.dir / "debug"
-        folder.mkdir(parents=True, exist_ok=True)
-        tmp = folder / "command.json.tmp"
         # with the test: an "abort" that arrives once the test went on to its next pause still ends it there
         command = {"do": do, "seq": paused.get("seq"), "test": paused.get("test")}
         if do == "jump":
             command["to"] = to
-        tmp.write_text(json.dumps(command), encoding="utf-8")
-        tmp.replace(folder / "command.json")
+        # a temporary file of its own: two clicks in quick succession must not move each other's file (the second
+        # replace() then failed with FileNotFoundError in the click handler)
+        atomic_write_text(folder / "command.json", json.dumps(command))
         return True
 
     def request_pause(self, run_id: str) -> str:
@@ -625,13 +625,19 @@ class RunManager:
         self._index_call("sync", self.runs_dir)  # drop index rows whose folders are gone
         return out
 
-    def rerun(self, run_id: str) -> Run:
+    def rerun(self, run_id: str, without_pause: bool = False) -> Run:
+        """A new run with the same configuration (on the same runner) and typed logins. `without_pause` drops the
+        pause options, for a re-run nobody is watching (one started from a script or pipeline)."""
         old = self._runs.get(run_id)
         if not old:
             raise ValueError("Run not found.")
         cfg = old.config
+        options = dict(cfg.options)
+        if without_pause:
+            for key in PAUSE_OPTIONS:
+                options.pop(key, None)
         config = RunConfig(system=cfg.system, env=cfg.env, tags=list(cfg.tags), browsers=list(cfg.browsers),
-                           workers=cfg.workers, options=dict(cfg.options), test_ids=list(cfg.test_ids))
+                           workers=cfg.workers, options=options, test_ids=list(cfg.test_ids), runner=cfg.runner)
         return self.start(config, expected=old.collected or old.expected, credentials=old._secrets)
 
     def rerun_test(self, run_id: str, test_id: str, browser: str = "") -> Run:
