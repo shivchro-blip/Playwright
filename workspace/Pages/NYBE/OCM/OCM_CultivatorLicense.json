@@ -5,7 +5,7 @@
       "type": "click"
     },
     "OtherLicenseType_No": {
-      "locator": "[data-attributeid='LSI_OCM_CultApplicantHasOtherLicenseType'] label[for^='boolRadioN_']",
+      "locator": "[data-attributeid='LSI_OCM_CultApplicantHasOtherLice'] label[for^='boolRadioN_']",
       "type": "click"
     },
     "CannabisInterest_Yes": {

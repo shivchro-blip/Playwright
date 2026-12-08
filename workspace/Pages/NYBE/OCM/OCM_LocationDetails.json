@@ -4,6 +4,10 @@
       "locator": "[data-attributeid='LSI_OCM_LocPurposeCultivation'] label.checkbox_label",
       "type": "click"
     },
+    "PurposeAdultUseLocationOperation": {
+      "locator": "[data-attributeid='LSI_OCM_LocationOperation'] label.checkbox_label",
+      "type": "click"
+    },
     "PurposeAdultUseProcessing": {
       "locator": "[data-attributeid='LSI_OCM_LocPurposeProcessing'] label.checkbox_label",
       "type": "click"
@@ -181,6 +185,14 @@
     },
     "UtilityServiceRequestAlreadySubmitted": {
       "locator": "[data-attributeid='LSI_OCM_LocROUtilityServiceRequestAlreadySubmitted'] label.checkbox_label",
+      "type": "click"
+    },
+    "LocSitePlan_Yes": {
+      "locator": "[data-attributeid='LSI_OCM_LocSitePlan'] label[for^='boolRadioY_']",
+      "type": "click"
+    },
+    "LocSitePlan_No": {
+      "locator": "[data-attributeid='LSI_OCM_LocSitePlan'] label[for^='boolRadioN_']",
       "type": "click"
     }
   }

@@ -1,0 +1,312 @@
+{
+  "fields": {
+    "OwnerRaceAmericanIndianNative": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceAmericanIndianNative'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceAsian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceAsian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianIndian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianIndian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianBangladeshi": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianBangladeshi'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianBhutanese": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianBhutanese'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianBurmese": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianBurmese'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianCambodian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianCambodian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianChineseExceptTaiwanese": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianChineseExceptTaiwanese'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianFilipino": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianFilipino'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianHmong": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianHmong'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianIndonesian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianIndonesian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianJapanese": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianJapanese'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianKazakh": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianKazakh'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianKorean": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianKorean'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianLaotian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianLaotian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianMalaysian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianMalaysian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianMien": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianMien'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianMongolian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianMongolian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianNepalese": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianNepalese'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianOkinawan": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianOkinawan'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianOtherCentralAsian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianOtherCentralAsian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianOtherEastAsian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianOtherEastAsian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianOtherAsian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianOtherAsian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianOtherSouthAsian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianOtherSouthAsian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianOtherSoutheastAsian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianOtherSoutheastAsian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianPakistani": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianPakistani'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianSikh": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianSikh'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianSingaporean": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianSingaporean'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianSriLankan": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianSriLankan'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianTaiwanese": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianTaiwanese'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianThai": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianThai'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianUzbek": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianUzbek'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicityRaceAsianVietnamese": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicityRaceAsianVietnamese'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceBlackAfricanAmerican": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceBlackAfricanAmerican'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceMiddleEastern": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceMiddleEastern'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceMiddleEasternArmenian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceMiddleEasternArmenian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceMiddleEasternIranian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceMiddleEasternIranian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceMiddleEasternIraqi": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceMiddleEasternIraqi'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceMiddleEasternIsraeli": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceMiddleEasternIsraeli'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceMiddleEasternJordanian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceMiddleEasternJordanian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceMiddleEasternLebanese": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceMiddleEasternLebanese'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceMiddleEasternPalestinian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceMiddleEasternPalestinian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceMiddleEasternSaudi": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceMiddleEasternSaudi'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceMiddleEasternSyrian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceMiddleEasternSyrian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceMiddleEasternYemeni": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceMiddleEasternYemeni'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceMiddleEasternTurkish": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceMiddleEasternTurkish'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceMiddleEasternOther": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceMiddleEasternOther'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceMiddleEasternOtherText": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceMiddleEasternOtherText'] input",
+      "type": "text"
+    },
+    "OwnerRaceNorthAfrican": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNorthAfrican'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNorthAfricanAlgerian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNorthAfricanAlgerian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNorthAfricanEgyptian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNorthAfricanEgyptian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNorthAfricanLibyan": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNorthAfricanLibyan'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNorthAfricanMoroccan": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNorthAfricanMoroccan'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNorthAfricanSudanese": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNorthAfricanSudanese'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNorthAfricanTunisian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNorthAfricanTunisian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNorthAfricanOther": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNorthAfricanOther'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNorthAfricanOtherText": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNorthAfricanOtherText'] input",
+      "type": "text"
+    },
+    "OwnerRaceHawaiianPacificIslander": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceHawaiianPacificIslander'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNHPIFijian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNHPIFijian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNHPIGuamianChamorro": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNHPIGuamianChamorro'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNHPIMarshallese": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNHPIMarshallese'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNHPINativeHawaiian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNHPINativeHawaiian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNHPIOtherMelanesian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNHPIOtherMelanesian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNHPIOtherMicronesian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNHPIOtherMicronesian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNHPIOthernotspecified": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNHPIOthernotspecified'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNHPIOtherPolynesian": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNHPIOtherPolynesian'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNHPISamoan": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNHPISamoan'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceNHPITongan": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceNHPITongan'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRaceWhite": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRaceWhite'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerRacePreferNotToSelfIdentify": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerRacePreferNotToSelfIdentify'] label.checkbox_label",
+      "type": "click"
+    },
+    "OwnerEthnicitiy": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerEthnicitiy'] select",
+      "type": "select"
+    },
+    "OwnerAgeBracket": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerAgeBracket'] select",
+      "type": "select"
+    },
+    "OwnerGenderStatusTerm": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerGenderStatusTerm'] select",
+      "type": "select"
+    },
+    "OwnerGenderStatusTermOther": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerGenderStatusTermOther'] input",
+      "type": "text"
+    },
+    "OwnerSelfIdentifyTransgender": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerSelfIdentifyTransgender'] select",
+      "type": "select"
+    },
+    "OwnerSexualOrientation": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerSexualOrientation'] select",
+      "type": "select"
+    },
+    "OwnerSexualOrientationOther": {
+      "locator": "[data-attributeid='LSI_HMPP21_OwnerSexualOrientationOther'] input",
+      "type": "text"
+    }
+  }
+}
