@@ -1,0 +1,51 @@
+{
+  "fields": {
+    "AddHempSource": {
+      "locator": "[data-opaid^='global_global_e_ffc4e9e2'] tfoot button.crc2_addbutton",
+      "type": "click"
+    },
+    "SourceBusinessName": {
+      "locator": "[data-attributeid='LSI_HMPR21_SourceBusinessName'] input",
+      "type": "text",
+      "autoGen": "legalNameLLC"
+    },
+    "SourceEntityType": {
+      "locator": "[data-attributeid='LSI_HMPR21_SourceEntityType'] select",
+      "type": "select"
+    },
+    "SourceLicenseNumber": {
+      "locator": "[data-attributeid='LSI_HMPR21_SourceLicNo'] input",
+      "type": "text"
+    },
+    "SourceCountry": {
+      "locator": "[data-attributeid='LSI_HMPR21_SourceCountry'] select",
+      "type": "select"
+    },
+    "SourceState": {
+      "locator": "[data-attributeid='LSI_HMPR21_SourceState'] select",
+      "type": "select"
+    },
+    "SourcePhone": {
+      "locator": "[data-attributeid='LSI_HMPR21_SourcePhone'] input",
+      "type": "text",
+      "autoGen": "phone"
+    },
+    "SourceEmail": {
+      "locator": "[data-attributeid='LSI_HMPR21_SourceEmail'] input",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "SourceWebsite": {
+      "locator": "[data-attributeid='LSI_HMPR21_SourceWebsiteURL'] input",
+      "type": "text"
+    },
+    "SaveHempSource": {
+      "locator": "button.save-close:visible",
+      "type": "click"
+    },
+    "CancelHempSource": {
+      "locator": ".modal-footer button.btn-default[data-dismiss='modal']:visible",
+      "type": "click"
+    }
+  }
+}
