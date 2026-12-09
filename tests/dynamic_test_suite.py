@@ -508,6 +508,10 @@ async def run_login_pretest(page, browser, dictionaryContext, system_needed, env
                 await asyncio.sleep(0.2)
                 page = await run_single_step(step, page, base_url, browser, system_needed, dictionaryContext)
 
+    elif not sys_env.get("loginPage"):
+        # no login_pre and no loginPage (e.g. OPA): the test's own steps sign in on the page opened above
+        logger.info(f"No login_pre or loginPage for {system_needed}/{env}: the test signs in itself")
+
     else:
         # legacy fallback if present
         try:
