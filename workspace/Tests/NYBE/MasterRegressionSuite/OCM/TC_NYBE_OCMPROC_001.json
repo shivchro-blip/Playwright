@@ -69,6 +69,80 @@
               "value": "OCMPROC"
             }
           ]
+        },
+        {
+          "screen": "CE200H_SelectApplicationName",
+          "formData": {
+            "GoBack": "click",
+            "NameNotListed": "click",
+            "StartApplication": "click"
+          }
+        },
+        {
+          "screen": "EntityTypeSelection",
+          "do": [
+            {
+              "field": "getStartedButton",
+              "click": true
+            },
+            {
+              "field": "entityType",
+              "value": "Corporation"
+            },
+            {
+              "field": "entitySubType",
+              "value": "S Corp"
+            },
+            {
+              "field": "continueButton",
+              "click": true
+            }
+          ]
+        },
+        {
+          "screen": "EntityInformation",
+          "do": [
+            {
+              "field": "legalNameCorporation",
+              "use": null
+            },
+            {
+              "field": "dbaName",
+              "use": null
+            },
+            {
+              "field": "ein",
+              "use": null
+            }
+          ]
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "OCM_CultivatorLicense",
+          "formData": {
+            "WorkforceTraining_Yes": "click",
+            "WorkforceComplianceProgram": "click",
+            "WorkforceProgramNumber": "2341123",
+            "WorkforceProgramOwner": "click"
+          }
+        },
+        {
+          "commonAction": "Save and continue"
+        },
+        {
+          "screen": "PaymentDetails",
+          "do": [
+            {
+              "field": "submitPayment",
+              "click": true
+            },
+            {
+              "field": "submitPayment",
+              "wait": 5
+            }
+          ]
         }
       ]
     }
