@@ -81,7 +81,7 @@
     "tempCity": "Austin",
     "time": "03:30 PM",
     "website": " ",
-    "word": "RANDOMWORD",
+    "word": "generate_word()",
     "yearOnlyFutureDate": "2030",
     "yesOrno": "Yes",
     "PhoneExtension": "123"
@@ -105,6 +105,7 @@
     "get_name": "\nimport random\ndef get_name():\n   try:\n        names = ['Alexandra', 'Catherine', 'Elizabeth', 'Jennifer', 'Samantha', 'Stephanie', 'Margaret', 'Victoria', 'Jacqueline', 'Gabrielle', 'Nicholas', 'Benjamin', 'Christopher', 'Jonathan', 'Zachariah', 'Maximilian', 'Frederick', 'Leonardo', 'Dominique', 'Genevieve', 'Gwendolyn', 'Seraphina', 'Penelope', 'Clementine', 'Guinevere', 'Theodore', 'Nathaniel', 'Valentino', 'Rosamund', 'Valentina', 'Wilhelmina', 'Bernadette', 'Christina', 'Josephine', 'Ludovica', 'Marjorie', 'Veronica', 'Alexandria', 'Vivienne', 'Annalise', 'Kristina', 'Gabriella', 'Marianne', 'Rosalind', 'Evangeline', 'Sebastian', 'Felicity', 'Philippa', 'Caroline', 'Madeline']\n        return random.choice(names)\n   except Exception as e:\n       print(f'get_name() - Error in function: {e}')\n       return None",
     "get_car_brand": "\nimport random\ndef get_car_brand():\n   try:\n        brands = ['Tesla', 'Toyota', 'Honda', 'Ford', 'Chevrolet', 'BMW', 'Mercedes-Benz', 'Audi', 'Volkswagen', 'Hyundai', 'Nissan']\n        return random.choice(brands)\n   except Exception as e:\n       print(f'get_car_brand() - Error in function: {e}')\n       return None",
     "get_vin": "\nimport random\nimport string\ndef get_vin():\n    try:\n        key = ''\n        for i in range(17):\n            key += random.choice(string.ascii_uppercase + string.digits)\n        return key\n    except Exception as e:\n        print(f'get_vin() - Error in function: {e}')\n        return None",
+    "generate_word": "\ndef generate_word():\n   try:\n       return faker.word()\n   except Exception as e:\n       print(f'generate_word() - Error in function: {e}')\n       return None",
     "generate_description": "\ndef generate_description():\n   try:\n       description = faker.text()\n       for i in range(10):\n          description = description + ' ' + faker.text()\n       return description\n   except Exception as e:\n       print(f'generate_description() - Error in function: {e}')\n       return None",
     "random_document": "\nimport os\ndef random_document():\n   try:\n       return os.path.join(cwd, 'Data', 'Documents', 'Sant1.jpg')\n   except Exception as e:\n       print(f'random_document() - Error in function: {e}')\n       return None",
     "get_yes_no": "\nimport random\ndef get_yes_no():\n    try:\n        yes_no = ['True', 'False']\n        return random.choice(yes_no)\n    except Exception as e:\n        print(f'get_yes_no() - Error in function: {e}')\n        return None",
