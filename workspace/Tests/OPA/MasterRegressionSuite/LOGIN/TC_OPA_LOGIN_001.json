@@ -2,7 +2,7 @@
   "testCases": [
     {
       "testCaseID": "TC_OPA_LOGIN_001",
-      "description": "Open the OPA admin console and sign in.",
+      "description": "Sign in to the OPA admin console (system login_pre) and confirm the Overview page.",
       "system": "OPA",
       "env": "dev",
       "module": "login",
@@ -14,11 +14,11 @@
       ],
       "steps": [
         {
-          "screen": "OPA_Login",
+          "screen": "OPA_Overview",
           "formData": {
-            "username": "ENV.OPA_DEV_USERNAME",
-            "password": "ENV.OPA_DEV_PASSWORD",
-            "loginButton": "click"
+            "overviewText": {
+              "type": "confirmtext"
+            }
           }
         }
       ]

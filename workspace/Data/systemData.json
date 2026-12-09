@@ -54,7 +54,11 @@
         "base_url": "https://nybedev.custhelp.com/ci/admin/overview",
         "username_env": "OPA_DEV_USERNAME",
         "password_env": "OPA_DEV_PASSWORD",
-        "logged_in_check": "#loginform"
+        "logged_in_check": "text=Overview",
+        "login_pre": {
+          "type": "steps",
+          "path": "../Tests/OPA/auth/Login.json"
+        }
       }
     },
     "GOOGLE": {
