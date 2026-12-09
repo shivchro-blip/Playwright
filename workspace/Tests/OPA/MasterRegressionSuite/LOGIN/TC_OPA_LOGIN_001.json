@@ -15,20 +15,11 @@
       "steps": [
         {
           "screen": "OPA_Login",
-          "do": [
-            {
-              "field": "username",
-              "value": "ENV.OPA_DEV_USERNAME"
-            },
-            {
-              "field": "password",
-              "value": "ENV.OPA_DEV_PASSWORD"
-            },
-            {
-              "field": "loginButton",
-              "click": true
-            }
-          ]
+          "formData": {
+            "username": "ENV.OPA_DEV_USERNAME",
+            "password": "ENV.OPA_DEV_PASSWORD",
+            "loginButton": "click"
+          }
         }
       ]
     }
