@@ -50,12 +50,12 @@
     "ConsumptionAddressLine1": {
       "locator": "[data-attributeid='LSI_OCM_LocRetailComsumptionAddressLine1'] input",
       "type": "text",
-      "autoGen": "word"
+      "autoGen": "addressLine1"
     },
     "ConsumptionAddressCity": {
       "locator": "[data-attributeid='LSI_OCM_LocRetailComsumptionAddressCity'] input",
       "type": "text",
-      "autoGen": "word"
+      "autoGen": "city"
     },
     "ConsumptionAddressState": {
       "locator": "[data-attributeid='LSI_OCM_LocRetailComsumptionAddressState'] select",
@@ -82,12 +82,12 @@
     "NearbyDispensaryStreet": {
       "locator": "[data-attributeid='LSI_OCM_LocRetailNearByOtherRDAddressLine1'] input",
       "type": "text",
-      "autoGen": "word"
+      "autoGen": "addressLine1"
     },
     "NearbyDispensaryCity": {
       "locator": "[data-attributeid='LSI_OCM_LocRetailNearByOtherRDAddressCity'] input",
       "type": "text",
-      "autoGen": "word"
+      "autoGen": "city"
     },
     "NearbyDispensaryState": {
       "locator": "[data-attributeid='LSI_OCM_LocRetailNearByOtherRDAddressState'] select",
@@ -117,12 +117,12 @@
     "NearbyWorshipStreet": {
       "locator": "[data-attributeid='LSI_OCM_LocRetailNearByHouseOfWorshipAddressLine1'] input",
       "type": "text",
-      "autoGen": "word"
+      "autoGen": "addressLine1"
     },
     "NearbyWorshipCity": {
       "locator": "[data-attributeid='LSI_OCM_LocRetailNearByHouseOfWorshipAddressCity'] input",
       "type": "text",
-      "autoGen": "word"
+      "autoGen": "city"
     },
     "NearbyWorshipState": {
       "locator": "[data-attributeid='LSI_OCM_LocRetailNearByHouseOfWorshipAddressState'] select",
@@ -152,12 +152,12 @@
     "NearbySchoolStreet": {
       "locator": "[data-attributeid='LSI_OCM_LocRetailNearBySchoolAddressLine1'] input",
       "type": "text",
-      "autoGen": "word"
+      "autoGen": "addressLine1"
     },
     "NearbySchoolCity": {
       "locator": "[data-attributeid='LSI_OCM_LocRetailNearBySchoolAddressCity'] input",
       "type": "text",
-      "autoGen": "word"
+      "autoGen": "city"
     },
     "NearbySchoolState": {
       "locator": "[data-attributeid='LSI_OCM_LocRetailNearBySchoolAddressState'] select",
@@ -187,12 +187,12 @@
     "NearbyFacilityStreet": {
       "locator": "[data-attributeid='LSI_OCM_LocRetailNearByMunicipalityFacilityAddressLine1'] input",
       "type": "text",
-      "autoGen": "word"
+      "autoGen": "addressLine1"
     },
     "NearbyFacilityCity": {
       "locator": "[data-attributeid='LSI_OCM_LocRetailNearByMunicipalityFacilityAddressCity'] input",
       "type": "text",
-      "autoGen": "word"
+      "autoGen": "city"
     },
     "NearbyFacilityState": {
       "locator": "[data-attributeid='LSI_OCM_LocRetailNearByMunicipalityFacilityAddressState'] select",
