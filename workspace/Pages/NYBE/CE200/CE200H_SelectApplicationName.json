@@ -1,8 +1,0 @@
-{
- "fields": {
-   "Heading": { "locator": ".page-header h2", "type": "text" },
-   "GoBack": { "locator": "input#removeSelection", "type": "button" },
-   "NameNotListed": { "locator": "tr:has(input[value='NEW']) td.colName", "type": "button" },
-   "StartApplication": { "locator": "input#start-app-btn", "type": "button" }
- }
-}

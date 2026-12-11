@@ -1,8 +1,0 @@
-{
-  "fields": {
-    "BarberApprentice_Yes": { "locator": "[data-attributeid='LSI_AEB_ApplicantHasBarberApprenticeLicense'] label[for^='boolRadioY_']", "type": "click" },
-    "BarberApprentice_No": { "locator": "[data-attributeid='LSI_AEB_ApplicantHasBarberApprenticeLicense'] label[for^='boolRadioN_']", "type": "click" },
-    "NailTrainee_Yes": { "locator": "[data-attributeid='LSI_AEB_ApplicantHasNailSpecialtyTraineeReg'] label[for^='boolRadioY_']", "type": "click" },
-    "NailTrainee_No": { "locator": "[data-attributeid='LSI_AEB_ApplicantHasNailSpecialtyTraineeReg'] label[for^='boolRadioN_']", "type": "click" }
-  }
-}
