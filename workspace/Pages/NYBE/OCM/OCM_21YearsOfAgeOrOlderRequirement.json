@@ -1,8 +1,0 @@
-{
-  "fields": {
-    "AttestPrincipalsOver21": {
-      "locator": "[data-attributeid='LSI_OCM_AttestPrincipalsOver21'] label.checkbox_label",
-      "type": "click"
-    }
-  }
-}

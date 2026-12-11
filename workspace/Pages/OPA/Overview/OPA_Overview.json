@@ -1,9 +1,0 @@
-{
-  "fields": {
-    "overviewText": {
-      "locator": "body",
-      "type": "text",
-      "contains": "Overview"
-    }
-  }
-}

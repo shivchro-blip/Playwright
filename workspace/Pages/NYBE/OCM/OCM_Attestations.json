@@ -1,8 +1,0 @@
-{
-  "fields": {
-    "Accept": {
-      "locator": "[data-attributeid='LSI_OCM_AttestOCMUA-500-010'] label.checkbox_label",
-      "type": "click"
-    }
-  }
-}
