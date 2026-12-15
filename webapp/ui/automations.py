@@ -121,7 +121,7 @@ class AutomationsPanel:
                         text("span", f"{m.system}/{m.env} · every {m.every} min" + ("" if m.enabled else " · off"),
                              "any-muted text-sm")
                 if not schedules and not monitors:
-                    ui.label("No schedules or monitors.").classes("any-muted")
+                    ui.label("No schedules or monitors.").classes("any-muted").props('role="listitem"')
             with ui.element("div").classes("any-cf-actions"):
                 ui.button("Schedules", icon=icon("calendar-clock"), color=None,
                           on_click=lambda: self.go("Schedules")).props('flat dense no-caps').classes("any-btn")

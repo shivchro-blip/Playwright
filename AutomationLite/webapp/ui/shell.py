@@ -37,7 +37,7 @@ if not LITE:  # the sections AutoPlay Lite leaves out (the Lite build does not s
 def register() -> None:
     register_assets()
 
-    @ui.page("/")
+    @ui.page("/", language="en-US")
     def index() -> None:
         ui.page_title(NAME)
         add_head()
