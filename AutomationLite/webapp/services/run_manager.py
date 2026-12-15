@@ -471,6 +471,15 @@ class RunManager:
         if (steps["runFromStep"] or steps["runToStep"] or url or resume) and len(set(config.test_ids)) != 1:
             raise ValueError("Running from a step needs exactly one test case.")
 
+    def prioritize(self, run_id: str) -> bool:
+        """Move one waiting run ahead of other eligible work. Never interrupt a running job."""
+        with self._lock:
+            for i, run in enumerate(self._queue):
+                if run.id == run_id:
+                    self._queue.insert(0, self._queue.pop(i))
+                    return True
+        return False
+
     def queue_position(self, run_id: str) -> int | None:
         """1 = next to start; None when the run is not waiting."""
         run = self._runs.get(run_id)

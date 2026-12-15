@@ -20,7 +20,8 @@ def action(label, handler, primary=False):
 
 
 def window(title):
-    dialog = ui.dialog()
+    with ui.context.client.layout:
+        dialog = ui.dialog()
     with dialog:
         dialog.body = ui.card().classes("any-app any-dialog w-[48rem]").props('role="dialog"')
         with dialog.body:
