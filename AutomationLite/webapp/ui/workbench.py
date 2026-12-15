@@ -56,6 +56,8 @@ def restore(c, item):
         widget = getattr(c, name)
         if key in cfg.options and hasattr(widget, "options") and cfg.options[key] not in widget.options:
             raise ValueError(f"Unsupported setting: {key}")
+    if set(cfg.options) - CONTROLS.keys():
+        raise ValueError("Unsupported options. Review this run in History.")
     c.system_select.value = cfg.system
     c.on_system_change()
     c.env_select.value = cfg.env
@@ -67,8 +69,7 @@ def restore(c, item):
     c.runner_select.value = cfg.runner
     c.workers.value = cfg.workers
     for key, name in CONTROLS.items():
-        if key in cfg.options:
-            getattr(c, name).value = cfg.options[key]
+        getattr(c, name).value = cfg.options.get(key, c.initial_controls[key])
     c.excluded = {t.test_id for t in c._tag_matched() if cfg.test_ids and t.test_id not in cfg.test_ids}
     c.tests_view.refresh()
 
@@ -78,6 +79,7 @@ def presets(c=None, run=None):
     dialog = window("Run presets")
     with dialog.body:
         ui.label("Personal settings only. Credentials are never copied. Review in Control before starting.")
+        ui.label("Options omitted by History use this tab’s startup defaults.")
         name = ui.input("Preset name", value=run.id if run else "").classes("w-full")
 
         def save():

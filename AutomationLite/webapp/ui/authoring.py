@@ -206,6 +206,9 @@ def recover(editor):
         ui.notify("No matching draft for this file version in this browser session.")
         return
     editor.json_mode = False
+    original = getattr(editor, "orig_names", None)
     editor._set_model(copy.deepcopy(value))
+    if original is not None:
+        editor.orig_names = original  # preserve removal and rename checks against the saved page
     editor.touch()
     ui.notify("Recovered into the editor. Review before saving.")

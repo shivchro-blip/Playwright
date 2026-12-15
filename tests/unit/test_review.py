@@ -29,3 +29,13 @@ def test_review_and_stale_approval(tmp_path):
     store.update(b, "x", key=k, decision="rollback")
     assert json.loads(path.read_text())["schedules"][0] == dict(s.to_dict(), extra=True)
     assert [x[2] for x in calendar([(s, 50), (s, 30)], datetime(2026, 1, 1))] == [False, True]
+
+
+def test_priority_preserves_all_other_waiting_positions(tmp_path):
+    from webapp.services.run_manager import RunManager
+
+    manager = RunManager(repo_root=tmp_path, workspace=tmp_path, runs_dir=tmp_path / "runs", python_exe="python")
+    manager._queue = [Obj(id=str(i)) for i in range(4)]
+    assert not manager.prioritize("missing")
+    assert manager.prioritize("2")
+    assert [r.id for r in manager._queue] == ["2", "0", "1", "3"]

@@ -48,12 +48,12 @@ def planning(panel):
                                     for n in svc.runners.names()):
                 ui.label("No matching runner online.")
             last = svc.scheduler.last_runs(s, 1)
-            if last and s.enabled and not svc.scheduler.queued(s):
+            if last and last[0].created_at and s.enabled and not svc.scheduler.queued(s):
                 since = max(datetime.fromisoformat(last[0].created_at), now - timedelta(days=1))
                 due = Cron.parse(s.cron).next_after(since)
                 if due and due < now - timedelta(minutes=1):
                     ui.label(f"Possible missed start at {due:%a %H:%M}. Verify history before running.")
-                    action("Run once now", lambda: panel.run_now(s.id))
+                    action("Run once now", lambda: (dialog.close(), panel.run_now(s.id)))
             cron = ui.input("Proposed cron", value=s.cron)
             tags = ui.select(sorted(set(cat.all_tags()) | set(s.tags)), value=list(s.tags),
                              multiple=True, label="Proposed tags").classes("w-full")
