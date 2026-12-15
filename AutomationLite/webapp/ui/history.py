@@ -1,6 +1,8 @@
 """History tab: all runs with filters, details, re-run and delete."""
 from __future__ import annotations
 
+from webapp.ui import workbench
+
 from datetime import datetime
 from typing import Callable
 
@@ -302,6 +304,9 @@ class HistoryPanel:
                               on_click=lambda: self.open_summary(run.id)) \
                         .props('flat unelevated no-caps data-testid="run-report"').classes("any-btn is-38") \
                         .set_enabled(not run.active)
+                    workbench.action("Copy to presets", lambda: workbench.presets(run=run))
+                    if not run.active and any(r.outcome in ("failed", "error") for r in run.results.values()):
+                        workbench.action("Run failed", lambda: workbench.failures(run, self.on_watch))
                     if self.svc.ai.enabled():
                         ui.button("AI summary", icon=icon("sparkles"), color=None,
                                   on_click=lambda: guard("ai.read", "summarize") and open_run_summary(run)) \

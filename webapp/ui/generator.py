@@ -1,6 +1,8 @@
 """Generator tab: edit test cases and page objects (POM JSON) for a system."""
 from __future__ import annotations
 
+from webapp.ui import workbench
+
 import copy
 import json
 import logging
@@ -464,7 +466,7 @@ class TestEditor:
                               new_value_mode="add-unique", on_change=bind("system")) \
                         .props('for="tc-system"').classes("w-40")
                 with labelled("Env", "tc-env"):
-                    ui.input(value=self.meta.get("env") or "", on_change=bind("env")) \
+                    self.env_input = ui.input(value=self.meta.get("env") or "", on_change=bind("env")) \
                         .props('for="tc-env"').classes("w-28")
                 with labelled("Module", "tc-module"):
                     ui.input(value=self.meta.get("module") or "", on_change=bind("module")) \
@@ -479,8 +481,9 @@ class TestEditor:
                 ui.label("Values in the steps become DATA.<key>; see the Data sets tab.") \
                     .classes("any-muted text-xs self-end pb-2")
             with labelled("Tags", "tc-tags"):
-                ui.input_chips(value=list(self.meta.get("tags") or []), new_value_mode="add-unique",
+                chips = ui.input_chips(value=list(self.meta.get("tags") or []), new_value_mode="add-unique",
                                on_change=bind("tags")).props('for="tc-tags"').classes("w-full any-multi")
+                workbench.action("Suggest tags and environments", lambda: workbench.suggest(self, chips))
             with labelled("Description", "tc-desc"):
                 ui.textarea(value=self.meta.get("description") or "", on_change=bind("description")) \
                     .props('autogrow for="tc-desc"').classes("w-full")
