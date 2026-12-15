@@ -1932,6 +1932,8 @@ class GeneratorPanel:
                             .props('for="gen-system"').classes("w-48")
                     ui.label("Edits are saved straight to the workspace JSON files.").classes("any-muted text-sm")
                 with ui.element("div").classes("any-head-right"):
+                    from webapp.ui.guide import guide
+                    workbench.action("Workspace guide", lambda: guide(self))
                     if not LITE:
                         with ui.element("div").classes("any-recorder"):
                             self.recorder_switch = ui.switch("Recorder", value=self.svc.recorder_enabled(),

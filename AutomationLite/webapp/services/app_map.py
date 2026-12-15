@@ -177,7 +177,7 @@ def mermaid(m: AppMap, limit: int = MAX_NODES) -> str:
     return "\n".join(lines)
 
 
-def map_for(svc, system: str) -> AppMap:
+def map_for(svc, system: str, *, environment: str | None = None) -> AppMap:
     """The map of a system from the app's workspace model, pages, journeys and latest runs."""
     from webapp.services.workspace_model import model_for
     snap = model_for(svc.settings.workspace, svc.tests).snapshot()
@@ -195,6 +195,8 @@ def map_for(svc, system: str) -> AppMap:
             pass
     latest: dict[str, dict[str, str]] = {}
     for env in svc.systems.environments(system):
+        if environment and env != environment:
+            continue
         runs = svc.runs.query(system, env, finished_only=True, limit=1)
         if runs:
             latest[env] = {r.test_id: (r.outcome, _failed_screen(r)) if r.outcome in ("failed", "error")
