@@ -399,7 +399,7 @@ class ControlPanel:
                     .props('outlined dense options-dense aria-label="Folder filter" data-testid="folder-filter" '
                            f'dropdown-icon="{icon("chevron-down")}" popup-content-class="any-menu"').classes("w-64")
                 ui.label("Only the tests of this folder are run.").classes("any-muted text-xs")
-        with ui.element("div").classes("any-table-wrap"):
+        with ui.element("div").classes("any-table-wrap").props('tabindex="0"'):
             table = ui.table(rows=rows, row_key="key", pagination=10, columns=[
                 {"name": "run", "label": "", "field": "run", "align": "center",
                  "headerClasses": "any-col-check", "classes": "any-col-check"},
@@ -490,7 +490,7 @@ class ControlPanel:
             self.message_view("")
             self.debug_view(None)
             self.failure_view(None, [])
-            with ui.element("div").classes("any-table-wrap"):
+            with ui.element("div").classes("any-table-wrap").props('tabindex="0"'):
                 self.results_table = ui.table(rows=[], row_key="nodeid", pagination=10,
                                               columns=RESULT_COLUMNS).classes("w-full")
                 styled_table(self.results_table, 0, wide=True)
@@ -625,7 +625,7 @@ class ControlPanel:
         if not rows:
             ui.label("No runs yet.").classes("any-muted px-6 pb-5 text-sm")
             return
-        with ui.element("div").classes("any-table-wrap"):
+        with ui.element("div").classes("any-table-wrap").props('tabindex="0"'):
             table = ui.table(rows=rows, row_key="id", pagination=5, columns=[
                 {"name": "started", "label": "Started", "field": "started", "align": "left", "sortable": True},
                 {"name": "status", "label": "Status", "field": "status", "align": "left"},

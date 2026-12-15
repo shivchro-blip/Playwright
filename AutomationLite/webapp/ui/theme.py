@@ -54,6 +54,21 @@ def add_head() -> None:
         for f in ("ibm-plex-sans-latin-500-normal", "ibm-plex-sans-latin-600-normal", "ibm-plex-mono-latin-400-normal")
     )
     ui.add_head_html(f'{preload}<link rel="stylesheet" href="{CSS_URL}">')
+    # Quasar creates its progress bar outside the NiceGUI layout on the first request.
+    ui.add_head_html("""<script>
+    document.addEventListener("DOMContentLoaded", () => {
+      function labelProgress() {
+        const bar = document.querySelector('.q-loading-bar');
+        if (bar) {
+          if (!bar.hasAttribute('aria-label')) bar.setAttribute('aria-label', 'Loading');
+          observer.disconnect();
+        }
+      }
+      const observer = new MutationObserver(labelProgress);
+      observer.observe(document.body, {childList: true});
+      labelProgress();
+    });
+    </script>""")
 
 
 def icon(name: str) -> str:

@@ -244,7 +244,7 @@ class TestEditor:
                 ui.select(choices, value=self.folder, on_change=lambda e: self._set_folder(e.value)) \
                     .props('outlined dense options-dense aria-label="Folder filter" data-testid="test-folder-filter" '
                            f'dropdown-icon="{icon("chevron-down")}" popup-content-class="any-menu"').classes("w-full")
-        with ui.element("div").classes("any-table-wrap"):
+        with ui.element("div").classes("any-table-wrap").props('tabindex="0"'):
             table = ui.table(rows=rows, row_key="key", pagination=15, columns=[
                 {"name": "test_id", "label": "Test case", "field": "test_id", "align": "left", "sortable": True},
                 {"name": "file", "label": "File", "field": "file", "align": "left", "sortable": True},
@@ -1294,7 +1294,7 @@ class PageEditor:
                 ui.select(choices, value=self.folder, on_change=lambda e: self._set_folder(e.value)) \
                     .props('outlined dense options-dense aria-label="Folder filter" data-testid="page-folder-filter" '
                            f'dropdown-icon="{icon("chevron-down")}" popup-content-class="any-menu"').classes("w-full")
-        with ui.element("div").classes("any-table-wrap"):
+        with ui.element("div").classes("any-table-wrap").props('tabindex="0"'):
             table = ui.table(rows=rows, row_key="rel", pagination=15, columns=columns) \
                 .classes("w-full is-clickable is-compact")
             styled_table(table, len(rows))
@@ -1489,7 +1489,7 @@ class PageEditor:
                               on_click=lambda: open_learn(self)).props('data-testid="learn-open"') \
                         .classes("any-btn is-32") \
                         .tooltip("Give fields an identity from the live page, so runs survive broken locators")
-            with ui.element("div").classes("any-grid-scroll"):
+            with ui.element("div").classes("any-grid-scroll").props('tabindex="0"'):
                 with ui.element("div").classes("any-field-grid is-head").props('aria-hidden="true"'):
                     for label in ("Name", "Type", "Locator", "Index", "autoGen", ""):
                         ui.label(label)
