@@ -1,22 +1,41 @@
 /* Sign-in page (served before login; same tokens as autoplay.css) */
-@font-face { font-family: "IBM Plex Sans"; font-weight: 400 600; font-display: swap; src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
-:root { --bg: #F2F4F7; --surface: #FFFFFF; --border: #E2E6EC; --border-control: #C4CAD4; --ink: #101828; --ink-2: #344054; --muted: #5D6679; --accent: #2851E6; --accent-hover: #254AD4; --on-accent: #FFFFFF; --fail: #B42318; --fail-hover: #FEF3F2; --nav-bg: #0E1525; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 400; font-display: swap; src: url("fonts/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); }
+:root { --bg: #F2F4F7; --surface: #FFFFFF; --border: #E2E6EC; --border-control: #78899f; --ink: #101828; --ink-2: #344054; --muted: #5D6679; --accent: #2851E6; --accent-hover: #254AD4; --on-accent: #FFFFFF; --fail: #B42318; --fail-hover: #FEF3F2; --nav-bg: #0E1525; }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: var(--bg); color: var(--ink); font: 14px/1.5 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; padding: 16px; }
 main { width: 100%; max-width: 380px; }
-form { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px 28px 24px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 1px 2px rgba(16, 24, 40, .04); }
+form { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: clamp(20px, 6vw, 34px); display: flex; flex-direction: column; gap: 8px; box-shadow: 0 14px 50px rgb(12 32 70 / 12%); }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 15px; margin-bottom: 8px; }
 .mark { width: 26px; height: 26px; border-radius: 7px; background: var(--accent); }
-h1 { font-size: 20px; margin: 0 0 8px; }
+h1 { font-size: 26px; margin: 0 0 8px; }
 label { font-size: 13px; font-weight: 500; color: var(--ink-2); margin-top: 6px; }
-input { height: 40px; border: 1px solid var(--border-control); border-radius: 8px; padding: 0 12px; font: inherit; color: var(--ink); background: var(--surface); }
+input { height: 44px; border: 1px solid var(--border-control); border-radius: 8px; padding: 0 12px; font: inherit; color: var(--ink); background: var(--surface); }
 input:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-button { margin-top: 14px; height: 40px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent); font: 600 14px inherit; cursor: pointer; }
+button { margin-top: 14px; height: 44px; border: 0; border-radius: 8px; background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600; cursor: pointer; }
 button:hover { background: var(--accent-hover); }
 .err { margin: 0; padding: 8px 12px; border-radius: 8px; background: var(--fail-hover); color: var(--fail); font-size: 13px; }
-.hint { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+.hint { margin: 10px 0 0; font-size: 13px; color: var(--muted); }
 code { font-size: 12px; }
-.sso { display: flex; align-items: center; justify-content: center; height: 40px; margin-top: 8px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font: 600 14px inherit; text-decoration: none; }
+.sso { display: flex; align-items: center; justify-content: center; height: 44px; margin-top: 8px; border-radius: 8px; background: var(--accent); color: var(--on-accent); font: inherit; font-weight: 600; text-decoration: none; }
 .sso:hover { background: var(--accent-hover); }
 .sso:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .or { margin: 14px 0 0; text-align: center; color: var(--muted, #6b7280); font-size: 13px; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 600; font-display: swap; src: url("fonts/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); }
+body { background-image: radial-gradient(ellipse at 50% 0%, #5488ff26, transparent 70%); }
+main, input { min-width: 0; }
+.mark { background: linear-gradient(135deg, #5488ff, #3143dc); display: grid; place-items: center; }
+.mark::after { content: ""; border-block: 6px solid transparent; border-left: 10px solid white; margin-left: 2px; }
+.brand, .hint, .err, .sso { overflow-wrap: anywhere; }
+.sso { height: auto; min-height: 44px; padding: 8px; text-align: center; }
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0c1424; --surface: #152135; --border: #32445e; --border-control: #8295b0;
+    --ink: #f2f6ff; --ink-2: #d6e2f4; --muted: #acbdd6;
+    --accent: #9cbaff; --accent-hover: #bdd1ff; --on-accent: #071933;
+    --fail: #ffaca7; --fail-hover: #3a202d;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  button, .sso { transition: background-color 150ms ease; }
+}
