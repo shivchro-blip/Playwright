@@ -4,6 +4,8 @@ JSON-driven browser test automation built on Python, pytest and Playwright, with
 
 Test cases and page objects are plain JSON files, so testers can write and maintain tests without writing Python. The repo ships with a small **GOOGLE** sample system (3 tests) to show how it fits together.
 
+[Run presets, locator reuse, handover and optional distributed CI](docs/productivity.md)
+
 ## Quick start (Windows)
 
 Requires **Python 3.12+** on `PATH`.
