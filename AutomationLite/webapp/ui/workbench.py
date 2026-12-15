@@ -133,6 +133,9 @@ async def check(c):
             ui.label(f"{len(warnings) - 20} more issues")
         if not warnings:
             ui.label("No local selection or reference issues detected.").classes("any-muted")
+        from webapp.edition import LITE
+        if not LITE:
+            action("Export CI workflow", lambda: pipeline(c))
         if not cfg.runner:
             from webapp.services.workbench import probe
 
@@ -219,3 +222,31 @@ def suggest(editor, chips):
             dialog.close()
 
         action("Apply to draft", apply, True)
+
+
+def pipeline(c):
+    from webapp.services.pipeline import workflow
+    cfg = request(c)
+    dialog = window("Export GitHub Actions")
+    with dialog.body:
+        ui.label("New full-edition workflow for hosted Linux. Uses tags and browsers, one headless worker per "
+                 "job. Review credentials, retention and account isolation before installing. No secrets exported.")
+        ui.label(f"{cfg.system} / {cfg.env} · {', '.join(cfg.tags)} · {', '.join(cfg.browsers)}")
+        cron = ui.input("Optional numeric cron (UTC)").classes("w-full")
+        parts = ui.number("Isolated jobs", value=1, min=1, max=32, precision=0)
+        days = ui.number("Artifact retention in days", value=14, min=1, max=90, precision=0)
+        isolation = ui.checkbox("My runners use independent accounts and test data")
+
+        def generate():
+            try:
+                count = int(parts.value or 0)
+                if count > 1 and not isolation.value:
+                    raise ValueError("Confirm account and data isolation first.")
+                _, warnings = selected_cases(c.svc, cfg)
+                if warnings or not c._selection()[1] or c.compare_select.value:
+                    raise ValueError("Select valid tags, one environment and all matching tests.")
+                content = workflow(cfg, count, cron.value or "", int(days.value or 0))
+                ui.download(content.encode(), "autoplay-suite.yml")
+            except ValueError as exc:
+                ui.notify(str(exc), type="warning")
+        action("Download workflow", generate, True)
