@@ -1,0 +1,221 @@
+"""Shared dialogs for Control and History."""
+from __future__ import annotations
+
+from nicegui import run as nrun, ui
+
+from webapp.auth import audit, guard, ui_user
+from webapp.services.capacity import capacity
+from webapp.services.run_manager import RunConfig
+from webapp.services.workbench import CONTROLS, Library, failure_groups, readiness, selected_cases
+from webapp.state import services
+
+
+def personal():
+    svc = services()
+    return Library(svc.settings.resolved_runs_dir.parent, ui_user().username)
+
+
+def action(label, handler, primary=False):
+    return ui.button(label, color=None, on_click=handler).classes("any-primary" if primary else "any-btn is-38")
+
+
+def window(title):
+    dialog = ui.dialog()
+    with dialog:
+        dialog.body = ui.card().classes("any-app any-dialog w-[48rem]").props('role="dialog"')
+        with dialog.body:
+            with ui.row().classes("w-full items-center justify-between"):
+                ui.label(title).classes("any-title")
+                action("Close", dialog.close)
+    dialog.on("hide", lambda: dialog.delete())
+    dialog.open()
+    return dialog
+
+
+def request(c):
+    _, chosen = c._selection()
+    subset = sorted({t.test_id for t in chosen}) if len(chosen) < len(c._tag_matched()) else []
+    return RunConfig(c.system_select.value, c.env_select.value, list(c.tags_select.value or []),
+                     list(c.browsers_select.value or []), int(c.workers.value or 1), c._options(),
+                     subset, c.runner_select.value or "")
+
+
+def restore(c, item):
+    cfg = RunConfig(**{k: v for k, v in item.items() if k != "also"})
+    _, warnings = selected_cases(c.svc, cfg)
+    if warnings:
+        raise ValueError(" ".join(warnings))
+    if cfg.system not in c.systems or set([cfg.env, *item["also"]]) - set(c.svc.systems.environments(cfg.system)):
+        raise ValueError("System or environment changed.")
+    if cfg.runner not in c._runner_options() or set(cfg.browsers) - set(c.browsers_select.options):
+        raise ValueError("Runner or browser unavailable.")
+    if not 1 <= cfg.workers <= 8:
+        raise ValueError("Worker count outside Control limits.")
+    for key, name in CONTROLS.items():
+        widget = getattr(c, name)
+        if key in cfg.options and hasattr(widget, "options") and cfg.options[key] not in widget.options:
+            raise ValueError(f"Unsupported setting: {key}")
+    c.system_select.value = cfg.system
+    c.on_system_change()
+    c.env_select.value = cfg.env
+    c._sync_compare()
+    c.compare_select.value = item["also"]
+    c.tags_select.set_options(sorted(set(c.catalog.picker_tags()) | set(cfg.tags)), value=cfg.tags)
+    c.browsers_select.value = cfg.browsers
+    c._sync_runners()
+    c.runner_select.value = cfg.runner
+    c.workers.value = cfg.workers
+    for key, name in CONTROLS.items():
+        if key in cfg.options:
+            getattr(c, name).value = cfg.options[key]
+    c.excluded = {t.test_id for t in c._tag_matched() if cfg.test_ids and t.test_id not in cfg.test_ids}
+    c.tests_view.refresh()
+
+
+def presets(c=None, run=None):
+    lib = personal()
+    dialog = window("Run presets")
+    with dialog.body:
+        ui.label("Personal settings only. Credentials are never copied. Review in Control before starting.")
+        name = ui.input("Preset name", value=run.id if run else "").classes("w-full")
+
+        def save():
+            try:
+                if c and not c._selection()[1]:
+                    raise ValueError("Select at least one test.")
+                lib.preset(name.value, run.config if run else request(c), c.compare_select.value or [] if c else [])
+                dialog.close()
+                ui.notify("Saved in Control → Presets", type="positive")
+            except (OSError, ValueError) as exc:
+                ui.notify(str(exc), type="warning")
+
+        action("Save as preset", save, True)
+        if c:
+            for title, item in lib.read().get("presets", {}).items():
+                with ui.row().classes("items-center w-full"):
+                    ui.label(f"{title}  {item['system']} / {item['env']} · {', '.join(item['tags'])}").classes("flex-1")
+
+                    def load(data=item):
+                        try:
+                            restore(c, data)
+                            dialog.close()
+                        except ValueError as exc:
+                            ui.notify(str(exc), type="warning")
+
+                    def remove(key=title):
+                        lib.preset(key)
+                        dialog.close()
+
+                    action("Load", load)
+                    action("Delete preset", remove)
+
+
+async def check(c):
+    cfg = request(c)
+    if not cfg.system or not cfg.env or not c._selection()[1]:
+        ui.notify("Choose a target and at least one test.", type="warning")
+        return
+    if not guard("view", system=cfg.system, env=cfg.env):
+        return
+    also = c.compare_select.value or []
+    try:
+        size, time, warnings = await nrun.io_bound(readiness, c.svc, cfg, also)
+    except (OSError, ValueError, KeyError) as exc:
+        ui.notify(str(exc), type="warning")
+        return
+    dialog = window("Run readiness")
+    with dialog.body:
+        ui.label(f"{cfg.system} / {cfg.env} · {size} executions · Serial estimate: {time}").classes("any-title")
+        ui.label("Includes data variations and browsers. Timing uses the primary environment and excludes retries.")
+        for warning in warnings[:20]:
+            ui.label(warning).classes("any-warn-line")
+        if len(warnings) > 20:
+            ui.label(f"{len(warnings) - 20} more issues")
+        if not warnings:
+            ui.label("No local selection or reference issues detected.").classes("any-muted")
+        if not cfg.runner:
+            from webapp.services.workbench import probe
+
+            async def ping():
+                if not guard("check", "environment check", system=cfg.system, env=cfg.env):
+                    return
+                login = c.svc.systems.login(cfg.system, cfg.env)
+                if login:
+                    result.text = await nrun.io_bound(probe, login.base_url)
+
+            action("Check primary endpoint", ping)
+            result = ui.label("Optional HEAD request without login or redirects.").classes("any-muted")
+            free, disk, budget, count = capacity(c.svc.settings.workspace, cfg)
+            sample = ui.label()
+
+            def refresh():
+                ram, space, _, _ = capacity(c.svc.settings.workspace, cfg)
+                sample.text = f"Local RAM available: {ram if ram is not None else 'unknown'} MiB · Disk: {space} MiB"
+
+            ui.timer(3, refresh, immediate=True)
+            ui.switch("Limit local workers to available RAM for this tab", value=c.limit_workers,
+                      on_change=lambda e: setattr(c, "limit_workers", e.value))
+            ui.label(f"Planning allowance: {budget} MiB per worker plus 2048 MiB reserve. No settings changed.")
+            if count == 0:
+                ui.label("Low headroom. Consider waiting for capacity.").classes("any-warn-line")
+            elif count:
+                action(f"Use {count} workers", lambda: (c.workers.set_value(count), dialog.close()))
+
+
+def failures(run, watch):
+    svc = services()
+    dialog = window("Run failed tests")
+    with dialog.body:
+        choices = {k: f"{r.test_id} · {r.browser} · {r.outcome}" for k, r in run.results.items()
+                   if r.outcome in ("failed", "error")}
+        ui.label("Each browser and data variation gets its own run. Original settings and logins are reused.")
+        picked = ui.select(choices, value=list(choices), multiple=True, label="Failures to repeat",
+                           with_input=True).props("use-chips").classes("w-full")
+        action("Failures only", lambda: picked.set_value([k for k in choices if run.results[k].outcome == "failed"]))
+        action("Include all errors", lambda: picked.set_value(list(choices)))
+
+        def start():
+            cfg = run.config
+            if not guard("run", "repeat failures", run.id, system=cfg.system, env=cfg.env):
+                return
+            started = []
+            try:
+                if svc.runs.get(run.id) is not run:
+                    raise ValueError("Run no longer available.")
+                batches = failure_groups(svc, run, picked.value or [])
+                for group in batches:
+                    new = svc.runs.start(group, expected=len(group.test_ids), credentials=run._secrets)
+                    started.append(new.id)
+                    audit("run.repeat_failures", new.id, of=run.id)
+            except (ValueError, RuntimeError, OSError) as exc:
+                ui.notify(f"{len(started)} started. {exc}", type="negative")
+            if started:
+                dialog.close()
+                ui.notify("Started " + ", ".join(started))
+                watch(started[0])
+
+        action("Repeat selection", start, True)
+
+
+def suggest(editor, chips):
+    from webapp.services.workbench import tag_counts
+    target = editor.meta.get("system") or editor.gen.system
+    counts = tag_counts(editor.svc.catalog.load(target))
+    dialog = window("Catalog suggestions")
+    with dialog.body:
+        ui.label("Choose existing tags or keep typing custom ones. Counts show runnable tests.")
+        options = {k: f"{k} ({counts[k]})" for k in sorted(counts, key=str.casefold)}
+        tags = ui.select(options, label="Add tags", multiple=True, with_input=True).classes("w-full")
+        env = ui.select(editor.svc.systems.environments(target), label="Set environment",
+                        clearable=True).classes("w-full")
+        unknown = [t for t in chips.value or [] if t.casefold() not in {k.casefold() for k in counts}]
+        if unknown:
+            ui.label("New or unmatched: " + ", ".join(unknown))
+
+        def apply():
+            chips.value = list(dict.fromkeys([*(chips.value or []), *(tags.value or [])]))
+            if env.value:
+                editor.env_input.value = env.value
+            dialog.close()
+
+        action("Apply to draft", apply, True)

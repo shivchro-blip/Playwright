@@ -1,0 +1,46 @@
+from types import SimpleNamespace as NS
+
+import pytest
+
+from webapp.services import capacity, workbench as wb
+from webapp.services.run_manager import RunConfig
+
+
+def test_private_presets_and_unsupported_options(tmp_path):
+    lib = wb.Library(tmp_path, "j")
+    config = RunConfig("A", "qa", ["tag"], options={"recording": True})
+    lib.preset("base", config)
+    assert lib.read()["presets"]["base"]["options"] == {"recording": True}
+    assert wb.Library(tmp_path, "b").read() == {}
+    config.options["password"] = "private"
+    with pytest.raises(ValueError):
+        lib.preset("leak", config)
+    assert "private" not in lib.path.read_text()
+    lib.preset("base")
+    assert not lib.read()["presets"]
+
+
+def test_group_failures_preserves_dimensions(monkeypatch):
+    monkeypatch.setattr(wb, "inventory", lambda *_: ({"X[a]": ("X", "a"), "X[b]": ("X", "b")}, []))
+    cfg = RunConfig("A", "dev", ["tag"], ["chromium", "firefox"], options={"tracing": True})
+    run = NS(active=False, config=cfg, results={
+        "a": NS(test_id="X[a]", browser="firefox", outcome="failed"),
+        "b": NS(test_id="X[b]", browser="chromium", outcome="error"),
+        "c": NS(test_id="X[b]", browser="firefox", outcome="passed")})
+    groups = wb.failure_groups(None, run, ["a", "b"])
+    assert [(c.test_ids, c.browsers, c.options["runDataSet"]) for c in groups] == [
+        (["X"], ["chromium"], "b"), (["X"], ["firefox"], "a")]
+    assert cfg.options == {"tracing": True}
+    for keys in ([], ["c"], ["deleted"]):
+        with pytest.raises(ValueError):
+            wb.failure_groups(None, run, keys)
+
+
+def test_resource_cap_is_advisory(tmp_path, monkeypatch):
+    config = RunConfig("A", "test", ["t"], workers=8)
+    monkeypatch.setattr(capacity, "available_mb", lambda: 4096)
+    assert capacity.capacity(tmp_path, config)[-1] == 1
+    assert config.workers == 8
+    config.runner = "other"
+    assert capacity.capacity(tmp_path, config)[-1] is None
+    assert "disallowed" in wb.probe("file:///invalid")

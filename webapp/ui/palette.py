@@ -6,6 +6,8 @@ shell's business (`run_command`), so the palette itself only finds things.
 """
 from __future__ import annotations
 
+from webapp.ui import workbench
+
 import inspect
 import logging
 from typing import Callable
@@ -68,6 +70,7 @@ class CommandPalette:
             self.input.on("keydown.enter.prevent", self._choose_active)
             self.list_view()
             with ui.element("div").classes("any-palette-foot"):
+                workbench.action("Pin or unpin highlighted result", self.pin)
                 text("span", "↑ ↓ to move · Enter to open · Esc to close", "any-muted")
         ui.on(EVENT, self.open)
 
@@ -75,6 +78,7 @@ class CommandPalette:
         if self.dialog.value:
             self.dialog.close()
             return
+        self.saved = workbench.personal().read()
         self.commands = self._commands()
         self.input.value = ""
         self._search()
@@ -90,8 +94,21 @@ class CommandPalette:
             snapshot = None
         return build(snapshot, self.svc.runs.list())
 
+    def pin(self):
+        if self.results:
+            key = self.results[self.active].id
+            lib = workbench.personal()
+            lib.change("pins", lambda old: [x for x in old if x != key] if key in (old or [])
+                       else [key, *(old or [])][:10])
+            self.saved = lib.read()
+            self._search()
+
     def _search(self) -> None:
         self.results = rank(self.input.value or "", self.commands, LIMIT)
+        if not (self.input.value or "").strip():
+            index = {c.id: c for c in self.commands}
+            keys = [*self.saved.get("pins", []), *self.saved.get("recent", []), *(c.id for c in self.results)]
+            self.results = [index[k] for k in dict.fromkeys(keys) if k in index][:LIMIT]
         self.active = 0
         self.list_view.refresh()
 
@@ -106,6 +123,11 @@ class CommandPalette:
 
     async def _choose(self, command: Command) -> None:
         self.dialog.close()
+        try:
+            workbench.personal().change("recent", lambda old: [command.id, *(x for x in old or []
+                                                                            if x != command.id)][:5])
+        except (OSError, ValueError):
+            logger.warning("Recent items unavailable")
         result = self.run_command(command)
         if inspect.isawaitable(result):
             await result
@@ -127,7 +149,8 @@ class CommandPalette:
                     ui.icon(icon(command.icon or "search")).classes("any-palette-item-icon") \
                         .props('aria-hidden="true"')
                     with ui.element("div").classes("any-palette-item-text"):
-                        text("div", command.title, "any-palette-title")
+                        prefix = "★ " if command.id in self.saved.get("pins", []) else ""
+                        text("div", prefix + command.title, "any-palette-title")
                         if command.subtitle:
                             text("div", command.subtitle, "any-palette-sub")
                     text("span", KIND_LABEL.get(command.kind, ""), "any-palette-kind")

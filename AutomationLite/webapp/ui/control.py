@@ -1,6 +1,8 @@
 """Control tab: pick system/env/tags/browsers, preview tests, run, watch live, open Allure."""
 from __future__ import annotations
 
+from webapp.ui import workbench
+
 import re
 
 from nicegui import run as nrun
@@ -114,6 +116,7 @@ class ControlPanel:
         self.folder = ALL_FOLDERS  # the folder filter of the Tests table: only its tests can be run
         # Test IDs unchecked in the Tests table. Only tag-matched tests can be checked: the suite filters by tags
         # first and by test ID second, so an empty set keeps the old behaviour (run everything the tags match).
+        self.limit_workers = False
         self.excluded: set[str] = set()
         self.planned_runs = 0
         self._busy: bool | None = None
@@ -336,6 +339,8 @@ class ControlPanel:
                         self.pill_total = text("b", "")
                         text("span", " selected")
                 with ui.element("div").classes("any-head-right"):
+                    workbench.action("Presets", lambda: workbench.presets(self))
+                    workbench.action("Readiness", self.readiness)
                     ui.switch("Selected only", value=True, on_change=lambda e: self._set_selected_only(e.value))
                     ui.element("div").classes("any-vdivider").props('aria-hidden="true"')
                     icon_button("rotate-cw", "Reload tests", lambda: self.reload_catalog())
@@ -399,7 +404,7 @@ class ControlPanel:
                     .props('outlined dense options-dense aria-label="Folder filter" data-testid="folder-filter" '
                            f'dropdown-icon="{icon("chevron-down")}" popup-content-class="any-menu"').classes("w-64")
                 ui.label("Only the tests of this folder are run.").classes("any-muted text-xs")
-        with ui.element("div").classes("any-table-wrap"):
+        with ui.element("div").classes("any-table-wrap").props('tabindex="0"'):
             table = ui.table(rows=rows, row_key="key", pagination=10, columns=[
                 {"name": "run", "label": "", "field": "run", "align": "center",
                  "headerClasses": "any-col-check", "classes": "any-col-check"},
@@ -490,7 +495,7 @@ class ControlPanel:
             self.message_view("")
             self.debug_view(None)
             self.failure_view(None, [])
-            with ui.element("div").classes("any-table-wrap"):
+            with ui.element("div").classes("any-table-wrap").props('tabindex="0"'):
                 self.results_table = ui.table(rows=[], row_key="nodeid", pagination=10,
                                               columns=RESULT_COLUMNS).classes("w-full")
                 styled_table(self.results_table, 0, wide=True)
@@ -625,7 +630,7 @@ class ControlPanel:
         if not rows:
             ui.label("No runs yet.").classes("any-muted px-6 pb-5 text-sm")
             return
-        with ui.element("div").classes("any-table-wrap"):
+        with ui.element("div").classes("any-table-wrap").props('tabindex="0"'):
             table = ui.table(rows=rows, row_key="id", pagination=5, columns=[
                 {"name": "started", "label": "Started", "field": "started", "align": "left", "sortable": True},
                 {"name": "status", "label": "Status", "field": "status", "align": "left"},
@@ -779,6 +784,9 @@ class ControlPanel:
         self.show_selected_only = value
         self.tests_view.refresh()
 
+    async def readiness(self):
+        await workbench.check(self)
+
     def _options(self) -> dict[str, object]:
         return {
             "headlessMode": bool(self.headless.value),
@@ -850,6 +858,13 @@ class ControlPanel:
                            tags=list(tags), browsers=list(browsers),
                            workers=int(self.workers.value or 1), options=self._options(), test_ids=test_ids,
                            runner=self.runner_select.value or "")
+        if self.limit_workers and not config.runner:
+            from webapp.services.capacity import capacity
+            _, _, _, allowed = capacity(self.svc.settings.workspace, config)
+            if not allowed:
+                ui.notify("Capacity unavailable. Wait or switch off the limit in Readiness.", type="warning")
+                return
+            config.workers = allowed
         try:
             runs = self.svc.runs.start_compared(config, also, expected=len(selected) * len(browsers),
                                                 credentials=typed)

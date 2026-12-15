@@ -398,3 +398,25 @@ def test_responsive_workspaces_and_system_theme(app_url: str):
             for region in (header, panel):
                 assert region.evaluate("el => el.scrollWidth <= el.clientWidth + 1"), tab
         browser.close()
+
+
+def test_presets_and_readiness(app_url: str):
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page()
+        page.goto(app_url, wait_until="networkidle")
+
+        def click(name):
+            page.get_by_role("button", name=name, exact=True).click()
+
+        click("Presets")
+        page.get_by_label("Preset name").fill("Quick check")
+        click("Save as preset")
+        click("Presets")
+        expect(page.get_by_text("Quick check", exact=False).first).to_be_visible()
+        click("Load")
+        click("Readiness")
+        expect(page.get_by_text("2 executions", exact=False)).to_be_visible()
+        click("Close")
+        expect(page.get_by_test_id("tests-pill")).to_have_text("2 of 2 selected")
+        browser.close()

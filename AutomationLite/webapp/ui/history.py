@@ -1,6 +1,8 @@
 """History tab: all runs with filters, details, re-run and delete."""
 from __future__ import annotations
 
+from webapp.ui import workbench
+
 from datetime import datetime
 from typing import Callable
 
@@ -99,7 +101,7 @@ class HistoryPanel:
                 ui.label("These locators found nothing in a run, and the element that best matched them was used "
                          "instead. Accept to put the new locator in the page, or reject so it is never used "
                          "again.").classes("any-muted text-sm")
-            with ui.element("div").classes("any-table-wrap"):
+            with ui.element("div").classes("any-table-wrap").props('tabindex="0"'):
                 with ui.element("table").classes("any-table any-jr-table w-full"):
                     with ui.element("thead"):
                         with ui.element("tr"):
@@ -172,7 +174,7 @@ class HistoryPanel:
                     text("span", str(len(rows)), "any-count-pill")
                 ui.label("Passed and failed in their last runs, changing result at least twice. "
                          "Fix or stabilise these before trusting a red run.").classes("any-muted text-sm")
-            with ui.element("div").classes("any-table-wrap"):
+            with ui.element("div").classes("any-table-wrap").props('tabindex="0"'):
                 table = ui.table(rows=rows, row_key="key", pagination=5, columns=[
                     {"name": "test_id", "label": "Test case", "field": "test_id", "align": "left", "sortable": True},
                     {"name": "target", "label": "System/env", "field": "target", "align": "left", "sortable": True},
@@ -226,7 +228,7 @@ class HistoryPanel:
             "scheduled": r.trigger.startswith(TRIGGER),
         } for r in self._runs()]
         self.count_pill.text = f"{len(rows)} {'run' if len(rows) == 1 else 'runs'}"
-        with ui.element("div").classes("any-table-wrap"):
+        with ui.element("div").classes("any-table-wrap").props('tabindex="0"'):
             table = ui.table(rows=rows, row_key="id", pagination=10, selection="single", columns=[
                 {"name": "started", "label": "Started", "field": "started", "align": "left", "sortable": True},
                 {"name": "duration", "label": "Duration", "field": "duration", "align": "left"},
@@ -302,6 +304,9 @@ class HistoryPanel:
                               on_click=lambda: self.open_summary(run.id)) \
                         .props('flat unelevated no-caps data-testid="run-report"').classes("any-btn is-38") \
                         .set_enabled(not run.active)
+                    workbench.action("Copy to presets", lambda: workbench.presets(run=run))
+                    if not run.active and any(r.outcome in ("failed", "error") for r in run.results.values()):
+                        workbench.action("Run failed", lambda: workbench.failures(run, self.on_watch))
                     if self.svc.ai.enabled():
                         ui.button("AI summary", icon=icon("sparkles"), color=None,
                                   on_click=lambda: guard("ai.read", "summarize") and open_run_summary(run)) \
@@ -339,7 +344,7 @@ class HistoryPanel:
             if not run.active and any(r.outcome in ("failed", "error") for r in run.results.values()):
                 self.causes(run)
             rows = result_rows(run)
-            with ui.element("div").classes("any-table-wrap"):
+            with ui.element("div").classes("any-table-wrap").props('tabindex="0"'):
                 table = ui.table(rows=rows, row_key="nodeid", pagination=10, columns=RESULT_COLUMNS).classes("w-full")
                 styled_table(table, len(rows), wide=True)
                 result_slots(table)
