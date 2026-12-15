@@ -375,3 +375,26 @@ def test_login_credentials_can_be_typed_when_not_in_env(workspace: Path, tmp_pat
                                                          timeout=180_000)
         expect(page.get_by_text("typed-secret-1")).to_have_count(0)  # never echoed back
         browser.close()
+
+
+def test_responsive_workspaces_and_system_theme(app_url: str):
+    """Tables can scroll within their cards. The whole page must fit the viewport."""
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 375, "height": 812}, reduced_motion="reduce", color_scheme="light")
+        page.goto(app_url, wait_until="networkidle")
+        expect(page.locator("html")).to_have_attribute("lang", "en-US")
+        header = page.locator(".any-nav")
+        panel = page.locator("#any-main .q-tab-panel.any-app:visible")
+        expect(panel).to_have_count(1)
+        light = panel.evaluate("el => getComputedStyle(el).backgroundColor")
+        page.emulate_media(color_scheme="dark")
+        page.wait_for_function(
+            "color => getComputedStyle(document.querySelector('.any-app')).backgroundColor !== color", arg=light)
+        for tab in ("Control", "Generator", "History", "Help"):
+            header.get_by_role("tab", name=tab, exact=True).click()
+            expect(header.get_by_role("tab", name=tab, exact=True)).to_have_attribute("aria-current", "page")
+            expect(panel).to_have_count(1)
+            for region in (header, panel):
+                assert region.evaluate("el => el.scrollWidth <= el.clientWidth + 1"), tab
+        browser.close()
