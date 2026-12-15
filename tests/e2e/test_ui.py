@@ -420,3 +420,18 @@ def test_presets_and_readiness(app_url: str):
         click("Close")
         expect(page.get_by_test_id("tests-pill")).to_have_text("2 of 2 selected")
         browser.close()
+
+
+def test_library_inserts_draft_only(app_url: str):
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        page = browser.new_page()
+        page.goto(app_url + "#generator", wait_until="networkidle")
+        page.get_by_role("tab", name="Pages", exact=True).click()
+        page.get_by_role("button", name="Locator library").click()
+        page.get_by_label("New field name").fill("existingFieldCopy")
+        page.get_by_role("button", name="Insert into draft").click()
+        expect(page.get_by_role("button", name="Insert into draft")).to_have_count(0)
+        assert page.locator(".any-field-grid input").evaluate_all(
+            "items=>items.some(i=>i.value==='existingFieldCopy')")
+        browser.close()

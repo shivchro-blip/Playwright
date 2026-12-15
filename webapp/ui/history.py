@@ -121,6 +121,8 @@ class HistoryPanel:
                                 with ui.element("td"):
                                     text("div", f"{h.score}%", "any-num")
                                     text("div", h.reason, "any-muted text-xs")
+                                    text("div", f"Last seen {h.last_at[:16]} · {len(h.tests)} affected tests",
+                                         "any-muted text-xs")
                                 text("td", f"{h.count}x in {len(h.runs)} run{'s' if len(h.runs) != 1 else ''}"
                                            f" ({', '.join(h.tests[:3])})", "any-small")
                                 with ui.element("td"):
