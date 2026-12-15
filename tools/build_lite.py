@@ -30,7 +30,7 @@ TREES = ["webapp", "utils", "pages"]
 # Left out of webapp/: the other sections, their dialogs, the REST/runner APIs and the command-line tools
 EXCLUDE = {
     "webapp/api.py", "webapp/api_contract.py", "webapp/runner_api.py", "webapp/runner_agent.py",
-    "webapp/cli_run.py", "webapp/impact.py", "webapp/control",
+    "webapp/ops.py", "webapp/cli_run.py", "webapp/impact.py", "webapp/control",
     "webapp/ui/activity.py", "webapp/ui/app_map.py", "webapp/ui/automations.py", "webapp/ui/confidence.py",
     "webapp/ui/help.py", "webapp/ui/impact.py", "webapp/ui/journeys.py", "webapp/ui/monitors.py",
     "webapp/ui/releases.py", "webapp/ui/runners_dialog.py", "webapp/ui/schedules.py",

@@ -69,7 +69,7 @@ def test_workspace_writes_are_published_by_path(tmp_path):
     json_files.WRITE_LISTENERS.append(listener)
     try:
         json_files.write_json(tmp_path / "Pages" / "SYS" / "Home.json", {"a": 1}, None)
-        json_files.write_json(tmp_path.parent / "elsewhere.json", {"b": 2}, None)  # outside the workspace: not told
+        json_files.write_json(tmp_path.parent / "event-outside.json", {"b": 2}, None)  # outside scope
     finally:
         json_files.WRITE_LISTENERS.remove(listener)
     [event] = bus.since(0)

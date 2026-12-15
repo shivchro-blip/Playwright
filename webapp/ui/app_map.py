@@ -34,12 +34,17 @@ class MapPanel:
                     with field("System", "map-system"):
                         ui.select(systems, value=self.system or None, on_change=lambda e: self._set_system(e.value)) \
                             .props('for="map-system" data-testid="map-system"').classes("w-44")
+                    self.environment = ui.select(self.svc.systems.environments(self.system) if self.system else [],
+                                                 label="Latest results by environment", clearable=True,
+                                                 on_change=lambda: self.body.refresh()).classes("w-56")
             self.body()
         live(self.svc.bus, ["run", "workspace"], self.body.refresh,
              when=lambda e: e["topic"] != "run" or e.get("change") in ("finished", "deleted"))
 
     def _set_system(self, value: str | None) -> None:
         self.system = value or ""
+        choices = self.svc.systems.environments(self.system) if self.system else []
+        self.environment.set_options(choices, value=None)
         self.body.refresh()
 
     def _filter(self, value: str) -> None:
@@ -52,7 +57,7 @@ class MapPanel:
             ui.label("No systems in systemData.json yet.").classes("any-muted")
             return
         try:
-            m = map_for(self.svc, self.system)
+            m = map_for(self.svc, self.system, environment=self.environment.value)
         except Exception as e:  # noqa: BLE001 - an unreadable workspace: say it, keep the tab
             ui.label(f"The map could not be built: {e}").classes("any-err-line")
             return

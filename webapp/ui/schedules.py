@@ -75,6 +75,8 @@ class SchedulesPanel:
                     with ui.element("div").classes("any-head-right"):
                         ui.label("Schedules fire while this app is running, in this computer's time zone.") \
                             .classes("any-muted text-sm")
+                        from webapp.ui.planning import planning
+                        ui.button("Calendar & queue", color=None, on_click=lambda: planning(self)).classes("any-btn")
                         ui.button("New schedule", icon=icon("plus"), color=None,
                                   on_click=lambda: guard("schedule", "add schedule") and self.edit(None)) \
                             .props('data-testid="new-schedule"').classes("any-primary")

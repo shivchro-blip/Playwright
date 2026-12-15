@@ -1,7 +1,7 @@
 """Generator tab: edit test cases and page objects (POM JSON) for a system."""
 from __future__ import annotations
 
-from webapp.ui import workbench
+from webapp.ui import workbench, authoring
 
 import copy
 import json
@@ -347,6 +347,9 @@ class TestEditor:
                 with ui.button("More", icon=icon("chevron-down"), color=None).classes("any-btn is-38") \
                         .props('data-testid="tc-more" aria-haspopup="menu"'):
                     with ui.menu():
+                        ui.menu_item("Recover session draft", on_click=lambda: authoring.recover(self))
+                        ui.menu_item("Edit file tags", on_click=lambda: authoring.tags(self))
+                        ui.menu_item("Preview data", on_click=lambda: authoring.data_preview(self))
                         ui.menu_item("Go back to the saved version", on_click=self.revert) \
                             .props('data-testid="tc-revert"')
                         ui.menu_item("History: earlier versions of this file", on_click=self.open_history) \
@@ -1411,6 +1414,7 @@ class PageEditor:
                 with ui.button("Maintain", icon=icon("list-checks"), color=None).classes("any-btn is-38") \
                         .props('data-testid="page-maintain"').tooltip("Rename and tidy this page"):
                     with ui.menu():
+                        ui.menu_item("Recover session draft", on_click=lambda: authoring.recover(self))
                         ui.menu_item("Rename page...", on_click=self.rename_page_dialog)
                         ui.menu_item("Rename a field...", on_click=self.rename_field_dialog)
                         ui.menu_item("Tidy up this page...", on_click=self.tidy_dialog)
@@ -1479,6 +1483,7 @@ class PageEditor:
                     ui.input(placeholder="Filter fields", value=self.field_filter, on_change=self._set_filter) \
                         .props('clearable debounce=300 aria-label="Filter fields"').classes("w-56")
                 with ui.element("div").classes("flex gap-2"):
+                    workbench.action("Locator library", self.open_library)
                     ui.button("From HTML", icon=icon("sparkles"), color=None,
                               on_click=lambda: open_html_page(self)).props('data-testid="html-open"') \
                         .classes("any-btn is-32") \
@@ -1787,6 +1792,9 @@ class PageEditor:
                 ui.button("Apply", color=None, on_click=apply).classes("any-primary")
         dialog.open()
 
+    async def open_library(self):
+        await authoring.library(self)
+
     def add_field(self) -> None:
         self.rows.append(FieldRow("", {"type": "text", "locator": ""}))
         self.field_filter = ""
@@ -1924,6 +1932,8 @@ class GeneratorPanel:
                             .props('for="gen-system"').classes("w-48")
                     ui.label("Edits are saved straight to the workspace JSON files.").classes("any-muted text-sm")
                 with ui.element("div").classes("any-head-right"):
+                    from webapp.ui.guide import guide
+                    workbench.action("Workspace guide", lambda: guide(self))
                     if not LITE:
                         with ui.element("div").classes("any-recorder"):
                             self.recorder_switch = ui.switch("Recorder", value=self.svc.recorder_enabled(),
@@ -1980,6 +1990,9 @@ class GeneratorPanel:
 
     def _sync_unsaved(self) -> None:
         unsaved = self.has_unsaved()
+        if unsaved:
+            authoring.remember(self.tests)
+            authoring.remember(self.pages)
         if unsaved != self._unsaved_sent:
             self._unsaved_sent = unsaved
             ui.run_javascript(f"window.__anyUnsaved = {'true' if unsaved else 'false'};")

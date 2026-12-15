@@ -49,3 +49,25 @@ def test_no_matching_tests_and_missing_arguments_exit_2(workspace: Path, tmp_pat
                           env={**{k: v for k, v in os.environ.items() if not k.startswith("PYTEST_")},
                                "AUTOPLAY_DOTENV_PATH": str(tmp_path / "empty.env")})
     assert bare.returncode == 2 and "--system" in bare.stderr
+
+
+def test_partitioned_run_and_incomplete_report(workspace: Path, tmp_path: Path):
+    import json
+    folder = tmp_path / "batch"
+    env = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST_")}
+    env["AUTOPLAY_WORKSPACE"] = str(workspace)
+
+    def invoke(command, *args, expected=0):
+        result = subprocess.run([sys.executable, "-m", "webapp.ops", command, "--folder", str(folder), *args],
+                                cwd=REPO_ROOT, env=env, capture_output=True, text=True, timeout=180)
+        assert result.returncode == expected, result.stdout[-800:] + result.stderr[-800:]
+
+    invoke("plan", "--system", "SMOKE", "--env", "dev", "--tags", "smoke", "--parts", "2", "--independent")
+    plan = json.loads((folder / "plan.json").read_text())
+    assert len(plan["parts"]) == 2
+    invoke("run", "--index", "0")
+    invoke("combine", expected=2)
+    assert "Incomplete" in (folder / "index.html").read_text(encoding="utf-8")
+    invoke("run", "--index", "1")
+    invoke("combine")
+    assert "2 results" in (folder / "index.html").read_text(encoding="utf-8")

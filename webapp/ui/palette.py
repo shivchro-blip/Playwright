@@ -78,7 +78,11 @@ class CommandPalette:
         if self.dialog.value:
             self.dialog.close()
             return
-        self.saved = workbench.personal().read()
+        try:
+            self.saved = workbench.personal().read()
+        except (OSError, ValueError):
+            self.saved = {}
+            logger.warning("Preferences unavailable")
         self.commands = self._commands()
         self.input.value = ""
         self._search()

@@ -123,6 +123,7 @@ class ControlPanel:
         self._allure = self.svc.runs.allure_available()  # the Allure button only shows when the CLI exists
 
         self._build(cfg, system)
+        self.initial_controls = self._options()
         latest = next(iter(self.svc.runs.list()), None)
         if latest:
             self.view_run(latest.id)
