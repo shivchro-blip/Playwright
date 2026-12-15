@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 import smtplib
 import ssl
@@ -107,6 +108,17 @@ def build_message(run: Run, runs: Iterable[Run], public_url: str, schedule_name:
     who = f"{schedule_name}: " if schedule_name else ""
     title = f"{who}{cfg.system}/{cfg.env} {run.status.upper()} ({total - len(failed)}/{total} passed)"
     lines = [f"Run {run.id}, tags {', '.join(cfg.tags)}, browsers {', '.join(cfg.browsers)}"]
+    if failed and os.getenv("AUTOPLAY_NOTIFY_TRACES") == "1" and public_url.startswith("https://"):
+        from webapp.services.run_artifacts import RunArtifacts
+        try:
+            details = RunArtifacts().details(run.id, run.results_dir)
+            for result in failed[:3]:
+                detail = details.get((result.test_id, result.browser))
+                traces = detail.by_kind("trace") if detail else []
+                if traces:
+                    lines.append(f"Trace {result.test_id} [{result.browser}] {public_url.rstrip('/')}{traces[0].url}")
+        except (OSError, ValueError, TypeError, AttributeError, KeyError):
+            logger.warning("Trace links unavailable for %s", run.id)
     if run.error:
         lines.append(run.error)
     if changes.get("new failure"):

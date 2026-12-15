@@ -67,6 +67,8 @@ class HistoryPanel:
                         text("h2", "Runs", "any-title")
                         self.count_pill = text("span", "", "any-count-pill")
                     with ui.element("div").classes("any-head-right"):
+                        from webapp.ui.investigation import dashboard
+                        ui.button("Run summary", color=None, on_click=lambda: dashboard(self)).classes("any-btn")
                         ui.button("Trends", icon=icon("chart-column"), color=None,
                                   on_click=lambda: open_trends(self.system)) \
                             .props('flat unelevated no-caps data-testid="open-trends"').classes("any-btn is-38")
@@ -375,6 +377,9 @@ class HistoryPanel:
             for g in groups[:8]:
                 with ui.element("div").classes("any-cause").props(f'data-kind="{g.kind}"'):
                     text("div", g.title, "any-cause-title")
+                    from webapp.ui.investigation import investigate
+                    ui.button("Investigate", color=None, on_click=lambda x=g: investigate(self, run, x)) \
+                        .classes("any-btn")
                     if g.explanation:
                         with ui.element("ul").classes("any-cause-why"):
                             for line in g.explanation:

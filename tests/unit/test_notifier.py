@@ -135,3 +135,18 @@ def test_notify_keys_are_secrets_for_the_config_api(tmp_path):
     assert is_secret("NOTIFY_SLACK_URL") and env.load_other() == {"OTHER": "1"}
     with pytest.raises(ValueError):
         env.save({"NOTIFY_SLACK_URL": "https://evil.test"})
+
+
+def test_optional_trace_links_preserve_webhook(tmp_path, monkeypatch):
+    run = run_with(tmp_path, "failed")
+    run.results_dir.mkdir()
+    name = "abcdef12-attachment.zip"
+    (run.results_dir / name).touch()
+    (run.results_dir / "one-result.json").write_text(json.dumps(
+        {"name": "TC-0 [chromium]", "attachments": [{"name": "trace", "source": name}]}))
+    monkeypatch.delenv("AUTOPLAY_NOTIFY_TRACES", raising=False)
+    before = build_message(run, [], "https://app.test")
+    monkeypatch.setenv("AUTOPLAY_NOTIFY_TRACES", "1")
+    after = build_message(run, [], "https://app.test")
+    assert before.data == after.data and name not in before.text
+    assert name in after.text and name not in build_message(run, [], "http://app.test").text
