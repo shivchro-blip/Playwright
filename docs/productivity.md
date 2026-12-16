@@ -66,7 +66,7 @@ Exit codes are 0 for pass, 1 for test failure and 2 for missing or inconsistent 
 3. Save a preset and star it for the command palette. **Quick repeat** compares current test IDs against
    IDs captured on save. Older presets may lack this baseline. Check browser and data variants separately.
    In local mode preferences belong to the shared local login. Loading a preset never starts the run.
-4. **Queue** lists active work. Pin a run to stop automatically following the next job. Turn off **Keep
+4. **Work queue** lists active work. Pin a run to stop automatically following the next job. Turn off **Keep
    selected** to resume. **Execution monitor** uses the selected run. Timing comparisons match configuration,
    not input file contents. Free memory and disk sampling is optional, local only, every five seconds.
    Closing the monitor discards the samples. No scheduler or worker setting changes.

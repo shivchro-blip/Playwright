@@ -72,7 +72,10 @@ def review(svc, system, rel, index, digest, draft):
     errors, warnings = diagnose(svc, system, draft, page)
     if page:
         name = Path(rel).stem
-        pages = {name, *svc.pom.users_of(system, name)}
+        pages = {name}
+        refs = svc.pom.list_pages(system)
+        while more := {r.name for r in refs if pages.intersection(r.uses)} - pages:
+            pages.update(more)
         affected = {tid for p in pages for tid in model.tests_reaching(system, page=p)}
         similar = []
     else:

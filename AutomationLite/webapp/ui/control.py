@@ -482,7 +482,7 @@ class ControlPanel:
                 with ui.element("div").classes("any-run-actions"):
                     from webapp.ui.operations import queue
                     self.pinned = ui.switch("Keep selected", value=False)
-                    workbench.action("Queue", lambda: queue(self))
+                    workbench.action("Work queue", lambda: queue(self))
                     self.pause_button = ui.button("Pause", icon=icon("pause"), color=None,
                                                   on_click=lambda: pause_run(self.run_id or "")) \
                         .props('flat unelevated no-caps data-testid="pause-run"').classes("any-btn is-38") \
@@ -940,6 +940,7 @@ class ControlPanel:
         self.history.refresh()
 
     def _clear_view(self) -> None:
+        self._projection.clear()
         self.run_id = None
         self.log_pos = 0
         self.last_signature = ()

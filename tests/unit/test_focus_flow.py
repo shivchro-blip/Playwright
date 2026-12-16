@@ -83,3 +83,19 @@ def test_monitor_reports_evidence_only():
     assert "Paused" in stage(r)
     r.started_at = ""
     assert duration(r) is None
+
+
+def test_partial_comparison_identifies_only_pending_environments():
+    import pytest
+    from webapp.services.run_manager import RunConfig, RunManager
+
+    def start(config, *args, **kwargs):
+        if config.env == "stage":
+            raise RuntimeError("unavailable")
+        return Obj(id=config.env, compare_with="")
+
+    manager = Obj(start=start, _save=lambda run: None)
+    with pytest.raises(RuntimeError) as exc:
+        RunManager.start_compared(manager, RunConfig("S", "qa", ["tag"]), ["dev", "stage", "uat"])
+    assert [run.id for run in exc.value.accepted_runs] == ["qa", "dev"]
+    assert exc.value.pending_envs == ["stage", "uat"]

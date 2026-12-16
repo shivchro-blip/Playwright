@@ -1,7 +1,7 @@
 """Optional Control actions. Never start or mutate a run while inspecting it."""
 from nicegui import run as nrun, ui
 
-from webapp.auth import guard
+from webapp.auth import guard, ui_user
 from webapp.ui import workbench
 
 
@@ -12,7 +12,9 @@ def queue(panel):
 
         @ui.refreshable
         def jobs():
-            active = [r for r in panel.svc.runs.list() if r.active or r.id == panel.run_id]
+            user = ui_user()
+            active = [r for r in panel.svc.runs.list() if (r.active or r.id == panel.run_id)
+                      and user and user.can("view", r.config.system, r.config.env)]
             if not active:
                 ui.label("No active runs.")
             for r in active:
@@ -24,7 +26,8 @@ def queue(panel):
                     workbench.action("Pin run", lambda rid=r.id: pin(rid))
 
         def pin(rid):
-            if panel.svc.runs.get(rid):
+            r = panel.svc.runs.get(rid)
+            if r and guard("view", system=r.config.system, env=r.config.env):
                 panel.pinned.value = True
                 panel.view_run(rid)
             dialog.close()
@@ -107,9 +110,13 @@ def quick(panel, favorite_only=False):
                 workbench.action("Check scope", lambda v=item, k=name: compare(panel, v, k, dialog))
         if not presets or (favorite_only and not any(k in presets for k in favorites)):
             ui.label("Save or star a profile under Presets to see it here.")
+        if favorite_only:
+            return
+        user = ui_user()
         for r in panel.svc.runs.list():
             cfg = r.config
-            if (not r.active and not cfg.runner and not r.trigger and not cfg.options.get("debugOnFailure")
+            if (user and user.can("view", cfg.system, cfg.env)
+                    and not r.active and not cfg.runner and not r.trigger and not cfg.options.get("debugOnFailure")
                     and not set(cfg.options) - workbench.CONTROLS.keys()):
                 from dataclasses import asdict
                 ui.label(f"Recent local run · {r.id} · {cfg.system} / {cfg.env}")
@@ -121,6 +128,8 @@ def compare(panel, item, name, parent):
     from webapp.services.run_manager import RunConfig
     from webapp.services.workbench import selected_cases
     config = RunConfig(**{k: v for k, v in item.items() if k != "also"})
+    if not guard("view", system=config.system, env=config.env):
+        return
     cases, warnings = selected_cases(panel.svc, config)
     current = sorted(t.test_id for t in cases)
     baseline = workbench.personal().read().get("scopes", {}).get(name)

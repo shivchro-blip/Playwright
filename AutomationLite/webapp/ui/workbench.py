@@ -153,7 +153,7 @@ async def check(c):
             ui.label(warning).classes("any-warn-line")
         if len(warnings) > 20:
             ui.label(f"{len(warnings) - 20} more issues")
-        if not warnings:
+        if not warnings and not projected[2]:
             ui.label("No local selection or reference issues detected.").classes("any-muted")
         from webapp.edition import LITE
         if not LITE:
