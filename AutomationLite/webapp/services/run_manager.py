@@ -369,7 +369,12 @@ class RunManager:
         for env in extra:
             other = replace(config, env=env, tags=list(config.tags), browsers=list(config.browsers),
                             options=dict(config.options), test_ids=list(config.test_ids))
-            run = self.start(other, expected, trigger, credentials, compare_with=first.id)
+            try:
+                run = self.start(other, expected, trigger, credentials, compare_with=first.id)
+            except (ValueError, RuntimeError) as exc:
+                exc.accepted_runs = list(runs)
+                exc.pending_envs = extra[len(runs) - 1:]
+                raise
             if not first.compare_with:
                 first.compare_with = run.id
                 self._save(first)
@@ -970,6 +975,8 @@ class RunManager:
                 outcome = evt.get("outcome", "")
                 if outcome == "failed" and evt.get("when") != "call":
                     outcome = "error"
+                if outcome in ("failed", "error") and not getattr(run, "_first_failure", ""):
+                    run._first_failure = f"{test_id} [{browser}]"
                 result.outcome = outcome
                 result.duration = float(evt.get("duration") or 0)
                 result.message = run.scrub(str(evt.get("message") or ""))

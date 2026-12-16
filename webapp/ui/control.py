@@ -110,6 +110,7 @@ class ControlPanel:
         self.systems = systems
         self.catalog = self.svc.catalog.load(system)
         self.run_id: str | None = None
+        self.pinned = None
         self.log_pos = 0
         self.last_signature: tuple = ()
         self.show_selected_only = True
@@ -342,6 +343,8 @@ class ControlPanel:
                 with ui.element("div").classes("any-head-right"):
                     from webapp.ui.scope import compact
                     compact(self.layout)
+                    from webapp.ui.operations import quick
+                    workbench.action("Quick repeat", lambda: quick(self))
                     workbench.action("Presets", lambda: workbench.presets(self))
                     workbench.action("Readiness", self.readiness)
                     ui.switch("Selected only", value=True, on_change=lambda e: self._set_selected_only(e.value))
@@ -476,6 +479,9 @@ class ControlPanel:
                                 text("span", "Tags")
                                 self.meta_tags = text("span", "", "v")
                 with ui.element("div").classes("any-run-actions"):
+                    from webapp.ui.operations import queue
+                    self.pinned = ui.switch("Keep selected", value=False)
+                    workbench.action("Queue", lambda: queue(self))
                     self.pause_button = ui.button("Pause", icon=icon("pause"), color=None,
                                                   on_click=lambda: pause_run(self.run_id or "")) \
                         .props('flat unelevated no-caps data-testid="pause-run"').classes("any-btn is-38") \
@@ -605,6 +611,9 @@ class ControlPanel:
     @ui.refreshable_method
     def failure_view(self, run: Run | None, rows: list[dict]) -> None:
         if run:
+            if not run.active and any(r["outcome"] in ("failed", "error") for r in rows):
+                from webapp.ui.operations import repair
+                workbench.action("Investigate failures", lambda: repair(self, run))
             failure_panel(run, rows, open_details=self._open_details, jump=self.jump,
                           show_in_log=self.log_view.find, turn_on_headless=self._turn_on_headless,
                           rerun=self._rerun_test)
@@ -877,8 +886,15 @@ class ControlPanel:
             runs = self.svc.runs.start_compared(config, also, expected=len(selected) * len(browsers),
                                                 credentials=typed)
         except (ValueError, RuntimeError) as e:
-            ui.notify(str(e), type="negative")
-            return
+            runs = getattr(e, "accepted_runs", [])
+            if not runs:
+                ui.notify(str(e), type="negative")
+                return
+            with workbench.window("Partial comparison").body:
+                ui.label(str(e))
+                ui.label("Started · " + ", ".join(f"{r.config.env} ({r.id})" for r in runs))
+                ui.label("Not started · " + ", ".join(e.pending_envs))
+                ui.label("Select only the remaining environments before retrying.")
         run = runs[0]
         for started in runs:
             audit("run.start", started.id, system=config.system, env=started.config.env, tags=config.tags,
@@ -991,7 +1007,7 @@ class ControlPanel:
         """A run someone started (here or from the Generator) takes over the card when the run on it is over: no
         opening Control by hand to see what the run is doing."""
         current = self._run()
-        if current is not None and current.active:
+        if current is not None and (current.active or self.pinned.value):
             return
         newest = next((r for r in self.svc.runs.list() if r.active and not r.trigger), None)
         if newest is not None and newest.id != self.run_id:

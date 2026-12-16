@@ -139,7 +139,11 @@ def register() -> None:
 
         async def run_command(command) -> None:
             args, action = command.args, command.action
-            if action == "tab":
+            if action == "favorites":
+                from webapp.ui.operations import quick
+                go("Control")
+                quick(panels["control"], True)
+            elif action == "tab":
                 if args.get("section") == "tests":
                     go_generator()
                     gen = panels["generator"]

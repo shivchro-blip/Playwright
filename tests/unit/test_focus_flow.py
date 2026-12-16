@@ -26,3 +26,25 @@ def test_effective_targets_and_nested_case():
     assert nested == [("inner", "B", "dev", "override")] and not warnings
     model.data["f"]["testCases"].append(child)
     assert targets(model, [tc], "A", ["qa"])[2]
+
+
+def test_draft_steps_and_changes_hide_values():
+    from webapp.services.draft_review import changes, peers
+    a = {"screen": "Order", "data": {"phone": "secret"}}
+    b = {"screen": "Order", "data": {"phone": "other"}}
+    assert list(changes(a, b)) == ["Changed · $.data.phone"]
+    node = Obj(folder="S", steps=[a], rel="a.json", index=1)
+    model = Obj(tests={("S", "self"): node, ("S", "reuse"): node, ("X", "hidden"): node})
+    assert peers(model, "S", {"testCaseID": "self", "steps": [b]}) == [(100, "reuse", "a.json", 1)]
+
+
+def test_saved_scopes_are_private_and_removed(tmp_path):
+    from webapp.services.run_manager import RunConfig
+    from webapp.services.workbench import Library
+    lib = Library(tmp_path, "user")
+    lib.preset(" a ", RunConfig("A", "dev", ["smoke"]), scope=["b", "a"])
+    lib.change("favorites", lambda _: ["a"])
+    assert lib.read()["scopes"]["a"] == ["a", "b"]
+    assert not Library(tmp_path, "other").read()
+    lib.preset("a")
+    assert not any(lib.read().values())

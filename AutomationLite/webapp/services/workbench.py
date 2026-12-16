@@ -35,7 +35,7 @@ class Library:
             data[key] = update(data.get(key))
             write_private(self.path, json.dumps(data, ensure_ascii=False, indent=2))
 
-    def preset(self, name, config=None, also=()):
+    def preset(self, name, config=None, also=(), *, scope=None):
         name = name.strip()
         if not 1 <= len(name) <= 64:
             raise ValueError("Choose a name with 1–64 characters.")
@@ -55,7 +55,16 @@ class Library:
                                    browsers=config.browsers, workers=config.workers, runner=config.runner,
                                    test_ids=config.test_ids, options=config.options, also=list(also))
             return items
-        self.change("presets", change)
+        with path_lock(self.path):
+            data = self.read()
+            data["presets"] = change(data.get("presets"))
+            if "scopes" in data:
+                data["scopes"].pop(name, None)
+            if config and scope is not None:
+                data.setdefault("scopes", {})[name] = sorted(scope)
+            if config is None and "favorites" in data:
+                data["favorites"] = [k for k in data["favorites"] if k != name]
+            write_private(self.path, json.dumps(data, ensure_ascii=False, indent=2))
 
 
 def snapshot(svc):

@@ -1,7 +1,7 @@
 """Generator tab: edit test cases and page objects (POM JSON) for a system."""
 from __future__ import annotations
 
-from webapp.ui import workbench, authoring
+from webapp.ui import workbench, authoring, draft_review
 
 import copy
 import json
@@ -318,6 +318,7 @@ class TestEditor:
         return tc
 
     def touch(self) -> None:
+        draft_review.dirty(self)
         if not self.dirty:
             self.dirty = True
             self.dirty_badge.set_visibility(True)
@@ -383,6 +384,7 @@ class TestEditor:
                     .props('data-testid="run-from-step"').classes("any-btn is-38") \
                     .tooltip("Run some of the steps, starting from a saved state")
                 ui.button("Save", icon=icon("save"), color=None, on_click=self.save).classes("any-primary")
+        draft_review.diagnostics(self)
         self.settings_line()
         self.run_panel()
         self.validation_view()
@@ -450,6 +452,7 @@ class TestEditor:
                          f"{'headless (no window)' if headless else 'with a visible window'}, using the settings "
                          "on the Control tab.", "any-muted text-xs")
             from webapp.ui.scope import preview
+            workbench.action("Review draft", lambda: draft_review.inspect_draft(self))
             workbench.action("Preview run", lambda: preview(self))
             if self.gen.go_control:
                 ui.button("Change in Control", color=None, on_click=self.gen.go_control) \
@@ -1395,6 +1398,7 @@ class PageEditor:
         return page
 
     def touch(self) -> None:
+        draft_review.dirty(self)
         if not self.dirty:
             self.dirty = True
             self.dirty_badge.set_visibility(True)
@@ -1424,11 +1428,13 @@ class PageEditor:
                         ui.menu_item("Move fields into a component...", on_click=lambda: extract_dialog(self))
                         ui.menu_item("Check all locators on the live page...",
                                      on_click=lambda: open_locator_health(self))
+                workbench.action("Review page", lambda: draft_review.inspect_draft(self, True))
                 ui.button("Revert", icon=icon("undo-2"), color=None, on_click=self.revert).classes("any-btn is-38")
                 ui.button("History", icon=icon("history"), color=None, on_click=self.open_history) \
                     .props('data-testid="page-history"').classes("any-btn is-38") \
                     .tooltip("Earlier versions of this page")
                 ui.button("Save", icon=icon("save"), color=None, on_click=self.save).classes("any-primary")
+        draft_review.diagnostics(self, True)
         self.usage_view()
         if self.json_mode:
             try:
