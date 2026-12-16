@@ -1,10 +1,12 @@
-"""On-demand workspace handover. Include identifiers and counts only."""
+"""Live workspace handover. Export reviewed metadata without test values or credentials."""
+from datetime import datetime
 from nicegui import run, ui
 
 from webapp.auth import guard
 from webapp.edition import LITE
 from webapp.services.authoring import catalog
 from webapp.services.workbench import missing_tags, snapshot
+from webapp.ui.live import live
 from webapp.ui.workbench import action, window
 
 
@@ -35,6 +37,10 @@ def build(svc, system):
         lines.append(f"{f['page']}.{f['field']} · {len(f['uses'])} · {f['duplicate'] or f['quality']}")
     if not LITE:
         from webapp.services.app_map import map_for
+        lines.extend(["", "Journeys · owner · priority · test IDs"])
+        for journey in svc.journeys.store.list(system):
+            lines.append(f"{journey.name} · {journey.owner or 'Unassigned'} · {journey.criticality} · "
+                         + ", ".join(journey.tests))
         graph = map_for(svc, system)
         lines.extend(["", "Application map · open Map for details"])
         lines.extend(f"{x.name} · {x.state} · {len(x.tests)} tests" for x in graph.screens)
@@ -45,6 +51,14 @@ def build(svc, system):
                 stale = s.env not in envs or missing_tags(tags, s.tags) or not tags.select(s.tags)
                 lines.append(f"{s.name} · {s.env} · {s.cron} · {'enabled' if s.enabled else 'off'}"
                              + (" · review selection" if stale else ""))
+    lines.extend(["", "Latest completed run per environment"])
+    for env in envs:
+        recent = svc.runs.query(system, env, finished_only=True, limit=1)
+        if recent:
+            last = recent[0]
+            lines.append(f"{env} · {last.id} · {last.status} · {last.finished_at} · {last.counts()}")
+        else:
+            lines.append(f"{env} · no completed run")
     return svc.runs.masker.mask("\n".join(lines))
 
 
@@ -53,16 +67,53 @@ async def guide(panel):
     if not system or not guard("view", system=system):
         return
     dialog = window("Workspace guide")
+    dirty = True
+    busy = False
+
+    def changed():
+        nonlocal dirty
+        dirty = True
+
+    async def refresh(export=False):
+        nonlocal dirty, busy
+        if busy or dialog.is_deleted or not (dirty or export):
+            return
+        if not guard("view", system=system):
+            dialog.close()
+            return
+        busy, dirty = True, False
+        download.disable()
+        status.text = "Checking workspace references…"
+        try:
+            content = await run.io_bound(build, panel.svc, system)
+            if dialog.is_deleted or not content:
+                return
+            if dirty:
+                status.text = "Workspace changed during generation. Refreshing…"
+                return
+            preview.text = content
+            status.text = f"Updated at {datetime.now():%H:%M:%S} · Review internal names before sharing."
+            if export:
+                ui.download(content.encode(), "workspace-guide.txt")
+        except (OSError, ValueError, KeyError, TypeError):
+            if not dialog.is_deleted:
+                preview.text = ""
+                status.text = "Check workspace files and try downloading again."
+        finally:
+            busy = False
+            if not dialog.is_deleted:
+                download.enable()
+
+    async def export_current():
+        await refresh(export=True)
+
     with dialog.body:
-        status = ui.label("Checking workspace references…")
-    try:
-        content = await run.io_bound(build, panel.svc, system)
-    except (OSError, ValueError, KeyError, TypeError):
-        status.text = "Check workspace files before generating a guide."
-        return
-    if dialog.is_deleted:
-        return
-    with dialog.body:
-        status.text = "Review internal names before sharing. Refresh by reopening the guide."
-        action("Download handover", lambda: ui.download(content.encode(), "workspace-guide.txt"))
-        ui.label(content).classes("whitespace-pre-wrap break-words w-full")
+        status = ui.label()
+        download = action("Download handover", export_current)
+        preview = ui.label().classes("whitespace-pre-wrap break-words w-full")
+        subscription = live(panel.svc.bus, ["workspace", "schedule", "run"], changed,
+                            when=lambda e: e["topic"] != "run" or e.get("change") in ("finished", "deleted"),
+                            fallback=None)
+        dialog.on("hide", subscription.stop)
+        ui.timer(2, refresh)
+    await refresh()

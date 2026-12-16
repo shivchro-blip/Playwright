@@ -266,6 +266,7 @@ def test_ai_assist_is_opt_in_and_only_suggests(app_url: str, tmp_path: Path):
         page.keyboard.press("Escape")
         details.get_by_role("button", name="Investigate").first.click()
         expect(page.get_by_text("Failure evidence").first).to_be_visible()
+        expect(page.get_by_role("button", name="Test timeline", exact=True).first).to_be_visible()
         page.keyboard.press("Escape")
         details.locator("tbody tr").filter(has_text="BadAutoGen").click()
         test_dialog = page.get_by_role("dialog", name="Test details")
@@ -438,7 +439,13 @@ def test_library_inserts_draft_only(app_url: str):
         page.goto(app_url + "#generator", wait_until="networkidle")
         page.get_by_role("tab", name="Pages", exact=True).click()
         page.get_by_role("button", name="Workspace guide").click()
-        expect(page.get_by_role("button", name="Download handover")).to_be_visible()
+        download = page.get_by_role("button", name="Download handover")
+        expect(download).to_be_enabled()
+        with page.expect_download() as pending:
+            download.click()
+        handover = pending.value.path().read_text(encoding="utf-8")
+        assert "Workspace guide · SMOKE" in handover and "Latest completed run" in handover
+        assert "Test dependencies" in handover and "Journeys · owner" in handover
         page.keyboard.press("Escape")
         page.get_by_role("button", name="Locator library").click()
         page.get_by_label("New field name").fill("existingFieldCopy")

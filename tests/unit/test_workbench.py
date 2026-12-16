@@ -44,3 +44,41 @@ def test_resource_cap_is_advisory(tmp_path, monkeypatch):
     config.runner = "other"
     assert capacity.capacity(tmp_path, config)[-1] is None
     assert "disallowed" in wb.probe("file:///invalid")
+
+
+def test_peer_tags_ranked_without_reselecting_existing_tags():
+    from webapp.services.test_catalog import Catalog, TestCaseInfo as Case
+    catalog = Catalog("A", [
+        Case("One", ["Smoke", "fast", "One"], "a", 1),
+        Case("Two", ["login", "daily"], "b", 1),
+        Case("Three", ["daily", "near"], "a", 1),
+        Case("Four", ["ignore"], "a", 0),
+    ])
+    current = ["smoke"]
+    result = wb.ranked_tags(catalog, current, "a", "TC-Login-1")
+    assert list(result) == ["login", "fast", "daily", "near"]
+    assert "with your tags" in result["fast"] and current == ["smoke"]
+
+
+def test_worker_advice_separate_from_launch_cap(tmp_path, monkeypatch):
+    config = RunConfig("A", "qa", ["smoke"], workers=1)
+    monkeypatch.setattr(capacity, "available_mb", lambda: 8192)
+    monkeypatch.setattr(capacity.os, "cpu_count", lambda: 8)
+    monkeypatch.setattr(capacity.os, "sched_getaffinity", lambda _: set(range(8)), raising=False)
+    assert capacity.capacity(tmp_path, config, executions=10)[-1] == 4
+    assert capacity.capacity(tmp_path, config, executions=10, concurrent=2)[-1] == 2
+    assert capacity.capacity(tmp_path, config, executions=2)[-1] == 2
+    assert capacity.capacity(tmp_path, config)[-1] == config.workers == 1
+    config.options["debugOnFailure"] = True
+    assert capacity.capacity(tmp_path, config, executions=10)[-1] == 1
+    monkeypatch.setattr(capacity, "available_mb", lambda: None)
+    assert capacity.capacity(tmp_path, config, executions=10)[-1] is None
+
+
+def test_investigation_keeps_browser_and_variant_distinct():
+    from webapp.ui.investigation import previous_results
+
+    target = NS(test_id="Pay[a]", browser="firefox")
+    run = NS(results={"1": target, "2": NS(test_id="Pay[b]", browser="firefox"),
+                      "3": NS(test_id="Pay[a]", browser="chromium")})
+    assert previous_results([run], [target]) == {("Pay[a]", "firefox"): [(run, target)]}

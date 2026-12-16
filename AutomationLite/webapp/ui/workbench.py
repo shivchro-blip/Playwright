@@ -151,21 +151,37 @@ async def check(c):
 
             action("Check primary endpoint", ping)
             result = ui.label("Optional HEAD request without login or redirects.").classes("any-muted")
-            free, disk, budget, count = capacity(c.svc.settings.workspace, cfg)
+            jobs = len(set([cfg.env, *also]))
             sample = ui.label()
+            advice = ui.label()
 
             def refresh():
-                ram, space, _, _ = capacity(c.svc.settings.workspace, cfg)
+                ram, space, budget, count = capacity(c.svc.settings.workspace, cfg, executions=size, concurrent=jobs)
                 sample.text = f"Local RAM available: {ram if ram is not None else 'unknown'} MiB · Disk: {space} MiB"
+                if count is None:
+                    advice.text = "Worker recommendation unavailable on this host."
+                elif count == 0:
+                    advice.text = "No safe recommendation. Check the selection and available memory."
+                else:
+                    advice.text = (f"Suggested workers per environment · {count} · currently {cfg.workers} · "
+                                   f"{jobs} environment(s) · {budget} MiB per worker plus 2048 MiB shared reserve")
+                apply_button.set_visibility(bool(count) and count != cfg.workers)
+                return count
 
-            ui.timer(3, refresh, immediate=True)
+            def apply_count():
+                count = refresh()
+                if not count or request(c) != cfg or list(c.compare_select.value or []) != list(also):
+                    ui.notify("Reopen Readiness to check the current selection.", type="warning")
+                    return
+                c.workers.set_value(count)
+                dialog.close()
+
+            apply_button = action("Use suggested worker count", apply_count)
+            refresh()
+            ui.timer(3, refresh)
             ui.switch("Limit local workers to available RAM for this tab", value=c.limit_workers,
                       on_change=lambda e: setattr(c, "limit_workers", e.value))
-            ui.label(f"Planning allowance: {budget} MiB per worker plus 2048 MiB reserve. No settings changed.")
-            if count == 0:
-                ui.label("Low headroom. Consider waiting for capacity.").classes("any-warn-line")
-            elif count:
-                action(f"Use {count} workers", lambda: (c.workers.set_value(count), dialog.close()))
+            ui.label("Estimates assume independent tests. Only increase parallelism for isolated accounts and data.")
 
 
 def failures(run, watch):
@@ -204,13 +220,18 @@ def failures(run, watch):
 
 
 def suggest(editor, chips):
-    from webapp.services.workbench import tag_counts
+    from webapp.services.workbench import ranked_tags, tag_counts
     target = editor.meta.get("system") or editor.gen.system
-    counts = tag_counts(editor.svc.catalog.load(target))
+    catalog = editor.svc.catalog.load(target)
+    counts = tag_counts(catalog)
     dialog = window("Catalog suggestions")
     with dialog.body:
         ui.label("Choose existing tags or keep typing custom ones. Counts show runnable tests.")
-        options = {k: f"{k} ({counts[k]})" for k in sorted(counts, key=str.casefold)}
+        options = ranked_tags(catalog, chips.value or [], editor.file if target == editor.gen.system else "",
+                              editor.meta.get("testCaseID") or "", editor.meta.get("description") or "")
+        ui.label("Ranked by matching words, tags used together, nearby tests and frequency.")
+        if not options:
+            ui.label("No additional shared tags. You can enter a new tag in the editor.")
         tags = ui.select(options, label="Add tags", multiple=True, with_input=True).classes("w-full")
         env = ui.select(editor.svc.systems.environments(target), label="Set environment",
                         clearable=True).classes("w-full")
@@ -219,7 +240,13 @@ def suggest(editor, chips):
             ui.label("New or unmatched: " + ", ".join(unknown))
 
         def apply():
-            chips.value = list(dict.fromkeys([*(chips.value or []), *(tags.value or [])]))
+            existing = list(chips.value or [])
+            seen = {tag.casefold() for tag in existing}
+            for tag in tags.value or []:
+                if tag.casefold() not in seen:
+                    existing.append(tag)
+                    seen.add(tag.casefold())
+            chips.value = existing
             if env.value:
                 editor.env_input.value = env.value
             dialog.close()

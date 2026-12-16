@@ -165,6 +165,40 @@ def tag_counts(catalog):
     return Counter(tag for test in catalog.tests if test.steps for tag in set(test.tags))
 
 
+def ranked_tags(catalog, current, file="", test_id="", description=""):
+    """Rank selectable tags using peer cases. Never change a draft without Apply."""
+    selected = {t.strip().casefold() for t in current}
+    counts = tag_counts(catalog)
+    candidates = {t for t in catalog.picker_tags() if t in counts and t.casefold() not in selected}
+    related = Counter()
+    nearby = Counter()
+    for test in catalog.tests:
+        if not test.steps or test.test_id == test_id:
+            continue
+        tags = set(test.tags)
+        if selected.intersection(t.casefold() for t in tags):
+            related.update(tags)
+        if file and test.file == file:
+            nearby.update(tags)
+    words = set(re.findall(r"[^\W_]+", f"{test_id} {description}".casefold()))
+
+    def rank(tag):
+        parts = set(re.findall(r"[^\W_]+", tag.casefold()))
+        return (-int(bool(parts) and parts <= words), -related[tag], -nearby[tag], -counts[tag], tag.casefold(), tag)
+
+    result = {}
+    for tag in sorted(candidates, key=rank):
+        hints = [f"{counts[tag]} tests"]
+        if rank(tag)[0]:
+            hints.append("matches ID or description")
+        if related[tag]:
+            hints.append(f"{related[tag]} with your tags")
+        if nearby[tag]:
+            hints.append(f"{nearby[tag]} in this file")
+        result[tag] = f"{tag} · " + " · ".join(hints)
+    return result
+
+
 def probe(url):
     """Explicit, unauthenticated HEAD to the configured endpoint. Do not send cookies or follow redirects."""
     from http.client import HTTPConnection, HTTPException, HTTPSConnection

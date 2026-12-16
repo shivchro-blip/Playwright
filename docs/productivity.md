@@ -45,3 +45,10 @@ python -m webapp.ops combine --folder batch
 ~~~
 
 Exit codes are 0 for pass, 1 for test failure and 2 for missing or inconsistent results. Preserve reports as private artifacts. Use a fresh folder for each new plan. Existing workflows, CLI flags and runner defaults remain in effect.
+
+## Getting more from the team tools
+
+- **Suggest tags and environments** ranks reusable tags by words in the test ID and description, tags used together, nearby cases in the same file and overall frequency. Apply only the tags you need. Existing tags and custom entries stay in the draft.
+- **Readiness** refreshes its local estimate every three seconds. It divides the CPU and memory allowance across comparison environments and caps the suggestion at the number of executions per environment. Accepting a suggestion changes the Control form. The separate automatic limit can only reduce workers at launch.
+- **History** shows the first eight causes inline. On larger runs search all causes and open the selected group. Compare earlier failures and passes for the same browser and data variant or open the wider test timeline.
+- **Workspace guide** refreshes while open after in-app workspace changes and completed runs. Download regenerates the handover from disk, including recent status by environment and, in the full edition, journey owners. Review the names before sharing. No file is published automatically.
