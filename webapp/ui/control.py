@@ -113,6 +113,7 @@ class ControlPanel:
         self.pinned = None
         self.log_pos = 0
         self.last_signature: tuple = ()
+        self._projection = {}
         self.show_selected_only = True
         self.folder = ALL_FOLDERS  # the folder filter of the Tests table: only its tests can be run
         # Test IDs unchecked in the Tests table. Only tag-matched tests can be checked: the suite filters by tags
@@ -997,6 +998,7 @@ class ControlPanel:
         return self.svc.runs.get(self.run_id) if self.run_id else None
 
     def view_run(self, run_id: str) -> None:
+        self._projection.clear()
         self.run_id = run_id
         self.log_pos = 0
         self.last_signature = ()
@@ -1052,7 +1054,11 @@ class ControlPanel:
         report_problem = run.report_message if run.report_status == "failed" else ""
         self.message_view.refresh(run.error or report_problem)
         self.debug_view.refresh(run)
-        rows = result_rows(run)
+        if run.active and len(run.results) >= 100:
+            rows = result_rows(run, self._projection)
+        else:
+            self._projection.clear()
+            rows = result_rows(run)
         self.failure_view.refresh(run, rows)
         self.results_table.rows = rows
         styled_table(self.results_table, len(rows), wide=True)

@@ -1065,6 +1065,7 @@ class RunManager:
         self._publish(run, "saved")
 
     def _publish(self, run: Run, change: str) -> None:
+        run._event_at = time.monotonic()
         self.bus.publish("run", id=run.id, change=change, status=run.status, system=run.config.system,
                          env=run.config.env, trigger=run.trigger)
 

@@ -29,6 +29,8 @@ def queue(panel):
                 panel.view_run(rid)
             dialog.close()
 
+        from webapp.ui.execution_monitor import monitor
+        workbench.action("Execution monitor", lambda: monitor(panel))
         jobs()
         workbench.action("Refresh queue", jobs.refresh)
 

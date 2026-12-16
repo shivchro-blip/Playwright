@@ -48,3 +48,38 @@ def test_saved_scopes_are_private_and_removed(tmp_path):
     assert not Library(tmp_path, "other").read()
     lib.preset("a")
     assert not any(lib.read().values())
+
+
+def test_projection_matches_uncached_after_changes():
+    from webapp.services.run_insights import TestTrend
+    from webapp.services.run_manager import TestResult
+    from webapp.ui.test_details import project_rows
+    result = TestResult("n", "t", "chrome", "passed")
+    trend = TestTrend("t", "chrome", ["passed"])
+    key = ("t", "chrome")
+    memo, details = {}, {}
+
+    def rows(cache=None):
+        return project_rows([result], details, {key: trend}, cache)
+
+    assert rows(memo)[0] is rows(memo)[0]
+    result.steps.append({"label": "one"})
+    assert rows(memo) == rows()
+    trend.retried.append(True)
+    assert rows(memo) == rows()
+    details[key] = Obj(failure=Obj(short="Checkout"), has_artifacts=True)
+    assert rows(memo) == rows()
+    for result.outcome in ("running", "error", "failed", "passed"):
+        result.message = result.outcome
+        assert rows(memo) == rows()
+
+
+def test_monitor_reports_evidence_only():
+    from webapp.ui.execution_monitor import stage, duration
+    r = Obj(status="running", started_at="2026-01-01T10:20:00", finished_at="2026-01-01T10:20:12",
+            report_status="", paused=None, collected=None, results={})
+    assert duration(r) == 12 and "collection" in stage(r)
+    r.paused = {"seq": 2}
+    assert "Paused" in stage(r)
+    r.started_at = ""
+    assert duration(r) is None
