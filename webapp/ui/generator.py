@@ -255,12 +255,11 @@ class TestEditor:
             styled_table(table, len(rows))
             table.add_slot("body-cell-test_id", f'''
                 <q-td :props="props">
-                  <div class="any-tc-name" :title="props.row.test_id">{{{{ props.row.name }}}}
+                  <div class="any-tc-name"
+                       :title="props.row.description ? props.row.test_id + '\\n\\n' + props.row.description : props.row.test_id">{{{{ props.row.name }}}}
                     <span v-if="props.row.dup" class="any-dup" title="Duplicate test ID"
                           aria-label="Duplicate test ID">{svg("triangle-alert")}</span></div>
                   <div v-if="props.row.code" class="any-tc-code">{{{{ props.row.code }}}}</div>
-                  <div v-else-if="props.row.description" class="any-tc-desc" :title="props.row.description">
-                    {{{{ props.row.description }}}}</div>
                   <div v-if="props.row.tag_list.length" class="any-tags mt-1">
                     <span v-for="t in props.row.tag_list" :key="t" class="any-tag">{{{{ t }}}}</span>
                   </div>
