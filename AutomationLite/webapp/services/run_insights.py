@@ -282,7 +282,11 @@ def build_report(run: Run, runs: Iterable[Run], details: dict[Key, TestDetails] 
 
     out = ['<!doctype html><html lang="en"><head><meta charset="utf-8">',
            '<meta name="viewport" content="width=device-width, initial-scale=1">',
-           f"<title>Run {_e(run.id)}</title><style>{_report_css()}</style></head><body><main>"]
+           f"<title>Run {_e(run.id)}</title><style>{_report_css()}</style></head><body>"
+           '<input type="checkbox" id="theme-flip" class="theme-flip" aria-label="Switch between light and dark mode">'
+           '<label for="theme-flip" class="theme-switch" title="Light / dark mode">'
+           '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></svg>'
+           "Theme</label><main>"]
     out.append(f'<section><div class="eyebrow">AutoPlay run report</div><h1><span class="mono">{_e(run.id)}</span>'
                f'<span class="pill {_e(run.status)}">{_e(run.status)}</span></h1><div class="meta">'
                f"<span>System <b>{_e(cfg.system)}/{_e(cfg.env)}</b></span>"

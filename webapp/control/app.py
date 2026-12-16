@@ -17,7 +17,7 @@ from webapp.control.service import control
 from webapp.control.tenants import TenantError
 from webapp.services.users import LOCAL_USER, User, session_secret
 from webapp.ui.components import text
-from webapp.ui.theme import add_head, apply_brand, icon, register_assets
+from webapp.ui.theme import THEME_JS_URL, THEME_TOGGLE, add_head, apply_brand, icon, register_assets
 
 SESSION_HOURS = 12
 PUBLIC = ("/login", "/logout", "/favicon.ico")
@@ -96,7 +96,8 @@ def _login_page(error: str = "", next_path: str = "/") -> HTMLResponse:
     err = f'<p class="error" role="alert">{html.escape(error)}</p>' if error else ""
     return HTMLResponse(f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in · AutoPlay control plane</title>
-<link rel="stylesheet" href="/assets/login.css"></head><body><main>
+<script src="{THEME_JS_URL}"></script>
+<link rel="stylesheet" href="/assets/login.css"></head><body>{THEME_TOGGLE}<main>
 <form method="post" action="/login" aria-labelledby="t"><h1 id="t">AutoPlay control plane</h1>{err}
 <input type="hidden" name="next" value="{html.escape(next_path)}">
 <label for="u">User name</label><input id="u" name="username" autocomplete="username" required autofocus>

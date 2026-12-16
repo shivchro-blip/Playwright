@@ -27,8 +27,16 @@ main, input { min-width: 0; }
 .mark::after { content: ""; border-block: 6px solid transparent; border-left: 10px solid white; margin-left: 2px; }
 .brand, .hint, .err, .sso { overflow-wrap: anywhere; }
 .sso { height: auto; min-height: 44px; padding: 8px; text-align: center; }
+/* Dark: the toggle (webapp/static/theme.js) sets data-theme; without script the system setting applies */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c1424; --surface: #152135; --border: #32445e; --border-control: #8295b0;
+  --ink: #f2f6ff; --ink-2: #d6e2f4; --muted: #acbdd6;
+  --accent: #9cbaff; --accent-hover: #bdd1ff; --on-accent: #071933;
+  --fail: #ffaca7; --fail-hover: #3a202d;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme]) {
     color-scheme: dark;
     --bg: #0c1424; --surface: #152135; --border: #32445e; --border-control: #8295b0;
     --ink: #f2f6ff; --ink-2: #d6e2f4; --muted: #acbdd6;
@@ -36,6 +44,12 @@ main, input { min-width: 0; }
     --fail: #ffaca7; --fail-hover: #3a202d;
   }
 }
+.theme-toggle { position: fixed; top: 16px; right: 16px; width: 40px; height: 40px; margin: 0; padding: 0; display: grid; place-items: center; border: 1px solid var(--border-control); border-radius: 10px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.theme-toggle:hover { background: var(--bg); }
+.theme-toggle svg { width: 18px; height: 18px; grid-area: 1 / 1; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-toggle .i-sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .i-sun { display: block; }
+:root[data-theme="dark"] .theme-toggle .i-moon { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   button, .sso { transition: background-color 150ms ease; }
 }

@@ -3,7 +3,15 @@
 :root { --bg: #F2F4F7; --surface: #FFFFFF; --border: #E2E6EC; --ink: #101828; --ink-2: #344054; --muted: #5D6679;
   --pass: #126739; --fail: #B42318; --other: #667085; --pass-bg: #E3F4EA; --fail-bg: #FEF3F2; --chip: #EEF1F5;
   --grid: #EEF1F5; --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+/* Dark follows the system setting. The Theme switch (a checkbox, so it works without script: a report is served
+   sandboxed, which blocks script and storage) flips it for this page; a browser without :has() just keeps the system setting. */
 @media screen and (prefers-color-scheme: dark) { :root { --bg: #0D1320; --surface: #141C2E; --border: #2A3550; --ink: #E6EBF3;
+  --ink-2: #D2DAE6; --muted: #98A4B8; --pass: #3FB977; --fail: #F0776B; --other: #8592A8; --pass-bg: #12301F;
+  --fail-bg: #3A1A17; --chip: #1E2738; --grid: #1E2738; } }
+@media screen and (prefers-color-scheme: dark) { :root:has(#theme-flip:checked) { --bg: #F2F4F7; --surface: #FFFFFF; --border: #E2E6EC; --ink: #101828; --ink-2: #344054; --muted: #5D6679;
+  --pass: #126739; --fail: #B42318; --other: #667085; --pass-bg: #E3F4EA; --fail-bg: #FEF3F2; --chip: #EEF1F5;
+  --grid: #EEF1F5; } }
+@media screen and (not (prefers-color-scheme: dark)) { :root:has(#theme-flip:checked) { --bg: #0D1320; --surface: #141C2E; --border: #2A3550; --ink: #E6EBF3;
   --ink-2: #D2DAE6; --muted: #98A4B8; --pass: #3FB977; --fail: #F0776B; --other: #8592A8; --pass-bg: #12301F;
   --fail-bg: #3A1A17; --chip: #1E2738; --grid: #1E2738; } }
 * { box-sizing: border-box; }
@@ -54,7 +62,13 @@ h1, .meta, .where, .note { overflow-wrap: anywhere; }
 th { background: var(--chip); color: var(--ink-2); }
 .tile { background: linear-gradient(135deg, var(--surface), var(--chip)); }
 a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.theme-flip { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.theme-switch { position: fixed; top: 12px; right: 12px; display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: 999px; background: var(--surface); color: var(--ink-2); font-size: 12.5px; font-weight: 500; cursor: pointer; }
+.theme-switch svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.theme-flip:focus-visible + .theme-switch { outline: 2px solid currentColor; outline-offset: 2px; }
 @media print {
+  .theme-switch { display: none; }
   section { box-shadow: none; }
   tr, .tile, .shots img { break-inside: avoid; }
 }
