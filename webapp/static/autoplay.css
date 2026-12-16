@@ -62,35 +62,34 @@
   --focus: 2px solid var(--accent);
 }
 
-@media screen and (prefers-color-scheme: dark) {
-  :root {
-    color-scheme: dark;
-    --bg: #0c1424; --surface: #152135; --surface-subtle: #192940;
-    --border: #32445e; --border-row: #2a3b52;
-    --border-control: #8295b0; --border-control-hover: #b1c5e2;
-    --ink: #f2f6ff; --ink-2: #d6e2f4; --muted: #acbdd6;
-    --chip-bg: #273952; --chip-hover: #344966; --row-hover: #203451;
-    --accent: #9cbaff; --accent-hover: #bdd1ff; --on-accent: #071933;
-    --accent-deep: #c6d7ff; --accent-soft: #233e69;
-    --pass-bg: #123e38; --pass-ink: #93f0ca; --pass-dot: #50d6a5;
-    --pass-icon: #75e9bb; --pass-seg: #19483e;
-    --fail: #ffaca7; --fail-ink: #420e16; --fail-tile: #4a2331;
-    --fail-border: #aa5961; --fail-hover: #3a202d;
-    --idle-bg: var(--chip-bg); --idle-ink: var(--ink-2); --idle-dot: var(--muted);
-    --idle-icon: var(--ink-2); --idle-seg: var(--chip-bg);
-    --warn-bg: #392c20; --warn-border: #996a3a; --warn-icon: #ffc981;
-    --warn-title: #ffe3b4; --warn-body: #ffd392; --warn-code: #56391f; --warn-eyebrow: #ffca80;
-    --shadow-card: 0 6px 22px rgb(0 0 0 / 16%);
-  }
-  .any-app .q-checkbox__svg { color: var(--on-accent); }
-  .any-app .q-checkbox__inner--truthy .q-checkbox__bg { background: var(--accent); }
-  .any-app .q-field__append, .any-app .q-field__prepend,
-  .any-app .q-field__focusable-action, .any-app .q-expansion-item__toggle-icon { color: var(--muted); }
-  .any-app .q-tab-panels, .any-app .q-markup-table { background: var(--surface); color: var(--ink); }
-  .any-app .q-separator { background: var(--border); }
-  .any-app .q-field__native::placeholder, .any-app .q-field__input::placeholder { color: var(--muted); opacity: 1; }
-  .seg-running { background-image: repeating-linear-gradient(45deg, transparent 0 7px, #31517d 7px 14px); }
+/* Dark theme: the header toggle (or the OS setting) sets data-theme on <html>; see add_head in webapp/ui/theme.py */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c1424; --surface: #152135; --surface-subtle: #192940;
+  --border: #32445e; --border-row: #2a3b52;
+  --border-control: #8295b0; --border-control-hover: #b1c5e2;
+  --ink: #f2f6ff; --ink-2: #d6e2f4; --muted: #acbdd6;
+  --chip-bg: #273952; --chip-hover: #344966; --row-hover: #203451;
+  --accent: #9cbaff; --accent-hover: #bdd1ff; --on-accent: #071933;
+  --accent-deep: #c6d7ff; --accent-soft: #233e69;
+  --pass-bg: #123e38; --pass-ink: #93f0ca; --pass-dot: #50d6a5;
+  --pass-icon: #75e9bb; --pass-seg: #19483e;
+  --fail: #ffaca7; --fail-ink: #420e16; --fail-tile: #4a2331;
+  --fail-border: #aa5961; --fail-hover: #3a202d;
+  --idle-bg: var(--chip-bg); --idle-ink: var(--ink-2); --idle-dot: var(--muted);
+  --idle-icon: var(--ink-2); --idle-seg: var(--chip-bg);
+  --warn-bg: #392c20; --warn-border: #996a3a; --warn-icon: #ffc981;
+  --warn-title: #ffe3b4; --warn-body: #ffd392; --warn-code: #56391f; --warn-eyebrow: #ffca80;
+  --shadow-card: 0 6px 22px rgb(0 0 0 / 16%);
 }
+:root[data-theme="dark"] .any-app .q-checkbox__svg { color: var(--on-accent); }
+:root[data-theme="dark"] .any-app .q-checkbox__inner--truthy .q-checkbox__bg { background: var(--accent); }
+:root[data-theme="dark"] .any-app .q-field__append, :root[data-theme="dark"] .any-app .q-field__prepend,
+:root[data-theme="dark"] .any-app .q-field__focusable-action, :root[data-theme="dark"] .any-app .q-expansion-item__toggle-icon { color: var(--muted); }
+:root[data-theme="dark"] .any-app .q-tab-panels, :root[data-theme="dark"] .any-app .q-markup-table { background: var(--surface); color: var(--ink); }
+:root[data-theme="dark"] .any-app .q-separator { background: var(--border); }
+:root[data-theme="dark"] .any-app .q-field__native::placeholder, :root[data-theme="dark"] .any-app .q-field__input::placeholder { color: var(--muted); opacity: 1; }
+:root[data-theme="dark"] .seg-running { color: var(--ink); background-image: linear-gradient(45deg, rgba(255,255,255,.16) 25%, transparent 25%, transparent 50%, rgba(255,255,255,.16) 50%, rgba(255,255,255,.16) 75%, transparent 75%, transparent); }
 
 .any-dialog.q-card, .any-menu.q-menu { background: var(--surface); color: var(--ink); }
 .any-menu.q-menu { border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 4px; }
@@ -869,6 +868,9 @@
 /* Command palette (Ctrl+K) */
 .any-nav .any-nav-search.q-btn { border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 8px; }
 .any-nav .any-nav-search .any-kbd { margin-left: 4px; }
+.any-nav .any-theme-btn .i-sun { display: none; }
+:root[data-theme="dark"] .any-nav .any-theme-btn .i-sun { display: inline-flex; }
+:root[data-theme="dark"] .any-nav .any-theme-btn .i-moon { display: none; }
 .any-kbd { display: inline-block; padding: 1px 6px; border: 1px solid var(--border-control); border-bottom-width: 2px; border-radius: 5px; font: 500 11px var(--font-mono, ui-monospace, monospace); color: var(--muted); background: var(--surface-subtle); line-height: 16px; white-space: nowrap; }
 .any-nav .any-kbd { color: inherit; background: transparent; border-color: rgba(255, 255, 255, 0.3); }
 .any-palette.q-card { width: min(680px, calc(100vw - 32px)); max-width: none; margin-top: 10vh; padding: 0; border-radius: 12px; overflow: hidden; }

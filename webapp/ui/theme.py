@@ -30,6 +30,23 @@ BRAND = {
 }
 
 
+THEME_JS = """<script>
+(function () {
+  var KEY = 'autoplay-theme', root = document.documentElement;
+  var media = window.matchMedia('(prefers-color-scheme: dark)');
+  function stored() { try { var v = localStorage.getItem(KEY); return v === 'light' || v === 'dark' ? v : null; } catch (e) { return null; } }
+  function apply(theme) { root.setAttribute('data-theme', theme); }
+  apply(stored() || (media.matches ? 'dark' : 'light'));
+  media.addEventListener('change', function () { if (!stored()) apply(media.matches ? 'dark' : 'light'); });
+  window.anyToggleTheme = function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    try { localStorage.setItem(KEY, next); } catch (e) {}
+    apply(next);
+  };
+})();
+</script>"""
+
+
 def register_assets() -> None:
     """Serve webapp/static and set app-wide component defaults (call before the first page is built)."""
     app.add_static_files(ASSETS_URL, STATIC_DIR, max_cache_age=3600)
@@ -54,6 +71,9 @@ def add_head() -> None:
         for f in ("ibm-plex-sans-latin-500-normal", "ibm-plex-sans-latin-600-normal", "ibm-plex-mono-latin-400-normal")
     )
     ui.add_head_html(f'{preload}<link rel="stylesheet" href="{CSS_URL}">')
+    # Light / dark: the choice made with the header toggle (kept in this browser), else the system setting.
+    # It runs in <head>, before the page is painted, so a dark page never flashes light.
+    ui.add_head_html(THEME_JS)
     # Quasar creates its progress bar outside the NiceGUI layout on the first request.
     ui.add_head_html("""<script>
     document.addEventListener("DOMContentLoaded", () => {
