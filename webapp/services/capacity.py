@@ -35,14 +35,22 @@ def available_mb():
     return None
 
 
-def capacity(path, config, worker_mb=1536, reserve_mb=2048):
+def capacity(path, config, worker_mb=1536, reserve_mb=2048, *, executions=None, concurrent=1):
+    """Default to the existing launch cap. Only the advisory preview may suggest a higher count."""
     free = available_mb()
     disk = shutil.disk_usage(path).free // MIB
     # Conservative allowances for artifact capture until a measured per-worker budget is supplied.
     budget = max(256, int(worker_mb)) + sum(
         256 for key in ("recording", "tracing", "stepCapture") if config.options.get(key))
-    ceiling = min(8, os.cpu_count() or 1, config.workers)
+    jobs = max(1, concurrent)
+    cores = os.cpu_count() or 1
+    if hasattr(os, "sched_getaffinity"):
+        try:
+            cores = min(cores, len(os.sched_getaffinity(0)))
+        except OSError:
+            pass
+    ceiling = min(8, max(1, cores // jobs), config.workers if executions is None else executions // jobs)
     if config.options.get("debugOnFailure"):
         ceiling = 1
-    workers = None if config.runner or free is None else min(ceiling, max(0, (free - reserve_mb) // budget))
+    workers = None if config.runner or free is None else min(ceiling, max(0, (free - reserve_mb) // (budget * jobs)))
     return free, disk, budget, workers

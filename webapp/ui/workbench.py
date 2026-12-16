@@ -151,21 +151,37 @@ async def check(c):
 
             action("Check primary endpoint", ping)
             result = ui.label("Optional HEAD request without login or redirects.").classes("any-muted")
-            free, disk, budget, count = capacity(c.svc.settings.workspace, cfg)
+            jobs = len(set([cfg.env, *also]))
             sample = ui.label()
+            advice = ui.label()
 
             def refresh():
-                ram, space, _, _ = capacity(c.svc.settings.workspace, cfg)
+                ram, space, budget, count = capacity(c.svc.settings.workspace, cfg, executions=size, concurrent=jobs)
                 sample.text = f"Local RAM available: {ram if ram is not None else 'unknown'} MiB · Disk: {space} MiB"
+                if count is None:
+                    advice.text = "Worker recommendation unavailable on this host."
+                elif count == 0:
+                    advice.text = "No safe recommendation. Check the selection and available memory."
+                else:
+                    advice.text = (f"Suggested workers per environment · {count} · currently {cfg.workers} · "
+                                   f"{jobs} environment(s) · {budget} MiB per worker plus 2048 MiB shared reserve")
+                apply_button.set_visibility(bool(count) and count != cfg.workers)
+                return count
 
-            ui.timer(3, refresh, immediate=True)
+            def apply_count():
+                count = refresh()
+                if not count or request(c) != cfg or list(c.compare_select.value or []) != list(also):
+                    ui.notify("Reopen Readiness to check the current selection.", type="warning")
+                    return
+                c.workers.set_value(count)
+                dialog.close()
+
+            apply_button = action("Use suggested worker count", apply_count)
+            refresh()
+            ui.timer(3, refresh)
             ui.switch("Limit local workers to available RAM for this tab", value=c.limit_workers,
                       on_change=lambda e: setattr(c, "limit_workers", e.value))
-            ui.label(f"Planning allowance: {budget} MiB per worker plus 2048 MiB reserve. No settings changed.")
-            if count == 0:
-                ui.label("Low headroom. Consider waiting for capacity.").classes("any-warn-line")
-            elif count:
-                action(f"Use {count} workers", lambda: (c.workers.set_value(count), dialog.close()))
+            ui.label("Estimates assume independent tests. Only increase parallelism for isolated accounts and data.")
 
 
 def failures(run, watch):
