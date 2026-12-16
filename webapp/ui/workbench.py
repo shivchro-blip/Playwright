@@ -204,13 +204,18 @@ def failures(run, watch):
 
 
 def suggest(editor, chips):
-    from webapp.services.workbench import tag_counts
+    from webapp.services.workbench import ranked_tags, tag_counts
     target = editor.meta.get("system") or editor.gen.system
-    counts = tag_counts(editor.svc.catalog.load(target))
+    catalog = editor.svc.catalog.load(target)
+    counts = tag_counts(catalog)
     dialog = window("Catalog suggestions")
     with dialog.body:
         ui.label("Choose existing tags or keep typing custom ones. Counts show runnable tests.")
-        options = {k: f"{k} ({counts[k]})" for k in sorted(counts, key=str.casefold)}
+        options = ranked_tags(catalog, chips.value or [], editor.file if target == editor.gen.system else "",
+                              editor.meta.get("testCaseID") or "", editor.meta.get("description") or "")
+        ui.label("Ranked by matching words, tags used together, nearby tests and frequency.")
+        if not options:
+            ui.label("No additional shared tags. You can enter a new tag in the editor.")
         tags = ui.select(options, label="Add tags", multiple=True, with_input=True).classes("w-full")
         env = ui.select(editor.svc.systems.environments(target), label="Set environment",
                         clearable=True).classes("w-full")
@@ -219,7 +224,13 @@ def suggest(editor, chips):
             ui.label("New or unmatched: " + ", ".join(unknown))
 
         def apply():
-            chips.value = list(dict.fromkeys([*(chips.value or []), *(tags.value or [])]))
+            existing = list(chips.value or [])
+            seen = {tag.casefold() for tag in existing}
+            for tag in tags.value or []:
+                if tag.casefold() not in seen:
+                    existing.append(tag)
+                    seen.add(tag.casefold())
+            chips.value = existing
             if env.value:
                 editor.env_input.value = env.value
             dialog.close()
