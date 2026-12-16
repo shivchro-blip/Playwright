@@ -86,7 +86,10 @@ def presets(c=None, run=None):
             try:
                 if c and not c._selection()[1]:
                     raise ValueError("Select at least one test.")
-                lib.preset(name.value, run.config if run else request(c), c.compare_select.value or [] if c else [])
+                cfg = run.config if run else request(c)
+                chosen, issues = selected_cases(services(), cfg)
+                lib.preset(name.value, cfg, c.compare_select.value or [] if c else [],
+                           scope=None if issues else [t.test_id for t in chosen])
                 dialog.close()
                 ui.notify("Saved in Control → Presets", type="positive")
             except (OSError, ValueError) as exc:
@@ -109,6 +112,13 @@ def presets(c=None, run=None):
                         lib.preset(key)
                         dialog.close()
 
+                    def star(key=title):
+                        lib.change("favorites", lambda old: [v for v in old if v != key] if key in (old or [])
+                                   else [key, *(old or [])])
+                        dialog.close()
+                        ui.notify("Favorites updated in Quick repeat.")
+
+                    action("Unstar" if title in lib.read().get("favorites", []) else "Star", star)
                     action("Load", load)
                     action("Delete preset", remove)
 
@@ -120,9 +130,15 @@ async def check(c):
         return
     if not guard("view", system=cfg.system, env=cfg.env):
         return
-    also = c.compare_select.value or []
+    also = list(c.compare_select.value or [])
     try:
+        from webapp.services.scope import explain
         size, time, warnings = await nrun.io_bound(readiness, c.svc, cfg, also)
+        projected, problems, variants, jobs_count = await nrun.io_bound(explain, c.svc, cfg, also)
+        if request(c) != cfg or list(c.compare_select.value or []) != list(also):
+            ui.notify("Selection changed. Reopen Readiness.", type="warning")
+            return
+        warnings = list(dict.fromkeys([*warnings, *problems]))
     except (OSError, ValueError, KeyError) as exc:
         ui.notify(str(exc), type="warning")
         return
@@ -130,11 +146,14 @@ async def check(c):
     with dialog.body:
         ui.label(f"{cfg.system} / {cfg.env} · {size} executions · Serial estimate: {time}").classes("any-title")
         ui.label("Includes data variations and browsers. Timing uses the primary environment and excludes retries.")
+        from webapp.ui.scope import display
+        ui.label(f"{variants} cases including variants × {len(cfg.browsers)} browsers × {jobs_count} environments")
+        display(projected, len(cfg.browsers))
         for warning in warnings[:20]:
             ui.label(warning).classes("any-warn-line")
         if len(warnings) > 20:
             ui.label(f"{len(warnings) - 20} more issues")
-        if not warnings:
+        if not warnings and not projected[2]:
             ui.label("No local selection or reference issues detected.").classes("any-muted")
         from webapp.edition import LITE
         if not LITE:
@@ -184,14 +203,15 @@ async def check(c):
             ui.label("Estimates assume independent tests. Only increase parallelism for isolated accounts and data.")
 
 
-def failures(run, watch):
+def failures(run, watch, selected=None):
     svc = services()
     dialog = window("Run failed tests")
     with dialog.body:
         choices = {k: f"{r.test_id} · {r.browser} · {r.outcome}" for k, r in run.results.items()
                    if r.outcome in ("failed", "error")}
         ui.label("Each browser and data variation gets its own run. Original settings and logins are reused.")
-        picked = ui.select(choices, value=list(choices), multiple=True, label="Failures to repeat",
+        picked = ui.select(choices, value=list(choices) if selected is None else [k for k in selected if k in choices],
+                           multiple=True, label="Failures to repeat",
                            with_input=True).props("use-chips").classes("w-full")
         action("Failures only", lambda: picked.set_value([k for k in choices if run.results[k].outcome == "failed"]))
         action("Include all errors", lambda: picked.set_value(list(choices)))
@@ -200,7 +220,7 @@ def failures(run, watch):
             cfg = run.config
             if not guard("run", "repeat failures", run.id, system=cfg.system, env=cfg.env):
                 return
-            started = []
+            started, batches = [], []
             try:
                 if svc.runs.get(run.id) is not run:
                     raise ValueError("Run no longer available.")
@@ -210,7 +230,13 @@ def failures(run, watch):
                     started.append(new.id)
                     audit("run.repeat_failures", new.id, of=run.id)
             except (ValueError, RuntimeError, OSError) as exc:
-                ui.notify(f"{len(started)} started. {exc}", type="negative")
+                pending = batches[len(started):]
+                if started and pending:
+                    remaining = [f"{b.browsers[0]} / {b.options.get('runDataSet') or 'default'} · "
+                                 + ", ".join(b.test_ids) for b in pending]
+                    with window("Not started · review before retrying").body:
+                        ui.label("; ".join(remaining))
+                ui.notify(f"{len(started)} started · {len(pending)} batches pending. {exc}", type="negative")
             if started:
                 dialog.close()
                 ui.notify("Started " + ", ".join(started))

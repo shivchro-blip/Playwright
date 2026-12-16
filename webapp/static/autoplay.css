@@ -1123,3 +1123,20 @@
   .any-nav .q-tab { padding-inline: 6px; }
   .any-nav .q-tab__label { font-size: 13px; }
 }
+
+/* Optional focus layout. Keep form nodes mounted, including keyboard-accessible advanced actions. */
+.ap-focus .ap-current, .ap-focus .any-main { order: -1; }
+.ap-focus .any-split-main { gap: 10px; overflow: visible; }
+.ap-focus .any-split { gap: 12px; }
+.ap-focus .any-split-list { flex-basis: 265px; }
+.ap-focus .any-split-main .ap-meta { order: 5; border-top: 1px solid var(--border); padding-top: 1rem; }
+.ap-focus .any-editor-head { background: var(--surface); padding-block: 6px; gap: 6px; }
+.ap-focus .any-split-main :focus-visible { scroll-margin-top: 156px; }
+@media (min-width: 960px) and (min-height: 680px) {
+  .ap-focus .any-editor-head { position: sticky; top: 0; z-index: 4; }
+  .ap-focus .any-main { order: 0; }
+}
+@media (max-width: 959px) {
+  .ap-focus .any-split-main { order: -1; flex-basis: 100%; }
+  .ap-focus .any-main { flex-basis: 100%; }
+}

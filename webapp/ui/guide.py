@@ -109,6 +109,7 @@ async def guide(panel):
 
     with dialog.body:
         status = ui.label()
+        action("Practice a repair", practice)
         download = action("Download handover", export_current)
         preview = ui.label().classes("whitespace-pre-wrap break-words w-full")
         subscription = live(panel.svc.bus, ["workspace", "schedule", "run"], changed,
@@ -117,3 +118,50 @@ async def guide(panel):
         dialog.on("hide", subscription.stop)
         ui.timer(2, refresh)
     await refresh()
+
+
+def practice():
+    """A guided rehearsal that cannot invoke a runner or editor."""
+    dialog = window("Practice a repair")
+    steps = [
+        ("Control requests QA. Preview run shows an explicit dev override on the test. Which target applies?",
+         "Use dev for the review", "Assume QA", "An explicit case environment takes precedence. "
+         "Confirm permission before starting a run."),
+        ("AdvancedSearchForm.allWords failed on Chromium. The field is shared. What comes first?",
+         "Replace the shared locator", "Compare evidence", "Check the last pass, trace and screenshot. "
+         "Use Review page to see the impact before changing a shared field."),
+        ("Only the large data variant failed. Which retry preserves the evidence?",
+         "Review group retry", "Run every variant", "Check the original browser, data variant and environment. "
+         "Start only the reviewed selection, then compare the new result with the original."),
+    ]
+    with dialog.body:
+        ui.label("Simulation only. No file changes, browser sessions or runs.")
+        position = 0
+
+        @ui.refreshable
+        def render():
+            nonlocal position
+
+            def advance():
+                nonlocal position
+                position = (position + 1) % (len(steps) + 1)
+                render.refresh()
+
+            if position == len(steps):
+                ui.label("Practice complete · preview the target, inspect evidence, then retry the smallest scope.")
+                action("Practice again", advance)
+                return
+            question, left, right, hint = steps[position]
+            ui.label(f"{position + 1} of {len(steps)} · {question}")
+
+            def answer(correct):
+                feedback.text = ("Correct. " if correct else "Try again. ") + hint
+                next_step.set_visibility(correct)
+
+            action(left, lambda: answer(position != 1))
+            action(right, lambda: answer(position == 1))
+            feedback = ui.label().props('aria-live="polite"')
+            next_step = action("Continue practice", advance, True)
+            next_step.set_visibility(False)
+
+        render()

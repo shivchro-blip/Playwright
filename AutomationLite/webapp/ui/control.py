@@ -110,8 +110,10 @@ class ControlPanel:
         self.systems = systems
         self.catalog = self.svc.catalog.load(system)
         self.run_id: str | None = None
+        self.pinned = None
         self.log_pos = 0
         self.last_signature: tuple = ()
+        self._projection = {}
         self.show_selected_only = True
         self.folder = ALL_FOLDERS  # the folder filter of the Tests table: only its tests can be run
         # Test IDs unchecked in the Tests table. Only tag-matched tests can be checked: the suite filters by tags
@@ -136,7 +138,7 @@ class ControlPanel:
     # ───────────── layout ─────────────
 
     def _build(self, cfg: dict[str, str], system: str | None) -> None:
-        with ui.element("div").classes("any-shell"):
+        with ui.element("div").classes("any-shell") as self.layout:
             with ui.element("aside").classes("any-sidebar").props('aria-label="Run setup"'):
                 self._build_setup(cfg, system)
             with ui.element("main").classes("any-main"):
@@ -340,6 +342,10 @@ class ControlPanel:
                         self.pill_total = text("b", "")
                         text("span", " selected")
                 with ui.element("div").classes("any-head-right"):
+                    from webapp.ui.scope import compact
+                    compact(self.layout)
+                    from webapp.ui.operations import quick
+                    workbench.action("Quick repeat", lambda: quick(self))
                     workbench.action("Presets", lambda: workbench.presets(self))
                     workbench.action("Readiness", self.readiness)
                     ui.switch("Selected only", value=True, on_change=lambda e: self._set_selected_only(e.value))
@@ -453,7 +459,7 @@ class ControlPanel:
         self._update_counts()
 
     def _build_run(self) -> None:
-        with ui.element("section").classes("any-card").props('aria-labelledby="current-run-title"'):
+        with ui.element("section").classes("any-card ap-current").props('aria-labelledby="current-run-title"'):
             with ui.element("div").classes("any-run-head"):
                 with ui.element("div").classes("any-run-id"):
                     self.status_tile = ui.element("div").classes("any-tile tone-idle")
@@ -474,6 +480,9 @@ class ControlPanel:
                                 text("span", "Tags")
                                 self.meta_tags = text("span", "", "v")
                 with ui.element("div").classes("any-run-actions"):
+                    from webapp.ui.operations import queue
+                    self.pinned = ui.switch("Keep selected", value=False)
+                    workbench.action("Work queue", lambda: queue(self))
                     self.pause_button = ui.button("Pause", icon=icon("pause"), color=None,
                                                   on_click=lambda: pause_run(self.run_id or "")) \
                         .props('flat unelevated no-caps data-testid="pause-run"').classes("any-btn is-38") \
@@ -603,6 +612,9 @@ class ControlPanel:
     @ui.refreshable_method
     def failure_view(self, run: Run | None, rows: list[dict]) -> None:
         if run:
+            if not run.active and any(r["outcome"] in ("failed", "error") for r in rows):
+                from webapp.ui.operations import repair
+                workbench.action("Investigate failures", lambda: repair(self, run))
             failure_panel(run, rows, open_details=self._open_details, jump=self.jump,
                           show_in_log=self.log_view.find, turn_on_headless=self._turn_on_headless,
                           rerun=self._rerun_test)
@@ -829,6 +841,8 @@ class ControlPanel:
         # All checked -> no ID filter (same payload as before); a subset of what the tags match (unticked tests, or
         # one folder) -> run only those IDs
         test_ids = sorted({t.test_id for t in selected}) if len(selected) < len(self._tag_matched()) else []
+        original = workbench.request(self)
+        original_envs = list(self.compare_select.value or [])
         threshold = int(getattr(self.svc.settings, "run_confirm_threshold", 0) or 0)
         if threshold and len(selected) * len(browsers) >= threshold and not await confirm_big_run(
                 tests=len(selected), browsers=len(browsers), system=system or "", env=env or "",
@@ -849,6 +863,9 @@ class ControlPanel:
         typed, missing, vault_errors = await nrun.io_bound(
             self.svc.prepare_credentials, self.system_select.value, [self.env_select.value, *also], self.entered,
             not (self.runner_select.value or ""))  # a remote runner uses its own secret store
+        if workbench.request(self) != original or list(self.compare_select.value or []) != original_envs:
+            ui.notify("Selection changed during setup. Review and start again.", type="warning")
+            return
         for key, why in vault_errors.items():
             ui.notify(f"{key} could not be fetched from the secret store: {why}", type="warning", timeout=8000)
         if missing:
@@ -870,8 +887,15 @@ class ControlPanel:
             runs = self.svc.runs.start_compared(config, also, expected=len(selected) * len(browsers),
                                                 credentials=typed)
         except (ValueError, RuntimeError) as e:
-            ui.notify(str(e), type="negative")
-            return
+            runs = getattr(e, "accepted_runs", [])
+            if not runs:
+                ui.notify(str(e), type="negative")
+                return
+            with workbench.window("Partial comparison").body:
+                ui.label(str(e))
+                ui.label("Started · " + ", ".join(f"{r.config.env} ({r.id})" for r in runs))
+                ui.label("Not started · " + ", ".join(e.pending_envs))
+                ui.label("Select only the remaining environments before retrying.")
         run = runs[0]
         for started in runs:
             audit("run.start", started.id, system=config.system, env=started.config.env, tags=config.tags,
@@ -916,6 +940,7 @@ class ControlPanel:
         self.history.refresh()
 
     def _clear_view(self) -> None:
+        self._projection.clear()
         self.run_id = None
         self.log_pos = 0
         self.last_signature = ()
@@ -974,6 +999,7 @@ class ControlPanel:
         return self.svc.runs.get(self.run_id) if self.run_id else None
 
     def view_run(self, run_id: str) -> None:
+        self._projection.clear()
         self.run_id = run_id
         self.log_pos = 0
         self.last_signature = ()
@@ -984,7 +1010,7 @@ class ControlPanel:
         """A run someone started (here or from the Generator) takes over the card when the run on it is over: no
         opening Control by hand to see what the run is doing."""
         current = self._run()
-        if current is not None and current.active:
+        if current is not None and (current.active or self.pinned.value):
             return
         newest = next((r for r in self.svc.runs.list() if r.active and not r.trigger), None)
         if newest is not None and newest.id != self.run_id:
@@ -1029,7 +1055,11 @@ class ControlPanel:
         report_problem = run.report_message if run.report_status == "failed" else ""
         self.message_view.refresh(run.error or report_problem)
         self.debug_view.refresh(run)
-        rows = result_rows(run)
+        if run.active and len(run.results) >= 100:
+            rows = result_rows(run, self._projection)
+        else:
+            self._projection.clear()
+            rows = result_rows(run)
         self.failure_view.refresh(run, rows)
         self.results_table.rows = rows
         styled_table(self.results_table, len(rows), wide=True)

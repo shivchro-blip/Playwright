@@ -96,7 +96,11 @@ class CommandPalette:
         except Exception:  # noqa: BLE001 - a broken workspace file must not take the palette down
             logger.exception("Command palette: workspace model unavailable")
             snapshot = None
-        return build(snapshot, self.svc.runs.list())
+        commands = build(snapshot, self.svc.runs.list())
+        if self.saved.get("favorites"):
+            commands.append(Command("action:favorites", "action", "Favorite presets", "Review a saved run",
+                                    "circle-play", "favorites", {}, "quick repeat"))
+        return commands
 
     def pin(self):
         if self.results:

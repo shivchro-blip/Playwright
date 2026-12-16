@@ -35,23 +35,40 @@ def has_details(details: dict[tuple[str, str], TestDetails], test_id: str, brows
     return bool(item and (item.has_artifacts or item.log))
 
 
-def result_rows(run: Run) -> list[dict]:
+def result_rows(run: Run, cache=None) -> list[dict]:
     """Rows for a per-test results table (see components.result_slots), with each test's recent results."""
     details = details_for(run)
     recent = trends(services().runs.list(), run.config.system, run.config.env, until=run.created_at)
+    return project_rows(list(run.results.values()), details, recent, cache)
+
+
+def project_rows(results, details, recent, cache=None):
     rows = []
-    for r in list(run.results.values()):
+    for r in results:
+        key = (r.test_id, r.browser)
+        trend = recent.get(key)
+        detail = details.get(key)
+        where = detail.failure.short if detail and detail.failure else ""
+        available = has_details(details, *key)
+        reuse = cache is not None and r.outcome != "running"
+        if reuse:
+            signature = (key, r.outcome, r.duration, r.message, r.step, tuple(r.steps), where, available,
+                         tuple(trend.outcomes) if trend else None, tuple(trend.retried) if trend else None,
+                         r.retries, r.healed)
+            hit = cache.get(r.nodeid)
+            if hit and hit[0] == signature:
+                rows.append(hit[1])
+                continue
         name, code = split_test_id(r.test_id)
-        trend = recent.get((r.test_id, r.browser))
         rows.append({"nodeid": r.nodeid, "outcome": r.outcome, "test_id": r.test_id, "name": name, "code": code,
                      "browser": r.browser, "duration": r.duration,
                      "message": f"Step {r.step}" if r.outcome == "running" and r.step else r.message,
                      "step": r.step, "steps": list(r.steps),
-                     "where": details[(r.test_id, r.browser)].failure.short
-                     if (r.test_id, r.browser) in details and details[(r.test_id, r.browser)].failure else "",
-                     "has_details": has_details(details, r.test_id, r.browser),
-                     "recent": trend.outcomes if trend else [], "flaky": bool(trend and trend.flaky),
+                     "where": where, "has_details": available,
+                     "recent": list(trend.outcomes) if trend else [], "flaky": bool(trend and trend.flaky),
                      "retries": r.retries, "healed": r.healed})
+        if reuse:
+            cache[r.nodeid] = signature, rows[-1]
     return rows
 
 

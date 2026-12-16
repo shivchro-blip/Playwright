@@ -52,3 +52,30 @@ Exit codes are 0 for pass, 1 for test failure and 2 for missing or inconsistent 
 - **Readiness** refreshes its local estimate every three seconds. It divides the CPU and memory allowance across comparison environments and caps the suggestion at the number of executions per environment. Accepting a suggestion changes the Control form. The separate automatic limit can only reduce workers at launch.
 - **History** shows the first eight causes inline. On larger runs search all causes and open the selected group. Compare earlier failures and passes for the same browser and data variant or open the wider test timeline.
 - **Workspace guide** refreshes while open after in-app workspace changes and completed runs. Download regenerates the handover from disk, including recent status by environment and, in the full edition, journey owners. Review the names before sharing. No file is published automatically.
+
+## Generator and Control workflow
+
+1. In Generator open a saved case. Use **Focus layout** to bring the steps forward. **Review draft** compares
+   the current structure with the saved file, lists static dependants and suggests similar cases by step
+   targets and field names. Similarity is a hint, not evidence that two tests behave identically.
+   Opening another case uses the usual unsaved-change prompt. **Review page** checks shared field impact.
+   Dynamic references can be missed. Save still checks the file version.
+2. **Preview run** shows the draft target and browser/data expansion. In Control use **Readiness** to check
+   the selected run and comparison targets. Investigate unresolved references before launching.
+   The previews are advisory and do not grant access or change runner settings.
+3. Save a preset and star it for the command palette. **Quick repeat** compares current test IDs against
+   IDs captured on save. Older presets may lack this baseline. Check browser and data variants separately.
+   In local mode preferences belong to the shared local login. Loading a preset never starts the run.
+4. **Work queue** lists active work. Pin a run to stop automatically following the next job. Turn off **Keep
+   selected** to resume. **Execution monitor** uses the selected run. Timing comparisons match configuration,
+   not input file contents. Free memory and disk sampling is optional, local only, every five seconds.
+   Closing the monitor discards the samples. No scheduler or worker setting changes.
+5. **Investigate failures** groups evidence. The first failure received can differ from the first failure
+   in wall-clock order and is unavailable after restart. Compare with the last pass before inspecting a
+   shared field. Review group retry before launching. If some batches were accepted, check their IDs
+   before retrying outstanding batches.
+6. Open **Workspace guide → Practice a repair** for a simulated exercise with no live execution.
+
+The focus switch is temporary. History reads console tails on demand, leaving complete logs on disk.
+Run `python -m tools.benchmark_workspace` to compare synthetic log retention and warm result projection
+at 100, 1,000 and 10,000 rows. Projection excludes artifact discovery, history lookup, transport and rendering.

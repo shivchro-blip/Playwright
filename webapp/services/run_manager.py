@@ -369,7 +369,12 @@ class RunManager:
         for env in extra:
             other = replace(config, env=env, tags=list(config.tags), browsers=list(config.browsers),
                             options=dict(config.options), test_ids=list(config.test_ids))
-            run = self.start(other, expected, trigger, credentials, compare_with=first.id)
+            try:
+                run = self.start(other, expected, trigger, credentials, compare_with=first.id)
+            except (ValueError, RuntimeError) as exc:
+                exc.accepted_runs = list(runs)
+                exc.pending_envs = extra[len(runs) - 1:]
+                raise
             if not first.compare_with:
                 first.compare_with = run.id
                 self._save(first)
@@ -970,6 +975,8 @@ class RunManager:
                 outcome = evt.get("outcome", "")
                 if outcome == "failed" and evt.get("when") != "call":
                     outcome = "error"
+                if outcome in ("failed", "error") and not getattr(run, "_first_failure", ""):
+                    run._first_failure = f"{test_id} [{browser}]"
                 result.outcome = outcome
                 result.duration = float(evt.get("duration") or 0)
                 result.message = run.scrub(str(evt.get("message") or ""))
@@ -1058,6 +1065,7 @@ class RunManager:
         self._publish(run, "saved")
 
     def _publish(self, run: Run, change: str) -> None:
+        run._event_at = time.monotonic()
         self.bus.publish("run", id=run.id, change=change, status=run.status, system=run.config.system,
                          env=run.config.env, trigger=run.trigger)
 
@@ -1106,7 +1114,8 @@ class RunManager:
                 self._index_call("put", run, 0)
             log_file = meta.parent / "console.log"
             if log_file.exists():
-                run.log = log_file.read_text(encoding="utf-8", errors="replace").splitlines()[-MAX_LOG_LINES:]
+                from webapp.services.log_tail import LogTail
+                run.log = LogTail(log_file, MAX_LOG_LINES)
             self._runs[run.id] = run
 
     @staticmethod

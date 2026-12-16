@@ -139,7 +139,11 @@ def register() -> None:
 
         async def run_command(command) -> None:
             args, action = command.args, command.action
-            if action == "tab":
+            if action == "favorites":
+                from webapp.ui.operations import quick
+                go("Control")
+                quick(panels["control"], True)
+            elif action == "tab":
                 if args.get("section") == "tests":
                     go_generator()
                     gen = panels["generator"]
@@ -208,7 +212,18 @@ def register() -> None:
                                                   args={"system": system, "page": name, "field": field}))
                 return
             refs, _errors = services().tests.list_tests(system)
-            ref = next((r for r in refs if r.test_id == name), None)
+            matches = [r for r in refs if r.test_id == name]
+            if len(matches) > 1:
+                from webapp.ui.scope import choose_source
+                ref = await choose_source(matches)
+                if not ref:
+                    return
+                current, _ = services().tests.list_tests(system)
+                if not any((r.file, r.index, r.test_id) == (ref.file, ref.index, name) for r in current):
+                    ui.notify("Test source changed. Reopen the selection.", type="warning")
+                    return
+            else:
+                ref = matches[0] if matches else None
             if ref is None:
                 ui.notify(f"{name} was not found in {system}.", type="warning")
                 return
