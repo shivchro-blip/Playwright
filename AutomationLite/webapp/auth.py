@@ -29,6 +29,7 @@ from webapp.services.oidc import OIDCClient, RoleMap, SSOError
 from webapp.services.users import LOCAL_USER, ROLE_LABELS, User, describe_grant, session_secret
 from webapp.settings import Settings
 from webapp.state import services
+from webapp.ui.theme import THEME_JS_URL, THEME_TOGGLE
 
 logger = logging.getLogger(__name__)
 
@@ -228,7 +229,8 @@ def _login_page(error: str = "", next_path: str = "/") -> HTMLResponse:
 <p class="hint">Accounts are managed with <code>python -m webapp.users</code>.</p>"""
     return HTMLResponse(f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in · AutoPlay</title>
-<link rel="stylesheet" href="/assets/login.css"></head><body><main>
+<script src="{THEME_JS_URL}"></script>
+<link rel="stylesheet" href="/assets/login.css"></head><body>{THEME_TOGGLE}<main>
 <form method="post" action="/login" aria-labelledby="t">
 <div class="brand"><span class="mark" aria-hidden="true"></span>AutoPlay</div>
 <h1 id="t">Sign in</h1>{message}{sso}{password}</form></main></body></html>""",
