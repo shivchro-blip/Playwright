@@ -73,3 +73,12 @@ def test_worker_advice_separate_from_launch_cap(tmp_path, monkeypatch):
     assert capacity.capacity(tmp_path, config, executions=10)[-1] == 1
     monkeypatch.setattr(capacity, "available_mb", lambda: None)
     assert capacity.capacity(tmp_path, config, executions=10)[-1] is None
+
+
+def test_investigation_keeps_browser_and_variant_distinct():
+    from webapp.ui.investigation import previous_results
+
+    target = NS(test_id="Pay[a]", browser="firefox")
+    run = NS(results={"1": target, "2": NS(test_id="Pay[b]", browser="firefox"),
+                      "3": NS(test_id="Pay[a]", browser="chromium")})
+    assert previous_results([run], [target]) == {("Pay[a]", "firefox"): [(run, target)]}

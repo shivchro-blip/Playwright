@@ -10,7 +10,19 @@ from webapp.services.private_files import path_lock, write_private
 from webapp.services.run_insights import flaky_tests
 from webapp.services.trends import daily, slowest, summary
 from webapp.ui.test_details import open_test_details, result_rows
+from webapp.ui.timeline_dialog import open_timeline
 from webapp.ui.workbench import action, window
+
+
+def previous_results(history, failures):
+    """One pass through retained results, including only exact variant and browser matches."""
+    matches = {(f.test_id, f.browser): [] for f in failures}
+    for source in history:
+        for t in source.results.values():
+            key = t.test_id, t.browser
+            if key in matches:
+                matches[key].append((source, t))
+    return matches
 
 
 def dashboard(panel):
@@ -76,14 +88,19 @@ def investigate(panel, run, group):
             fix.disable()
         history = svc.runs.query(cfg.system, cfg.env, until=run.created_at, finished_only=True, limit=60)
         ui.label("Previous results · same test, data variant and browser · up to 60 earlier runs")
+        previous = previous_results(history, group.failures)
         for f in group.failures:
-            matches = [(r, t) for r in history for t in r.results.values()
-                       if (t.test_id, t.browser) == (f.test_id, f.browser)]
+            matches = previous[f.test_id, f.browser]
             passed = next(((r, t) for r, t in matches if t.outcome == "passed"), None)
             count = sum(t.outcome in ("failed", "error") for _, t in matches)
             ui.label(f"{f.test_id} [{f.browser}] · {count} earlier failures")
             with ui.row():
                 action("Failure evidence", lambda x=f: evidence(run, x.test_id, x.browser))
+                action("Test timeline", lambda x=f: open_timeline(x.test_id, cfg.system, cfg.env))
+                prior_failure = next((r for r, t in matches if t.outcome in ("failed", "error")), None)
+                if prior_failure:
+                    action(f"Previous failure · {prior_failure.created_at}",
+                           lambda r=prior_failure, x=f: evidence(r, x.test_id, x.browser))
                 if passed:
                     prev, test = passed
                     action(f"Last pass · {prev.created_at} · {test.duration:.1f}s",

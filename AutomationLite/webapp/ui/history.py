@@ -395,7 +395,13 @@ class HistoryPanel:
                         with ui.expansion("Error", icon=icon("terminal")).classes("any-disclosure"):
                             text("pre", g.examples_message, "any-code")
             if len(groups) > 8:
-                text("div", f"{len(groups) - 8} more causes: see the results below.", "any-muted text-xs")
+                with ui.row().classes("w-full items-center"):
+                    labels = {i: f"{i + 1}. {g.title} · {len(g.failures)} failures"
+                              for i, g in enumerate(groups)}
+                    pick = ui.select(labels, label="Search all causes", value=8, with_input=True)
+                    pick.classes("flex-1 min-w-0")
+                    workbench.action("Open selected cause", lambda: investigate(self, run, groups[pick.value])
+                                     if pick.value in labels else None)
 
     def _started_by(self, run: Run) -> str:
         if not run.trigger.startswith(TRIGGER):
