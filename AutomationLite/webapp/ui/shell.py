@@ -69,6 +69,15 @@ def register() -> None:
                 ui.icon(icon("search")).props('aria-hidden="true"')
                 ui.label("Search")
                 text("kbd", "Ctrl K", "any-kbd")
+            # light / dark mode: handled in the browser (webapp/ui/theme.py THEME_JS), no round trip to the server
+            with ui.button(color=None) \
+                    .props('flat unelevated no-caps aria-label="Switch between light and dark mode" '
+                           'data-testid="theme-toggle"') \
+                    .classes("any-nav-btn is-next any-theme-btn") \
+                    .on("click", js_handler="() => window.anyToggleTheme && window.anyToggleTheme()"):
+                ui.icon(icon("moon")).props('aria-hidden="true"').classes("i-moon")
+                ui.icon(icon("sun")).props('aria-hidden="true"').classes("i-sun")
+                ui.tooltip("Light / dark mode")
             user = ui_user()
             if not LITE:
                 ui.button("AI", icon=icon("sparkles"), color=None,
