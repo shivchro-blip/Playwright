@@ -136,7 +136,7 @@ class ControlPanel:
     # ───────────── layout ─────────────
 
     def _build(self, cfg: dict[str, str], system: str | None) -> None:
-        with ui.element("div").classes("any-shell"):
+        with ui.element("div").classes("any-shell") as self.layout:
             with ui.element("aside").classes("any-sidebar").props('aria-label="Run setup"'):
                 self._build_setup(cfg, system)
             with ui.element("main").classes("any-main"):
@@ -340,6 +340,8 @@ class ControlPanel:
                         self.pill_total = text("b", "")
                         text("span", " selected")
                 with ui.element("div").classes("any-head-right"):
+                    from webapp.ui.scope import compact
+                    compact(self.layout)
                     workbench.action("Presets", lambda: workbench.presets(self))
                     workbench.action("Readiness", self.readiness)
                     ui.switch("Selected only", value=True, on_change=lambda e: self._set_selected_only(e.value))
@@ -453,7 +455,7 @@ class ControlPanel:
         self._update_counts()
 
     def _build_run(self) -> None:
-        with ui.element("section").classes("any-card").props('aria-labelledby="current-run-title"'):
+        with ui.element("section").classes("any-card ap-current").props('aria-labelledby="current-run-title"'):
             with ui.element("div").classes("any-run-head"):
                 with ui.element("div").classes("any-run-id"):
                     self.status_tile = ui.element("div").classes("any-tile tone-idle")
@@ -829,6 +831,8 @@ class ControlPanel:
         # All checked -> no ID filter (same payload as before); a subset of what the tags match (unticked tests, or
         # one folder) -> run only those IDs
         test_ids = sorted({t.test_id for t in selected}) if len(selected) < len(self._tag_matched()) else []
+        original = workbench.request(self)
+        original_envs = list(self.compare_select.value or [])
         threshold = int(getattr(self.svc.settings, "run_confirm_threshold", 0) or 0)
         if threshold and len(selected) * len(browsers) >= threshold and not await confirm_big_run(
                 tests=len(selected), browsers=len(browsers), system=system or "", env=env or "",
@@ -849,6 +853,9 @@ class ControlPanel:
         typed, missing, vault_errors = await nrun.io_bound(
             self.svc.prepare_credentials, self.system_select.value, [self.env_select.value, *also], self.entered,
             not (self.runner_select.value or ""))  # a remote runner uses its own secret store
+        if workbench.request(self) != original or list(self.compare_select.value or []) != original_envs:
+            ui.notify("Selection changed during setup. Review and start again.", type="warning")
+            return
         for key, why in vault_errors.items():
             ui.notify(f"{key} could not be fetched from the secret store: {why}", type="warning", timeout=8000)
         if missing:

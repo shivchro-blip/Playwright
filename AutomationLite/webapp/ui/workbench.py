@@ -120,9 +120,15 @@ async def check(c):
         return
     if not guard("view", system=cfg.system, env=cfg.env):
         return
-    also = c.compare_select.value or []
+    also = list(c.compare_select.value or [])
     try:
+        from webapp.services.scope import explain
         size, time, warnings = await nrun.io_bound(readiness, c.svc, cfg, also)
+        projected, problems, variants, jobs_count = await nrun.io_bound(explain, c.svc, cfg, also)
+        if request(c) != cfg or list(c.compare_select.value or []) != list(also):
+            ui.notify("Selection changed. Reopen Readiness.", type="warning")
+            return
+        warnings = list(dict.fromkeys([*warnings, *problems]))
     except (OSError, ValueError, KeyError) as exc:
         ui.notify(str(exc), type="warning")
         return
@@ -130,6 +136,9 @@ async def check(c):
     with dialog.body:
         ui.label(f"{cfg.system} / {cfg.env} · {size} executions · Serial estimate: {time}").classes("any-title")
         ui.label("Includes data variations and browsers. Timing uses the primary environment and excludes retries.")
+        from webapp.ui.scope import display
+        ui.label(f"{variants} cases including variants × {len(cfg.browsers)} browsers × {jobs_count} environments")
+        display(projected, len(cfg.browsers))
         for warning in warnings[:20]:
             ui.label(warning).classes("any-warn-line")
         if len(warnings) > 20:

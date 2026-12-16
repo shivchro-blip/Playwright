@@ -389,7 +389,8 @@ class TestEditor:
         if self.json_mode:
             self.json_editor()
         else:
-            self.meta_form()
+            with ui.element("div").classes("ap-meta w-full"):
+                self.meta_form()
             self.steps_view()
 
     @ui.refreshable_method
@@ -448,6 +449,8 @@ class TestEditor:
             text("span", f"Runs on {env or 'the default environment'} in {', '.join(browsers)}, "
                          f"{'headless (no window)' if headless else 'with a visible window'}, using the settings "
                          "on the Control tab.", "any-muted text-xs")
+            from webapp.ui.scope import preview
+            workbench.action("Preview run", lambda: preview(self))
             if self.gen.go_control:
                 ui.button("Change in Control", color=None, on_click=self.gen.go_control) \
                     .props('flat dense no-caps data-testid="tc-change-settings"').classes("any-btn")
@@ -1933,6 +1936,8 @@ class GeneratorPanel:
                     ui.label("Edits are saved straight to the workspace JSON files.").classes("any-muted text-sm")
                 with ui.element("div").classes("any-head-right"):
                     from webapp.ui.guide import guide
+                    from webapp.ui.scope import compact
+                    compact(self.root)
                     workbench.action("Workspace guide", lambda: guide(self))
                     if not LITE:
                         with ui.element("div").classes("any-recorder"):

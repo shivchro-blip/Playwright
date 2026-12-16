@@ -1106,7 +1106,8 @@ class RunManager:
                 self._index_call("put", run, 0)
             log_file = meta.parent / "console.log"
             if log_file.exists():
-                run.log = log_file.read_text(encoding="utf-8", errors="replace").splitlines()[-MAX_LOG_LINES:]
+                from webapp.services.log_tail import LogTail
+                run.log = LogTail(log_file, MAX_LOG_LINES)
             self._runs[run.id] = run
 
     @staticmethod
