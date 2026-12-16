@@ -91,11 +91,11 @@ def status_pill_template(value_expr: str = "props.value") -> str:
 
 def test_case_template(muted_expr: str = "false") -> str:
     """Two-line name/code cell; row needs name, code and test_id fields."""
-    return (f'<div :title="props.row.test_id" :aria-label="props.row.test_id">'
+    # The description is not shown in the row; it appears in the hover tooltip under the test ID.
+    return (f'<div :title="props.row.description ? props.row.test_id + \'\\n\\n\' + props.row.description'
+            f' : props.row.test_id" :aria-label="props.row.test_id">'
             f'<div :class="[\'any-tc-name\', ({muted_expr}) ? \'is-muted\' : \'\']">{{{{ props.row.name }}}}</div>'
-            f'<div v-if="props.row.code" class="any-tc-code">{{{{ props.row.code }}}}</div>'
-            f'<div v-else-if="props.row.description" class="any-tc-desc" :title="props.row.description">'
-            f'{{{{ props.row.description }}}}</div></div>')
+            f'<div v-if="props.row.code" class="any-tc-code">{{{{ props.row.code }}}}</div></div>')
 
 
 def pager_template(total: int) -> str:
