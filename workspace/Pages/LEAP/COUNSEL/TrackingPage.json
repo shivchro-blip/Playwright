@@ -1,0 +1,16 @@
+{
+    "fields": {
+        "TrackingNumber": {
+            "locator": "input[formcontrolname='trackingNumber']",
+            "type": "text"
+        },
+        "TrackingNumberError": {
+            "locator": "span:text('Please enter tracking number.')"
+        },
+        "Preview": {
+            "locator": "button:text('Preview')",
+            "type": "button",
+            "autoGen": "click"
+        }
+    }
+}

@@ -1,0 +1,33 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_022_INDUSTRIALALCOHOLFUELONLY_SUBMIT",
+      "system": "SLA",
+      "env": "dev",
+      "module": "Individual",
+      "tags": [ "all", "portal", "individual", "TC_PORTAL_022_INDUSTRIALALCOHOLFUELONLY_SUBMIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE",
+          "override": "NYBESearchApplications|searchBox|Industrial Alcohol Manufacturer\\'s Permit (Fuel Only)"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "personalQuestionairePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        {
+          "screen": "applicationDetailsPage",
+          "formData": {
+            "AD_Industrial_Alcohol.Industrial3YRQ1": null,
+            "AD_Industrial_Alcohol.Industrial3YRQ2": null,
+            "saveAndContinue": null
+          }
+        },
+        { "screen": "addressBeingAppliedPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmWithNoPayment" },
+        { "commonAction": "saveAppIdFromDash" }
+      ]
+    }
+  ]
+}

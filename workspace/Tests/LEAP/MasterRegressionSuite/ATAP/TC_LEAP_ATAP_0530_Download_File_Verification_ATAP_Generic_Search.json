@@ -1,0 +1,53 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_ATAP_0530_Download_File_Verification_ATAP_Generic_Search",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "ATAP",
+      "tags": [ "all", "ATAP", "Download_File_Verification", "TC_LEAP_ATAP_0530_Download_File_Verification_ATAP_Generic_Search" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "ATAPSupportStaffDashboard": "click"
+          }
+        },
+        {
+          "screen": "ATAPSupportStaffDashboard",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "AssertRecordID|AssertRecordID|",
+            "CUSTOMFIELD_SAVEFIELD|2": "AssertProviderName|AssertProviderName|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "AtaGenericSearch": "click"
+          }
+        },
+        {
+          "screen": "AtaGenericSearch",
+          "formData": {
+            "SelectParameter": "Application and Session ID",
+            "SelectValue": "DICT.AssertRecordID",
+            "Submit": "click",
+            "CUSTOMFIELD_WAIT": 5,
+            "CUSTOMFIELD_DOWNLOAD|1": "ExportToExcel2|download/downloadAtapGSFiles|Default|True|filePathKey"
+          }
+
+        }
+      ]
+    }
+  ]
+}

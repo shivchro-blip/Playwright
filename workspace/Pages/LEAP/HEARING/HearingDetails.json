@@ -1,0 +1,91 @@
+{
+  "fields": {
+    "AssignALJ": {
+      "locator": "role=combobox",
+      "placeholder": "select"
+    },
+    "Submit": {
+      "locator": "input[value='Submit']",
+      "type": "button"
+    },
+    "CaseNo": {
+      "locator": "[for='caseNo']",
+      "type": "text"
+    },
+    "Yes": {
+      "locator": "text=Yes",
+      "type": "button"
+    },
+    "Comments": {
+      "locator": "span[class='k-link ng-star-inserted']",
+      "index": "5"
+    },
+    "Documents": {
+      "locator": "span[class='k-link ng-star-inserted']",
+      "index": "3"
+    },
+    "AddComments": {
+      "locator": "[class='btn btn-submit mb-2']",
+      "type": "button"
+    },
+    "TextComments": {
+      "locator": "textarea[name='description']",
+      "type": "text"
+
+    },
+    "Save": {
+      "locator": "text=Save",
+      "type": "button",
+      "index": "0"
+
+    },
+    "DocDescription": {
+      "locator": "input[formcontrolname='description']",
+      "type": "text"
+    },
+    "DocType": {
+      "locator": "role=button",
+      "type": "button",
+      "index": "0"
+    },
+    "DocTypeSelect": {
+      "locator": "REQUEST FOR ADJOURNMENT",
+      "type": "button",
+      "role": "option"
+    },
+    "AttachDoc": {
+      "locator": "[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "Confirm": {
+      "locator": "text=Confirm",
+      "type": "button"
+    },
+    "Savedocuments": {
+      "locator": "text=Save",
+      "type": "submit"
+    },
+    "GrandHearing": {
+      "locator": "label[for='rb_Grant']",
+      "type": "button"
+    },
+    "ComunicationType": {
+      "locator": "has-text('Communication Type Of Adjournment Request Received: Select Email Fax Letter')",
+      "type": "select"
+    },
+    "SelectComunicationType": {
+        "locator": "app-adjourn-request>div>div>form>div:nth-child(4)>div:nth-child(2)>select>option:nth-child(2)",
+        "type": "button",
+        "role": "option"
+    },
+    "CommunicationType_QA": {
+        "locator": "app-adjourn-request select",
+        "type": "select",
+        "index": "0"
+    }
+  
+ 
+}
+}
+

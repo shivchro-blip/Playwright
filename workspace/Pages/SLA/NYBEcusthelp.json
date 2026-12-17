@@ -1,0 +1,8 @@
+{
+  "fields": {
+    "loginregister": {
+      "locator": "a:has-text('Login | Register')",
+      "type": "button"
+    }
+  }
+}

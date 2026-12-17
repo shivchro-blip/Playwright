@@ -1,0 +1,61 @@
+{
+    "fields": {
+        "EventInformationTab": {
+            "locator": "//span[normalize-space()='Security']",
+            "type": "button"
+        },
+        "JurisdictionCounty": {
+            "locator": "kendo-combobox span",
+            "type": "button",
+            "index": "0"
+        },
+        "JurisdictionCountyButton": {
+            "locator": "kendo-combobox button",
+            "type": "button",
+            "index": "0"
+        },
+        "Bronx": {
+            "locator": "kendo-list li:has-text('Bronx')",
+            "type": "button",
+            "index": "0"
+        },
+        "PoliceJurisdiction": {
+            "locator": "kendo-combobox span",
+            "type": "button",
+            "index": "3"
+        },
+        "PoliceJurisdictionButton": {
+            "locator": "kendo-combobox button",
+            "type": "button",
+            "index": "1"
+        },
+        "Bronx County Sheriff's Office": {
+            "locator": "text=Bronx County Sheriff's Office",
+            "type": "button",
+            "index": "0"
+        },
+        "ValidateAddress": {
+            "locator": "text=Validate Address",
+            "type": "button",
+            "index": "0"
+        },
+        "SuggestedAddress": {
+            "locator": "[name='address']",
+            "type": "button",
+            "index": "1"
+        },
+        "ValidateContinue": {
+            "locator": "text=Continue",
+            "type": "button"
+        },
+        "Save": {
+            "locator": "Save",
+            "type": "button",
+            "role": "button"
+        },
+        "Next": {
+            "locator": "text=Next",
+            "type": "button"
+        }
+    }
+}

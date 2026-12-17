@@ -1,0 +1,123 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_LIC_013_New_License_For-Profit_Club",
+      "system": "LEAP",
+      "env": "UT",
+      "module": "Licensing",
+      "tags": [ "all", "TC_LEAP_LIC_013_New_License_For-Profit_Club", "Licensing" ],
+      "developer": "John",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 3,
+            "NewApplication": "click",
+            "NewLicense": "click",
+            "CountyDropDown": "click",
+            "Albany": "click",
+            "LicenseDropDown": "click",
+            "For-Profit": "click",
+            "AddPermitButton": "click",
+            "Next": "click",
+            "Continue": "click"
+          }
+        },
+        {
+          "commonAction": "LeapCommonApplicationOrganization",
+          "override": "ApplicationInformation|LegalName|Frederick"
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "PreviewSubmit": "click",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "WaitForSubmission",
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "commonAction": "ApplicationAssignmentPageUT"
+
+        },
+        { "commonAction": "dashToLBQueue" },
+
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|AssertNewAppID|5",
+            "ClaimExaminerLicense": "click",
+            "CUSTOMFIELD_SEARCHREFRESH|": "MyQueueIdFilter|DICT.InitAppID|AssertMyQueueAppID|5",
+            "EditExaminer": "click"
+          }
+        },
+        {
+          "screen": "NotesPage",
+          "formData": {
+            "Notes": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders"
+          }
+        },
+        {
+          "screen": "FinalApprovalPage",
+          "formData": {
+            "Actions": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_CONFIRMTEXT": "Decision|Select",
+            "Decision": "1",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "ValidateText|Application(s) approved successfully",
+            "CUSTOMFIELD_SAVEFIELD": "LicenseID|LicenseID|",
+            "Continue": "click"
+
+          }
+        }
+      ]
+    }
+  ]
+}

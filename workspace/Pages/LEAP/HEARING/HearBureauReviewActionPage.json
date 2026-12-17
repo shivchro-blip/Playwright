@@ -1,0 +1,21 @@
+{
+  "fields": {
+    "Action": {
+      "locator": "[formcontrolname='selectedAction']",
+      "type": "select"
+    },
+    "AdditionalInforRequired": {
+      "locator": "[formcontrolname='hbComments']",
+      "type": "text",
+      "autoGen": "getStrBetween('Additional Information Required ', 50)"
+    },
+    "Submit": {
+      "locator": "input[type='button'][value='Submit']",
+      "type": "button"
+    },
+    "Yes": {
+      "locator": "text=Yes",
+      "type": "button"
+    }
+  }
+}

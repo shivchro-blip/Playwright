@@ -1,0 +1,1300 @@
+{
+  "commonActions": {
+    "ExaminerQueuePermitExaminerNewApplicationEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Permit Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueuePermitExaminerReconsiderationEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Permit Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Reconsideration",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueuePermitExaminerAmendmentsEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Permit Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Amendments",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueuePermitExaminerConditionallyApprovedEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Permit Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Conditionally Approved",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueuePermitExaminerSurrenderEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Permit Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Surrender",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueuePermitExaminerRenewalEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Permit Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Renewal",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueuePermitExaminerNewApplicationWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Permit Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueuePermitExaminerReconsiderationWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Permit Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Reconsideration",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueuePermitExaminerAmendmentsWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Permit Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Amendments",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueuePermitExaminerConditionallyApprovedWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Permit Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Conditionally Approved",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueuePermitExaminerSurrenderWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Permit Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Surrender",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueuePermitExaminerRenewalWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Permit Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Renewal",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueLicenseExaminerNewApplicationEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Licensing Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueLicenseExaminerReconsiderationEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Licensing Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Reconsideration",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueLicenseExaminerAmendmentsEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Licensing Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Amendments",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueLicenseExaminerConditionallyApprovedEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Licensing Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Conditionally Approved",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueLicenseExaminerSurrenderEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Licensing Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Surrender",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueLicenseExaminerRenewalEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Licensing Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Renewal",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueLicenseExaminerNewApplicationWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Licensing Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueLicenseExaminerReconsiderationWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Licensing Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Reconsideration",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueLicenseExaminerAmendmentsWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Licensing Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Amendments",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueLicenseExaminerConditionallyApprovedWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Licensing Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Conditionally Approved",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueLicenseExaminerSurrenderWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Licensing Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Surrender",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueLicenseExaminerRenewalWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Licensing Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Renewal",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueTempLiqExaminerNewApplicationEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Temp & Liq. Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueTempLiqExaminerReconsiderationEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Temp & Liq. Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Reconsideration",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueTempLiqExaminerConditionallyApprovedEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Temp & Liq. Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Conditionally Approved",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueTempLiqExaminerSurrenderEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Temp & Liq. Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Surrender",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueTempLiqExaminerNewApplicationWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Temp & Liq. Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueTempLiqExaminerReconsiderationWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Temp & Liq. Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Reconsideration",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueTempLiqExaminerConditionallyApprovedWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Temp & Liq. Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Conditionally Approved",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueTempLiqExaminerSurrenderWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Temp & Liq. Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Surrender",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueRenewalExaminerRenewalEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Renewal Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Renewal",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueRenewalExaminerReconsiderationEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Renewal Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Reconsideration",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueRenewalExaminerRenewalWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Renewal Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Renewal",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    },
+    "ExaminerQueueRenewalExaminerReconsiderationWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Renewal Examiner Queue",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "QueueType": "Reconsideration",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "IdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditExaminer": "click|4|Actions|Withdrawal"
+          }
+        }
+      ]
+    }
+  }
+}

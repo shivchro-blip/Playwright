@@ -1,0 +1,48 @@
+{
+  "fields": {
+    "Type": {
+      "locator": "[formcontrolname='vehicleType']",
+      "type": "text",
+      "autoGen" : "name"
+    },
+    "VinNumber": {
+      "locator": "[formcontrolname='vehicleVIN']",
+      "type": "text",
+      "autoGen": "vin"
+    },
+    "NameOfOwner": {
+      "locator": "[formcontrolname='vehicleNameOwner']",
+      "type": "text",
+      "autoGen": "name"
+
+    },
+    "Make": {
+      "locator": "[formcontrolname='vehicleMake']",
+      "type": "text",
+      "autoGen": "name"
+
+    },
+    "Year": {
+      "locator": "[formcontrolname='vehicleYear']",
+      "type": "select"
+    },
+    "Save": {
+      "locator": "Save",
+      "type": "button",
+      "role": "button"
+    },
+    "Next": {
+      "locator": "text=Next",
+      "type": "button"
+},
+     "VehiclesTab": {
+            "locator": "//span[normalize-space()='Vehicles']",
+            "type": "button",
+            "index": 0
+        },
+    "AddVehicle": {
+      "locator": "text=Add Vehicle",
+      "type": "button"
+    }
+  }
+}

@@ -1,0 +1,161 @@
+{
+	"fields": {
+		"TableLoaders": {
+			"locator": "span:has-text('Loading information')",
+			"type": "text"
+		},
+		"LicensesOrPermits": {
+			"locator": "div > div.row.mt-3 > div.col-4.mb-2.align-self-start > select",
+			"type": "select"
+		},
+		"MyQueueIdFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"MyQueueIdFilterClose": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"ValidateId1": {
+			"locator": "app-license-queue-grid:has-text('Licenses - New Application') .k-grid [aria-rowindex='4'] [aria-colindex='1'] a",
+			"type": "text",
+			"index": "0"
+		},
+		"ValidateId2": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+			"type": "text",
+			"index": "0"
+		},
+		"EditExaminer": {
+			"locator": "[title='Edit']",
+			"type": "button",
+			"index": "0",
+			"waitForNewTab": true
+		},
+		"Claim": {
+			"locator": "[title='Claim']",
+			"type": "button",
+			"index": "0"
+		},
+		"Withdrawal": {
+			"locator": "[title='Withdrawal']",
+			"type": "button",
+			"index": "0"
+		},
+		"NewAppLicenseIdFilter": {
+			"tableId": ".k-grid",
+			"type": "table",
+			"index": "1"
+		},
+
+		"ClaimExaminer": {
+			"locator": ".k-grid [aria-rowindex='4'] [aria-colindex='11'] span",
+			"type": "button",
+			"index": "0"
+		},
+		"ClaimExaminerLicense": {
+			"locator": ".k-grid [aria-rowindex='4'] [aria-colindex='10'] span",
+			"type": "button",
+			"index": "0"
+		},
+		"AssertNewAppID": {
+			"locator": ".k-grid [aria-rowindex='4'] [aria-colindex='1']",
+			"type": "text",
+			"index": "1"
+		},
+		"AssertMyQueueAppID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+			"type": "text",
+			"index": "0"
+		},
+		"AssertNewAppIDFirst": {
+			"locator": ".k-grid [aria-rowindex='4'] [aria-colindex='1'] a",
+			"type": "text",
+			"index": "0"
+		},
+		"ClaimExaminerLicenseAmendment": {
+			"locator": ".k-grid [aria-rowindex='4'] [aria-colindex='11'] span",
+			"type": "button",
+			"index": "0"
+		},
+		"ReconIdFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='ID Filter']",
+			"type": "text",
+			"index": "3"
+		},
+		"ClaimRecon": {
+			"locator": "kendo-grid:has-text('Disapproval Date') .k-master-row span",
+			"type": "button",
+			"index": "0"
+		},
+		"QueueType": {
+			"locator": "select[name='queueType']",
+			"type": "select"
+		},
+		"AmendmentsIdFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='ID Filter']",
+			"type": "text",
+			"index": "1"
+		},
+		"AmendmentsClaim": {
+			"locator": ".k-grid [aria-rowindex='4'] [aria-colindex='11'] [title='Claim']",
+			"type": "button"
+		},
+		"IdFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='ID Filter']",
+			"type": "text",
+			"index": "1"
+		},
+		"TableOneIdFilter": {
+			"locator": "[aria-label='ID Filter'] input",
+			"type": "text",
+			"index": "0"
+		},
+		"TableTwoIdFilter": {
+			"locator": "[aria-label='ID Filter'] input",
+			"type": "text",
+			"index": "1"
+		},
+		"ClaimAppIDFromNewApplicationTable": {
+			"locator": "app-permit-queue-grid:has-text('Permits - New Application') tr:has-text('DICT.InitAppID') [title='Claim']",
+			"type": "button"
+		},
+		"ValidateQueueTypeAll": {
+			"locator": "select[name='queueType'] option[value='0: 0']:text('All')"
+		},
+		"ValidateQueueTypeNewApplication": {
+			"locator": "select[name='queueType'] option:text('New Application')"
+		},
+		"ValidateQueueTypeRenewal": {
+			"locator": "select[name='queueType'] option:text('Renewal')"
+		},
+		"ValidateQueueTypeReconsideration": {
+			"locator": "select[name='queueType'] option:text('Reconsideration')"
+		},
+		"ValidateQueueTypeAmendments": {
+			"locator": "select[name='queueType'] option:text('Amendments')"
+		},
+		"ValidateQueueTypeCondApproved": {
+			"locator": "select[name='queueType'] option:text('Conditionally Approved')"
+		},
+		"ValidateQueueTypeSurrender": {
+			"locator": "select[name='queueType'] option:text('Surrender')"
+		},
+		"ValidateReassignLB": {
+			"locator": "button:text('Reassign LB')"
+		},
+		"AppLicenseQueueGrid": {
+			"locator": "app-license-queue-grid"
+		},
+		"AppPermitQueueGrid": {
+			"locator": "app-permit-queue-grid"
+		},
+		"ApplicationID": {
+			"locator": ".k-grid [aria-rowindex='4'] [aria-colindex='1'] a",
+			"type": "text",
+			"index": "0"
+		}
+	}
+}

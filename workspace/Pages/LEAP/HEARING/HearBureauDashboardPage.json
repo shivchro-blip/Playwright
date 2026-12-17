@@ -1,0 +1,77 @@
+{
+    "fields": {
+        "SelectQueue": {
+            "locator": "[id='selectedQueue']",
+            "type": "select"
+        },
+        "CaseIdStatusFilter": {
+            "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='7'] [aria-label='Status Filter']",
+            "type": "text",
+            "index": "0"
+        },
+        "CaseIdFilter": {
+            "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='Case ID Filter']",
+            "type": "text",
+            "index": "0"
+        },
+        "TargetCaseId": {
+            "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+            "type": "text",
+            "index": "0"
+        },
+        "EditCaseId": {
+            "locator": "[title='Edit']",
+            "type": "button",
+            "index": "0",
+            "waitForNewTab": true
+        },
+        "AppIdHearTypeFilter": {
+            "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] [aria-label='Hearing Type Filter']",
+            "type": "text",
+            "index": "0"
+        },
+        "AppIdStatusFilter": {
+            "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='7'] [aria-label='Status Filter']",
+            "type": "text",
+            "index": "0"
+        },
+        "AppIdFilter": {
+            "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='Application ID Filter']",
+            "type": "text",
+            "index": "0"
+        },
+        "TargetAppId": {
+            "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+            "type": "text",
+            "index": "0"
+        },
+        "LicensePermitIdFilter": {
+            "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='License/Permit ID Filter']",
+            "type": "text",
+            "index": "0"
+        },
+        "Documents": {
+            "locator": "//span[normalize-space()='Documents']",
+            "type": "button",
+            "index": "0"
+        },
+        "Actions": {
+            "locator": "//span[normalize-space()='Actions']",
+            "type": "button",
+            "index": "0"
+        },
+        "ValidateHearingStatus": {
+            "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='7']",
+            "type": "text",
+            "index": "0"
+        },
+        "ValidateHearingType": {
+            "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6']",
+            "type": "text",
+            "index": "0"
+        },
+        "AssertCaseID": {
+            "locator": "[aria-rowindex='3'] [aria-colindex='1']"
+        }
+    }
+}

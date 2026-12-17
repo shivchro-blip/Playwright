@@ -1,0 +1,65 @@
+{
+    "fields": {
+        "AgendaIdFilter": {
+            "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] input",
+            "type": "text",
+            "index": "2"
+        },
+        "CounselGrid": {
+            "tableId": "app-counsel-chairman-queue",
+            "type": "table"
+        },
+        "ValidateReconRequested": {
+            "locator": "app-counsel-chairman-queue td[data-kendo-grid-column-index='4']",
+            "type": "text",
+            "index": 0
+        },
+        "Workflow": {
+            "locator": "tr:has-text('DICT.InitAppID') [title='Workflow history']",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "Edit": {
+            "locator": "tr:has-text('DICT.InitAppID') [title='Edit']",
+            "type": "button",
+            "index": "0",
+          "autoGen": "click",
+          "waitForNewTab": true
+        },
+      "MOMButton": {
+        "locator": "text=MOM",
+        "type": "button",
+        "index": "0",
+        "waitForNewTab": true
+      },
+        "SelectBureau": {
+            "locator": "div[class='row my-2'] select",
+            "type": "select"
+        },
+        "CounselGridHeaderValidate": {
+            "locator": "app-counsel-chairman-queue thead"
+        },
+        "ATAPGridHeaderValidate": {
+            "locator": "app-atap-chairman-queue thead"
+        },
+        "SecretaryOfficeReviewMeetingMinutesGridHeaderValidate": {
+            "locator": "app-so-rev-meeting-minutes-queue thead"
+        },
+        "SecretaryOfficeItemDisposedGridHeaderValidate": {
+            "locator": "app-so-item-dispose-queue thead"
+        },
+        "TableLoaders": {
+            "locator": "span:has-text('Loading information')",
+            "type": "text"
+        },
+        "CounselFilterCaseID": {
+            "locator": "[aria-label='Case ID / Application ID Filter'] input",
+            "type": "text"
+        },
+        "AssertCounselID": {
+            "locator": "app-counsel-chairman-queue [aria-rowindex='3'] [aria-colindex='1']",
+            "type": "text"
+        }
+
+    }
+}

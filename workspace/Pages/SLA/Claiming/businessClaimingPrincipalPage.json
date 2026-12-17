@@ -1,0 +1,14 @@
+{
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "PrincipalSsn": {
+      "locator": "input[id=\"PrincipalSsn\"]",
+      "type": "text"
+    },
+    "Continue": {
+      "locator": "button[class='btn btn-primary']",
+      "type": "button"
+    }
+  }
+}

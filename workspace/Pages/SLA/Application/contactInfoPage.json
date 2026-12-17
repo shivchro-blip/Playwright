@@ -1,0 +1,46 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Contact Info",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "recordType": {
+      "locator": "#recordType",
+      "type": "select",
+      "autoGen": "recordtype"
+    },
+    "recordNum": {
+      "locator": "#recordNum",
+      "type": "text",
+      "autoGen": "recordnum"
+    },
+    "status": {
+      "locator": "#status",
+      "type": "select",
+      "autoGen": "status"
+    },
+    "firstName": {
+      "locator": "#firstName",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "lastName": {
+      "locator": "#lastName",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "businessName": {
+      "locator": "#businessName",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "selectAction": {
+      "locator": "#selectAction",
+      "type": "select"
+    },
+    "search": {
+      "locator": "#searchButton",
+      "type": "button"
+    }
+  }
+}

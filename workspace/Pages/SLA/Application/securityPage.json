@@ -1,0 +1,33 @@
+{
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "jurisdictionCounty": {
+      "locator": "select[name='Security.JurisdictionCounty']",
+      "type": "select",
+      "autoGen": "jurisdictionCounty"
+    },
+    "policeJurisdiction": {
+      "locator": "select[name='Security.PoliceJurisdiction']",
+      "type": "select",
+      "autoGen": "policeJurisdiction"
+    },
+    "securityRadiobutton": {
+      "locator": "input[id='1785_2']",
+      "type": "radio",
+      "autoGen": "click"
+    },
+    "securityDescription": {
+      "locator": "textarea[name='Security.SecurityDescription']",
+      "type": "text",
+      "autoGen": "securityDescription"
+    },
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+
+  }
+}

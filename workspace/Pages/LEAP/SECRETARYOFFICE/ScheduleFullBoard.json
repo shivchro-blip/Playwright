@@ -1,0 +1,92 @@
+{
+  "fields": {
+    "FullBoardDateCalendar": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "DateYear": {
+      "locator": "li:has-text('2027')",
+      "type": "button",
+      "index": "0"
+    },
+    "DateMonth": {
+      "locator": "li:has-text('Nov')",
+      "type": "button",
+      "index": "0"
+    },
+    "DateDay": {
+      "locator": "li:has-text('20')",
+      "type": "button",
+      "index": "0"
+    },
+    "Location": {
+      "locator": "#hearingLocation",
+      "type": "select"
+    },
+    "AddressLine1": {
+      "locator": "//span[normalize-space()='Actions']",
+      "type": "button",
+      "index": "0"
+    },
+    "City": {
+      "locator": "role=textbox",
+      "type": "button",
+      "index": "1"
+    },
+    "StateProvince": {
+      "locator": "[id='k-tabstrip-tab-9']",
+      "type": "button"
+    },
+    "CountryRegion": {
+      "locator": "//span[normalize-space()='Actions']",
+      "type": "button",
+      "index": "0"
+    },
+    "FullBoardStartTime": {
+      "locator": "[title='Toggle time list']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "AddressLine2": {
+      "locator": "[id='k-tabstrip-tab-9']",
+      "type": "button"
+    },
+    "ValidateAddress": {
+      "locator": "//span[normalize-space()='Actions']",
+      "type": "button",
+      "index": "0"
+    },
+    "Submit": {
+      "locator": "text=Submit",
+      "type": "button",
+      "index": "0"
+    },
+    "Cancel": {
+      "locator": "text=Cancel",
+      "type": "button"
+    },
+    "Today": {
+      "locator": "text=Today",
+      "type": "button"
+    },
+    "Now": {
+      "locator": "text=Now",
+      "type": "button"
+    },
+    "Set": {
+      "locator": "text=Set",
+      "type": "button",
+      "index": "1"
+    },
+    "ConfirmYes": {
+      "locator": "text=Yes",
+      "type": "button",
+      "waitForNewTab": true,
+      "request": "LeapSoScheduleFullBoardRequest"
+    }
+
+  }
+}

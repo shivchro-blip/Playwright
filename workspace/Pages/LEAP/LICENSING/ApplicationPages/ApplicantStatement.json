@@ -1,0 +1,44 @@
+{
+  "fields": {
+
+    "FirstName": {
+      "locator": "[class='form-control ng-untouched ng-pristine ng-valid k-textbox k-input k-input-md k-rounded-md k-input-solid ng-star-inserted']",
+      "index": "0"
+    },
+    "MiddleName": {
+      "locator": "[class='form-control ng-untouched ng-pristine ng-valid k-textbox k-input k-input-md k-rounded-md k-input-solid ng-star-inserted']",
+      "index": "0"
+    },
+    "LastName": {
+      "locator": "[class='form-control ng-untouched ng-pristine ng-valid k-textbox k-input k-input-md k-rounded-md k-input-solid ng-star-inserted']",
+      "index": "0"
+    },
+    "Title": {
+      "locator": "[class='k-input-inner']",
+      "type": "select",
+      "index": "0"
+    },
+    "SignatureNo": {
+      "locator": "[id='mat-radio-2-input']",
+      "type": "radio"
+    },
+    "SignatureYes": {
+      "locator": "[id='mat-radio-3-input']",
+      "type": "radio"
+    },
+    "Date": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "Save": {
+      "locator": "[class='btn btn-submit mr-2']",
+      "type": "button"
+    },
+    "Next": {
+      "locator": "text=Next",
+      "type": "button"
+    }
+  }
+}

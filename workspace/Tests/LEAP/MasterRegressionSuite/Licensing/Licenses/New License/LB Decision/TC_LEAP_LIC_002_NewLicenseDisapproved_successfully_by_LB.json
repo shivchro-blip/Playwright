@@ -1,0 +1,122 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_LIC_002_NewLicenseDisapproved_successfully_by_LB",
+      "system": "LEAP",
+      "env": "UT",
+      "module": "Licensing - LB Decision",
+      "tags": [ "all", "Licensing", "TC_LEAP_LIC_002_NewLicenseDisapproved_successfully_by_LB" ],
+      "developer": "Roshani",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "NewApplication": "click",
+            "NewLicense": "click",
+            "CountyDropDown": "click",
+            "Albany": "click",
+            "LicenseDropDown": "click",
+            "AircraftBeer": "click",
+            "AddPermitButton": "click",
+            "Next": "click",
+            "Continue": "click"
+          }
+        },
+        {
+          "commonAction": "LeapCommonApplication"
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "PreviewSubmit": "click",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "WaitForSubmission",
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+            "CUSTOMFIELD_CONFIRMTEXT": "LicenseDescription|Aircraft-Beer",
+            "CUSTOMFIELD_CONFIRMTEXT|": "ApplicationID|DICT.InitAppID",
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "commonAction": "ApplicationAssignmentPageUT"
+        },
+        {
+          "commonAction": "dashToLBQueue"
+        },
+        {
+          "screen": "lBQueuePage",
+            "formData": {
+                "QueueType": "New Application",
+                "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+                "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|AssertNewAppID|5",
+                "ClaimExaminerLicense": "click",
+                "CUSTOMFIELD_SEARCHREFRESH|": "MyQueueIdFilter|DICT.InitAppID|AssertMyQueueAppID|5",
+                "EditExaminer": "click"
+            }
+        },
+        {
+          "screen": "NotesPage",
+          "formData": {
+            "Notes": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders"
+          }
+        },
+        {
+          "screen": "FinalApprovalPage",
+          "formData": {
+            "Actions": "click",
+            "CUSTOMFIELD_WAIT": 5,
+            "Decision": "Disapproved",
+            "ReasonsDisapprovalAddAll": "click",
+            "AttachDisapproval": "click",
+            "AttachDisapprovalDoc": null,
+            "DocType": "click",
+            "DocTypeSelect": "click",
+            "Confirm": "click"
+          }
+        },
+        {
+          "screen": "FinalApprovalPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "Submit": "click",
+            "Yes": "click"
+          }
+        }
+       
+
+      ]
+    }
+  ]
+}

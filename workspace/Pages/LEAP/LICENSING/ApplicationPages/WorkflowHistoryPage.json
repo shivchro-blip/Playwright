@@ -1,0 +1,27 @@
+{
+    "fields": {
+        "WorkflowHistoryTab": {
+            "locator": "//span[normalize-space()='Workflow History']",
+            "type": "button",
+            "index": "0"
+        },
+        "AwaitingAdditionalFunds": {
+            "locator": "kendo-grid-list"
+        },
+
+        "Next": {
+            "locator": "text=Next",
+            "type": "button"
+        },
+        "WorkflowHistoryPageNumber": {
+            "locator": "kendo-pager-info",
+            "type": "text",
+            "index": "0"
+        },
+        "CommunicationsTab": {
+            "locator": "//span[normalize-space()='Communications']",
+            "type": "button",
+            "index": "0"
+        }
+    }
+}

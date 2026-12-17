@@ -1,7 +1,7 @@
 {
   "config": {
     "headlessMode": "false",
-    "systemConfig": "GOOGLE",
+    "systemConfig": "SLA",
     "envConfig": "dev",
     "runTags": [ "all" ],
     "requiredTag": []

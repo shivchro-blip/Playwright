@@ -1,0 +1,10 @@
+{
+  "fields": {
+    "checkout": {
+      "locator": "button:has-text(\"Checkout\")",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

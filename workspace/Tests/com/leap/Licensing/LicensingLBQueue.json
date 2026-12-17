@@ -1,0 +1,1372 @@
+{
+  "commonActions": {
+    "LBQueueLicensesNewApplicationClaimEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "EditExaminer": "click"
+          }
+        }
+      ]
+    },
+    "LBQueueLicensesReconsiderationClaimEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "Reconsideration",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "EditExaminer": "click"
+          }
+        }
+      ]
+    },
+    "LBQueueLicensesConditionallyApprovedClaimEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "ConditionallyApproved",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "EditExaminer": "click"
+          }
+        }
+      ]
+    },
+    "LBQueueLicensesSurrenderClaimEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "Surrender",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "EditExaminer": "click"
+          }
+        }
+      ]
+    },
+    "LBQueueLicensesAmendmentsClaimEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "Amendments",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "EditExaminer": "click"
+          }
+        }
+      ]
+    },
+    "LBQueueLicensesRenewalClaimEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "Renewal",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "EditExaminer": "click"
+          }
+        }
+      ]
+    },
+    "LBQueuePermitsNewApplicationClaimEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "EditExaminer": "click"
+          }
+        }
+      ]
+    },
+    "LBQueuePermitsReconsiderationClaimEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "Reconsideration",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "EditExaminer": "click"
+          }
+        }
+      ]
+    },
+    "LBQueuePermitsConditionallyApprovedClaimEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "ConditionallyApproved",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "EditExaminer": "click"
+          }
+        }
+      ]
+    },
+    "LBQueuePermitsSurrenderClaimEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "Surrender",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "EditExaminer": "click"
+          }
+        }
+      ]
+    },
+    "LBQueuePermitsAmendmentsClaimEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "Amendments",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "EditExaminer": "click"
+          }
+        }
+      ]
+    },
+    "LBQueuePermitsRenewalClaimEdit": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "Renewal",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "EditExaminer": "click"
+          }
+        }
+      ]
+    },
+    "LBQueueLicensesNewApplicationClaimWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "Withdrawal": "click"
+          }
+        }
+      ]
+    },
+    "LBQueueLicensesReconsiderationClaimWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "Reconsideration",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "Withdrawal": "click"
+          }
+        }
+      ]
+    },
+    "LBQueueLicensesConditionallyApprovedClaimWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "ConditionallyApproved",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "EditExaminer": "click"
+          }
+        }
+      ]
+    },
+    "LBQueueLicensesSurrenderClaimWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "Surrender",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "EditExaminer": "click"
+          }
+        }
+      ]
+    },
+    "LBQueueLicensesAmendmentsClaimWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "Amendments",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "Withdrawal": "click"
+          }
+        }
+      ]
+    },
+    "LBQueueLicensesRenewalClaimWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "Renewal",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "Withdrawal": "click"
+          }
+        }
+      ]
+    },
+    "LBQueuePermitsNewApplicationClaimWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "Withdrawal": "click"
+          }
+        }
+      ]
+    },
+    "LBQueuePermitsReconsiderationClaimWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "Reconsideration",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "Withdrawal": "click"
+          }
+        }
+      ]
+    },
+    "LBQueuePermitsConditionallyApprovedClaimWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "ConditionallyApproved",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "Withdrawal": "click"
+          }
+        }
+      ]
+    },
+    "LBQueuePermitsSurrenderClaimWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "Surrender",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "Withdrawal": "click"
+          }
+        }
+      ]
+    },
+    "LBQueuePermitsAmendmentsClaimWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "Amendments",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "Withdrawal": "click"
+          }
+        }
+      ]
+    },
+    "LBQueuePermitsRenewalClaimWithdrawal": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "Renewal",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "IdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "Claim": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 7,
+            "Withdrawal": "click"
+          }
+        }
+      ]
+    }
+  }
+}

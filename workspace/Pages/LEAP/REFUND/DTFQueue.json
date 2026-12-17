@@ -1,0 +1,49 @@
+{
+  "fields": {
+
+
+    "RefundGroup": {
+      "locator": "[id='refundGroup']",
+      "type": "select"
+    },
+
+    "IdFilter": {
+      "tableId": ".k-grid",
+      "type": "table",
+      "index": "0"
+    },
+
+    "Edit": {
+      "locator": "span[title='Edit']",
+      "type": "button"
+    },
+
+    "AmountOwned": {
+      "locator": "input[role='spinbutton']",
+      "type": "text",
+      "index": "2"
+    },
+
+    "saveAmt": {
+      "locator": "span[title='Save']",
+      "type": "button"
+
+    },
+    "EditNew": {
+      "locator": "tr:has-text('DICT.InitAppID') [title='Edit']",
+      "type": "button",
+      "index": "0"
+    },
+    "AssertNewAppID": {
+      "locator": ".k-grid:has-text('DICT.InitAppID') [aria-rowindex='3'] [aria-colindex='1'] a",
+      "type": "text",
+      "index": "0"
+    },
+    "IdFilterNew": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] input",
+      "type": "text",
+      "index": "0"
+    }
+  }
+}
+

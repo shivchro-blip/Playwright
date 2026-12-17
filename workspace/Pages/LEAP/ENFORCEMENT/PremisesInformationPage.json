@@ -1,0 +1,60 @@
+{
+  "fields": {
+    "SelectCase": {
+      "locator": "input[type='checkbox']",
+      "type": "checkbox",
+      "index": "0"
+    },
+    "LegalName": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3']",
+      "type": "text"
+    },
+    "AssignSupervisor": {
+      "locator": "input[kendosearchbar]",
+      "type": "input",
+      "index": "0"
+    },
+    "AssignInvestigator": {
+      "locator": "input[kendosearchbar]",
+      "type": "input",
+      "index": "1"
+    },
+    "Agency": {
+      "locator": "select[formcontrolname='agencyId']",
+      "type": "select"
+    },
+    "County": {
+      "locator": "select[formcontrolname='pdCounty']",
+      "type": "select"
+    },
+    "Police": {
+      "locator": "select[formcontrolname='policeDeptId']",
+      "type": "select"
+    },
+    "SectionOfLaw": {
+      "locator": "input[kendosearchbar]",
+      "type": "input",
+      "index": "2"
+    },
+    "SelectLawList": {
+      "locator": "li[role='option']",
+      "type": "select",
+      "index": "0"
+    },
+    "Preview": {
+      "locator": "text=Preview",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Submit": {
+      "locator": "text=Submit",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Yes": {
+      "locator": "text=Yes",
+      "type": "button",
+      "autoGen": "click"
+    }
+  }
+}

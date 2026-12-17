@@ -1,0 +1,22 @@
+{
+  "fields": {
+    "Stipulations": {
+      "locator":"[title='Stipulations']",
+      "type": "button",
+      "index": "0"
+    },
+    "Stipulation": {
+      "locator": "select",
+      "type": "select"
+    },
+    "Add": {
+      "locator": "text=Add",
+      "type": "button",
+      "index": "0"
+    },
+    "Next": {
+      "locator": "text=Next",
+      "type": "button"
+    }
+  }
+}

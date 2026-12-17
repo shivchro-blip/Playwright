@@ -1,0 +1,17 @@
+{
+  "fields": {
+    "SearchTable": {
+      "AppId": {
+        "tableId": ".k-grid",
+        "row": "3",
+        "col": "1",
+        "Button": "edit",
+        "type": "text"
+      },
+      "SearchLicensingPageTable":{
+          "locator": ".k-grid",
+          "type": "text"
+        }
+      }
+    }
+}

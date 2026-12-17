@@ -1,0 +1,365 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_COUNSEL_001_Attorney_Custom_Search_Deny_Reconsideration",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Counsel",
+      "tags": [ "Counsel", "all", "TC_LEAP_COUNSEL_001_Attorney_Custom_Search_Deny_Reconsideration" ],
+      "developer": "Owen",
+      "steps": [
+        { "commonAction": "StartLeapApp" },
+        { "commonAction": "LeapCommonApplication" },
+        {
+          "screen": "Documents",
+          "formData": {
+            "AttestationTab": "click"
+          }
+        },
+        {
+          "screen": "Attestation",
+          "formData": {
+            "IAgree3": "click",
+            "FullName": null,
+            "Save": "click",
+            "PreviewSubmitTab": "click"
+          }
+        },
+
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "WaitForSubmission",
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Search": "click"
+          }
+        },
+        {
+          "screen": "LicensingSearchPage",
+          "formData": {
+            "SelectParameter": "ApplicationId",
+            "CUSTOMFIELD_FILLFIELD": "InitAppID|SelectValue",
+            "Submit": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "SearchLicensingPageTable": "save|3|Assigned To|Assignee"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "ExaminerQueueClick_Dev": "click",
+            "ExaminerQueueInput_Dev": "DICT.Assignee",
+            "CUSTOMFIELD_KEYBOARD": "ExaminerQueueInput|Enter",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        { "commonAction": "ApplicationAssignmentPageUT" },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "Queue": "Permit Examiner Queue",
+            "CUSTOMFIELD_WAITWHILELOADING|": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+            "Edit": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "InitialReviewPage",
+          "formData": {
+            "Decision": "Send to Licensing Board",
+            "CUSTOMFIELD_WAIT": 2,
+            "Recommended": "Disapprove",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|AssertNewAppID|5",
+            "Claim": "click",
+            "CUSTOMFIELD_SEARCHREFRESH|": "MyQueueIdFilter|DICT.InitAppID|AssertMyQueueAppID|5",
+            "EditExaminer": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "FinalApprovalPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "Decision": "Disapproval to Counsel",
+            "ReasonsDisapprovalAddAll": "click",
+            "AttachDisapproval": "click",
+            "AttachDisapprovalDoc": null,
+            "DocType": "click",
+            "DocTypeSelect": "click",
+            "Confirm": "click",
+            "CUSTOMFIELD_WAIT|": 5,
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "AttorneyDashboard": "click"
+          }
+        },
+        {
+          "screen": "AttorneyDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_SEARCHREFRESH": "ClaimCasesFilter|DICT.InitAppID|AssertClaimCasesID|5",
+            "CUSTOMFIELD_WAIT": 3,
+            "Claim": null,
+            "CUSTOMFIELD_SEARCHREFRESH|": "MyQueueFilter|DICT.InitAppID|AssertMyQueueID|5",
+            "Edit": null
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Actions": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "DisapprovalLetterHeaderValidate|Disapproval Letter",
+            "CUSTOMFIELD_CONFIRMTEXT|": "DownloadTemplateValidate|Download Template",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "DocumentGridValidate|Document Description",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "SendNotificationValidate|Send Notification To",
+            "CUSTOMFIELD_CONFIRMTEXT|3": "Submit|Submit"
+          }
+        },
+        {
+          "screen": "Documents",
+          "formData": {
+            "DocumentsTab": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "DocumentDescriptionValidate|Document Description",
+            "CUSTOMFIELD_CONFIRMTEXT|": "DocumentTypeValidate|Document Type",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "AttachDocumentValidate|No file Chosen",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "ReceivedDateValidate|Received Date",
+            "CUSTOMFIELD_CONFIRMTEXT|3": "Confirm|Confirm",
+            "CUSTOMFIELD_CONFIRMTEXT|4": "DocumentGridHeaderValidate|#",
+            "CUSTOMFIELD_CONFIRMTEXT|5": "DocumentGridHeaderValidate|Document Description",
+            "CUSTOMFIELD_CONFIRMTEXT|6": "DocumentGridHeaderValidate|Document Type",
+            "CUSTOMFIELD_CONFIRMTEXT|7": "DocumentGridHeaderValidate|File Name",
+            "CUSTOMFIELD_CONFIRMTEXT|8": "DocumentGridHeaderValidate|Uploaded Date & Time",
+            "CUSTOMFIELD_CONFIRMTEXT|9": "DocumentGridHeaderValidate|Uploaded By",
+            "CUSTOMFIELD_CONFIRMTEXT|10": "DocumentGridHeaderValidate|Received Date",
+            "CUSTOMFIELD_CONFIRMTEXT|11": "DocumentGridHeaderValidate|Actions"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Actions": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "SendNotificationApplicantValidate|Applicant",
+            "CUSTOMFIELD_CONFIRMTEXT|": "SendNotificationRepresentativeValidate|Representative",
+            "SendNotificationOtherCheckbox": null,
+            "SendNotificationOtherInput": null
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "AttorneyCustomSearch": "click"
+          }
+        },
+        {
+          "screen": "AttorneyCustomSearchPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "CaseIDValidate|Case ID",
+            "CUSTOMFIELD_CONFIRMTEXT|": "License/PermitIDValidate|License/Permit ID",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "LegalNameValidate|Legal Name",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "ApplicationIDValidate|Application ID",
+            "CUSTOMFIELD_CONFIRMTEXT|3": "SearchGridHeaderValidate|Case/Application ID",
+            "CUSTOMFIELD_CONFIRMTEXT|4": "SearchGridHeaderValidate|Legal Name",
+            "CUSTOMFIELD_CONFIRMTEXT|5": "SearchGridHeaderValidate|License / Permit ID",
+            "CUSTOMFIELD_CONFIRMTEXT|6": "SearchGridHeaderValidate|Status",
+            "CUSTOMFIELD_CONFIRMTEXT|7": "SearchGridHeaderValidate|County",
+            "CUSTOMFIELD_CONFIRMTEXT|8": "SearchGridHeaderValidate|Actions",
+            "ApplicationID": "DICT.InitAppID",
+            "Search": null,
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "Recon": null
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Actions": "click",
+            "MemoText": null,
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "ChairDashboard": "click"
+          }
+        },
+        {
+          "screen": "ChairDashboard",
+          "formData": {
+            "SelectBureau": "Counsel",
+            "CUSTOMFIELD_SEARCHREFRESH": "CounselFilterCaseID|DICT.InitAppID|AssertCounselID|5",
+            "CUSTOMFIELD_CONFIRMTEXT": "ValidateReconRequested|Recon Requested",
+            "Workflow": null
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "ChairDashboard": "click"
+          }
+        },
+        {
+          "screen": "ChairDashboard",
+          "formData": {
+            "SelectBureau": "Counsel",
+            "CUSTOMFIELD_CONFIRMTEXT": "CounselGridHeaderValidate|Case ID / Application ID",
+            "CUSTOMFIELD_CONFIRMTEXT|": "CounselGridHeaderValidate|Premise Name",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "CounselGridHeaderValidate|Zone",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "CounselGridHeaderValidate|County",
+            "CUSTOMFIELD_CONFIRMTEXT|3": "CounselGridHeaderValidate|Status",
+            "CUSTOMFIELD_CONFIRMTEXT|4": "CounselGridHeaderValidate|Actions",
+            "SelectBureau|": "ATAP",
+            "CUSTOMFIELD_CONFIRMTEXT|5": "ATAPGridHeaderValidate|Application ID",
+            "CUSTOMFIELD_CONFIRMTEXT|6": "ATAPGridHeaderValidate|Name of School",
+            "CUSTOMFIELD_CONFIRMTEXT|7": "ATAPGridHeaderValidate|Program Name",
+            "CUSTOMFIELD_CONFIRMTEXT|8": "ATAPGridHeaderValidate|Program Type",
+            "CUSTOMFIELD_CONFIRMTEXT|9": "ATAPGridHeaderValidate|Status",
+            "CUSTOMFIELD_CONFIRMTEXT|10": "ATAPGridHeaderValidate|County",
+            "CUSTOMFIELD_CONFIRMTEXT|11": "ATAPGridHeaderValidate|Actions",
+            "SelectBureau|1": "Secretary Office",
+            "CUSTOMFIELD_CONFIRMTEXT|12": "SecretaryOfficeReviewMeetingMinutesGridHeaderValidate|Agenda ID",
+            "CUSTOMFIELD_CONFIRMTEXT|13": "SecretaryOfficeReviewMeetingMinutesGridHeaderValidate|Full Board Date",
+            "CUSTOMFIELD_CONFIRMTEXT|14": "SecretaryOfficeReviewMeetingMinutesGridHeaderValidate|Start Time",
+            "CUSTOMFIELD_CONFIRMTEXT|15": "SecretaryOfficeReviewMeetingMinutesGridHeaderValidate|Status",
+            "CUSTOMFIELD_CONFIRMTEXT|16": "SecretaryOfficeReviewMeetingMinutesGridHeaderValidate|Actions",
+            "CUSTOMFIELD_CONFIRMTEXT|17": "SecretaryOfficeItemDisposedGridHeaderValidate|Application ID",
+            "CUSTOMFIELD_CONFIRMTEXT|18": "SecretaryOfficeItemDisposedGridHeaderValidate|Misc. ID",
+            "CUSTOMFIELD_CONFIRMTEXT|19": "SecretaryOfficeItemDisposedGridHeaderValidate|Category",
+            "CUSTOMFIELD_CONFIRMTEXT|20": "SecretaryOfficeItemDisposedGridHeaderValidate|Legal Name",
+            "CUSTOMFIELD_CONFIRMTEXT|21": "SecretaryOfficeItemDisposedGridHeaderValidate|DBA",
+            "CUSTOMFIELD_CONFIRMTEXT|22": "SecretaryOfficeItemDisposedGridHeaderValidate|Status",
+            "CUSTOMFIELD_CONFIRMTEXT|23": "SecretaryOfficeItemDisposedGridHeaderValidate|Actions"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "ChairDashboard": "click"
+          }
+        },
+        {
+          "screen": "ChairDashboard",
+          "formData": {
+            "SelectBureau": "Counsel",
+            "CUSTOMFIELD_SEARCHREFRESH": "CounselFilterCaseID|DICT.InitAppID|AssertCounselID|5",
+            "Edit": null
+          }
+        },
+        {
+          "screen": "Documents",
+          "formData": {
+            "DocumentsTab": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Actions": "click",
+            "Deny": null
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Search": "click"
+          }
+        },
+        {
+          "screen": "LicensingSearchPage",
+          "formData": {
+            "SelectParameter": "ApplicationId",
+            "CUSTOMFIELD_FILLFIELD": "InitAppID|SelectValue",
+            "Submit": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "SearchLicensingPageTable": "click|3|Application ID|"
+          }
+        },
+        {
+          "screen": "CommunicationsPage",
+          "formData": {
+            "CommunicationsTab": "click"
+          }
+        },
+        {
+          "screen": "WorkflowHistoryPage",
+          "formData": {
+            "WorkflowHistoryTab": "click"
+          }
+        }
+      ]
+    }
+  ]
+}

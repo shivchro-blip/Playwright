@@ -1,0 +1,101 @@
+{
+  "fields": {
+    "Actions": {
+      "role": "combobox",
+      "type": "select",
+      "index": "0"
+    },
+    "AssignedSupportStaff": {
+      "locator": "role=combobox",
+      "type": "text",
+      "index": "1"
+    },
+    "Comment": {
+      "locator": "[name='description']",
+      "type": "text",
+      "autoGen": "getStrBetween('Comment ', 30)"
+    },
+    "Submit": {
+      "locator": "text=Submit",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Yes": {
+      "locator": "text=Yes",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Confirm": {
+      "locator": "text=Confirm",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "County": {
+      "role": "combobox",
+      "type": "select",
+      "index": "0"
+    },
+    "Pd": {
+      "role": "combobox",
+      "type": "select",
+      "index": "1"
+    },
+    "PdText": {
+      "locator": "[formcontrolname='pdText']",
+      "type": "text",
+      "autoGen": "getStrBetween('Pd Text ', 30)"
+    },
+    "DocumentDescription": {
+      "locator": "[formcontrolname='description']",
+      "type": "text",
+      "autoGen": "getStrBetween('Document Description ', 40)"
+    },
+    "ReceivedDate": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "TodaySelect": {
+      "type": "button",
+      "locator": ".k-calendar-nav-today",
+      "autoGen": "click"
+    },
+    "AttachDocument": {
+      "locator": "input[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "DocType": {
+      "locator": "Input[role='combobox']",
+      "type": "text",
+      "index": "0"
+    },
+    "DocTypeSelect": {
+      "locator": "COMPLAINT",
+      "type": "button",
+      "role": "option",
+      "autoGen": "click"
+    },
+    "PoliceText": {
+      "locator": "text=Police Text",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Preview": {
+      "locator": "text=Preview",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "PdLetter": {
+      "locator": "text=PD Letter",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "LocationLetter": {
+      "locator": "text=Location Letter",
+      "type": "button",
+      "autoGen": "click"
+    }
+  }
+}

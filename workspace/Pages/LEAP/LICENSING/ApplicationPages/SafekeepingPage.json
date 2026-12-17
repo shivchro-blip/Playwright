@@ -1,0 +1,31 @@
+{
+  "fields": {
+      "LicensePermit": {
+      "locator": "input[id='searchText']",
+      "type": "text"
+    },
+     "LicenseID": {
+      "locator": "a[class='lnk-class-number']",
+       "role": "link"
+    },
+     "SelectLicense": {
+      "locator": "input[class='k-radio ng-untouched ng-pristine ng-valid ng-star-inserted']",
+       "type": "radio",
+       "autoGen": "click"
+    },
+    "Search": {
+      "locator": "text=Search",
+       "type": "button",
+      "index": "28"
+    },
+    "Submit": {
+      "locator": "input[value='Submit']",
+       "type": "button"
+    },
+    "SubmitYes": {
+      "locator": "kendo-dialog-actions button",
+       "type": "button",
+      "index": "1"
+    }
+  }
+}

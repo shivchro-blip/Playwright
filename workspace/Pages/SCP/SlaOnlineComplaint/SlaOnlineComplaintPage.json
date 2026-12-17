@@ -1,0 +1,168 @@
+{
+  "fields": {
+    "SaleToMinor": {
+      "locator": "input[value='Sale to Minor']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SaleToIntoxicatedPatron": {
+      "locator": "input[value='Sale to Intoxicated Patron']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "AssaultFight": {
+      "locator": "input[value='Assault/Fight']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "Noise": {
+      "locator": "input[value='Noise']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "Other": {
+      "locator": "input[value='Other']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "Displayname": {
+      "locator": "input[name='displayname']",
+      "type": "text",
+      "index": "0",
+      "autoGen": "fullname"
+    },
+    "Address": {
+      "locator": "input[name='address']",
+      "type": "text",
+      "index": "0",
+      "autoGen": "addressLine1"
+    },
+    "City": {
+      "locator": "input[name='city']",
+      "type": "text",
+      "index": "0",
+      "autoGen": "city"
+    },
+    "Zip": {
+      "locator": "input[name='zip']",
+      "type": "text",
+      "index": "0",
+      "autoGen": "zipcode"
+    },
+    "County": {
+      "locator": "select[name='county']",
+      "type": "select",
+      "index": "0",
+      "autoGen": "county"
+    },
+    "NatureIncident": {
+      "locator": "textarea[name='natureIncident']",
+      "type": "text",
+      "index": "0",
+      "autoGen": "getStrBetween('Nature Incident ', 30)"
+    },
+    "ChooseDate": {
+      "locator": "input[class='form-control wider-datepicker']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "TodaySelect": {
+      "locator": "text=22",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "Evidence": {
+      "locator": "input[name='evidence'][value='no']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "Discover": {
+      "locator": "textarea[name='discover']",
+      "type": "text",
+      "index": "0",
+      "autoGen": "getStrBetween('Discover ', 30)"
+    },
+    "InCharge": {
+      "locator": "input[name='inCharge'][value='no']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "PoliceContact": {
+      "locator": "input[name='policeContact'][value='no']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "WhereOccur": {
+      "locator": "input[name='whereOccur'][value='inside']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "InvolvedPerson": {
+      "locator": "input[name='involvedPerson'][value='patrons']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "InvolvedPersonSpecify": {
+      "locator": "input[name='involvedPersonSpecify']",
+      "type": "text",
+      "index": "0",
+      "autoGen": "getStrBetween('InvolvedPersonSpecify ', 30)"
+    },
+    "Duration": {
+      "locator": "input[name='duration']",
+      "type": "text",
+      "index": "0",
+      "autoGen": "getStrBetween('15 hours ', 20)"
+    },
+    "NoiseSource": {
+      "locator": "input[name='noiseSource']",
+      "type": "text",
+      "index": "0",
+      "autoGen": "getStrBetween('Party ', 20)"
+    },
+
+    "AdditionalDetails": {
+      "locator": "textarea[name='additionalDetails']",
+      "type": "text",
+      "index": "0",
+      "autoGen": "getStrBetween('Additional Details ', 30)"
+    },
+    "Name": {
+      "locator": "input[name='name']",
+      "type": "text",
+      "index": "0",
+      "autoGen": "fullname"
+    },
+    "Phone": {
+      "locator": "input[name='phone']",
+      "type": "text",
+      "index": "0",
+      "autoGen": "getIntBetween(11112220000, 1999999999)"
+    },
+    "Email": {
+      "locator": "input[name='email']",
+      "type": "text",
+      "index": "0",
+      "autoGen": "email"
+    },
+    "Submit": {
+      "locator": "text=Submit Form",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    }
+
+  }
+}

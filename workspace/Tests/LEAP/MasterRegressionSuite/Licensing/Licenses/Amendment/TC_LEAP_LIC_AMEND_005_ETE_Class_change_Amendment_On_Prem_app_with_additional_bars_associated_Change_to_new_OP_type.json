@@ -1,0 +1,316 @@
+{
+    "testCases": [
+      {
+        "testCaseID": "TC_LEAP_LIC_AMEND_005_ETE_Class_change_Amendment_On_Prem_app_with_additional_bars_associated_Change_to_new_OP_type",
+        "system": "LEAP",
+        "env": "qa",
+        "module": "Licensing - Amendment",
+        "tags": [ "all", "Licensing", "Amendment", "TC_LEAP_LIC_AMEND_005_ETE_Class_change_Amendment_On_Prem_app_with_additional_bars_associated_Change_to_new_OP_type" ],
+        "developer": "Owen",
+        "steps": [
+
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "LICENSING": "click",
+              "Dashboard": "hover",
+              "ClericalQueue": "click"
+            }
+          },
+          {
+            "screen": "ClericalQueue",
+            "formData": {
+              "CUSTOMFIELD_WAIT": 3,
+              "NewApplication": "click",
+              "NewLicense": "click",
+              "CountyDropDown": "click",
+              "Albany": "click",
+              "LicenseDropDown": "click",
+              "AircraftBeer": "click",
+              "AddPermitButton": "click",
+              "Next": "click",
+              "Continue": "click"
+            }
+          },
+          {
+            "commonAction": "LeapCommonApplication"
+          },
+          {
+            "screen": "PreviewSubmit",
+            "formData": {
+              "PreviewSubmit": "click",
+              "Submit": "click",
+              "Yes": "click"
+            }
+          },
+          {
+            "screen": "LeapConfirmation",
+            "formData": {
+              "CUSTOMFIELD_WAITWHILELOADING": "WaitForSubmission",
+              "CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID|"
+            }
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+              "LICENSING": "click",
+              "Dashboard": "hover",
+              "ExaminerSupervisorQueue": "click"
+            }
+          },
+          {
+            "screen": "ExaminerSupervisorPage",
+            "formData": {
+              "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+              "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+              "AssignToExaminerLeap": "click"
+            }
+          },
+          {
+            "commonAction": "ApplicationAssignmentPageUT"
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "LICENSING": "click",
+              "Dashboard": "hover",
+              "ExaminerQueue": "click"
+            }
+          },
+          {
+            "screen": "ExaminerQueuePage",
+            "formData": {
+              "Queue": "Licensing Examiner Queue",
+              "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+              "CUSTOMFIELD_WAIT": "1",
+              "EditExaminer": "click|4|Actions|Edit"
+            }
+          },
+
+          {
+            "screen": "NotesPage",
+            "formData": {
+              "Notes": "click",
+              "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+              "Actions": "click"
+            }
+          },
+          {
+            "screen": "InitialReviewPage",
+            "formData": {
+              "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+              "CUSTOMFIELD_CONFIRMTEXT": "Decision|Select",
+              "Decision": "Send to Licensing Board",
+              "Submit": "click",
+              "Yes": "click"
+            }
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "LICENSING": "click",
+              "Dashboard": "hover",
+              "LbQueue": "click"
+            }
+          },
+          {
+            "screen": "lBQueuePage",
+            "formData": {
+              "LicensesOrPermits": "Licenses",
+              "QueueType": "New Application",
+              "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+              "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|AssertNewAppID|5",
+              "Claim": "click",
+              "CUSTOMFIELD_SEARCHREFRESH|": "MyQueueIdFilter|DICT.InitAppID|AssertMyQueueAppID|5",
+              "EditExaminer": "click"
+            }
+          },
+          {
+            "screen": "NotesPage",
+            "formData": {
+              "Notes": "click",
+              "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders"
+            }
+          },
+          {
+            "screen": "FinalApprovalPage",
+            "formData": {
+              "Actions": "click",
+              "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+              "CUSTOMFIELD_CONFIRMTEXT": "Decision|Select",
+              "Decision": "1",
+              "Submit": "click",
+              "Yes": "click"
+            }
+          },
+          {
+            "screen": "LeapConfirmation",
+            "formData": {
+              "CUSTOMFIELD_SAVEFIELD": "LicenseID|LicenseID|"
+
+            }
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "LICENSING": "click",
+              "Dashboard": "hover",
+              "ClericalQueue": "click"
+            }
+          },
+          {
+            "screen": "ClericalQueue",
+            "formData": {
+              "NewApplication": "click",
+              "Amendment": "click",
+              "LicenseID": "DICT.LicenseID",
+              "Search": "click",
+              "Action": "click",
+              "SelectAmendment": "click",
+              "ClassChange": "click",
+              "PlusSign": "click",
+              "LicenseDescriptionSelect": "click",
+              "LicenseDescriptionAircraftBeer": "click",
+              "PlusSign|": "click",
+              "Comment": null,
+              "Next": "click",
+              "Continue": "click"
+            }
+          },
+          {
+            "screen": "PreviewSubmit",
+            "formData": {
+              "FeesAndBond": "click"
+            }
+          },
+          {
+            "screen": "FeesAndBond",
+            "formData": {
+              "AddCheck": "click",
+              "CUSTOMFIELD_SAVEFIELD": "Fee|FeeAmount|\\$(\\d+)",
+              "PaymentSource": "click",
+              "Lockbox": "click",
+              "CheckMoneyOrderNo": "123456",
+              "BatchNo": "123456",
+              "ItemNo": "123456",
+              "SLAReceivedDate": "click",
+              "Today": "click",
+              "Amount": "DICT.Fee",
+              "ApplyPayments": "click",
+              "CUSTOMFIELD_WAIT": 3,
+              "DollarSign": "click",
+              "checkMoneyOrder": "click",
+              "PaymentOption": "click",
+              "PlusSign": "click",
+              "Save": "click",
+              "Next": "click"
+            }
+          },
+          {
+            "screen": "Documents",
+            "formData": {
+              "DocType": "click",
+              "DocTypeSelect": "click",
+              "AttachDocument": null,
+              "Confirm": "click",
+              "Next": "click"
+            }
+          },
+          {
+            "screen": "PreviewSubmit",
+            "formData": {
+              "Submit": "click",
+              "Yes": "click"
+            }
+          },
+          {
+            "screen": "LeapConfirmation",
+            "formData": {
+              "CUSTOMFIELD_WAITWHILELOADING": "WaitForSubmission",
+              "CUSTOMFIELD_SAVEFIELD": "LicenseID|InitAppID|"
+            }
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "LICENSING": "click",
+              "Dashboard": "hover",
+              "ExaminerSupervisorQueue": "click"
+            }
+          },
+          {
+            "screen": "ExaminerSupervisorPage",
+            "formData": {
+              "LicensesOrPermits": "Licenses",
+              "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+              "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.LicenseID|ApplicationID|5",
+              "AssignToExaminerLeap": "click"
+            }
+          },
+          { "commonAction": "ApplicationAssignmentPageLicenseQA" },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "LICENSING": "click",
+              "Dashboard": "hover",
+              "ExaminerQueue": "click"
+            }
+          },
+          {
+            "screen": "ExaminerQueuePage",
+            "formData": {
+              "Queue": "Licensing Examiner Queue",
+              "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.LicenseID|ApplicationLicenseID|5",
+              "EditExaminer": "click|4|Actions|Edit"
+            }
+          },
+          {
+            "screen": "Actions",
+            "formData": {
+              "Actions": "click"
+            }
+          },
+          {
+            "screen": "InitialReviewPage",
+            "formData": {
+              "Decision": "Send to Licensing Board",
+              "CUSTOMFIELD_WAIT": 2,
+              "Submit": "click",
+              "Yes": "click"
+            }
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "LICENSING": "click",
+              "Dashboard": "hover",
+              "LbQueue": "click"
+            }
+          },
+          {
+            "screen": "lBQueuePage",
+            "formData": {
+              "LicensesOrPermits": "Licenses",
+              "QueueType": "New Application",
+              "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+              "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.LicenseID|AssertNewLicenseID|5",
+              "Claim": "click",
+              "CUSTOMFIELD_SEARCHREFRESH|": "MyQueueIdFilter|DICT.LicenseID|AssertMyQueueAppID|5",
+              "EditExaminer": "click"
+            }
+          },
+          {
+            "screen": "Actions",
+            "formData": {
+              "Actions": "click",
+              "Decision": "Approved",
+              "TextAddComments": "Approve Comment",
+              "Submit": "click",
+              "Yes": "click"
+            }
+          }
+        ]
+      }
+    ]
+}

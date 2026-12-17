@@ -1,0 +1,21 @@
+{
+  "fields": {
+    "AssignedALJ": {
+      "locator": "input[class='k-input-inner']",
+      "type": "text"
+    },
+    "AssignedALJSelect": {
+      "locator": "",
+      "type": "button",
+      "role": "option"
+    },
+    "Submit": {
+      "locator": "text=Submit",
+      "type": "button"
+    },
+    "Yes": {
+      "locator": "text=Yes",
+      "type": "button"
+    }
+  }
+}

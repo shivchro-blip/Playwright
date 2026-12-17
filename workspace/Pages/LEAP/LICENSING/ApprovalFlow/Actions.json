@@ -1,0 +1,532 @@
+{
+  "fields": {
+    "AddComments": {
+      "locator": "role=textbox",
+      "type": "button",
+      "index": "1"
+    },
+    "Notes": {
+      "locator": "[id='k-tabstrip-tab-9']",
+      "type": "button"
+    },
+    "NotesTextarea": {
+      "locator": "textarea[formcontrolname='note']",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "Actions": {
+      "locator": "//span[normalize-space()='Actions']",
+      "type": "button",
+      "index": "0"
+    },
+    "Decision": {
+      "locator": "select[name='selectedDecision']",
+      "type": "select"
+    },
+    "Submit": {
+      "locator": "input[value='Submit']",
+      "type": "button"
+    },
+    "TextAddComments": {
+      "locator": "textarea[id='reason']",
+      "type": "text"
+    },
+    "RadioYes": {
+      "locator": "text=Yes",
+      "type": "button"
+    },
+    "RadioNo": {
+      "locator": "text=No",
+      "type": "button",
+      "index": "1"
+    },
+    "Yes": {
+      "locator": ".k-button-text:text('Yes')",
+      "type": "button"
+    },
+    "ConditionsMet": {
+      "role": "combobox",
+      "type": "select"
+    },
+    "TaskDecisionClick": {
+      "locator": "select[formcontrolname='taskDecision']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+
+    },
+    "NoContest": {
+      "locator": "text='No Contest'",
+      "type": "button"
+    },
+    "TaskDecision": {
+      "locator": "select[formcontrolname='taskDecision']",
+      "type": "select",
+      "waitForNewTab": true
+    },
+    "AssignAttorneyClick": {
+      "locator": "select[formcontrolname='attorneyId']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "AssignAttorney": {
+      "locator": "select[formcontrolname='attorneyId']",
+      "type": "select"
+    },
+    "ChargeType": {
+      "locator": "select",
+      "type": "select",
+      "index": "0"
+    },
+    "ProposeSummarySuspensionNo": {
+      "locator": "label[for='suspensionNo']",
+      "type": "button"
+    },
+    "ProposeSummarySuspensionYes": {
+      "locator": "label[for='suspensionYes']",
+      "type": "button"
+    },
+    "ChoosePleadingStandardPleading1": {
+      "locator": "label[for='standardPleading1']",
+      "type": "button"
+    },
+    "MailingAddressTypeList3": {
+      "locator": "label[for='mailingAddressTypeList3']",
+      "type": "button"
+    },
+    "SendOn/After": {
+      "locator": "button[title='Toggle calendar']",
+      "type": "button",
+      "index": "0"
+    },
+    "CalendarToday": {
+      "locator": "span[role='link']:text('Today')",
+      "type": "button"
+    },
+    "CalendarToday_QA": {
+      "locator": "span:text('Today')",
+      "type": "button"
+    },
+    "Preview": {
+      "locator": "button:text('Preview')",
+      "type": "button"
+    },
+    "ActionSelect": {
+      "locator": "select[formcontrolname='action']",
+      "type": "select"
+    },
+    "NoticeOfPleading": {
+      "locator": "li span:text('NOTICE OF PLEADING')",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "DocumentType": {
+      "locator": "kendo-combobox button[aria-label='Select']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "AttachDocument": {
+      "locator": "input[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "IsDocumentUploaded": {
+      "locator": "label[for='isDocumentUpload']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "IsDocumentUploadedHear": {
+      "locator": "label[for='isdocumentUploaded']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "RecommendForReturnNo": {
+      "locator": "label[for='completeNo']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "RecommendForReturnNoMisc": {
+      "locator": "label[for='Radio2']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "SubmitYes": {
+      "locator": "kendo-dialog-actions button",
+      "type": "button",
+      "index": "1"
+    },
+    "NotesMISC": {
+      "locator": "role=textbox",
+      "type": "text"
+    },
+    "LicesnseReconsiderationMemoSelect": {
+      "locator": "select[class=form-control]",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "MemoText": {
+      "locator": "textarea",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "SendToFB": {
+      "locator": "button:text('Send To FB')",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "DisapprovalLetterHeaderValidate": {
+      "locator": "app-tab-action-attorney-licensing h1:text('Disapproval Letter')"
+    },
+    "DownloadTemplateValidate": {
+      "locator": "label:text('Download Template')"
+    },
+    "DocumentGridValidate": {
+      "locator": "app-document-grid span:text('Document Description')"
+    },
+    "SendNotificationValidate": {
+      "locator": "label:text('send Notification To')"
+    },
+    "SendNotificationApplicantValidate": {
+      "locator": "label[for='sendNotificationToApplicant']"
+    },
+    "SendNotificationRepresentativeValidate": {
+      "locator": "label[for='sendNotificationToAttorney']"
+    },
+    "SendNotificationOtherCheckbox": {
+      "locator": "label[for='isSendNotificationToOther']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "SendNotificationOtherInput": {
+      "locator": "input[id='sendNotificationToOthert']",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "Deny": {
+      "locator": "button:text('Deny')",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "ApplicationCompleteYes": {
+      "locator": "text=Yes",
+      "type": "button"
+    },
+    "AgendaIdSelect": {
+      "locator": "select",
+      "type": "select"
+    },
+    "AgendaIdSelect2": {
+      "locator": "select",
+      "type": "select",
+      "index": "0"
+    },
+    "DocumentDescription": {
+      "role": "textbox",
+      "type": "text",
+      "index": "0",
+      "autoGen": "desc"
+    },
+    "DocTypeSelect": {
+      "locator": "21 DAY NOTICE",
+      "type": "button",
+      "role": "option"
+    },
+    "DocTypeSelectHear": {
+      "locator": "DISAPPROVAL HEARING NOTICE",
+      "type": "button",
+      "role": "option"
+    },
+    "AssignMember": {
+      "locator": "kendo-searchbar input",
+      "type": "text"
+    },
+    "AssignMember_QA": {
+      "locator": "input[kendosearchbar]",
+      "type": "text"
+    },
+    "ReducedToCivilPenalty": {
+      "locator": "input[formcontrolname='civilPenalty']",
+      "type": "text",
+      "index": "1"
+    },
+    "ReducedToLetterOfWarning": {
+      "locator": "label[for='acceptCNCReasonTypeToUpdate226']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Approved": {
+      "locator": "button[type='submit']",
+      "type": "button",
+      "index": "0"
+    },
+
+    "AddRefundComments": {
+      "locator": "textarea",
+      "type": "text",
+      "index": "0"
+    },
+    "SendtoSFS": {
+      "locator": "button:text('Send Refund to SFS')",
+      "type": "button"
+    },
+    "SelectAddressForRefund": {
+      "locator": "Select",
+      "type": "select",
+      "index": "1"
+    },
+    "Confirm": {
+      "locator": "text=Confirm",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "SelectDeficiencies": {
+      "locator": "select[name='selectedDeficiency']",
+      "type": "select",
+      "index": "0"
+    },
+    "UploadTextResponse": {
+      "locator": "input[name='tempPremit']",
+      "type": "radio",
+      "index": "0"
+    },
+    "AddTextResponse": {
+      "locator": "textarea[id='reason']",
+      "type": "text",
+      "index": "0"
+    },
+    "UploadDocument": {
+      "locator": "input[name='tempPremit']",
+      "type": "select",
+      "index": "1"
+    },
+    "save": {
+      "locator": "text=Save",
+      "type": "button",
+      "index": "0"
+    },
+
+    "ReceivedDate": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+
+
+    "DocType": {
+      "locator": "Input[role='combobox']",
+      "type": "button",
+      "index": "0"
+    },
+
+    "AttachDificiencyDoc": {
+      "locator": "[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "DocDescription": {
+      "locator": "input[formcontrolname='description']",
+      "type": "text",
+      "index": "0",
+      "autoGen": "desc"
+    },
+
+    "AddToDeficiency": {
+      "locator": "text=Add to Deficiency",
+      "type": "button"
+    },
+
+    "HighlyDeficient": {
+      "locator": "app-intake-deficiencies>div>div:nth-child(2)>div:nth-child(2)>input",
+      "type": "checkbox"
+    },
+    "Addcomments": {
+      "locator": "textarea[id='newComments']",
+      "type": "text",
+      "index": "0"
+    },
+    "DeficienctReceived": {
+      "locator": ".mat-checkbox-inner-container",
+      "type": "checkbox"
+    },
+    "DeficiencyReceived0": {
+      "locator": "input[id='mat-mdc-checkbox-0-input']",
+      "type": "checkbox"
+    },
+    "DeficiencyReceived1": {
+      "locator": "input[id='mat-mdc-checkbox-1-input']",
+      "type": "checkbox"
+    },
+    "is500FootApproved": {
+      "locator": "[name=is500FootApproved]",
+      "type": "radio",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "HearingDate": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0"
+    },
+    "Today": {
+      "locator": "text=Today",
+      "type": "button",
+      "index": "0"
+    },
+    "HearingTime": {
+      "locator": "[title='Toggle time list']",
+      "type": "button",
+      "index": "0"
+    },
+    "HearingTimeSet": {
+      "locator": "text=set",
+      "type": "button",
+      "index": "0"
+    },
+    "HearingLocation": {
+      "locator": "select[name='selectedLocation']",
+      "type": "select",
+      "autoGen": null
+    },
+    "PositiveComplaint": {
+      "locator": "label[for='positiveComplaintsYes']",
+      "type": "button"
+    },
+    "RelatedCase": {
+      "locator": "label[for='relatedCaseNo']",
+      "type": "button"
+    },
+    "SaveCaseID": {
+      "locator": "label a",
+      "type": "text"
+    },
+    "OK": {
+      "locator": "input[value='OK']",
+      "type": "button"
+    },
+    "NWOPNo": {
+      "locator": "label[for='nwopNo']",
+      "type": "button"
+    },
+    "NWOPYes": {
+      "locator": "label[for='nwopYes']",
+      "type": "button"
+    },
+    "PossibleSummarySuspensionNo": {
+      "locator": "label[for='summarySuspensionNo']",
+      "type": "button"
+    },
+    "AssignSupervisor": {
+      "locator": "input[kendosearchbar]",
+      "type": "input",
+      "index": "0"
+    },
+    "AssignInvestigator": {
+      "locator": "input[kendosearchbar]",
+      "type": "input",
+      "index": "1"
+    },
+    "SaleToMinorNo": {
+      "locator": "label[for='rbNo']",
+      "type": "button"
+    },
+    "ConfirmSectionOfLawOrRuleViolations": {
+      "locator": "span:has-text('Please fill Section of Law or Rule in \"Violations\" tab')"
+    },
+    "PossibleSummarySuspensionYes": {
+      "locator": "label[for='summarySuspensionYes']",
+      "type": "button"
+    },
+    "SaleToMinorYes": {
+      "locator": "label[for='rbYes']",
+      "type": "button"
+    },
+    "MinorFirstName": {
+      "locator": "input[formcontrolname='firstName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "MinorLastName": {
+      "locator": "input[formcontrolname='lastName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "MinorSex": {
+      "locator": "select[formcontrolname='sex']",
+      "type": "select"
+    },
+    "MinorDOB": {
+      "locator": "input[placeholder='MM/DD/YYYY']",
+      "type": "text",
+      "index": "0"
+    },
+    "AddMinor": {
+      "locator": "[class='fas fa-plus-circle']",
+      "type": "button"
+    },
+    "ReportOfInvestigation": {
+      "locator": "li:has-text('REPORT OF INVESTIGATION')",
+      "type": "button"
+    },
+    "ReportOfInvestigationCheckbox": {
+      "locator": "tr:has-text('REPORT OF INVESTIGATION') input[type='checkbox']",
+      "type": "button",
+      "index": "0"
+    },
+    "Next": {
+      "locator": "button[id='btnNext']:text('Next')",
+      "type": "button"
+    },
+    "AllRequiredSupplemental": {
+      "locator": "label[for='allRequiredSupplemental']",
+      "type": "button"
+    },
+    "ApproveReport": {
+      "locator": "label:has-text('Approve Report')",
+      "type": "button"
+    },
+    "CaseActions": {
+      "locator": "select",
+      "type": "select",
+      "index": "0"
+    },
+    "RequestAdditionalInformation": {
+      "locator": "label:has-text('Request Additional Information')",
+      "type": "button"
+    },
+    "RequestNotes": {
+      "locator": "textarea[name='notes']",
+      "type": "text"
+    },
+    "ValidateSupervisorNotes": {
+      "locator": "textarea[formcontrolname='supervisorNotes']"
+    },
+    "SecretaryOfficeActionsTextConfirm": {
+      "locator": "text=Secretary's Office Actions",
+      "type": "text"
+    },
+    "SelectActionID": {
+      "locator": "select[id='selectedActionId']",
+      "type": "select"
+    },
+    "ClosingNotesForLicensing": {
+      "locator": "textarea[name='noteDetail']",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "NonCalendarYes": {
+      "locator": "label[for='completeYes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "EffectiveImmediate": {
+      "locator": "label[for='EffImmediate']",
+      "type": "button",
+      "autoGen": "click"
+    }
+  }
+
+}
+
+

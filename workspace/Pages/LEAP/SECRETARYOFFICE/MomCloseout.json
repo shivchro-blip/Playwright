@@ -1,0 +1,44 @@
+{
+  "fields": {
+    "DownloadButton": {
+      "locator": "app-so-mom-download a",
+      "type": "button"
+    },
+    "DocumentDescription": {
+      "role": "textbox",
+      "type": "text",
+      "index": "2",
+      "autoGen": "desc"
+    },
+    "DocType": {
+      "locator": "role=button",
+      "type": "button",
+      "index": "0"
+    },
+    "DocTypeSelect": {
+      "locator": "CORPORATE MINUTES",
+      "type": "button",
+      "role": "option"
+    },
+    "AttachDoc": {
+      "locator": "[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "Confirm": {
+      "locator": "text=Confirm",
+      "type": "button"
+    },
+    "Submit": {
+      "locator": "text=Submit",
+      "type": "button",
+      "index": "0"
+    },
+    "SubmitYes": {
+      "locator": "text=Yes",
+      "type": "button",
+      "index": "0"
+    }
+
+  }
+}

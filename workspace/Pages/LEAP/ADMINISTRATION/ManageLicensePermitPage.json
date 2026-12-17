@@ -1,0 +1,33 @@
+{
+  "fields": {
+    "InputLicenseId": {
+      "locator": "input[id=\"searchText\"]",
+      "type": "text",
+      "index": "0"
+    },
+    "Search": {
+      "locator": "button:text('Search')",
+      "type": "button"
+    },
+    "SelectLicense": {
+      "locator": "input[type=radio]",
+      "type": "radio",
+      "autoGen": "click"
+    },
+    "ExpirationDate": {
+      "locator": "input[role='combobox']",
+      "type": "text",
+      "index": "2"
+    },
+    "Submit": {
+      "locator": "button[type='button']:text('Submit')",
+      "type": "button"
+    },
+    "Confirm": {
+      "locator": "span:text('Yes')",
+      "type": "button",
+      "autoGen": "click"
+    }
+  }
+}
+

@@ -1,0 +1,14 @@
+{
+  "fields": {
+    "licensesTable": {
+      "locator": ".card.mb-3",
+      "type": "table",
+      "index": "0"
+    },
+    "claimLicense": {
+      "role": "link",
+      "name": "here",
+      "type": "button"
+    }
+  }
+}

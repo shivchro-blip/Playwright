@@ -1,0 +1,41 @@
+{
+    "fields": {
+        "ViolationsTab": {
+            "locator": "//span[normalize-space()='Violations']",
+            "type": "button",
+            "index": "0"
+        },
+        "SectionOfLawClick": {
+            "locator": "button[aria-label='Select']",
+            "type": "button",
+            "index": "1"
+        },
+        "UnlicensedSale": {
+            "locator": "li:has-text('100.1: Unlicensed Sale')",
+            "type": "button"
+        },
+        "AddSectionOfLawButton": {
+            "locator": "[class='fas fa-plus-circle']",
+            "type": "button",
+            "index": "1"
+        },
+        "RuleClick": {
+            "locator": "button[aria-label='Select']",
+            "type": "button",
+            "index": "2"
+        },
+        "GeneralProhibition": {
+            "locator": "li:has-text('Rule 47.1 General Prohibition')",
+            "type": "button"
+        },
+        "AddRuleButton": {
+            "locator": "[class='fas fa-plus-circle']",
+            "type": "button",
+            "index": "2"
+        },
+        "Save": {
+            "locator": "button[type='submit']:has-text('Save')",
+            "type": "button"
+        }
+    }
+}

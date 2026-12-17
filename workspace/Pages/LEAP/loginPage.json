@@ -1,0 +1,19 @@
+{
+  "path": "",
+  "direct": false,
+  "fields": {
+    "username": {
+      "locator": "[placeholder=\"Username\"]",
+      "type": "text"
+    },
+    "password": {
+      "locator": "[placeholder=\"******\"]",
+      "type": "text"
+    },
+    "submit": {
+      "locator": "text=Login",
+      "type": "button"
+    }
+  }
+}
+

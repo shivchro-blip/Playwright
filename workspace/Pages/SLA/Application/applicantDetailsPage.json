@@ -1,0 +1,33 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Applicant Details",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+
+  "fields": {
+    "EventDetails": {
+      "name": "*Event Location Name",
+      "role": "textbox",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "DateOfSaleEvent": {
+      "name": "*Date of Event",
+      "role": "textbox",
+      "type": "text",
+      "autoGen": "getDateBetween(28, 30, '%Y-%m-%d')"
+    },
+    "EventDetails_Yes": {
+      "locator": "label[for='AD_MarketingOneTime.MarketingQ2_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}
+

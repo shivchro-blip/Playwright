@@ -1,0 +1,68 @@
+{
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "eventOpenYes": {
+      "locator": "label[for='Event_Info.EventQ1_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "ticketsSold": {
+      "locator": "label[for='Event_Info.EventQ2_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "eventAdvertiseYes": {
+      "locator": "label[for='Event_Info.EventQ3_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "typeOfAd": {
+      "locator": "input[id='1755_3']",
+      "type": "checkbox",
+      "autoGen": "click"
+    },
+    "adWebsite": {
+      "locator": "input[id='Event_Info.EventQ6']",
+      "type": "text",
+      "autoGen": "adWebsite"
+    },
+    "selectEvent": {
+      "locator": "select[name='Event_Info.EventQ9']",
+      "type": "select",
+      "autoGen": "selectEvent"
+    },
+    "eventFundraiserYes": {
+      "locator": "label[for='Event_Info.EventQ12_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "beneficiaryName": {
+      "locator": "input[name='Event_Info.EventQ13']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "funddescription": {
+      "locator": "textarea[name='Event_Info.EventQ14']",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "numberOfCases": {
+      "role": "spinbutton",
+      "name": "*How Many Cases of Alcoholic",
+      "type": "text",
+      "autoGen": "recordtype"
+    },
+    "howBeveragesAcquired": {
+      "locator": "select[name='Event_Info.EventQ16']",
+      "type": "select",
+      "autoGen": "recordtype"
+    },
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

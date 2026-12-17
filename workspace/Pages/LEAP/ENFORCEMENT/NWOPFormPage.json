@@ -1,0 +1,89 @@
+{
+  "fields": {
+    "DateOfInterview": {
+      "locator": "input[placeholder='MM/DD/YYYY']",
+      "index": "0"
+    },
+    "LocationOfInterview": {
+      "locator": "select[formcontrolname='locationOfInterview']",
+      "type": "select"
+    },
+    "SelectPrincipal": {
+      "locator": "[class='d-flex']",
+      "type": "button",
+      "index": "0"
+    },
+    "AddPrincipal": {
+      "locator": "[class='btn-add-email-icn add-icon']",
+      "type": "button",
+      "index": "0"
+    },
+    "SearchboxPrincipal": {
+      "locator": "input[role='searchbox']",
+      "type": "text"
+    },
+    "SelectPrincipalList": {
+      "locator": "li[role='option']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "Attendees": {
+      "locator": "input[formcontrolname='attendees']",
+      "type": "text",
+      "autoGen": "name"
+
+    },
+    "AddAttendeesButton": {
+      "locator": "[class='fas fa-plus-circle']",
+      "type": "button",
+      "index": "1"
+    },
+    "Preview": {
+      "locator": "button[type='submit']:text('Preview')",
+      "type": "button"
+    },
+    "EmailAddressToSendNWOP": {
+      "locator": "input[formcontrolname='itemname']",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "AddEmailAddressButton": {
+      "locator": "[class='fas fa-plus-circle']",
+      "type": "button",
+      "index": "2"
+    },
+    "DocumentType": {
+      "locator": "kendo-combobox[formcontrolname='documentType'] button[aria-label='Select']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "NoticeOfWarningWOPrejudice": {
+      "locator": "li:has-text('NOTICE OF WARNING W/O PREJUDICE')",
+      "type": "button"
+    },
+    "AttachDocument": {
+      "locator": "input[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "Confirm": {
+      "locator": "button:has-text('Confirm')",
+      "type": "button"
+    },
+    "Submit": {
+      "locator": "input[value='Submit']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Yes": {
+      "locator": "button span:text('Yes')",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "NoticeOfAction": {
+      "locator": "li:has-text('NOTICE OF ACTION')",
+      "type": "button"
+    }
+  }
+}

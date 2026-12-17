@@ -1,0 +1,100 @@
+{
+    "fields": {
+        "WitnessTab": {
+            "locator": "//span[normalize-space()='Witness']",
+            "type": "button",
+            "index": "0"
+        },
+        "WitnessType": {
+            "locator": "select[formcontrolname='witnessTypeId']",
+            "type": "select"
+        },
+        "WitnessFirstName": {
+            "locator": "input[formcontrolname='firstName']",
+            "type": "text",
+            "autoGen": "name"
+        },
+        "WitnessLastName": {
+            "locator": "input[formcontrolname='lastName']",
+            "type": "text",
+            "autoGen": "name"
+        },
+        "WitnessEmailAddress": {
+            "locator": "input[formcontrolname='email']",
+            "type": "text",
+            "autoGen": "email"
+        },
+        "AddressLine1": {
+            "locator": "input[formcontrolname='addressLine1']",
+            "type": "text",
+            "autoGen": "addressLine1"
+        },
+        "AddressLine2": {
+            "locator": "input[formcontrolname='addressLine2']",
+            "type": "text",
+            "autoGen": "addressLine1"
+        },
+        "City": {
+            "locator": "input[formcontrolname='city']",
+            "type": "text",
+            "autoGen": "city"
+        },
+        "Zip": {
+            "locator": "input[formcontrolname='zipCode']",
+            "type": "text",
+            "autoGen": "zipcode"
+        },
+        "ValidateAddress": {
+            "locator": "text=Validate Address",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "SuggestedAddress": {
+            "locator": "[name='address']",
+            "type": "button",
+            "index": "1",
+            "autoGen": "click"
+        },
+        "ValidateContinue": {
+            "locator": "text=Continue",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "DocumentType": {
+            "locator": "kendo-combobox button[aria-label='Select']",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "NoticeOfPleading": {
+            "locator": "li span:text('NOTICE OF PLEADING')",
+            "type": "button",
+            "index": "1",
+            "autoGen": "click"
+        },
+        "AttachDocument": {
+            "locator": "input[formcontrolname='file']",
+            "type": "document",
+            "autoGen": "document"
+        },
+        "Confirm": {
+            "locator": "button:text('Confirm')",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "AddWitness": {
+            "locator": "button[type='submit']:text('Add Witness')",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "Submit": {
+            "locator": "input[value='Submit']",
+            "type": "button"
+        },
+        "Yes": {
+            "locator": ".k-button-text:text('Yes')",
+            "type": "button"
+        }
+
+    }
+
+}

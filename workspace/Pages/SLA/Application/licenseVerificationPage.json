@@ -1,0 +1,24 @@
+{
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "titleLocator": ".page-header",
+  "titleContains": "License Verification",
+  "fields": {
+    "licenseIssuedYes": {
+      "locator": "label[for='License_Verification.LicVerifQ1_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "licenseNumber": {
+      "locator": "input[name='License_Verification.StateLiqAuthLN']",
+      "type": "text",
+      "autoGen": "aeb_cardNum"
+    },
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

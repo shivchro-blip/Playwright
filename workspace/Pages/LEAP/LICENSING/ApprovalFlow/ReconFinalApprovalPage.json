@@ -1,0 +1,26 @@
+{
+  "fields": {
+    "GrantRecon": {
+        "locator": "text=Grant Reconsideration",
+        "type": "button"
+    },
+    "ReferToCounselOffice": {
+        "locator": "text=Refer to Counsel's Office",
+        "type": "button"
+    },
+    "AddComments": {
+        "locator": "textarea[id='addComments']",
+        "type": "text",
+        "autoGen": "word"
+    },
+    "Submit": {
+      "locator": "input[type='button'][value='Submit']",
+      "type": "button"
+    },
+    "Yes": {
+      "locator": "text=Yes",
+      "type": "button"
+    }
+
+  }
+}

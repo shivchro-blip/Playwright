@@ -1,0 +1,686 @@
+{
+  "fields": {
+    "MyQueueGrid": {
+      "tableId": "app-counsel-attorney-queue",
+      "type": "table"
+    },
+    "WorkflowHistoryCaseID": {
+      "locator": "tr:has-text('DICT.CaseID') [title='Workflow History']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "WorkflowHistoryLicense": {
+      "locator": "tr:has-text('DICT.LicenseID') [title='Workflow History']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "Edit": {
+      "locator": "tr:has-text('DICT.InitAppID') [title='Edit']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "EditCaseID": {
+      "locator": "tr:has-text('DICT.CaseID') [title='Edit']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "LicenseEdit": {
+      "locator": "tr:has-text('DICT.LicenseID') [title='Edit']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "NotesCaseID": {
+      "locator": "tr:has-text('DICT.CaseID') [title='Notes']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "Plea": {
+      "locator": "tr:has-text('DICT.InitAppID') [title='Plea']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "PleaCaseID": {
+      "locator": "tr:has-text('DICT.CaseID') [title='Plea']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "PleaLicenseID": {
+      "locator": "tr:has-text('DICT.LicenseID') [title='Plea']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "ClaimCasesGrid": {
+      "tableId": "app-counsel-attorney-claim-cases-queue",
+      "type": "table"
+    },
+    "Claim": {
+      "locator": "tr:has-text('DICT.InitAppID') [title='Claim']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "ClaimCase": {
+      "locator": "tr:has-text('DICT.CaseID') [title='Claim']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "MyQueueGridSaveCase": {
+      "locator": "app-counsel-attorney-queue [aria-rowindex='4'] [aria-colindex='1'] a",
+      "type": "text"
+    },
+    "TableLoaders": {
+      "locator": "span:has-text('Loading information')",
+      "type": "text"
+    },
+    "AssertClaimCasesID": {
+      "locator": "app-counsel-attorney-claim-cases-queue [aria-rowindex='3'] [aria-colindex='1']",
+      "type": "text",
+      "index": "0"
+    },
+    "AssertAppID": {
+      "locator": "td:has-text('DICT.InitAppID') a",
+      "type": "text",
+      "index": "0"
+    },
+    "AssertMyQueueID": {
+      "locator": "app-counsel-attorney-queue [aria-rowindex='4'] [aria-colindex='1']",
+      "type": "text",
+      "index": "0"
+    },
+    "AssertMyQueueLicenseID": {
+      "locator": "app-counsel-attorney-queue [aria-rowindex='4'] [aria-colindex='5']",
+      "type": "text",
+      "index": "0"
+    },
+    "SelectQueue": {
+      "locator": "Select",
+      "type": "text",
+      "index": "0"
+    },
+    "SelectedQueue": {
+      "locator": "Select",
+      "type": "select",
+      "index": "0"
+    },
+    "MyQueue": {
+      "locator": "span:has-text('My Queue')",
+      "type": "text"
+    },
+    "ClaimCases": {
+      "locator": "span:has-text('Claim Cases')",
+      "type": "text"
+    },
+    "TableHead": {
+      "locator": "thead",
+      "type": "text"
+    },
+    "Home": {
+      "locator": "span[class=home-icn]",
+      "type": "button"
+    },
+    "CaseIDFilterOperators": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimCaseIDFilterOperators": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "LicDescpFilterOperators": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimLicDescpFilterOperators": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "LegalNameFilterOperators": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimLegalNameFilterOperators": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "SourceFilterOperators": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimSourceFilterOperators": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "LicPerIdFilterOperators": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='5'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimLicPerIdFilterOperators": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "statusFilterOperators": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimstatusFilterOperators": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "CountyFilterOperators": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='7'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimCountyFilterOperators": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='7'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "ZoneFilterOperators": {
+      "locator": "kendo-grid-numeric-filter-cell>kendo-grid-filter-wrapper-cell>kendo-grid-filter-cell-operators>kendo-dropdownlist",
+      "type": "button",
+      "index": "0"
+    },
+    "DateFilterOperators": {
+      "locator": "td:nth-child(9)>kendo-grid-date-filter-cell>kendo-grid-filter-wrapper-cell>kendo-grid-filter-cell-operators>kendo-dropdownlist",
+      "type": "text",
+      "index": "0"
+    },
+    "ReturndateFilterOperators": {
+      "locator": "td:nth-child(10)>kendo-grid-date-filter-cell>kendo-grid-filter-wrapper-cell>kendo-grid-filter-cell-operators>kendo-dropdownlist",
+      "type": "text",
+      "index": "0"
+    },
+    "HearingFilterOperators": {
+      "locator": "td:nth-child(11)>kendo-grid-date-filter-cell>kendo-grid-filter-wrapper-cell>kendo-grid-filter-cell-operators>kendo-dropdownlist",
+      "type": "text",
+      "index": "0"
+    },
+    "NoticeFilterOperators": {
+      "locator": "td:nth-child(12)>kendo-grid-date-filter-cell>kendo-grid-filter-wrapper-cell>kendo-grid-filter-cell-operators>kendo-dropdownlist",
+      "type": "text",
+      "index": "0"
+    },
+    "FilterOperators": {
+      "locator": "kendo-list",
+      "type": "text",
+      "index": "0"
+    },
+    "Action": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='17']",
+      "type": "text",
+      "index": "0"
+    },
+    "EditIcon": {
+      "locator": "i[title='Edit']",
+      "type": "text",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "CommentsIcon": {
+      "locator": "i[title='Comments']",
+      "type": "text",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "NotesIcon": {
+      "locator": "i[title='Notes']",
+      "type": "text",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "WorkflowIcon": {
+      "locator": "i[title='Workflow History']",
+      "type": "text",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "CommunicationIcon": {
+      "locator": "i[title='Communications']",
+      "type": "text",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "ClaimIcon": {
+      "locator": "i[title='Claim']",
+      "type": "text",
+      "index": "0"
+    },
+    "LegalName": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3']",
+      "type": "text"
+    },
+    "LegalNameinput": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3'] input",
+      "type": "text"
+    },
+    "LegalNameConfirm": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='3']",
+      "type": "text"
+    },
+    "ReconsiderationGrid": {
+      "tableId": "app-counsel-attorney-recon-queue",
+      "type": "table"
+    },
+    "ClaimReconsiderationAppID": {
+      "locator": "app-counsel-attorney-recon-queue [aria-rowindex='3'] [aria-colindex='9'] [title='Claim']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "AssertReconsiderationAppID": {
+      "locator": "app-counsel-attorney-recon-queue [aria-rowindex='3'] [aria-colindex='1']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimAppID": {
+      "locator": "tr:has-text('DICT.InitAppID') [title='Claim']",
+      "type": "button",
+      "index": "0"
+    },
+    "ValidateMyQueueStatus": {
+      "locator": "app-counsel-attorney-queue [aria-rowindex='4'] [aria-colindex='6']"
+    },
+    "MyQueueFilter": {
+      "locator": "input[aria-label='Case / Referral / Application ID Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimCasesFilter": {
+      "locator": "input[aria-label='Case / Referral / Application ID Filter']",
+      "type": "text",
+      "index": "1"
+    },
+    "MyQueueLicenseFilter": {
+      "locator": "input[aria-label='Application / License Permit ID Filter']",
+      "type": "index",
+      "index": "0"
+    },
+    "ReconFilter": {
+      "locator": "input[aria-label='Application ID Filter']",
+      "type": "text"
+    },
+    "ValidateMyQueueCaseID": {
+      "locator": "app-counsel-attorney-claim-cases-queue [aria-rowindex='3'] [aria-colindex='1'] a",
+      "waitForNewTab": true
+    },
+
+
+    "ApplicationsGrid": {
+      "locator": "kendo-grid-list[class='k-grid-container']",
+      "type": "text",
+      "index": "0"
+    },
+    "ApplicationsGridPageButton": {
+      "locator": "kendo-pager-numeric-buttons",
+      "type": "button",
+      "index": "0"
+    },
+    "CaseReferralID": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='1']",
+      "type": "text",
+      "index": "0"
+    },
+    "CaseReferralIDFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1'] [aria-label='Case / Referral / Application ID Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicenseDescription": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='2']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicenseDescriptionFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2'] [aria-label='License Description Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "LegalNameMyQ": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='3']",
+      "type": "text",
+      "index": "0"
+    },
+    "LegalNameMyQFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3'] [aria-label='Legal Name Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicenseStatus": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='4']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicenseStatusFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4'] [aria-label='License Status Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "AppLicensePermitID": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='5']",
+      "type": "text",
+      "index": "0"
+    },
+    "AppLicensePermitIDFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='5'] [aria-label='Application / License Permit ID Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "Status": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='6']",
+      "type": "text",
+      "index": "0"
+    },
+    "StatusFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6'] [aria-label='Status Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "County": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='7']",
+      "type": "text",
+      "index": "0"
+    },
+    "CountyFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='7'] [aria-label='County Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "Zone": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='8']",
+      "type": "text",
+      "index": "0"
+    },
+    "ZoneFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='8'] [aria-label='Zone Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "DateReceived": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='9']",
+      "type": "text",
+      "index": "0"
+    },
+    "DateReceivedFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='9'] [aria-label='Date Received Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReturnDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='10']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReturnDateFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='10'] [aria-label='Return Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "HearingDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='11']",
+      "type": "text",
+      "index": "0"
+    },
+    "HearingDateFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='11'] [aria-label='Hearing Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ResponseReceivedDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='12']",
+      "type": "text",
+      "index": "0"
+    },
+    "ResponseReceivedDateFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='12'] [aria-label='Notice Of Pleading Response Received Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "RecentStatusDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='13']",
+      "type": "text",
+      "index": "0"
+    },
+    "RecentStatusDateFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='13'] [aria-label='Recent Status Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+
+
+    "ClaimCaseReferralID": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimCaseReferralIDFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='Case / Referral / Application ID Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimLicenseDescription": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimLicenseDescriptionFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='License Description Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimLegalNameMyQ": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimLegalNameMyQFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='Legal Name Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimLicenseStatus": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimLicenseStatusFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] [aria-label='License Status Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimAppLicensePermitID": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='5']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimAppLicensePermitIDFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] [aria-label='Application / License Permit ID Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimStatus": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimStatusFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] [aria-label='Status Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimCounty": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='7']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimCountyFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='7'] [aria-label='County Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimZone": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='8']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimZoneFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='8'] [aria-label='Zone Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimDateReceived": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='9']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimDateReceivedFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='9'] [aria-label='Date Received Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimReturnDate": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='10']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimReturnDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='10'] [aria-label='Return Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimHearingDate": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='11']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimHearingDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='11'] [aria-label='Hearing Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimResponseReceivedDate": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='12']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimResponseReceivedDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='12'] [aria-label='Notice Of Pleading Response Received Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimRecentStatusDate": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='13']",
+      "type": "text",
+      "index": "0"
+    },
+    "ClaimRecentStatusDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='13'] [aria-label='Recent Status Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+
+
+
+    "ReconApplicationID": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReconApplicationIDFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='Application ID Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReconLicenseDescription": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReconLicenseDescriptionFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='License Description Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReconLegalNameMyQ": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReconLegalNameMyQFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='Legal Name Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReconSource": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReconSourceFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] [aria-label='Source Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReconStatus": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='5']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReconStatusFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] [aria-label='Status Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReconCounty": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReconCountyFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] [aria-label='County Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReconZone": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='7']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReconZoneFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='7'] [aria-label='Zone Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReconDateReceived": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='8']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReconDateReceivedFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='8'] [aria-label='Date Received Filter']",
+      "type": "text",
+      "index": "0"
+    }
+
+
+  }
+}

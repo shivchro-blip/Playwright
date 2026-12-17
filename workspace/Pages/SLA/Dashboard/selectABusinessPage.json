@@ -1,0 +1,114 @@
+{
+  "errorLocators": [ "toast-body" ],
+  "errorContains": [ "This permit requires that you hold an active license with the New York State Liquor Authority." ],
+  "fields": {
+    "bizNotListedRadio": {
+      "type": "radio",
+      "autoGen": "click",
+      "nested": [
+        {
+          "method": "get_by_role",
+          "options": {
+            "role": "row",
+            "name": "My business is not listed"
+          }
+        },
+        {
+          "method": "get_by_role",
+          "options": { "role": "radio" }
+        }
+      ]
+    },
+    "catererPermit": {
+      "type": "radio",
+      "nested": [
+        {
+          "method": "get_by_role",
+          "options": {
+            "role": "row",
+            "name": "Kavitha Cabaret Liq"
+          }
+        },
+        {
+          "method": "get_by_role",
+          "options": { "role": "radio" }
+        }
+      ]
+    },
+    "fleetCompanyPermit": {
+      "type": "radio",
+      "nested": [
+        {
+          "method": "get_by_role",
+          "options": {
+            "role": "row",
+            "name": "Kavitha Wholesale License"
+          }
+        },
+        {
+          "method": "get_by_role",
+          "options": { "role": "radio" }
+        }
+      ]
+    },
+    "CatererPermitOneTime": {
+      "type": "radio",
+      "autoGen": "click",
+      "index": "0",
+      "nested": [
+        {
+          "method": "get_by_role",
+          "options": {
+            "role": "row",
+            "name": "Clementine"
+          }
+        },
+        {
+          "method": "get_by_role",
+          "options": { "role": "radio" }
+        }
+      ]
+    },
+    "CatererClubPermitOneTime": {
+      "type": "radio",
+      "autoGen": "click",
+      "index": "0",
+      "nested": [
+        {
+          "method": "get_by_role",
+          "options": {
+            "role": "row",
+            "name": "Frederick"
+          }
+        },
+        {
+          "method": "get_by_role",
+          "options": { "role": "radio" }
+        }
+      ]
+    },
+    "fleetCompanyTruckingPermit": {
+      "type": "radio",
+      "autoGen": "click",
+      "index": "0",
+      "nested": [
+        {
+          "method": "get_by_role",
+          "options": {
+            "role": "row",
+            "name": "Kristina"
+          }
+        },
+        {
+          "method": "get_by_role",
+          "options": { "role": "radio" }
+        }
+      ]
+    },
+    "StartAppButton": {
+      "locator": "text=Start Application",
+      "type": "button",
+      "autoGen": "click"
+    }
+  }
+}

@@ -1,0 +1,270 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_ATAP_001_E2E_Flow_For_Roster_Approval_Application",
+      "system": "LEAP",
+      "env": "UT",
+      "module": "ATAP",
+      "tags": [ "TC_LEAP_ATAP_001_E2E_Flow_For_Roster_Approval_Application", "all", "ATAP" ],
+      "developer": "Roshani",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "IntakeApplication": "click"
+          }
+        },
+        {
+          "screen": "IntakeApplication",
+          "formData": {
+            "ProviderName": null,
+            "federalIdNo": null,
+            "addressLine1": null,
+            "City": null,
+            "zipCode": null,
+            "SelectCounty": null,
+            "SearchboxCounty": null,
+            "SelectCountyList": null,
+            "validateAddress": null,
+            "suggestedAddress": null,
+            "continueAddress": null,
+            "providerTelephoneNo": null,
+            "providerEmailAddress": null,
+            "programType0": null,
+            "programType1": null,
+            "signatureYes": null,
+            "DirectorFirstName": null,
+            "ProgramName": null,
+            "programDate": "click",
+            "SessionMonthAug": "click",
+            "CUSTOMFIELD_KEYBOARD": "SessionDateClose|Enter",
+            "AttachDoc": null,
+            "CUSTOMFIELD_WAIT": 10,
+            "CUSTOMFIELD_SAVEFIELD": "providername|ProviderName|",
+            "Submit": "click",
+            "Yes": "click"
+
+          }
+        },
+
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "ATAPReviewDashboard": "click"
+          }
+        },
+        {
+          "screen": "ATAPReviewDashboard",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "ProviderNameFilter|DICT.providername|AssertProviderName|5",
+                "Edit": "click"
+            }
+        },
+        {
+          "screen": "ApplicationDetails",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|appID|",
+            "Actions": "click",
+            "taskDecision": "Conditionally Approved",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "ATAPSupportStaffDashboard": "click"
+          }
+        },
+        {
+          "screen": "ATAPSupportStaffDashboard",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "RecordIDFilter|DICT.InitAppID|AssertRecordID|5",
+                "Edit": "click"
+
+            }
+        },
+        {
+          "screen": "ApplicationDetails",
+          "formData": {
+            "CheckNo": null,
+            "ItemNo": null,
+            "AmtRec": null,
+            "BAtchNo": null,
+            "AddCheck": null,
+            "SubmitPayment": null,
+            "YesPayment": null
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "AtaGenericSearch": "click"
+          }
+        },
+        {
+          "screen": "AtaGenericSearch",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectParameter": "Application and Session ID",
+            "CUSTOMFIELD_FILLFIELD": "InitAppID|SelectValue",
+            "Submit": "click",
+
+            "CUSTOMFIELD_SAVEFIELD": "schoolId|SchoolId|"
+
+          }
+
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "IntakeScheduleSessionForm": "click"
+          }
+        },
+        {
+          "screen": "IntakeScheduleSessionForm",
+          "formData": {
+            "ProviderName": "DICT.providername",
+            "CUSTOMFIELD_KEYBOARD": "searchButton|Enter",
+            "AddressLine1": null,
+            "City": null,
+            "Zip": null,
+            "SelectCounty": null,
+            "SearchboxCounty": null,
+            "SelectCountyList": null,
+            "validateAddress": null,
+            "suggestedAddress": null,
+            "continueAddress": null,
+            "StartTime": "click",
+            "StartTimeSet": "click",
+            "EndTime": "click",
+            "EndTimeSet": "click",
+            "SessionDatebutton": "click",
+            "Today": "click",
+            "CUSTOMFIELD_KEYBOARD|": "SessionDateClose|Enter"
+
+          }
+
+        },
+        {
+          "screen": "IntakeScheduleSessionForm",
+          "formData": {
+            "schoolOffSign": null,
+            "searchButton": "click",
+            "Submit": "click",
+            "Yes": "click"
+
+          }
+
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "ATAPReviewDashboard": "click"
+          }
+        },
+        {
+          "screen": "ATAPReviewDashboard",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "ProviderNameFilter|DICT.providername|AssertProviderName|5",
+                "CUSTOMFIELD_CONFIRMTEXT": "ValidateText|Awaiting Scheduled Class Review",
+                "Edit": "click"
+            }
+        },
+        {
+          "screen": "SessionDetails",
+          "formData": {
+            "Action": "click",
+            "ActionDropdown": "Approve Session",
+            "Submit": "click",
+            "Yes":"click"
+          }
+        },
+
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "ATAPSupportStaffDashboard": "click"
+          }
+        },
+        {
+          "screen": "ATAPSupportStaffDashboard",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "ProviderNameFilter|DICT.providername|AssertProviderName|5",
+                "CUSTOMFIELD_SAVEFIELD": "classNum|ClassNo|",
+
+                "Edit": "click"
+            }
+        },
+        {
+          "screen": "IntakeRoster",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "uploadButton": null,
+            "uploadRoaster": "click",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "ATAPReviewDashboard": "click"
+          }
+        },
+        {
+          "screen": "ATAPReviewDashboard",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "ProviderNameFilter|DICT.providername|AssertProviderName|5",
+                "CUSTOMFIELD_CONFIRMTEXT": "ValidateText|Review Roster",
+                "Edit": "click"
+            }
+        },
+        {
+          "screen": "SessionRosterInformation"
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "ApplicationSearch": "click"
+          }
+        },
+        {
+          "screen": "ApplicationSearch",
+          "formData": {
+            "CUSTOMFIELD_FILLFIELD": "classNum|ClassNumber",
+            "Search": null,
+            "Edit": null
+          }
+        },
+        {
+          "screen": "SessionDetails",
+          "formData": {
+            "DocumentTab": "clcik"
+
+          }
+        }
+
+      ]
+
+
+
+    }
+  ]
+}

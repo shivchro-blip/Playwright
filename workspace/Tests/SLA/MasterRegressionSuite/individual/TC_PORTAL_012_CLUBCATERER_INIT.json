@@ -1,0 +1,59 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_012_CLUBCATERER_INIT_MAIN",
+      "system": "SLA",
+      "env": "qa",
+      "module": "Individual",
+      "tags": [ "all", "portal", "individual", "TC_PORTAL_012_CLUBCATERER_INIT_MAIN" ],
+      "steps": [
+        {
+          "testCase": "TC_PORTAL_CLAIM_LICENSE_CLUB_BEER_MAIN"
+        },
+        {
+          "testCase": "TC_PORTAL_012_CLUBCATERER_INIT"
+        }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_012_CLUBCATERER_INIT",
+      "system": "SLA",
+      "env": "dev",
+      "module": "Individual",
+      "tags": [ "all", "portal", "subIndividual", "TC_PORTAL_012_CLUBCATERER_INIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBEBase",
+          "override": "NYBESearchApplications|searchBox|Caterer\\'s (Club) Permit (One Time)"
+        },
+        {
+          "screen": "selectABusinessPage",
+          "formData": {
+            "CatererClubPermitOneTime": "click",
+            "StartAppButton": "click"
+          }
+        },
+        {
+          "screen": "licenseLandingPage",
+          "formData": {
+            "CatererClubPermitOneTime": "click",
+            "StartAppButton": "click",
+            "CUSTOMFIELD_WAIT": 30
+          }
+        },
+        { "commonAction": "appInfoToRepresentativePageFromLicense" },
+        { "screen": "schedulePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "screen": "eventInfoPage" },
+        { "screen": "venuePage" },
+        { "screen": "securityPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    }
+  ]
+}

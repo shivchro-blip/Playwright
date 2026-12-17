@@ -1,0 +1,741 @@
+{
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated", "Must show at least 5 years of history."],
+  "fields": {
+    "Personal_Questionnaire.principalInfo[0].personalInfo.usCitizen_yes": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[0].personalInfo.usCitizen_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Personal_Questionnaire.principalInfo[0].personalInfo.married_no": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[0].personalInfo.married_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "spouseName": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[0].personalInfo.spouseName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "spouseSsn": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[0].personalInfo.spouseSsn']",
+      "type": "text",
+      "autoGen": "ssn"
+    },
+    "position": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[0].position.positionId']",
+      "type": "select",
+      "autoGen": "recordtype"
+    },
+    "residencyFrom": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[0].residencyHistory.items[0].from']",
+      "type": "text",
+      "autoGen": "getDateBetween(-1866, -1867, '%m/%Y')"
+    },
+    "residencyTo": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[0].residencyHistory.items[0].to']",
+      "type": "text",
+      "autoGen": "currMonthYear"
+    },
+    "addressLine1": {
+      "locator": "[id='Personal_Questionnaire.principalInfo[0].residencyHistory.items[0].address.addressWrapper.addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "addressLine2": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[0].residencyHistory.items[0].address.addressWrapper.addressLine2']",
+      "type": "text",
+      "autoGen": null
+    },
+    "city": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[0].residencyHistory.items[0].address.addressWrapper.city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "state": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[0].residencyHistory.items[0].address.addressWrapper.state']",
+      "type": "select",
+      "autoGen": "state"
+    },
+    "zip": {
+      "locator": "[id='Personal_Questionnaire.principalInfo[0].residencyHistory.items[0].address.addressWrapper.zip']",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "county": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[0].residencyHistory.items[0].address.addressWrapper.county']",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "country": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[0].residencyHistory.items[0].address.addressWrapper.country']",
+      "type": "select",
+      "autoGen": "country"
+    },
+    "validateAddressButton": {
+      "locator": "id=Personal_Questionnaire.principalInfo[0].residencyHistory.items[0].address.addressWrapper.addressButton",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "addressConfirmation": {
+      "locator": "label[for='radio_currentaddress']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "useSelectedAddress": {
+      "locator": "text=Use Selected Address",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    },
+    "employmentFrom": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[0].employmentHistory.items[0].from']",
+      "type": "text",
+      "autoGen": "getDateBetween(-1866, -1867, '%m/%Y')"
+    },
+    "employmentTo": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[0].employmentHistory.items[0].to']",
+      "type": "text",
+      "autoGen": "currMonthYear"
+    },
+    "employer": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[0].employmentHistory.items[0].employer']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "empposition": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[0].employmentHistory.items[0].position']",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "empaddressLine1": {
+      "locator": "[id='Personal_Questionnaire.principalInfo[0].employmentHistory.items[0].address.addressWrapper.addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "empaddressLine2": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[0].employmentHistory.items[0].address.addressWrapper.addressLine2']",
+      "type": "text",
+      "autoGen": null
+    },
+    "empcity": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[0].employmentHistory.items[0].address.addressWrapper.city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "empstate": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[0].employmentHistory.items[0].address.addressWrapper.state']",
+      "type": "select",
+      "autoGen": "state"
+    },
+    "empzip": {
+      "locator": "[id='Personal_Questionnaire.principalInfo[0].employmentHistory.items[0].address.addressWrapper.zip']",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "empcounty": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[0].employmentHistory.items[0].address.addressWrapper.county']",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "empcountry": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[0].employmentHistory.items[0].address.addressWrapper.country']",
+      "type": "select",
+      "autoGen": "country"
+    },
+    "empvalidateAddressButton": {
+      "locator": "id=Personal_Questionnaire.principalInfo[0].employmentHistory.items[0].address.addressWrapper.addressButton",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "empaddressConfirmation": {
+      "locator": "label[for='radio_currentaddress']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "empuseSelectedAddress": {
+      "locator": "text=Use Selected Address",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    },
+    "typeOfBusiness": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[0].employmentHistory.items[0].typeOfBusiness']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "continuePresentOccupation": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[0].affiliation.continuePresentOccupation_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "activePartTake": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[0].affiliation.activePartTake_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "interestOfAnyPremises": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[0].affiliation.interestOfAnyPremises_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "appliedLicenseBefore": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[0].affiliation.appliedLicenseBefore_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "licenseTerminated": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[0].affiliation.licenseTerminated_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "isPoliceCommisioner": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[0].affiliation.isPoliceCommisioner_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasPrincipalRelationship": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[0].affiliation.hasPrincipalRelationship_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasSpouseRelationship": {
+      "locator": "label[for='']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasPrincipalConvicted": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[0].criminal.hasPrincipalConvicted_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasSpouseConvicted": {
+      "locator": "label[for='']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasPrincipalDrivingIntoxicated": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[0].criminal.hasPrincipalDrivingIntoxicated_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasSpouseDrivingIntoxicated": {
+      "locator": "label[for='']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasPrincipalConvictionsReported": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[0].criminal.hasPrincipalConvictionsReported_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasSpouseConvictionsReported": {
+      "locator": "label[for='']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasPrincipalArrests": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[0].criminal.hasPrincipalArrests_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasSpouseArrests": {
+      "locator": "label[for='']",
+      "type": "button",
+      "autoGen": "click"
+    },
+
+    "Personal_Questionnaire.principalInfo[0].personalInfo.usCitizen_yes2": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[1].personalInfo.usCitizen_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Personal_Questionnaire.principalInfo[0].personalInfo.married_no2": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[1].personalInfo.married_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "spouseName2": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[1].personalInfo.spouseName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "spouseSsn2": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[1].personalInfo.spouseSsn']",
+      "type": "text",
+      "autoGen": "ssn"
+    },
+    "position2": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[1].position.positionId']",
+      "type": "select",
+      "autoGen": "recordtype"
+    },
+    "residencyFrom2": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[1].residencyHistory.items[0].from']",
+      "type": "text",
+      "autoGen": "getDateBetween(-1866, -1867, '%m/%Y')"
+    },
+    "residencyTo2": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[1].residencyHistory.items[0].to']",
+      "type": "text",
+      "autoGen": "currMonthYear"
+    },
+    "addressLine12": {
+      "locator": "[id='Personal_Questionnaire.principalInfo[1].residencyHistory.items[0].address.addressWrapper.addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "addressLine22": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[1].residencyHistory.items[0].address.addressWrapper.addressLine2']",
+      "type": "text",
+      "autoGen": null
+    },
+    "city2": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[1].residencyHistory.items[0].address.addressWrapper.city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "state2": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[1].residencyHistory.items[0].address.addressWrapper.state']",
+      "type": "select",
+      "autoGen": "state"
+    },
+    "zip2": {
+      "locator": "[id='Personal_Questionnaire.principalInfo[1].residencyHistory.items[0].address.addressWrapper.zip']",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "county2": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[1].residencyHistory.items[0].address.addressWrapper.county']",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "country2": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[1].residencyHistory.items[0].address.addressWrapper.country']",
+      "type": "select",
+      "autoGen": "country"
+    },
+    "validateAddressButton2": {
+      "locator": "id=Personal_Questionnaire.principalInfo[1].residencyHistory.items[0].address.addressWrapper.addressButton",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "addressConfirmation2": {
+      "locator": "label[for='radio_currentaddress']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "useSelectedAddress2": {
+      "locator": "text=Use Selected Address",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    },
+    "employmentFrom2": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[1].employmentHistory.items[0].from']",
+      "type": "text",
+      "autoGen": "getDateBetween(-1866, -1867, '%m/%Y')"
+    },
+    "employmentTo2": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[1].employmentHistory.items[0].to']",
+      "type": "text",
+      "autoGen": "currMonthYear"
+    },
+    "employer2": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[1].employmentHistory.items[0].employer']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "empposition2": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[1].employmentHistory.items[0].position']",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "empaddressLine12": {
+      "locator": "[id='Personal_Questionnaire.principalInfo[1].employmentHistory.items[0].address.addressWrapper.addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "empaddressLine22": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[1].employmentHistory.items[0].address.addressWrapper.addressLine2']",
+      "type": "text",
+      "autoGen": null
+    },
+    "empcity2": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[1].employmentHistory.items[0].address.addressWrapper.city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "empstate2": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[1].employmentHistory.items[0].address.addressWrapper.state']",
+      "type": "select",
+      "autoGen": "state"
+    },
+    "empzip2": {
+      "locator": "[id='Personal_Questionnaire.principalInfo[1].employmentHistory.items[0].address.addressWrapper.zip']",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "empcounty2": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[1].employmentHistory.items[0].address.addressWrapper.county']",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "empcountry2": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[1].employmentHistory.items[0].address.addressWrapper.country']",
+      "type": "select",
+      "autoGen": "country"
+    },
+    "empvalidateAddressButton2": {
+      "locator": "id=Personal_Questionnaire.principalInfo[1].employmentHistory.items[0].address.addressWrapper.addressButton",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "empaddressConfirmation2": {
+      "locator": "label[for='radio_currentaddress']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "empuseSelectedAddress2": {
+      "locator": "text=Use Selected Address",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    },
+    "typeOfBusiness2": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[1].employmentHistory.items[0].typeOfBusiness']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "continuePresentOccupation2": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[1].affiliation.continuePresentOccupation_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "activePartTake2": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[1].affiliation.activePartTake_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "interestOfAnyPremises2": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[1].affiliation.interestOfAnyPremises_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "appliedLicenseBefore2": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[1].affiliation.appliedLicenseBefore_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "licenseTerminated2": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[1].affiliation.licenseTerminated_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "isPoliceCommisioner2": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[1].affiliation.isPoliceCommisioner_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasPrincipalRelationship2": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[1].affiliation.hasPrincipalRelationship_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasSpouseRelationship2": {
+      "locator": "label[for='']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasPrincipalConvicted2": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[1].criminal.hasPrincipalConvicted_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasSpouseConvicted2": {
+      "locator": "label[for='']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasPrincipalDrivingIntoxicated2": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[1].criminal.hasPrincipalDrivingIntoxicated_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasSpouseDrivingIntoxicated2": {
+      "locator": "label[for='']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasPrincipalConvictionsReported2": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[1].criminal.hasPrincipalConvictionsReported_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasSpouseConvictionsReported2": {
+      "locator": "label[for='']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasPrincipalArrests2": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[1].criminal.hasPrincipalArrests_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasSpouseArrests2": {
+      "locator": "label[for='']",
+      "type": "button",
+      "autoGen": "click"
+    },
+
+    "Personal_Questionnaire.principalInfo[0].personalInfo.usCitizen_yes3": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[2].personalInfo.usCitizen_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Personal_Questionnaire.principalInfo[0].personalInfo.married_no3": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[2].personalInfo.married_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "spouseName3": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[2].personalInfo.spouseName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "spouseSsn3": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[2].personalInfo.spouseSsn']",
+      "type": "text",
+      "autoGen": "ssn"
+    },
+    "position3": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[2].position.positionId']",
+      "type": "select",
+      "autoGen": "recordtype"
+    },
+    "residencyFrom3": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[2].residencyHistory.items[0].from']",
+      "type": "text",
+      "autoGen": "getDateBetween(-1866, -1867, '%m/%Y')"
+    },
+    "residencyTo3": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[2].residencyHistory.items[0].to']",
+      "type": "text",
+      "autoGen": "currMonthYear"
+    },
+    "addressLine13": {
+      "locator": "[id='Personal_Questionnaire.principalInfo[2].residencyHistory.items[0].address.addressWrapper.addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "addressLine23": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[2].residencyHistory.items[0].address.addressWrapper.addressLine2']",
+      "type": "text",
+      "autoGen": null
+    },
+    "city3": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[2].residencyHistory.items[0].address.addressWrapper.city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "state3": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[2].residencyHistory.items[0].address.addressWrapper.state']",
+      "type": "select",
+      "autoGen": "state"
+    },
+    "zip3": {
+      "locator": "[id='Personal_Questionnaire.principalInfo[2].residencyHistory.items[0].address.addressWrapper.zip']",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "county3": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[2].residencyHistory.items[0].address.addressWrapper.county']",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "country3": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[2].residencyHistory.items[0].address.addressWrapper.country']",
+      "type": "select",
+      "autoGen": "country"
+    },
+    "validateAddressButton3": {
+      "locator": "id=Personal_Questionnaire.principalInfo[2].residencyHistory.items[0].address.addressWrapper.addressButton",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "addressConfirmation3": {
+      "locator": "label[for='radio_currentaddress']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "useSelectedAddress3": {
+      "locator": "text=Use Selected Address",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    },
+    "employmentFrom3": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[2].employmentHistory.items[0].from']",
+      "type": "text",
+      "autoGen": "getDateBetween(-1866, -1867, '%m/%Y')"
+    },
+    "employmentTo3": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[2].employmentHistory.items[0].to']",
+      "type": "text",
+      "autoGen": "currMonthYear"
+    },
+    "employer3": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[2].employmentHistory.items[0].employer']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "empposition3": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[2].employmentHistory.items[0].position']",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "empaddressLine13": {
+      "locator": "[id='Personal_Questionnaire.principalInfo[2].employmentHistory.items[0].address.addressWrapper.addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "empaddressLine23": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[2].employmentHistory.items[0].address.addressWrapper.addressLine2']",
+      "type": "text",
+      "autoGen": null
+    },
+    "empcity3": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[2].employmentHistory.items[0].address.addressWrapper.city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "empstate3": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[2].employmentHistory.items[0].address.addressWrapper.state']",
+      "type": "select",
+      "autoGen": "state"
+    },
+    "empzip3": {
+      "locator": "[id='Personal_Questionnaire.principalInfo[2].employmentHistory.items[0].address.addressWrapper.zip']",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "empcounty3": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[2].employmentHistory.items[0].address.addressWrapper.county']",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "empcountry3": {
+      "locator": "select[name='Personal_Questionnaire.principalInfo[2].employmentHistory.items[0].address.addressWrapper.country']",
+      "type": "select",
+      "autoGen": "country"
+    },
+    "empvalidateAddressButton3": {
+      "locator": "id=Personal_Questionnaire.principalInfo[2].employmentHistory.items[0].address.addressWrapper.addressButton",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "empaddressConfirmation3": {
+      "locator": "label[for='radio_currentaddress']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "empuseSelectedAddress3": {
+      "locator": "text=Use Selected Address",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    },
+    "typeOfBusiness3": {
+      "locator": "input[name='Personal_Questionnaire.principalInfo[2].employmentHistory.items[0].typeOfBusiness']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "continuePresentOccupation3": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[2].affiliation.continuePresentOccupation_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "activePartTake3": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[2].affiliation.activePartTake_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "interestOfAnyPremises3": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[2].affiliation.interestOfAnyPremises_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "appliedLicenseBefore3": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[2].affiliation.appliedLicenseBefore_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "licenseTerminated3": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[2].affiliation.licenseTerminated_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "isPoliceCommisioner3": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[2].affiliation.isPoliceCommisioner_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasPrincipalRelationship3": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[2].affiliation.hasPrincipalRelationship_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasSpouseRelationship3": {
+      "locator": "label[for='']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasPrincipalConvicted3": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[2].criminal.hasPrincipalConvicted_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasSpouseConvicted3": {
+      "locator": "label[for='']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasPrincipalDrivingIntoxicated3": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[2].criminal.hasPrincipalDrivingIntoxicated_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasSpouseDrivingIntoxicated3": {
+      "locator": "label[for='']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasPrincipalConvictionsReported3": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[2].criminal.hasPrincipalConvictionsReported_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasSpouseConvictionsReported3": {
+      "locator": "label[for='']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasPrincipalArrests3": {
+      "locator": "label[for='Personal_Questionnaire.principalInfo[2].criminal.hasPrincipalArrests_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "hasSpouseArrests3": {
+      "locator": "label[for='']",
+      "type": "button",
+      "autoGen": "click"
+    },
+
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

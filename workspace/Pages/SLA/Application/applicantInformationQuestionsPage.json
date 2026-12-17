@@ -1,0 +1,24 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Applicant Information Questions",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "appInfoQuestion1": {
+      "locator": "select[name='ApplicantInfoQuestions.AppInfoQuestion1']",
+      "type": "select",
+      "autoGen": "convictedOfFelony"
+    },
+    "licenseNumber": {
+      "locator": "input[name='ApplicantInfoQuestions.LicenseNumber']",
+      "type": "fill",
+      "autoGen": "getIntBetween(11110000, 19999999)"
+    },
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

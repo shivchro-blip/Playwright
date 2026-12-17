@@ -1,0 +1,13 @@
+{
+  "fields": {
+    "appID": {
+      "locator": "p:has-text('Application ID:')",
+      "type": "text",
+      "role": "main",
+      "contains": "Application ID:"
+    },
+    "error": {
+      "role": "main"
+    }
+  }
+}

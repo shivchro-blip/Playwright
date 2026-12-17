@@ -1,0 +1,193 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_LIC_007_NYC_SLA_Request_Gross_Sales_Report",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Licensing - E2E",
+        "tags": [ "all", "Andy", "TC_LEAP_LIC_007_NYC_SLA_Request_Gross_Sales_Report", "Licensing" ],
+      "developer": "Andy",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 3,
+            "NewApplication": "click",
+            "NewLicense": "click",
+            "CountyDropDown": "click",
+            "Albany": "click",
+            "LicenseDropDown": "click",
+            "SummerAircraftLiquor": "click",
+            "AddPermitButton": "click",
+            "NoOfMonthsUT": "click",
+            "Month": "click",
+            "StartDate": "click",
+            "Today": "click",
+            "Next": "click",
+            "Continue": "click"
+          }
+        },
+        {
+          "commonAction": "LeapCommonApplicationOrganization",
+          "override": "ApplicationInformation|LegalName|Frederick"
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "PreviewSubmit": "click",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "WaitForSubmission",
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "commonAction": "ApplicationAssignmentPageUT"
+
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "Queue": "Licensing Examiner Queue",
+            "CUSTOMFIELD_WAITWHILELOADING|": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|ApplicationID|5",
+            "Edit": "click"
+          }
+        },
+
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "GISReport": "click"
+          }
+        },
+        {
+          "screen": "GISReportPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT|1": "ID|ID:",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "LegalName|Legal Name:"
+          }
+        },
+        {
+          "screen": "GISReportPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "ClosestLiquorStores|Closest Liquor Stores",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "#ColumnHeader|#",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "NameColumnHeader|Name",
+            "CUSTOMFIELD_CONFIRMTEXT|3": "AddressColumnHeader|Address",
+            "CUSTOMFIELD_CONFIRMTEXT|4": "ApproxDistanceColumnHeader|Approx. Distance",
+            "CUSTOMFIELD_CONFIRMTEXT|5": "ReportReceivedColumnHeader|Gross Sales Report Received"
+          }
+        },
+        {
+          "screen": "GISReportPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "ChurchesWithin500Feet|Churches Within 500 Feet",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "#ColumnHeader|#",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "NameColumnHeader|Name",
+            "CUSTOMFIELD_CONFIRMTEXT|3": "AddressColumnHeader|Address",
+            "CUSTOMFIELD_CONFIRMTEXT|4": "ApproxDistanceColumnHeader|Approx. Distance",
+            "CUSTOMFIELD_CONFIRMTEXT|5": "SendToEnforcementColumnHeader|Send To Enforcement",
+            "CUSTOMFIELD_CONFIRMTEXT|6": "MailNotificationColumnHeader|Mail 200 Foot Notification"
+          }
+        },
+        {
+          "screen": "GISReportPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "SchoolsWithin500Feet|Schools Within 500 Feet",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "#ColumnHeader|#",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "NameColumnHeader|Name",
+            "CUSTOMFIELD_CONFIRMTEXT|3": "AddressColumnHeader|Address",
+            "CUSTOMFIELD_CONFIRMTEXT|4": "ApproxDistanceColumnHeader|Approx. Distance",
+            "CUSTOMFIELD_CONFIRMTEXT|5": "SendToEnforcementColumnHeader|Send To Enforcement",
+            "CUSTOMFIELD_CONFIRMTEXT|6": "MailNotificationColumnHeader|Mail 200 Foot Notification"
+          }
+        },
+        {
+          "screen": "GISReportPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "OnPremiseLicensesWithin750Feet|On Premise Licenses Within 750 Feet",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "#ColumnHeader|#",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "NameColumnHeader|Name",
+            "CUSTOMFIELD_CONFIRMTEXT|3": "AddressColumnHeader|Address",
+            "CUSTOMFIELD_CONFIRMTEXT|4": "ApproxDistanceColumnHeader|Approx. Distance"
+          }
+        },
+        {
+          "screen": "GISReportPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "PendingLicensesWithin750Feet|Pending Licenses Within 750 Feet",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "#ColumnHeader|#",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "NameColumnHeader|Name",
+            "CUSTOMFIELD_CONFIRMTEXT|3": "AddressColumnHeader|Address",
+            "CUSTOMFIELD_CONFIRMTEXT|4": "ApproxDistanceColumnHeader|Approx. Distance"
+          }
+        },
+        {
+          "screen": "GISReportPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "PendingLicensesWithin750Feet|Pending Licenses Within 750 Feet",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "#ColumnHeader|#",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "NameColumnHeader|Name",
+            "CUSTOMFIELD_CONFIRMTEXT|3": "AddressColumnHeader|Address",
+            "CUSTOMFIELD_CONFIRMTEXT|4": "ApproxDistanceColumnHeader|Approx. Distance"
+          }
+        },
+        {
+          "screen": "GISReportPage",
+          "formData": {
+            "Checkbox": "setchecked",
+            "RequestGrossSalesReport": "click",
+            "Ok": "click",
+            "Next": "click"
+          }
+        }
+      ]
+    }
+  ]
+}

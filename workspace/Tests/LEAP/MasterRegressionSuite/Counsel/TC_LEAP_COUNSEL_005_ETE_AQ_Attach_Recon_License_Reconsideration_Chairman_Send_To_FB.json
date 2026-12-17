@@ -1,0 +1,333 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_COUNSEL_005_ETE_AQ_Attach_Recon_License_Reconsideration_Chairman_Send_To_FB",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Counsel",
+      "tags": [ "all", "Counsel", "TC_LEAP_COUNSEL_005_ETE_AQ_Attach_Recon_License_Reconsideration_Chairman_Send_To_FB" ],
+      "developer": "Owen",
+      "steps": [
+        { "commonAction": "StartLeapApp" },
+        { "commonAction": "LeapCommonApplication" },
+        {
+          "screen": "Documents",
+          "formData": {
+            "AttestationTab": "click"
+          }
+        },
+        {
+          "screen": "Attestation",
+          "formData": {
+            "IAgree3": "click",
+            "FullName": null,
+            "Save": "click",
+            "PreviewSubmitTab": "click"
+          }
+        },
+
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "WaitForSubmission",
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Search": "click"
+          }
+        },
+        {
+          "screen": "LicensingSearchPage",
+          "formData": {
+            "SelectParameter": "ApplicationId",
+            "CUSTOMFIELD_FILLFIELD": "InitAppID|SelectValue",
+            "Submit": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "SearchLicensingPageTable": "save|3|Assigned To|Assignee"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "ExaminerQueueClick_Dev": "click",
+            "ExaminerQueueInput_Dev": "DICT.Assignee",
+            "CUSTOMFIELD_KEYBOARD": "ExaminerQueueInput|Enter",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        { "commonAction": "ApplicationAssignmentPageUT" },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "Queue": "Permit Examiner Queue",
+            "CUSTOMFIELD_WAITWHILELOADING|": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+            "Edit": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "InitialReviewPage",
+          "formData": {
+            "Decision": "Send to Licensing Board",
+            "CUSTOMFIELD_WAIT": 2,
+            "Recommended": "Disapprove",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|AssertNewAppID|5",
+            "Claim": "click",
+            "CUSTOMFIELD_SEARCHREFRESH|": "MyQueueIdFilter|DICT.InitAppID|AssertMyQueueAppID|5",
+            "EditExaminer": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "FinalApprovalPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "Decision": "Disapproved",
+            "ReasonsDisapprovalAddAll": "click",
+            "AttachDisapproval": "click",
+            "AttachDisapprovalDoc": null,
+            "DocType": "click",
+            "DocTypeSelect": "click",
+            "Confirm": "click",
+            "CUSTOMFIELD_WAIT|": 3,
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "StartReconsideration": "click"
+          }
+        },
+        {
+          "screen": "StartReconsideration",
+          "formData": {
+            "ApplicationId": "DICT.InitAppID",
+            "Search": "click",
+            "CUSTOMFIELD_WAIT": 10,
+            "StartRecon": "click"
+          }
+        },
+        {
+          "screen": "SubmitReconsideration",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "QueueType": "Reconsideration",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|AssertNewAppID|5",
+            "Claim": "click",
+            "CUSTOMFIELD_SEARCHREFRESH|": "MyQueueIdFilter|DICT.InitAppID|AssertMyQueueAppID|5",
+            "EditExaminer": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "ReconFinalApprovalPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 2,
+            "ReferToCounselOffice": "click",
+            "AddComments": "text",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "AttorneyDashboard": "click"
+          }
+        },
+        {
+          "screen": "AttorneyDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "ReconFilter|DICT.InitAppID|AssertReconsiderationAppID|5",
+            "CUSTOMFIELD_WAIT": 3,
+            "Claim": null,
+            "CUSTOMFIELD_SEARCHREFRESH|": "MyQueueFilter|DICT.InitAppID|AssertMyQueueID|5",
+            "Edit": null
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "Documents",
+          "formData": {
+            "DocumentsTab": "click",
+            "DocumentType": null,
+            "RequestForReconsideration": null,
+            "AttachDocument": null,
+            "Confirm": "click",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Actions": "click",
+            "LicesnseReconsiderationMemoSelect": null,
+            "MemoText": null,
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "ChairDashboard": "click"
+          }
+        },
+        {
+          "screen": "ChairDashboard",
+          "formData": {
+            "SelectBureau": "Counsel",
+            "CounselFilterCaseID": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 3,
+            "CUSTOMFIELD_CONFIRMTEXT": "ValidateReconRequested|Recon Requested",
+            "Workflow": null
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "ChairDashboard": "click"
+          }
+        },
+        {
+          "screen": "ChairDashboard",
+          "formData": {
+            "SelectBureau": "Counsel",
+            "CounselFilterCaseID": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "Edit": null
+          }
+        },
+        {
+          "screen": "Documents",
+          "formData": {
+            "DocumentsTab": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Actions": "click",
+            "SendToFB": null
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel2Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel2Dashboard",
+          "formData": {
+            "SelectQueue": "License Application",
+            "CUSTOMFIELD_SEARCHREFRESH": "LicenseAppIdFilter|DICT.InitAppID|AssertApplicationID|5",
+            "WorkflowHistory": null
+          }
+        }
+      ]
+    }
+  ]
+}

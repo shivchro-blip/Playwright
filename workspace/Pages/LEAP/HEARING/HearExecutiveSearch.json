@@ -1,0 +1,41 @@
+{
+  "fields": {
+    "LicensesOrPermits": {
+      "role": "combobox",
+      "type": "select",
+      "index": "0"
+    },
+    "LicenseSearch": {
+      "locator": "text=License Search",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SelectParameter": {
+      "role": "combobox",
+      "type": "select",
+      "index": "1"
+    },
+    "SelectValue": {
+      "locator": "input[type=\"text\"]",
+      "type": "text",
+      "index": "0"
+    },
+    "Submit": {
+      "locator": "button[type='submit']:text('Submit')",
+      "type": "button"
+    },
+    "TableLoaders": {
+      "locator": "span:has-text('Loading information')",
+      "type": "text"
+    },
+    "ExportToExcel": {
+      "locator": "button:text('Export to Excel')",
+      "type": "button"
+    },
+    "DownloadPDF": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='16'] span[title='Download PDF']",
+      "type": "button"
+    }
+  }
+}

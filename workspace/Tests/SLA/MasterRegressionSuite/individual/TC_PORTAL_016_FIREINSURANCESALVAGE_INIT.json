@@ -1,0 +1,25 @@
+{
+    "testCases": [
+      {
+        "testCaseID": "TC_PORTAL_016_FIREINSURANCESALVAGE_INIT",
+        "system": "SLA",
+        "env": "dev",
+        "module": "Individual",
+        "tags": [ "all", "portal", "individual", "TC_PORTAL_016_FIREINSURANCESALVAGE_INIT" ],
+        "steps": [
+          {
+            "commonAction": "startApplicationNYBE",
+            "override": "NYBESearchApplications|searchBox|Fire Insurance or Salvage Company Permit"
+          },
+          { "commonAction": "appInfoToRepresentativePage" },
+          { "screen": "applicantInfoQuestionsPage" },
+          { "screen": "applicationDetailsPage" },
+          { "screen": "addressBeingAppliedPage" },
+          { "commonAction": "appDocUpload" },
+          { "commonAction": "summaryToConfirmSubmission" },
+          { "commonAction": "saveAppIdFromDash" }
+
+        ]
+      }
+    ]
+}

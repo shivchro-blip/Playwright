@@ -1,0 +1,68 @@
+{
+  "fields": {
+    "DocDescription": {
+      "locator": "[formcontrolname='description']",
+      "type": "text",
+      "autoGen": "getStrBetween('Document Description ', 30)"
+    },
+    "DocType": {
+      "locator": "Input[role='combobox']",
+      "type": "text",
+      "index": "0"
+    },
+    "ReceivedDate": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear1": {
+      "locator": "li:has-text('')",
+      "type": "button",
+      "index": "0"
+    },
+    "SLAReceivedDateMonth": {
+      "locator": "li:has-text('')",
+      "type": "button",
+      "index": "0"
+    },
+    "TodaySelect": {
+      "type": "button",
+      "locator": ".k-calendar-nav-today",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateClose": {
+      "role": "textbox",
+      "type": "text",
+      "index": "0",
+      "autoGen": "name"
+    },
+    "AttachDisapprovalDoc": {
+      "locator": "[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "AttachLetterDoc": {
+      "locator": "[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "documentControversionLetter"
+    },
+    "AllSuppDocReceived": {
+      "locator": "text=All Supplemental Documents Have Been Received",
+      "type": "button"
+    },
+    "Confirm": {
+      "locator": "text=Confirm",
+      "type": "button"
+    },
+    "Save": {
+      "locator": "text=Save",
+      "type": "button"
+    },
+    "Actions": {
+      "locator": "//span[normalize-space()='Actions']",
+      "type": "button",
+      "index": "0"
+    }
+  }
+}

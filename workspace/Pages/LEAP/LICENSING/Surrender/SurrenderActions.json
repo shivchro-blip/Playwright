@@ -1,0 +1,19 @@
+{
+  "fields": {
+    "NotDeficient": {
+      "locator": "#mat-radio-5-input",
+      "type": "button",
+      "index": "0"
+    },
+    "Submit": {
+      "locator": "text=Submit",
+      "type": "button",
+      "index": "0"
+    },
+    "Yes": {
+      "locator": "button span.k-button-text:has-text('Yes')",
+      "type": "button",
+      "index": "0"
+    }
+  }
+}

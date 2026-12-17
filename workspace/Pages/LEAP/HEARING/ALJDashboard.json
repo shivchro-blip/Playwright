@@ -1,0 +1,19 @@
+{
+  "fields": {
+
+    "ALJQueue": {
+      "tableId": ".k-grid",
+      "type": "table",
+      "index": "0"
+    },
+    "EditQueue": {
+      "tableId": ".k-grid",
+      "type": "table",
+      "index": "0"
+    },
+    "confirm": {
+      "locator": "kendo-grid:has-text('Adjournment Request Received')",
+      "type": "text"
+    }
+  }
+}

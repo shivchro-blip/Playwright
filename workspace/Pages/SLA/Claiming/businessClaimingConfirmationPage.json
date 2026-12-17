@@ -1,0 +1,14 @@
+{
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "PinAlert": {
+      "locator": "[class='alert alert-info shadow-sm']",
+      "type": "text"
+    },
+    "Ok": {
+      "locator": "button[class='btn btn-primary']",
+      "type": "button"
+    }
+  }
+}

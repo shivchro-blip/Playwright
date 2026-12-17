@@ -1,0 +1,180 @@
+{
+  "fields": {
+    "AddComments": {
+      "locator": "role=textbox",
+      "type": "button",
+      "index": "1"
+    },
+    "Notes": {
+      "locator": "[id='k-tabstrip-tab-9']",
+      "type": "button"
+    },
+    "Actions": {
+      "locator": "//span[normalize-space()='Actions']",
+      "type": "button",
+      "index": "0"
+    },
+    "Decision": {
+      "locator": "select[name='selectedDecision']",
+      "type": "select"
+    },
+    "Submit": {
+      "locator": "input[value='Submit']",
+      "type": "button"
+    },
+    "TextAddComments": {
+      "locator": "textarea[id='reason']",
+      "type": "text"
+    },
+    "Yes": {
+      "locator": ".k-button-text:text('Yes')",
+      "type": "button"
+    },
+    "ConditionsMet": {
+      "role": "combobox",
+      "type": "select"
+    },
+    "TaskDecisionClick": {
+      "locator": "select[formcontrolname='taskDecision']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "TaskDecision": {
+      "locator": "select[formcontrolname='taskDecision']",
+      "type": "select"
+    },
+    "AssignAttorney": {
+      "locator": "select[formcontrolname='attorneyId']",
+      "type": "select"
+    },
+    "ChargeType": {
+      "locator": "select",
+      "type": "select",
+      "index": "0"
+    },
+    "ProposeSummarySuspensionNo": {
+      "locator": "label[for='suspensionNo']",
+      "type": "button"
+    },
+    "ChoosePleadingStandardPleading1": {
+      "locator": "label[for='standardPleading1']",
+      "type": "button"
+    },
+    "MailingAddressTypeList3": {
+      "locator": "label[for='mailingAddressTypeList3']",
+      "type": "button"
+    },
+    "SendOn/After": {
+      "locator": "button[title='Toggle calendar']",
+      "type": "button",
+      "index": "0"
+    },
+    "CalendarToday": {
+      "locator": "span[role='link']:text('Today')",
+      "type": "button"
+    },
+    "Preview": {
+      "locator": "button[type='submit']",
+      "type": "button"
+    },
+    "ActionSelect": {
+      "locator": "select[formcontrolname='action']",
+      "type": "select"
+    },
+    "NoticeOfPleading": {
+      "locator": "li span:text('NOTICE OF PLEADING')",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "DocumentType": {
+      "locator": "kendo-combobox button[aria-label='Select']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "AttachDocument": {
+      "locator": "input[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "IsDocumentUploaded": {
+      "locator": "label[for='isDocumentUpload']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "RecommendForReturnNo": {
+      "locator": "text=No",
+      "type": "button",
+      "index": "1"
+    },
+    "SubmitYes": {
+      "locator": "kendo-dialog-actions button",
+      "type": "button",
+      "index": "1"
+    },
+    "NotesMISC": {
+      "locator": "role=textbox",
+      "type": "text"
+    },
+    "Chair": {
+      "locator": "select",
+      "type": "select",
+      "index": "0"
+    },
+    "Decision2": {
+      "locator": "select",
+      "type": "select",
+      "index": "1"
+    },
+    "BoardMember1": {
+      "locator": "select",
+      "type": "select",
+      "index": "2"
+    },
+    "BoardMember2": {
+      "locator": "select",
+      "type": "select",
+      "index": "3"
+    },
+    "ChairManVote": {
+      "locator": "select[name=\"chairmanVote\"]",
+      "type": "select"
+    },
+    "BoardMember1Vote": {
+      "locator": "select[formcontrolname=\"bMemberOneVote\"]",
+      "type": "select"
+
+    },
+    "BoardMember2Vote": {
+      "locator": "select[formcontrolname=\"bMemberTwoVote\"]",
+      "type": "select"
+    },
+    "ChairManDecision": {
+      "locator": "select[formcontrolname=\"chairmanDecision\"]",
+      "type": "select"
+    },
+    "FinalDisposition": {
+      "locator": "select[formcontrolname=\"finalDisposition\"]",
+      "type": "select"
+    },
+    "Save": {
+      "locator": "text=save",
+      "type": "button"
+    },
+    "LetterOfWarning": {
+      "locator": "text=Letter of Warning",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Cancellation": {
+      "locator": "label[for='cancellation']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Revocation": {
+      "locator": "label[for='revocation']",
+      "type": "button",
+      "autoGen": "click"
+    }
+  }
+}

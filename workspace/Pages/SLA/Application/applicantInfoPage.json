@@ -1,0 +1,123 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Applicant Information",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "businessEntityType": {
+      "locator": "select[name='Applicant_Information.businessInfo.businessEntity.individualOrganization']",
+      "type": "select",
+      "autoGen": "businessEntity"
+    },
+    "corporateStructure": {
+      "locator": "select[name='Applicant_Information.businessInfo.businessEntity.corporateStructure']",
+      "type": "select",
+      "autoGen": "corporateStructure"
+    },
+    "fein": {
+      "locator": "input[name='Applicant_Information.businessInfo.businessEntity.fein']",
+      "type": "text",
+      "autoGen": "fein"
+    },
+    "legalName": {
+      "locator": "input[name='Applicant_Information.businessInfo.businessEntity.legalName']",
+      "type": "text",
+      "autoGen": "legalName"
+    },
+    "validateBusiness": {
+      "locator": "button:has-text(\"Validate Business\")",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "addressLine1": {
+      "locator": "input[name='Applicant_Information.businessInfo.address.addressWrapper.addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "city": {
+      "locator": "input[name='Applicant_Information.businessInfo.address.addressWrapper.city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "country": {
+      "locator": "select[name='Applicant_Information.businessInfo.address.addressWrapper.country']",
+      "type": "select",
+      "autoGen": "country"
+    },
+    "state": {
+      "locator": "select[name='Applicant_Information.businessInfo.address.addressWrapper.state']",
+      "type": "select",
+      "autoGen": "state"
+    },
+    "county": {
+      "locator": "select[name='Applicant_Information.businessInfo.address.addressWrapper.county']",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "validateAddress": {
+      "locator": "[id='Applicant_Information.businessInfo.address.addressWrapper.addressButton']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "useSelectedAddress": {
+      "locator": "text=Use Selected Address",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "phoneCountryCode": {
+      "locator": "input[name='Applicant_Information.businessInfo.communication.phones[0].countryCode']",
+      "type": "text",
+      "autoGen": "phoneCountryCode"
+    },
+    "phone": {
+      "locator": "input[name='Applicant_Information.businessInfo.communication.phones[0].phone']",
+      "type": "text",
+      "autoGen": "phone"
+    },
+    "phoneExtension": {
+      "locator": "input[name='Applicant_Information.businessInfo.communication.phones[0].phoneExtension']",
+      "type": "number"
+    },
+    
+    "useBusinessAddress": {
+      "locator": "text=Use Business Address",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "email": {
+      "locator": "input[name='Applicant_Information.businessInfo.communication.email']",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "confirmEmail": {
+      "locator": "input[name='Applicant_Information.businessInfo.communication.confirmEmail']",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "website": {
+      "locator": "input[name='Applicant_Information.businessInfo.website']",
+      "type": "text",
+      "autoGen": "website"
+    },
+    "validateBusiness|0": {
+        "locator": "button:has-text(\"Validate Business\")",
+        "type": "button",
+        "autoGen": "click"
+    },
+    "businessRecordNotFound": {
+        "locator": "p:text('This business record was not found in our system. Please continue and it will be created after your application is approved.')"
+    },
+    "saveApplicationID": {
+        "locator": "div[id='headerid'] small",
+        "index": "1"
+    },
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+
+  }
+}
+

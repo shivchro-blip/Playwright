@@ -1,0 +1,75 @@
+{
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "cardNumber": {
+      "locator": "input[name='ssl_card_number']",
+      "type": "text"
+    },
+    "routingNumber": {
+      "locator": "input[name='ssl_aba_number']",
+      "type": "text",
+      "fieldRequired": false
+    },
+    "accountNumber": {
+      "locator": "input[name='ssl_bank_account_number']",
+      "type": "text",
+      "fieldRequired": false
+    },
+    "agree": {
+      "locator": "[id='ssl_agree']",
+      "type": "click"
+    },
+    "exp_date": {
+      "locator": "input[name='ssl_exp_date']",
+      "type": "text"
+    },
+    "cvv": {
+      "locator": "input[name='ssl_cvv2cvc2']",
+      "type": "text"
+    },
+    "company": {
+      "locator": "input[name='ssl_company']",
+      "type": "text"
+    },
+    "firstName": {
+      "locator": "input[name='ssl_first_name']",
+      "type": "text"
+    },
+    "lastName": {
+      "locator": "input[name='ssl_last_name']",
+      "type": "text"
+    },
+    "address": {
+      "locator": "input[name='ssl_avs_address']",
+      "type": "text"
+    },
+    "address2": {
+      "locator": "\"input[name='ssl_address2']",
+      "type": "text"
+    },
+    "city": {
+      "locator": "input[name='ssl_city']",
+      "type": "text"
+    },
+    "state": {
+      "locator": "input[name='ssl_state']",
+      "type": "text"
+    },
+    "zip": {
+      "locator": "input[name='ssl_avs_zip']",
+      "type": "text"
+    },
+    "chargesApplied": {
+      "locator": "#ssl_service_fee_agree > div.md-container.md-ink-ripple",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "submitPayment": {
+      "locator": "#id_recaptcha",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

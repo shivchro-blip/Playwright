@@ -1,0 +1,13 @@
+{
+  "steps": [
+    {
+      "screen": "loginPage",
+      "formData": {
+        "username": "ENV.LEAP_DEV_USERNAME",
+        "password": "ENV.LEAP_DEV_PASSWORD",
+        "submit": "click"
+      }
+    }
+
+  ]
+}

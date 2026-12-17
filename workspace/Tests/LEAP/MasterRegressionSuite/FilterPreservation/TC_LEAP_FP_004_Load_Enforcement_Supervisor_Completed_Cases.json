@@ -1,0 +1,157 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_FP_004_Load_Enforcement_Supervisor_Completed_Cases",
+      "system": "LEAP",
+      "env": "UT",
+      "module": "Preservation",
+      "tags": [ "FilterPreservation", "all", "TC_LEAP_FP_004_Load_Enforcement_Supervisor_Completed_Cases" ],
+      "developer": "Andy",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "SupervisorQueue",
+          "formData": {
+            "SelectQueue": "Completed Cases",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "TableHead|Case ID",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "TableHead|Legal Name",
+            "CUSTOMFIELD_CONFIRMTEXT|3": "TableHead|Date Assigned",
+            "CUSTOMFIELD_CONFIRMTEXT|4": "TableHead|Status",
+            "CUSTOMFIELD_CONFIRMTEXT|5": "TableHead|Assigned Supervisor",
+            "CUSTOMFIELD_CONFIRMTEXT|6": "TableHead|Priority"
+          }
+        },
+        {
+          "screen": "SupervisorQueue",
+          "formData": {
+            "CaseId|1": "click",
+            "CaseId|2": "click",
+            "LegalName|1": "click",
+            "LegalName|2": "click",
+            "DateAssigned|1": "click",
+            "DateAssigned|2": "click",
+            "Status|1": "click",
+            "Status|2": "click",
+            "AssignedSupervisor|1": "click",
+            "AssignedSupervisor|2": "click",
+            "Priority|1": "click",
+            "Priority|2": "click"
+          }
+        },
+        {
+          "screen": "SupervisorQueue",
+          "formData": {
+            "CaseIdFilter": "CS-20",
+            "CUSTOMFIELD_WAIT|1": 1,
+            "CaseIdFilter|": "",
+            "CUSTOMFIELD_WAIT||1": 1,
+            "LegalNameFilter": "F",
+            "CUSTOMFIELD_WAIT|2": 1,
+            "LegalNameFilter|": "",
+            "CUSTOMFIELD_WAIT||2": 1,
+            "StatusFilter": "Awaiting Review",
+            "CUSTOMFIELD_WAIT|3": 1,
+            "StatusFilter|": "",
+            "CUSTOMFIELD_WAIT||3": 1,
+            "AssignedSupervisorFilter": "test",
+            "CUSTOMFIELD_WAIT|4": 1,
+            "AssignedSupervisorFilter|": "",
+            "CUSTOMFIELD_WAIT||4": 1,
+            "PriorityFilter": "test",
+            "CUSTOMFIELD_WAIT|5": 1,
+            "PriorityFilter|": ""
+          }
+        },
+        {
+          "screen": "SupervisorQueue",
+          "description": "Verify Filter Operators for Case ID",
+          "formData": {
+            "CaseIdFilterOperators": "click",
+            "CUSTOMFIELD_CONFIRMTEXT||1": "FilterOperators|Is equal to",
+            "CUSTOMFIELD_CONFIRMTEXT||2": "FilterOperators|Is not equal to",
+            "CUSTOMFIELD_CONFIRMTEXT||3": "FilterOperators|Contains",
+            "CUSTOMFIELD_CONFIRMTEXT||4": "FilterOperators|Does not contain",
+            "CUSTOMFIELD_CONFIRMTEXT||5": "FilterOperators|Starts with",
+            "CUSTOMFIELD_CONFIRMTEXT||6": "FilterOperators|Ends with",
+            "CUSTOMFIELD_CONFIRMTEXT||7": "FilterOperators|Is null",
+            "CUSTOMFIELD_CONFIRMTEXT||8": "FilterOperators|Is not null",
+            "CUSTOMFIELD_CONFIRMTEXT||9": "FilterOperators|Is empty",
+            "CUSTOMFIELD_CONFIRMTEXT||10": "FilterOperators|Is not empty",
+            "LegalNameFilterOperators": "click",
+            "CUSTOMFIELD_CONFIRMTEXT|||1": "FilterOperators|Is equal to",
+            "CUSTOMFIELD_CONFIRMTEXT|||2": "FilterOperators|Is not equal to",
+            "CUSTOMFIELD_CONFIRMTEXT|||3": "FilterOperators|Contains",
+            "CUSTOMFIELD_CONFIRMTEXT|||4": "FilterOperators|Does not contain",
+            "CUSTOMFIELD_CONFIRMTEXT|||5": "FilterOperators|Starts with",
+            "CUSTOMFIELD_CONFIRMTEXT|||6": "FilterOperators|Ends with",
+            "CUSTOMFIELD_CONFIRMTEXT|||7": "FilterOperators|Is null",
+            "CUSTOMFIELD_CONFIRMTEXT|||8": "FilterOperators|Is not null",
+            "CUSTOMFIELD_CONFIRMTEXT|||9": "FilterOperators|Is empty",
+            "CUSTOMFIELD_CONFIRMTEXT|||10": "FilterOperators|Is not empty",
+            "DateAssignedFilerOperators": "click",
+            "CUSTOMFIELD_CONFIRMTEXT||||1": "FilterOperators|Is equal to",
+            "CUSTOMFIELD_CONFIRMTEXT||||2": "FilterOperators|Is not equal to",
+            "CUSTOMFIELD_CONFIRMTEXT||||3": "FilterOperators|Is after or equal to",
+            "CUSTOMFIELD_CONFIRMTEXT||||4": "FilterOperators|Is after",
+            "CUSTOMFIELD_CONFIRMTEXT||||5": "FilterOperators|Is before or equal to",
+            "CUSTOMFIELD_CONFIRMTEXT||||6": "FilterOperators|Is before",
+            "CUSTOMFIELD_CONFIRMTEXT||||7": "FilterOperators|Is null",
+            "CUSTOMFIELD_CONFIRMTEXT||||8": "FilterOperators|Is not null",
+            "StatusFilterOperators": "click",
+            "CUSTOMFIELD_CONFIRMTEXT|||||1": "FilterOperators|Is equal to",
+            "CUSTOMFIELD_CONFIRMTEXT|||||2": "FilterOperators|Is not equal to",
+            "CUSTOMFIELD_CONFIRMTEXT|||||3": "FilterOperators|Contains",
+            "CUSTOMFIELD_CONFIRMTEXT|||||4": "FilterOperators|Does not contain",
+            "CUSTOMFIELD_CONFIRMTEXT|||||5": "FilterOperators|Starts with",
+            "CUSTOMFIELD_CONFIRMTEXT|||||6": "FilterOperators|Ends with",
+            "CUSTOMFIELD_CONFIRMTEXT|||||7": "FilterOperators|Is null",
+            "CUSTOMFIELD_CONFIRMTEXT|||||8": "FilterOperators|Is not null",
+            "CUSTOMFIELD_CONFIRMTEXT|||||9": "FilterOperators|Is empty",
+            "CUSTOMFIELD_CONFIRMTEXT|||||10": "FilterOperators|Is not empty",
+            "AssignedSupervisorFilterOperators": "click",
+            "CUSTOMFIELD_CONFIRMTEXT||||||1": "FilterOperators|Is equal to",
+            "CUSTOMFIELD_CONFIRMTEXT||||||2": "FilterOperators|Is not equal to",
+            "CUSTOMFIELD_CONFIRMTEXT||||||3": "FilterOperators|Contains",
+            "CUSTOMFIELD_CONFIRMTEXT||||||4": "FilterOperators|Does not contain",
+            "CUSTOMFIELD_CONFIRMTEXT||||||5": "FilterOperators|Starts with",
+            "CUSTOMFIELD_CONFIRMTEXT||||||6": "FilterOperators|Ends with",
+            "CUSTOMFIELD_CONFIRMTEXT||||||7": "FilterOperators|Is null",
+            "CUSTOMFIELD_CONFIRMTEXT||||||8": "FilterOperators|Is not null",
+            "CUSTOMFIELD_CONFIRMTEXT||||||9": "FilterOperators|Is empty",
+            "CUSTOMFIELD_CONFIRMTEXT||||||10": "FilterOperators|Is not empty",
+            "PriorityFilterOperators": "click",
+            "CUSTOMFIELD_CONFIRMTEXT|||||||1": "FilterOperators|Is equal to",
+            "CUSTOMFIELD_CONFIRMTEXT|||||||2": "FilterOperators|Is not equal to",
+            "CUSTOMFIELD_CONFIRMTEXT|||||||3": "FilterOperators|Contains",
+            "CUSTOMFIELD_CONFIRMTEXT|||||||4": "FilterOperators|Does not contain",
+            "CUSTOMFIELD_CONFIRMTEXT|||||||5": "FilterOperators|Starts with",
+            "CUSTOMFIELD_CONFIRMTEXT|||||||6": "FilterOperators|Ends with",
+            "CUSTOMFIELD_CONFIRMTEXT|||||||7": "FilterOperators|Is null",
+            "CUSTOMFIELD_CONFIRMTEXT|||||||8": "FilterOperators|Is not null",
+            "CUSTOMFIELD_CONFIRMTEXT|||||||9": "FilterOperators|Is empty",
+            "CUSTOMFIELD_CONFIRMTEXT|||||||10": "FilterOperators|Is not empty"
+          }
+        },
+        {
+          "screen": "SupervisorQueue",
+          "formData": {
+            "NextPage": "click",
+            "CUSTOMFIELD_WAIT": 1
+          }
+        }
+      ]
+    }
+  ]
+}

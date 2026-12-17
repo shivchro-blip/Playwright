@@ -1,0 +1,188 @@
+{  "testCases": [
+  {
+    "testCaseID": "TC_LEAP_LIC_REN_002_Approved_with_Overpayment-Verify_sends_to_Refunds_Queue",
+    "system": "LEAP",
+    "env": "qa",
+    "module": "Licensing - Renewal",
+    "tags": [ "all", "TC_LEAP_LIC_REN_002_Approved_with_Overpayment-Verify_sends_to_Refunds_Queue", "Licensing", "Renewal" ],
+    "developer": "Roshani",
+
+    "steps": [
+
+      {
+        "screen": "Home",
+        "formData": {
+          "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+        }
+      },
+      {
+        "testCase": "TC_LEAP_LIC_REN_002A_Approved_with_Overpayment"
+      },
+      {
+        "screen": "DashboardNavigation",
+        "formData": {
+          "LICENSING": "click",
+          "Dashboard": "hover",
+          "ClericalQueue": "click"
+        }
+      },
+      {
+        "screen": "ClericalQueue",
+        "formData": {
+          "CUSTOMFIELD_WAIT": 3,
+          "NewRenewal": "click",
+          "LicenseID": "DICT.LicenseID",
+          "Search": "click",
+          "SelectToRenew": "click",
+          "Next": "click",
+          "Continue": "click"
+        }
+      },
+      {
+        "screen": "PreviewSubmit",
+        "formData": {
+          "CUSTOMFIELD_WAIT": "5",
+          "FeesAndBond": "click"
+        }
+      },
+      {
+        "screen": "FeesAndBond",
+        "override": "true",
+        "formData": {
+          "AddCheck": "click",
+          "PaymentSource": "click",
+          "Lockbox": "click",
+          "CheckMoneyOrderNo": "556445",
+          "BatchNo": "123454",
+          "ItemNo": "12348794",
+          "SLAReceivedDate": "click",
+          "Today": "click",
+          "Amount": "1500",
+          "ApplyPayments": "click",
+          "DollarSign": "click",
+          "checkMoneyOrder": "click",
+          "PaymentOption": "click",
+          "PlusSign": "click",
+          "Save": "click",
+          "Next": "click"
+        }
+      },
+      {
+        "screen": "PreviewSubmit",
+        "formData": {
+          "PreviewSubmit": "click",
+          "Submit": "click",
+          "Yes": "click"
+        }
+      },
+      {
+        "screen": "LeapConfirmation",
+        "formData": {
+          "CUSTOMFIELD_WAIT": "2",
+          "CUSTOMFIELD_SAVEFIELD": "RenAppID|InitAppID|"
+        }
+      },
+      {
+        "screen": "DashboardNavigation",
+        "formData": {
+          "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+          "LICENSING": "click",
+          "Search": "click"
+        }
+      },
+      {
+        "screen": "LicensingSearchPage",
+        "formData": {
+          "CUSTOMFIELD_WAIT": 1,
+          "SelectParameter": "ApplicationId",
+          "CUSTOMFIELD_FILLFIELD": "RenAppID|SelectValue",
+          "Submit": "click",
+          "SearchLicensingPageTable": "save|3|Assigned To|Assignee"
+        }
+      },
+
+      {
+        "screen": "DashboardNavigation",
+        "formData": {
+          "LICENSING": "click",
+          "Dashboard": "hover",
+          "ExaminerSupervisorQueue": "click"
+        }
+      },
+      {
+        "commonAction": "ExaminerSupervisorPageUT"
+
+      },
+      {
+        "commonAction": "ApplicationAssignmentPageUTRenewal"
+
+
+      },
+
+      {
+        "screen": "DashboardNavigation",
+        "formData": {
+          "LICENSING": "click",
+          "Dashboard": "hover",
+          "ExaminerQueue": "click"
+        }
+      },
+      {
+        "screen": "ExaminerQueuePage",
+        "formData": {
+          "Queue": "Renewal Examiner Queue",
+          "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+          "QueueType": "Renewal",
+          "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.RenAppID|AssertRenewalAppID|5",       
+          "EditExaminer": "click|4|Actions|Edit"
+        }
+      },
+      {
+        "screen": "NotesPage",
+        "formData": {
+          "Notes": "click",
+          "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+          "Actions": "click"
+        }
+      },
+      {
+        "screen": "InitialReviewPage",
+        "formData": {
+          "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+          "CUSTOMFIELD_CONFIRMTEXT": "Decision|Select",
+          "Decision": "Approved",
+          "Submit": "click",
+          "RenewalYes": "click"
+        }
+      },
+      {
+        "screen": "LeapConfirmation",
+        "formData": {
+          "CUSTOMFIELD_CONFIRMTEXT": "ValidateText|Application(s) approved successfully",
+          "CUSTOMFIELD_SAVEFIELD": "RenewLicenseID|LicenseID|",
+          "Continue": "click"
+        }
+      },
+      {
+        "screen": "DashboardNavigation",
+        "formData": {
+          "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+          "LICENSING": "click",
+          "Search": "click"
+        }
+      },
+      {
+        "screen": "LicensingSearchPage",
+        "formData": {
+          "CUSTOMFIELD_WAIT": 1,
+          "SelectParameter": "Application ID",
+          "CUSTOMFIELD_FILLFIELD": "RenAppID|SelectValue",
+          "Submit": "click",
+          "CUSTOMFIELD_CONFIRMTEXT": "AssertAssignedTo|Refund Team"
+        }
+      }
+
+    ]
+  }
+  ]
+}

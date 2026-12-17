@@ -1,0 +1,9 @@
+{
+    "fields": {
+      "SendToSFS": {
+        "locator": "text=Send Refund to SFS",
+        "type": "button"
+      }
+
+    }
+}

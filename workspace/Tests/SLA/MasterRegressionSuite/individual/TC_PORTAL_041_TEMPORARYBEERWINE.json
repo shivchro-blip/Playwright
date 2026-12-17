@@ -1,0 +1,28 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_041_TEMPORARYBEERWINE",
+      "system": "SLA",
+      "env": "dev",
+      "module": "Individual",
+      "tags": [ "all", "portal", "individual", "TC_PORTAL_041_TEMPORARYBEERWINE" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE",
+          "override": "NYBESearchApplications|searchBox|Temporary Beer, Wine and Cider Permit (One Time)"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "schedulePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "screen": "eventInfoPage" },
+        { "screen": "venuePage" },
+        { "screen": "securityPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" },
+        { "commonAction": "saveAppIdFromDash" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "fields": {
+    "ChooseDate": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "TodaySelect": {
+      "type": "button",
+      "locator": ".k-calendar-nav-today",
+      "autoGen": "click"
+    },
+    "EnterProposedPleaTerms": {
+      "locator": "textarea[formcontrolname='rejectionText']",
+      "type": "text",
+      "autoGen": "getStrBetween('Enter proposed plea terms ', 50)"
+    },
+    "ChoosePleading": {
+      "locator": "label[for='Not Guilty']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Preview": {
+      "locator": "text=Preview",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Submit": {
+      "locator": "input[type='button'][value='Submit']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Yes": {
+      "locator": "text=Yes",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "ChoosePleadingText": {
+      "locator": "text=Choose Pleading:"
+    }
+  }
+}

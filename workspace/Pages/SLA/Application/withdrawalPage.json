@@ -1,0 +1,10 @@
+{
+  "fields": {
+    "Submit": {
+      "locator": "#requestWithdrawalBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

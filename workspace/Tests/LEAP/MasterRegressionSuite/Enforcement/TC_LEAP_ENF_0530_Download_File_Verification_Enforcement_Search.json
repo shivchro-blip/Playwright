@@ -1,0 +1,56 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_ENF_0530_Download_File_Verification_Enforcement_Search",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Enforcement",
+      "tags": [ "all", "Enforcement", "Download_File_Verification", "TC_LEAP_ENF_0530_Download_File_Verification_Enforcement_Search" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT|1": 3,
+            "SelectQueue": "Completed Cases",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "CompletedCaseID|CompletedCaseID|",
+            "CUSTOMFIELD_SAVEFIELD|2": "CompletedLegalName|CompletedLegalName|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "EnfSearch": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSearchPage",
+          "formData": {
+            "SelectParameter": "Case ID",
+            "SelectValue": "DICT.CompletedCaseID",
+            "Submit": "click",
+            "CUSTOMFIELD_WAIT": 5,
+            "CUSTOMFIELD_DOWNLOAD|1": "ExportToExcel|download/downloadEnfSFiles|Default|True|filePathKey"
+          }
+        }
+      ]
+    }
+  ]
+}
