@@ -31,10 +31,20 @@ BRAND = {
 
 
 THEME_JS_URL = f"{ASSETS_URL}/theme.js?v={_version('theme.js')}"
-THEME_JS = f"<script>{(STATIC_DIR / 'theme.js').read_text(encoding='utf-8')}</script>"  # the app inlines it; sign-in pages link it
+# the app inlines it; the sign-in pages link it
+THEME_JS = f"<script>{(STATIC_DIR / 'theme.js').read_text(encoding='utf-8')}</script>"
 
 
-THEME_TOGGLE = '''<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch between light and dark mode" title="Light / dark mode"><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg></button>'''  # the toggle of the sign-in pages (script: THEME_JS_URL)
+# the toggle of the sign-in pages (script: THEME_JS_URL)
+THEME_TOGGLE = (
+    '<button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch between light and dark mode" '
+    'title="Light / dark mode">'
+    '<svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472'
+    'c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>'
+    '<svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/>'
+    '<path d="M12 2v2M12 20v2m-7.07-17.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41'
+    'M19.07 4.93l-1.41 1.41"/></svg></button>'
+)
 
 
 def register_assets() -> None:
