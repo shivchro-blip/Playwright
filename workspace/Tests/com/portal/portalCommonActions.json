@@ -264,6 +264,7 @@
         {
           "screen": "dashboardPage",
           "formData": {
+            "Home": "click",
             "CUSTOMFIELD_WAIT": 5,
             "viewSummaryAppID": "click"
           }

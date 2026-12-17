@@ -29,6 +29,15 @@ logging.getLogger('asyncio').setLevel(logging.WARNING)
 pageWaitUntil = os.getenv("pageWaitUntil", "domcontentloaded")
 logger.info(f"pageWaitUntil : {pageWaitUntil}")
 
+def is_full_url(value):
+    """True for an absolute web address a page can be opened with (https://..., http://..., file:///..., about:blank)."""
+    from urllib.parse import urlparse
+    if not isinstance(value, str):
+        return False
+    parts = urlparse(value.strip())
+    return (parts.scheme in ("http", "https") and bool(parts.netloc)) or parts.scheme in ("file", "about")
+
+
 class DynamicPage:
     def __init__(self, page, screen_name, screens_config, browser):
         self.page = page
@@ -53,6 +62,10 @@ class DynamicPage:
             await self.page.goto(full_url, wait_until=pageWaitUntil)
             await self.page.wait_for_url(full_url)
         elif fullpath:
+            if not is_full_url(fullpath):
+                await addFail(f"Page Config: screen '{self.screen_name}' has \"fullpath\": {fullpath!r}, which is not "
+                              f"a full URL (https://...). Use \"path\" for an address under the system's base URL, "
+                              f"or remove it to stay on the current page.")
             logger.info(f"-> Navigating to: {fullpath}")
             await self.page.goto(fullpath, wait_until=pageWaitUntil)
             await self.page.wait_for_url(fullpath)
