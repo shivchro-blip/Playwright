@@ -140,6 +140,14 @@ systemConfig = (os.getenv("systemConfig") or "").strip()
 envConfig = (os.getenv("envConfig") or "").strip()
 # The test_case fixture reassigns the globals per test; keep the run-level values
 RUN_SYSTEM_CONFIG, RUN_ENV_CONFIG = systemConfig, envConfig
+
+
+def resolve_env(system, own_env=None):
+    """The environment a test (or a reusable test it calls) runs in: the one chosen for the run wins over the "env" in
+    the test file. A system that does not define the run's environment keeps the test's own (else the run's)."""
+    if RUN_ENV_CONFIG and RUN_ENV_CONFIG in login_data.get("systems", {}).get(system, {}):
+        return RUN_ENV_CONFIG
+    return own_env or RUN_ENV_CONFIG
 runTagsConfig = _normalize_run_tags(os.getenv("runTags"))
 slowmoConfig = os.getenv("slowmo") or 0
 
@@ -657,7 +665,7 @@ async def run_steps(steps, page, browser, dictionaryContext, testSystem, current
     
                     # Allow nested test to specify its own system/env; fallback to parent
                     nested_system = nested_tc.get("system", system_needed)
-                    nested_env = nested_tc.get("env") or nested_tc.get("envConfig") or env  # else the calling test's
+                    nested_env = resolve_env(nested_system, nested_tc.get("env") or nested_tc.get("envConfig") or env)
 
                     # Rebuild screen cache for that system
                     build_screen_cache(nested_system)
@@ -891,9 +899,9 @@ async def browser_context(test_case, suite_browser):
     """
     global slowmoConfig
 
-    # the same choice as the test_case fixture: the test's own system/env, else the run's
+    # the same choice as the test_case fixture: the test's own system, the run's environment (see resolve_env)
     system = test_case.get("system") or test_case.get("systemConfig") or RUN_SYSTEM_CONFIG
-    env    = test_case.get("env")    or test_case.get("envConfig")    or RUN_ENV_CONFIG
+    env    = resolve_env(system, test_case.get("env") or test_case.get("envConfig"))
 
     recording_on = str(os.getenv("recording", recordingConfig)).lower() == "true"
 
@@ -995,9 +1003,9 @@ def test_case(request, monkeypatch):
     """
     case = request.param
 
-    # Test-level system/env win; otherwise keep the run's selection (not None)
+    # The test's own system wins; the environment is the run's (Run setup) unless the system does not have it
     system = case.get("system") or case.get("systemConfig") or RUN_SYSTEM_CONFIG
-    env = case.get("env") or case.get("envConfig") or RUN_ENV_CONFIG
+    env = resolve_env(system, case.get("env") or case.get("envConfig"))
 
     global systemConfig, envConfig
     systemConfig = system
