@@ -74,13 +74,14 @@ def test_a_reusable_test_signs_in_to_its_own_environment(workspace: Path, tmp_pa
     system_file = workspace / "Data" / "systemData.json"
     data = json.loads(system_file.read_text(encoding="utf-8"))
     dev = data["systems"]["SMOKE"]["dev"]
-    data["systems"]["SMOKE"]["qa"] = {"base_url": dev["base_url"] + "/forms.html",
-                                      "logged_in_check": "h1:has-text('Authoring page')"}
+    # a system that has only "qa": the run's environment (dev) does not exist there, so the test's own env is used
+    data["systems"]["OTHER"] = {"qa": {"base_url": dev["base_url"] + "/forms.html",
+                                       "logged_in_check": "h1:has-text('Authoring page')"}}
     write(system_file, data)
-    write(workspace / "Pages" / "SMOKE" / "QaForms.json", {"fields": {  # no "path": the page sign-in opened
+    write(workspace / "Pages" / "OTHER" / "QaForms.json", {"fields": {  # no "path": the page sign-in opened
         "member": {"locator": "input.member", "index": 0, "type": "text"}}})
     write(workspace / SUITE / "Nested.json", {"testCases": [
-        {"testCaseID": "TC-QA-PART", "system": "SMOKE", "env": "qa", "module": "m", "tags": ["qa-only"],
+        {"testCaseID": "TC-QA-PART", "system": "OTHER", "env": "qa", "module": "m", "tags": ["qa-only"],
          "steps": [{"screen": "QaForms", "formData": {"member": "from qa"}}]},
         {"testCaseID": "TC-USES-QA", "system": "SMOKE", "env": "dev", "module": "m", "tags": ["nested-env"],
          "steps": [{"screen": "SmokeHome", "formData": {"searchBox": "dev first"}}, {"testCase": "TC-QA-PART"}]}]})
