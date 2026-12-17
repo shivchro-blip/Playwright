@@ -278,6 +278,8 @@
         {
           "screen": "dashboardPage",
           "formData": {
+            "Home": "click",
+            "CUSTOMFIELD_WAIT": 5,
             "viewSummaryAppID": "click"
           }
         },
@@ -297,6 +299,8 @@
         {
           "screen": "dashboardPage",
           "formData": {
+            "Home": "click",
+            "CUSTOMFIELD_WAIT": 5,
             "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "applicationsTable|Application ID:|DICT.InitAppID|View Summary"
           }
         }
@@ -542,6 +546,8 @@
         {
           "screen": "dashboardPage",
           "formData": {
+            "Home": "click",
+            "CUSTOMFIELD_WAIT": 5,
             "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "applicationsTable|Application ID:|DICT.InitAppID|Withdraw Application"
           }
         },
