@@ -1,5 +1,4 @@
 {
-  "fullpath": "SlaDashboardPageFullPath",
   "fields": {
     "MyLicenses": {
       "locator": "[href='/Dashboard/MyLicenses']",
