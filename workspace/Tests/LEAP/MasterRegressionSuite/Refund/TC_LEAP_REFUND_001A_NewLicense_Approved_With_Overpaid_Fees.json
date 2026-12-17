@@ -1,0 +1,63 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_REFUND_001A_NewLicense_Approved_With_Overpaid_Fees",
+      "system": "LEAP",
+      "module": "Refund",
+      "tags": [ "TC_LEAP_REFUND_001A_NewLicense_Approved_With_Overpaid_Fees", "all", "refund" ],
+      "developer": "Roshani",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "NewApplication": "click",
+            "NewLicense": "click",
+            "CountyDropDown": "click",
+            "Albany": "click",
+            "LicenseDropDown": "click",
+            "AircraftBeer": "click",
+            "AddPermitButton": "click",
+            "Next": "click",
+            "Continue": "click"
+          }
+        },
+        {
+          "commonAction": "LeapCommonApplication",
+          "override": "FeesAndBond|Amount|1500"
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "PreviewSubmit": "click",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "WaitForSubmission",
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID|"
+          }
+        },
+        {
+          "commonAction": "LeapLicenseApproval"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "fields": {
+    "LeadInvestigatorCaseIDFilter": {
+      "locator": "input[aria-label='Case ID Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "AssertLeadInvestigatorCaseID": {
+      "locator": "app-investigation-queue [aria-rowindex='4'] [aria-colindex='2']"
+    },
+    "EditCase": {
+      "locator": "tr:has-text('DICT.CaseID') [title='Edit']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "NWOPFormCase": {
+      "locator": "tr:has-text('DICT.CaseID') [title='NWOP Form']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "NWOPNoResponseIcon": {
+      "locator": "i[class='fas fa-times no-response']"
+    },
+    "CommunicationsCase": {
+      "locator": "tr:has-text('DICT.CaseID') [title='Communications']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "NWOPResponseIcon": {
+      "locator": "i[class='fas fa-check response']"
+    },
+    "AssignAssistingInvestigator": {
+      "locator": "tr:has-text('DICT.CaseID') [title='Assign Assisting Investigator']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "LeadInvestigatorLegalNameFilter": {
+      "locator": "input[aria-label='Legal Name Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "AssertLeadInvestigatorLegalName": {
+      "locator": "app-investigation-queue [aria-rowindex='4'] [aria-colindex='3']"
+    },
+
+
+    "TableLoaders": {
+      "locator": "span:has-text('Loading information')",
+      "type": "text"
+    },
+    "MyInvApplicationsGrid": {
+      "locator": "kendo-grid-list[class='k-grid-container']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvApplicationsGridPageButton": {
+      "locator": "kendo-pager-numeric-buttons",
+      "type": "button",
+      "index": "0"
+    },
+    "MyInvAssignmentID": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='1']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvAssignmentIDFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1'] [aria-label='Assignment ID Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvCaseID": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='2']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvCaseIDFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2'] [aria-label='Case ID Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvLegalName": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='3']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvLegalNameFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3'] [aria-label='Legal Name Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvDateAssigned": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='4']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvDateAssignedFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4'] [aria-label='Date Assigned Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvDateReassigned": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='5']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvDateReassignedFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='5'] [aria-label='Date Reassigned Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvDueDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='6']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvDueDateFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6'] [aria-label='Due Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvStatus": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='7']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvStatusFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='7'] [aria-label='Status Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvCounty": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='8']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvCountyFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='8'] [aria-label='County Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvPriority": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='12']",
+      "type": "text",
+      "index": "0"
+    },
+    "MyInvPriorityFilter": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='12'] [aria-label='Priority Filter']",
+      "type": "text",
+      "index": "0"
+    }
+
+
+  }
+}

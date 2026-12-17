@@ -1,0 +1,27 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_SO_002_ETE_Review_Application_Item_Scheduled_Approve_Meeting_Complete",
+      "system": "LEAP",
+      "env": "UT",
+      "module": "SecretaryOffice",
+      "tags": [ "all", "SecretaryOffice", "TC_LEAP_SO_002" ],
+      "developer": "Amadou",
+      "steps": [
+        {
+          "testCase": "TC_LEAP_SO_008A_Send_New_App_To_Full_Board_Queue"
+        },
+        { "commonAction": "SecretaryScheduleAndApprove" },
+        {
+          "screen": "PreviewMOM",
+          "formData": {
+            "Download": "click",
+            "Comments": "Overall Comments box",
+            "Approve": "click"
+          }
+        }
+
+      ]
+    }
+  ]
+}

@@ -1,0 +1,569 @@
+{
+  "commonActions": {
+    "ExaminerSupervisorLicensesNewApplicationAssignToExaminer": {
+      "system": "LEAP",
+      "env": "UT",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "ExaminerQueue": "DICT.Assignee",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "IdFilterLeap": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 10,
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "screen": "ApplicationAssignmentPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminer": "|DICT.username[2]|DICT.username[1]",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+    "ExaminerSupervisorLicensesAmendmentAssignToExaminer": {
+      "system": "LEAP",
+      "env": "UT",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "ExaminerQueue": "DICT.Assignee",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "QueueType": "Amendments",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "IdFilterLeap": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "screen": "ApplicationAssignmentPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminer": "|DICT.username[2]|DICT.username[1]",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+    "ExaminerSupervisorLicensesReconsiderationAssignToExaminer": {
+      "system": "LEAP",
+      "env": "UT",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "ExaminerQueue": "DICT.Assignee",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "QueueType": "Reconsideration",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "IdFilterLeap": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "screen": "ApplicationAssignmentPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminer": "|DICT.username[2]|DICT.username[1]",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+    "ExaminerSupervisorLicensesRenewalAssignToExaminer": {
+      "system": "LEAP",
+      "env": "UT",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "ExaminerQueue": "DICT.Assignee",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "QueueType": "Renewal",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "IdFilterLeap": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "screen": "ApplicationAssignmentPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminer": "|DICT.username[2]|DICT.username[1]",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+    "ExaminerSupervisorLicensesSurrenderAssignToExaminer": {
+      "system": "LEAP",
+      "env": "UT",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "ExaminerQueue": "DICT.Assignee",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "QueueType": "Surrender",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "IdFilterLeap": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "screen": "ApplicationAssignmentPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminer": "|DICT.username[2]|DICT.username[1]",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+    "ExaminerSupervisorLicensesConditionallyApprovedAssignToExaminer": {
+      "system": "LEAP",
+      "env": "UT",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "ExaminerQueue": "DICT.Assignee",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "QueueType": "Conditionally Approved",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "IdFilterLeap": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "screen": "ApplicationAssignmentPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminer": "|DICT.username[2]|DICT.username[1]",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+    "ExaminerSupervisorPermitsNewApplicationAssignToExaminer": {
+      "system": "LEAP",
+      "env": "UT",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "CUSTOMFIELD_WAIT": 5,
+            "ExaminerQueue": "DICT.Assignee",
+            "CUSTOMFIELD_WAIT|": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "IdFilterLeap": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 10,
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "screen": "ApplicationAssignmentPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminer": "|DICT.username[2]|DICT.username[1]",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+    "ExaminerSupervisorPermitsAmendmentAssignToExaminer": {
+      "system": "LEAP",
+      "env": "UT",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "ExaminerQueue": "DICT.Assignee",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "QueueType": "Amendments",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "IdFilterLeap": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "screen": "ApplicationAssignmentPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminer": "|DICT.username[2]|DICT.username[1]",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+    "ExaminerSupervisorPermitsReconsiderationAssignToExaminer": {
+      "system": "LEAP",
+      "env": "UT",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "ExaminerQueue": "DICT.Assignee",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "QueueType": "Reconsideration",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "IdFilterLeap": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "screen": "ApplicationAssignmentPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminer": "|DICT.username[2]|DICT.username[1]",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+    "ExaminerSupervisorPermitsRenewalAssignToExaminer": {
+      "system": "LEAP",
+      "env": "UT",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "ExaminerQueue": "DICT.Assignee",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "QueueType": "Renewal",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "IdFilterLeap": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "screen": "ApplicationAssignmentPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminer": "|DICT.username[2]|DICT.username[1]",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+    "ExaminerSupervisorPermitsSurrenderAssignToExaminer": {
+      "system": "LEAP",
+      "env": "UT",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "ExaminerQueue": "DICT.Assignee",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "QueueType": "Surrender",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "IdFilterLeap": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "screen": "ApplicationAssignmentPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminer": "|DICT.username[2]|DICT.username[1]",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+    "ExaminerSupervisorPermitsConditionallyApprovedAssignToExaminer": {
+      "system": "LEAP",
+      "env": "UT",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "ExaminerQueue": "DICT.Assignee",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "QueueType": "Conditionally Approved",
+            "CUSTOMFIELD_WAIT": 5
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "IdFilterLeap": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 5,
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "screen": "ApplicationAssignmentPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminer": "|DICT.username[2]|DICT.username[1]",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    }
+  }
+}

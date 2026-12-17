@@ -1,0 +1,23 @@
+{
+  "fields": {
+    "Download": {
+      "locator": "[class='fas fa-download']",
+      "type": "button"
+    },
+    "Comments": {
+      "role": "textbox",
+      "type": "textbox",
+      "autoGen": "desc"
+    },
+    "Approve": {
+      "locator": "text=Approve",
+      "type": "button",
+      "index": "0"
+    },
+    "ApproveWithChanges": {
+      "locator": "text=Approve W Changes",
+      "type": "button",
+      "index": "0"
+    }
+  }
+}

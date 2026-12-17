@@ -1,0 +1,97 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_ENF_500_Confirm_Column_Filter_Enforcement_Investigator_Dashboard",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Enforcement",
+      "tags": [ "all", "Enforcement", "Confirm_Column_Filter", "Confirm_Column_Filter_Enforcement", "TC_LEAP_ENF_500_Confirm_Column_Filter_Enforcement_Investigator_Dashboard" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "ENFORCEMENT": "click",
+            "InvestigatorDashboard": "click"
+          }
+        },
+
+        {
+          "screen": "InvestigatorDashboard",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "MyInvAssignmentID|MyInvAssignmentID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "MyInvAssignmentIDFilter|DICT.MyInvAssignmentID|MyInvApplicationsGrid|0|String|0|MyInvApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|2": "MyInvCaseID|MyInvCaseID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "MyInvCaseIDFilter|DICT.MyInvCaseID|MyInvApplicationsGrid|1|String|0|MyInvApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|3": "MyInvLegalName|MyInvLegalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "MyInvLegalNameFilter|DICT.MyInvLegalName|MyInvApplicationsGrid|2|String|0|MyInvApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|4": "MyInvDateAssigned|MyInvDateAssigned|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "MyInvDateAssignedFilter|DICT.MyInvDateAssigned|MyInvApplicationsGrid|3|Date|0|MyInvApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|5": "MyInvDateReassigned|MyInvDateReassigned|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "MyInvDateReassignedFilter|DICT.MyInvDateReassigned|MyInvApplicationsGrid|4|Date|0|MyInvApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|6": "MyInvDueDate|MyInvDueDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "MyInvDueDateFilter|DICT.MyInvDueDate|MyInvApplicationsGrid|5|Date|0|MyInvApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|7": "MyInvStatus|MyInvStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|7": "MyInvStatusFilter|DICT.MyInvStatus|MyInvApplicationsGrid|6|String|0|MyInvApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|8": "MyInvCounty|MyInvCounty|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|8": "MyInvCountyFilter|DICT.MyInvCounty|MyInvApplicationsGrid|7|String|0|MyInvApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|9": "MyInvPriority|MyInvPriority|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|9": "MyInvPriorityFilter|DICT.MyInvPriority|MyInvApplicationsGrid|11|String|0|MyInvApplicationsGridPageButton|3|False"
+
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "InvestigatorDashboard": "click"
+          }
+        },
+
+        {
+          "screen": "InvestigatorDashboard",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "MyInvAssignmentID|MyInvAssignmentID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "MyInvAssignmentIDFilter|DICT.MyInvAssignmentID|MyInvApplicationsGrid|0|String|0|MyInvApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|2": "MyInvCaseID|MyInvCaseID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "MyInvCaseIDFilter|DICT.MyInvCaseID|MyInvApplicationsGrid|1|String|0|MyInvApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|3": "MyInvLegalName|MyInvLegalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "MyInvLegalNameFilter|DICT.MyInvLegalName|MyInvApplicationsGrid|2|String|0|MyInvApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|4": "MyInvDateAssigned|MyInvDateAssigned|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "MyInvDateAssignedFilter|DICT.MyInvDateAssigned|MyInvApplicationsGrid|3|Date|0|MyInvApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|5": "MyInvDateReassigned|MyInvDateReassigned|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "MyInvDateReassignedFilter|DICT.MyInvDateReassigned|MyInvApplicationsGrid|4|Date|0|MyInvApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|6": "MyInvDueDate|MyInvDueDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "MyInvDueDateFilter|DICT.MyInvDueDate|MyInvApplicationsGrid|5|Date|0|MyInvApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|7": "MyInvStatus|MyInvStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|7": "MyInvStatusFilter|DICT.MyInvStatus|MyInvApplicationsGrid|6|String|0|MyInvApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|8": "MyInvCounty|MyInvCounty|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|8": "MyInvCountyFilter|DICT.MyInvCounty|MyInvApplicationsGrid|7|String|0|MyInvApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|9": "MyInvPriority|MyInvPriority|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|9": "MyInvPriorityFilter|DICT.MyInvPriority|MyInvApplicationsGrid|11|String|0|MyInvApplicationsGridPageButton|3|True"
+
+          }
+        }
+
+      ]
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "fields": {
+    "UpdateBusinessInfo": {
+      "locator": "span[class='k-link-text']",
+      "type": "button",
+      "index": "0"
+    },
+    "ActivePrincipals": {
+      "locator": "text=Active Principals",
+      "type": "button",
+      "index": "1"
+    },
+    "InactivePrincipals": {
+      "locator": "span[class='k-link-text']",
+      "type": "button",
+      "index": "2"
+    },
+    "PendingPrincipals": {
+      "locator": "span[class='k-link-text']",
+      "type": "button",
+      "index": "3"
+    },
+    "Entity": {
+      "locator": "th[aria-label='Entity']",
+      "type": "text"
+    },
+    "FirstName": {
+      "locator": "input[id='FirstName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "LastName": {
+      "locator": "input[id='LastName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "AddSSN": {
+      "locator": "input[id='ssn']",
+      "type": "text",
+      "autoGen": "ssn"
+    },
+    "SSNSearch": {
+      "locator": "button[class='searchButton srhBtnWthEyeIcn']",
+      "type": "button"
+    },
+    "AddPrincipal": {
+      "locator": "input[value='Add Principal']",
+      "type": "text"
+    },
+    "EditPrincipal": {
+      "locator": "button[class='px-1 fas fa-edit ng-star-inserted']",
+      "type": "button",
+      "index": "0"
+    },
+    "ViewPrincipal": {
+      "locator": "button[class='px-1 fas fa-eye ng-star-inserted']",
+      "type": "button",
+      "index": "0"
+    },
+    "ViewPrincipalSSN": {
+      "locator": "div[class='pt-3 custom-kendo-grid'] kendo-grid[class='k-grid k-grid-md'] div[role='grid'] kendo-grid-list[role='presentation'][class='k-grid-container ng-star-inserted'] div[class='k-grid-content k-virtual-content'] div[role='presentation'] table[class='k-grid-table k-table k-table-md'] button[class='px-1 fas fa-eye ng-star-inserted'][title='View']",
+      "type": "button",
+      "index": "0"
+    },
+    "SelectPrincipal": {
+      "locator": "button[class='btn btn-submit btn-sm ml-2 ng-star-inserted']",
+      "type": "button"
+    },
+    "CloseDuplicatePrincipalModal": {
+      "locator": "input[class='btn btn-cancel mr-2 px-3']",
+      "type": "button"
+    },
+    "CloseDuplicatePrincipalInfoModal": {
+      "locator": "button[class='btn btn-cancel mr-3 px-3']",
+      "type": "button"
+    },
+    "City": {
+      "locator": "input[class='form-control ng-pristine ng-valid ng-star-inserted ng-touched']",
+      "type": "text"
+    },
+    "ContactPhoneNumber": {
+      "locator": "input[class='form-control ng-pristine ng-valid ng-touched']",
+      "type": "text",
+      "index": "0"
+    },
+    "County": {
+      "locator": "input[formcontrolname='county']",
+      "type": "input"
+    },
+    "UpdatePrincipal": {
+      "locator": "input[value='Update Principal']",
+      "type": "button"
+    },
+    "DeactivatePrincipal": {
+      "locator": "button[class='px-1 fas fa-ban ng-star-inserted']",
+      "type": "button",
+      "index": "0"
+    },
+    "DeactivatePrincipalOK": {
+      "locator": "button[class='btn btn-submit mr-3 px-3']",
+      "type": "button"
+    }
+  }
+}

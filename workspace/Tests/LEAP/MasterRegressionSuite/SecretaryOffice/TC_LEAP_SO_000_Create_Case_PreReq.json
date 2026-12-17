@@ -1,0 +1,61 @@
+{
+	"testCases": [
+		{
+			"testCaseID": "TC_LEAP_SO_000_Create_Case_PreReq",
+			"system": "LEAP",
+			"env": "qa",
+			"module": "Counsel",
+			"tags": [ "all", "SecretaryOffice", "TC_LEAP_SO_000_Create_Case_PreReq" ],
+			"developer": "Owen",
+			"steps": [
+				{ "commonAction": "CounselIntakeToAttachNOPResponseForSpeed" },
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"COUNSEL": "click",
+						"AttorneyDashboard": "click"
+					}
+				},
+				{
+					"screen": "AttorneyDashboardPage",
+					"formData": {
+						"CUSTOMFIELD_SEARCHREFRESH": "MyQueueFilter|DICT.CaseID|AssertMyQueueID|5",
+						"PleaCaseID": null
+					}
+				},
+				{
+					"screen": "Actions",
+					"formData": {
+						"CUSTOMFIELD_WAIT": 5,
+						"TaskDecision": "Plea Accepted"
+					}
+				},
+				{
+					"screen": "PrepareMemoPage",
+					"formData": {
+						"CivilPenalty": "1000",
+						"Cancellation": null,
+						"Memo": null,
+						"NonCalendarNo": null,
+						"Submit": null,
+						"Yes": null
+					}
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"SECRETARYOFFICE": "click",
+						"SecretarysLevel1Dashboard": "click"
+					}
+				},
+				{
+					"screen": "SecretarysOfficeLevel1Dashboard",
+					"formData": {
+						"SelectQueue": "Disciplinary Cases",
+						"CUSTOMFIELD_SEARCHREFRESH": "DisciplinaryCaseFilter|DICT.CaseID|AssertDisciplicaryCaseID|5"
+					}
+				}
+			]
+		}
+	]
+}

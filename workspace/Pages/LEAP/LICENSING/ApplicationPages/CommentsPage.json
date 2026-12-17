@@ -1,0 +1,15 @@
+{
+    "fields": {
+        "CommentsTab": {
+            "locator": "//span[normalize-space()='Comments']",
+          "type": "button",
+            "index": "0"
+        },
+        "Next": {
+            "locator": "text=Next",
+            "type": "button"
+        }
+
+
+    }
+}

@@ -1,0 +1,92 @@
+{
+  "fields": {
+    "Submit": {
+      "locator": "text=Submit",
+      "type": "button",
+      "index": "3"
+    },
+    "Yes": {
+      "locator": "text=Yes",
+      "type": "button"
+    },
+    "Ok": {
+      "locator": "text=OK",
+      "type": "button"
+    },
+    "PreviewSubmit": {
+      "locator": "//span[normalize-space()='Preview/Submit']",
+      "type": "button",
+      "index": "0"
+    },
+    "Attestation": {
+      "locator": "//span[normalize-space()='Attestation']",
+      "type": "button",
+      "index": "0"
+    },
+    "ApplicantInfoTab": {
+      "locator": "//span[normalize-space()='Applicant Information']",
+      "type": "button",
+      "index": "0"
+
+    },
+    "FeesAndBond": {
+      "locator": "//span[normalize-space()='Fees & Bond']",
+      "type": "button",
+      "index": "0"
+    },
+    "ABCOfficer": {
+      "locator": "//span[normalize-space()='ABC Officer']",
+      "type": "button",
+      "index": "0"
+    },
+    "DocumentsTab": {
+      "locator": "//span[normalize-space()='Documents']",
+      "type": "button",
+      "index": "0"
+    },
+    "GISReport": {
+      "locator": "//span[normalize-space()='GIS Report']",
+      "type": "button",
+      "index": "0"
+    },
+    "ConditionsPage": {
+      "locator": "//span[normalize-space()='Conditions']",
+      "type": "button",
+      "index": "0"
+    },
+    "Actions": {
+      "locator": "//span[normalize-space()='Actions']",
+      "type": "button",
+      "index": "0"
+    },
+    "CertificateNotification": {
+      "locator": "text=Certificate.pdf",
+      "type": "text"
+    },
+    "Representative": {
+      "locator": "//span[normalize-space()='Representative']",
+      "type": "button",
+      "index": "0"
+    },
+    "SupportOppositionTab": {
+      "locator": "//span[normalize-space()='Support/Opposition']",
+      "type": "button",
+      "index": "0"
+    },
+    "ApplicationDetails": {
+      "locator": "span",
+      "type": "button",
+      "index": "22"
+    },
+    "PrincipalTab": {
+      "locator": "//span[normalize-space()='Principal']",
+      "type": "button",
+      "index": "0"
+    },
+    "Notes": {
+      "locator": "//span[normalize-space()='Notes']",
+      "type": "button",
+      "index": "0"
+    }
+  }
+}

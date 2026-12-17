@@ -1,0 +1,50 @@
+{
+  "fields": {
+    "CommunicationsTab": {
+      "locator": "//span[normalize-space()='Communications']",
+      "type": "button",
+      "index": "0"
+    },
+    "Next": {
+      "locator": "text=Next",
+      "type": "button"
+    },
+    "ValidateMailCommunicationsQueue": {
+      "locator": "app-mail-notification-grid"
+    },
+    "FullBoardNotification": {
+      "locator": "text=Full Board Notice",
+      "type": "text"
+    },
+    "ValidateStatus": {
+      "locator": "app-email-notification-grid [aria-rowindex='3'] [aria-colindex='7']",
+      "type": "text",
+      "index": "0"
+    },
+    "EmailCommunicationsQueuePageNumber": {
+      "locator": "kendo-pager-info",
+      "type": "text",
+      "index": "0"
+    },
+    "MailCommunicationsQueuePageNumber": {
+      "locator": "kendo-pager-info",
+      "type": "text",
+      "index": "1"
+    },
+    "TypeOfNotification": {
+      "locator": "app-email-notification-grid [aria-rowindex='3'] [aria-colindex='2']",
+      "type": "text",
+      "index": "0"
+    },
+    "TypeOfNotificationSearch": {
+      "locator": "input[class='k-input-inner']",
+      "type": "text",
+      "index": "6"
+    },
+    "NoRecordsAvailable": {
+      "locator": "app-email-notification-grid tr[role=row]",
+      "type": "text",
+      "index": "2"
+    }
+  }
+}

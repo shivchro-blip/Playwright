@@ -1,0 +1,10 @@
+{
+  "fields": {
+    "startAmendmentButton": {
+      "locator": "text=Start Amendment",
+      "type": "button",
+      "autoGen": "click",
+      "index": "0"
+    }
+  }
+}

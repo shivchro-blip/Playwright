@@ -1,0 +1,382 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_ENF_006_TC0001_SLA_ENF_ETE_Arrest of Licensee_Response received by Support Staff_Case Closed",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Enforcement",
+      "tags": [ "all", "TC_LEAP_ENF_006_TC0001_SLA_ENF_ETE_Arrest of Licensee_Response received by Support Staff_Case Closed", "Enforcement" ],
+      "developer": "John",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 3,
+            "NewApplication": "click",
+            "NewLicense": "click",
+            "CountyDropDown": "click",
+            "Albany": "click",
+            "LicenseDropDown": "click",
+            "AircraftBeer": "click",
+            "AddPermitButton": "click",
+            "Next": "click",
+            "Continue": "click"
+          }
+        },
+        {
+          "commonAction": "LeapCommonApplication"
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "PreviewSubmit": "click",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "WaitForSubmission",
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "commonAction": "ApplicationAssignmentPageUT"
+
+        },
+        { "commonAction": "dashToLBQueue" },
+
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|AssertNewAppID|5",
+            "ClaimExaminerLicense": "click",
+            "CUSTOMFIELD_SEARCHREFRESH|": "MyQueueIdFilter|DICT.InitAppID|AssertMyQueueAppID|5",
+            "EditExaminer": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "ApplicantInfoTab": "click"
+          }
+        },
+        {
+          "screen": "ApplicationInformation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 2,
+            "CUSTOMFIELD_SAVEFIELD": "LegalName|LegalNameSave|",
+            "PrincipalTab": "click"
+          }
+        },
+        {
+          "screen": "PrincipalPage",
+          "formData": {
+            "ViewPrincipal": "click",
+            "CUSTOMFIELD_SAVEFIELD": "FirstName|FirstNameSave|",
+            "CUSTOMFIELD_SAVEFIELD|1": "LastName|LastNameSave|",
+            "PopupViewSSN": "click",
+            "CUSTOMFIELD_SAVEFIELD|2": "principalSSN|PopupSSNSave|",
+            "PopupClose": "click"
+          }
+        },
+        {
+          "screen": "FinalApprovalPage",
+          "formData": {
+            "Actions": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_CONFIRMTEXT": "Decision|Select",
+            "Decision": "1",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "ValidateText|Application(s) approved successfully",
+            "CUSTOMFIELD_SAVEFIELD": "LicenseID|LicenseID|",
+            "Continue": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 3,
+            "ArrestNotification": "click"
+          }
+        },
+        {
+          "screen": "ArrestNotification",
+          "formData": {
+            "CUSTOMFIELD_FILLFIELD": "principalSSN|SelectValue",
+            "SearchButton": "click",
+            "CUSTOMFIELD_WAIT": 2,
+            "ConfirmArrest": "click",
+            "ArrestDate": null,
+            "CUSTOMFIELD_KEYBOARD|0": "ArrestDate|ArrowLeft",
+            "CUSTOMFIELD_KEYBOARD|1": "ArrestDate|Enter",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "ComplaintIntakeForm": "click"
+          }
+        },
+        {
+          "screen": "EnforcementComplaintIntakePage",
+          "formData": {
+            "License/PermitID": "DICT.LicenseID",
+            "SearchLicense/PermitID": null,
+            "CUSTOMFIELD_WAIT": 3,
+            "SearchLicenseGridClick": null,
+            "OkButton": null,
+            "CommunicationType": "3: 11",
+            "CommunicationTypeClick": null,
+            "Source": "5",
+            "SourceClick": null,
+            "FirstName": null,
+            "MiddleName": null,
+            "Lastname": null,
+            "AddressLine1": null,
+            "AddressLine2": null,
+            "City": null,
+            "Zip": null,
+            "ValidateAddress": null,
+            "SuggestedAddress": null,
+            "ValidateContinue": null,
+            "Email": null,
+            "PhoneNumber": null,
+            "FaxNumber": null,
+            "SaleToMinor": null,
+            "DateOfIncident": null,
+            "TodaySelect": null,
+            "TimeOfIncident": null,
+            "TimeNowSelect": null,
+            "EvidenceOfIncidentYes": null,
+            "PoliceContactedNo": null,
+            "InChargeOfEstablishmentNo": null,
+            "HowIncidentKnown": null,
+            "Submit": null,
+            "Yes": null
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "SelectQueue": "New Complaints",
+            "CUSTOMFIELD_SEARCHREFRESH": "License/PermitIDFilter|DICT.LicenseID|AssertLicensePermitID|5",
+            "EditLicense": null
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "PositiveComplaint": "click",
+            "RelatedCase": "click",
+            "Submit": "click",
+            "Yes": "click",
+            "CUSTOMFIELD_SAVEFIELD": "CaseID|SaveCaseID|",
+            "OK": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "SelectQueue": "Arrest Of Licensee",
+            "ArrestDate": null,
+            "CUSTOMFIELD_KEYBOARD|0": "ArrestDate|ArrowLeft",
+            "CUSTOMFIELD_KEYBOARD|1": "ArrestDate|Enter",
+            "PrincipalNameFilter": "|DICT.FirstName|DICT.LastName",
+            "EditPrincipal": null
+          }
+        },
+        {
+          "screen": "PremisesInformationPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 2,
+            "SelectCase": "click",
+            "AssignSupervisor": "DICT.username[2]|DICT.username[1]",
+            "AssignInvestigator": "DICT.username[2]|DICT.username[1]",
+            "Agency": "16",
+            "County": "12",
+            "Police": "78",
+            "SectionOfLaw": "65.2: Sale To Intoxicated Person",
+            "SelectLawList": "click",
+            "Preview": null,
+            "Submit": null,
+            "Yes": null
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "InvestigatorDashboard": "click"
+          }
+        },
+        {
+          "screen": "InvestigatorDashboard",
+          "formData": {
+            "CUSTOMFIELD_SEARCHREFRESH": "LeadInvestigatorLegalNameFilter|DICT.LegalName|AssertLeadInvestigatorLegalName|5",
+            "CUSTOMFIELD_SAVEFIELD": "CaseID|AssertLeadInvestigatorCaseID|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "EnfSearch": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSearchPage",
+          "formData": {
+            "SelectParameter": "CaseNo",
+            "CUSTOMFIELD_FILLFIELD": "CaseID|SelectValue",
+            "Submit": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "SearchEnforcementPageTable": "click|3|Record ID|"
+          }
+        },
+        {
+          "screen": "Documents",
+          "formData": {
+            "DocumentsTab": "click",
+            "DocumentType": null,
+            "ResponseToArrestNotification": null,
+            "AttachDocument": null,
+            "Confirm": "click",
+            "CUSTOMFIELD_WAIT": 2
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "InvestigatorDashboard": "click"
+          }
+        },
+        {
+          "screen": "InvestigatorDashboard",
+          "formData": {
+            "CUSTOMFIELD_SEARCHREFRESH": "LeadInvestigatorCaseIDFilter|DICT.CaseID|AssertLeadInvestigatorCaseID|5",
+            "EditCase": null
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "SaleToMinorNo": "click",
+            "DocumentType": null,
+            "ReportOfInvestigation": "click",
+            "AttachDocument": null,
+            "Confirm": "click",
+            "ReportOfInvestigationCheckbox": "click",
+            "Next": "click",
+            "AllRequiredSupplemental": "click",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "SelectQueue": "Completed Cases",
+            "CUSTOMFIELD_SEARCHREFRESH": "CaseIDFilter|DICT.CaseID|AssertCaseID|5",
+            "EditCase": null
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "ApproveReport": "click",
+            "CaseActions": "Close Case",
+            "ClosingNotesForLicensing": null,
+            "Submit": "click",
+            "Yes": "click",
+            "CUSTOMFIELD_WAIT": 2
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "EnfSearch": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSearchPage",
+          "formData": {
+            "SelectParameter": "CaseNo",
+            "CUSTOMFIELD_FILLFIELD": "CaseID|SelectValue",
+            "Submit": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_CONFIRMTEXT": "CaseStatus|Case Closed"
+          }
+        }
+      ]
+    }
+  ]
+}

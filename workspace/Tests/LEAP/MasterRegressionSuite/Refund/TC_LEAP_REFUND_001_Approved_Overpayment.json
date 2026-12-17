@@ -1,0 +1,137 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_REFUND_001_Approved_Overpayment",
+      "system": "LEAP",
+   
+      "module": "Refund",
+      "tags": [ "TC_LEAP_REFUND_001_Approved_Overpayment", "all", "refund", "Overpayment" ],
+      "developer": "Roshani",
+      "steps": [
+        {
+          "testCase": "TC_LEAP_REFUND_001A_NewLicense_Approved_With_Overpaid_Fees"
+        },
+
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "REFUND": "click",
+            "RefundQueue": "click"
+          }
+        },
+        {
+          "screen": "RefundQueue",
+          "formData": {
+            "RefundGroup": "Licensing",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterNew|DICT.InitAppID|AssertNewAppID|3",
+            "CUSTOMFIELD_WAIT": 5,
+            "CUSTOMFIELD_CONFIRMTEXT": "AssertNewAppID|DICT.InitAppID",
+            "StartRefundNew": "click"
+          }
+        },
+        {
+          "screen": "ApplicationDetails",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "AddInfoReq": "click"
+          }
+        },
+        {
+          "screen": "ApplicationDetails",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "CUSTOMFIELD_SAVEFIELD": "VoucherNumber|VoucherNumber|",
+            "CUSTOMFIELD_WAIT|": 5,
+            "ValidateRefund": "No Reconsideration granted",
+            "Applicant": "1: 114",
+            "SubmitRefund": "click",
+            "YesRefund": "click"
+
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "REFUND": "click",
+            "DOLQueue": "click"
+          }
+        },
+        {
+          "screen": "DOLQueue",
+          "formData": {
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterNew|DICT.InitAppID|AssertNewAppID|3",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditNew": "click",
+            "AmountOwned": "55",
+            "saveAmt": "click"
+
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "REFUND": "click",
+            "DTFQueue": "click"
+          }
+        },
+        {
+          "screen": "DTFQueue",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterNew|DICT.InitAppID|AssertNewAppID|3",
+            "CUSTOMFIELD_WAIT|1": 5,
+            "EditNew": "click",
+            "AmountOwned": "10",
+            "saveAmt": "click",
+            "CUSTOMFIELD_WAIT|2": 10
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "REFUND": "click",
+            "RefundQueue": "click"
+          }
+        },
+        {
+          "screen": "RefundQueue",
+          "formData": {
+            "RefundGroup": "Licensing",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterNew|DICT.InitAppID|AssertNewAppID|5",
+            "CUSTOMFIELD_WAIT": 5,
+            "StartRefundNew": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "AddRefundComments": "Approve Comment",
+            "SendtoSFS": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "REFUND": "click",
+            "CUSTOMFIELD_WAIT": 2,
+            "RefundQueue": "click"
+          }
+        },
+        {
+          "screen": "RefundQueue",
+          "formData": {
+            "RefundGroup": "Licensing",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterNew|DICT.InitAppID|AssertNewAppID|3",
+            "CUSTOMFIELD_WAIT": 5,
+            "CUSTOMFIELD_CONFIRMTEXT": "confirm|Refund to SFS"
+          }
+        }
+
+      ]
+    }
+  ]
+}

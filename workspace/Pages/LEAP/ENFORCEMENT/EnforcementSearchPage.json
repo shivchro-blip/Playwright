@@ -1,0 +1,43 @@
+{
+  "fields": {
+    "SelectParameter": {
+      "locator": "body > app-root > layout-component > div > section > div > div > section > app-case-search > div:nth-child(1) > div > app-general-search > div > div.col-12.form-wrapper > div > div.three-column-format.row > div:nth-child(2) > div:nth-child(1) > select",
+      "type": "select"
+    },
+    "SelectValue": {
+      "locator": "input[type=\"text\"]",
+      "type": "text",
+      "index": "0"
+    },
+    "Submit": {
+      "locator": "button[type='submit']:text('Submit')",
+      "type": "button"
+    },
+    "SearchEnforcementPageTable": {
+      "tableId": ".k-grid",
+      "type": "table",
+      "waitForNewTab": true
+    },
+    "TableLoaders": {
+      "locator": "span:has-text('Loading information')",
+      "type": "text"
+    },
+    "ValidateCaseID": {
+      "locator": "[aria-rowindex='3'] [aria-colindex='1'] a",
+      "waitForNewTab": true
+    },
+    "CaseStatus": {
+      "locator": "[aria-rowindex='3'] [aria-colindex='7']",
+      "type": "text",
+      "index": "0"
+    },
+    "ExportToExcel": {
+      "locator": "button:text('Export to Excel')",
+      "type": "button"
+    },
+    "DownloadPDF": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='16'] span[title='Download PDF']",
+      "type": "button"
+    }
+  }
+}

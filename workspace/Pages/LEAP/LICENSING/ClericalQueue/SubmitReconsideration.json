@@ -1,0 +1,26 @@
+{
+  "fields": {
+    "ApplicationId": {
+      "locator": "role=textbox",
+      "type": "text",
+      "index": "0"
+    },
+    "StartRecon": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='9'] [title='Start Recon']",
+      "type": "button"
+    },
+    "Search": {
+      "locator": "[class='btn btn-submit py-1']",
+      "type": "button"
+    },
+    "Submit": {
+      "locator": "text=Submit",
+      "type": "button",
+      "index": "1"
+    },
+    "Yes": {
+      "locator": "text=Yes",
+      "type": "button"
+    }
+  }
+}

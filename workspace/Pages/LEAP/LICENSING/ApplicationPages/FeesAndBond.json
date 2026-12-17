@@ -1,0 +1,336 @@
+{
+    "titleLocator": ".form-main-title.pt-0.pb-2",
+    "titleContains": "Fees & Bond:",
+  "fields": {
+    "FeesAndBond": {
+      "locator": "//span[normalize-space()='Fees & Bond']",
+      "type": "button",
+      "index": "0"
+    },
+    "PreviewSubmitTab": {
+      "locator": "//span[normalize-space()='Preview/Submit']",
+      "type": "button",
+      "index": "0"
+    },
+    "WaivedFee": {
+      "locator": "text=Waived Fee",
+      "type": "button"
+    },
+    "Comments": {
+      "locator": "[name='reasons']",
+      "type": "text"
+    },
+    "Save": {
+      "locator": "text=Save",
+      "type": "button",
+      "index": "0"
+    },
+    "Next": {
+      "locator": "text=Next",
+      "type": "button"
+    },
+    "PaymentSource": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1']",
+      "type": "button",
+      "index": "1"
+    },
+    "PaymentSourceRow2": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+      "type": "button",
+      "index": "0"
+    },
+    "PaymentSourceRow3": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='1']",
+      "type": "button",
+      "index": "1"
+    },
+    "PaymentSourceRow2AdditionalBar": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+      "type": "button",
+      "index": "3"
+    },
+    "Lockbox": {
+      "locator": "LOCKBOX",
+      "type": "button",
+      "role": "option"
+    },
+    "CheckMoneyOrderNo": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "CheckMoneyOrderNoRow2": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "CheckMoneyOrderNoRow3": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='2'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "Today": {
+      "locator": "text=Today",
+      "type": "button",
+      "index": "0"
+    },
+    "BatchNo": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "BatchNoRow2": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "BatchNoRow3": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='3'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "ItemNo": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "ItemNoRow2": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "ItemNoRow3": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='4'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "SLAReceivedDate": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] [title='Toggle calendar']",
+      "type": "button",
+      "index": "0"
+    },
+    "SLAReceivedDateRow2": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='5'] [title='Toggle calendar']",
+      "type": "button",
+      "index": "0"
+    },
+    "SLAReceivedDateRow3": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='5'] [title='Toggle calendar']",
+      "type": "button",
+      "index": "0"
+    },
+    "SLAReceivedDateYear": {
+      "locator": "li:has-text('2025')",
+      "type": "button",
+      "index": "0"
+    },
+    "SLAReceivedDateMonth": {
+      "locator": "li:has-text('Oct')",
+      "type": "button",
+      "index": "0"
+    },
+    "SLAReceivedDateClose": {
+      "role": "textbox",
+      "type": "text",
+      "index": "0",
+      "autoGen": "name"
+    },
+    "SLAIntakeDate": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "Amount": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='7'] input",
+      "type": "text",
+      "index": "1"
+    },
+    "AmountRow2": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='7'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "AmountRow3": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='7'] input",
+      "type": "text",
+      "index": "1"
+    },
+    "PaymentFailed": {
+      "tableId": ".k-grid",
+      "type": "table",
+      "index": "1"
+    },
+    "DeleteAction": {
+      "tableId": ".k-grid",
+      "type": "table",
+      "index": "1"
+    },
+    "ApplyPayments": {
+      "locator": "text=Apply Payments",
+      "type": "button"
+    },
+    "SendNotification": {
+      "locator": "text=Send Notification",
+      "type": "button",
+      "index": "1"
+    },
+    "AddCheck": {
+      "locator": "text=Add Check",
+      "type": "button"
+    },
+    "DollarSign": {
+      "locator": "[title='Show Payment']",
+      "type": "button",
+      "index": "0"
+    },
+    "DollarSign2": {
+      "locator": "[title='Show Payment']",
+      "type": "button",
+      "index": "1"
+    },
+    "DollarSign3": {
+      "locator": "[title='Show Payment']",
+      "type": "button",
+      "index": "2"
+    },
+    "checkMoneyOrder": {
+      "locator": "role=combobox",
+      "type": "button",
+      "index": "0"
+    },
+    "checkMoneyOrder2": {
+      "locator": "role=combobox",
+      "type": "button",
+      "index": "1"
+    },
+    "checkMoneyOrder3": {
+      "locator": "role=combobox",
+      "type": "button",
+      "index": "2"
+    },
+    "PaymentOption": {
+      "locator": "role=option",
+      "type": "button",
+      "index": "0"
+    },
+    "PaymentOption2": {
+      "locator": "role=option",
+      "type": "button",
+      "index": "1"
+    },
+    "PaymentOption3": {
+      "locator": "role=option",
+      "type": "button",
+      "index": "2"
+    },
+    "PlusSign": {
+      "locator": "role=button",
+      "type": "button",
+      "index": "2"
+    },
+    "PlusSign2": {
+      "locator": ".fas.fa-plus",
+      "type": "button",
+      "index": "1"
+    },
+    "PlusSign3": {
+      "locator": ".fas.fa-plus",
+      "type": "button",
+      "index": "2"
+    },
+    "Comment": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='9'] input",
+      "type": "text"
+    },
+    "UnitsLocations": {
+      "locator": "kendo-dialog input",
+      "type": "text"
+    },
+    "UnitsLocationsSave": {
+      "locator": "kendo-dialog button",
+      "type": "button",
+      "index": "1"
+    },
+    "FeeAmount": {
+      "locator": "[role=gridcell]:has-text('Underpaid by') span",
+      "type": "text",
+      "index": "0"
+    },
+    "FeeAmount2": {
+      "locator": "[aria-rowindex='4'] [aria-colindex='10'] span",
+      "type": "text",
+      "index": "0"
+    },
+    "FeeAmount3": {
+      "locator": "[role=gridcell]:has-text('Underpaid by') span",
+      "type": "text",
+      "index": "2"
+    },
+    "FeeAmount4": {
+      "locator": "[role=gridcell]:has-text('Underpaid by') span",
+      "type": "text",
+      "index": "1"
+    },
+    "TotalFeeAmount": {
+      "locator": "input[class=\"k-textbox ng-pristine ng-valid ng-touched\"]",
+      "type": "text",
+      "index": "0"
+    },
+    "TotalFeeAmount2": {
+      "locator": "input[class=\"k-textbox ng-pristine ng-valid ng-touched\"]",
+      "type": "text",
+      "index": "1"
+    },
+    "RenewalFeeAmount": {
+      "locator": "[aria-rowindex='2'] [aria-colindex='11'] span",
+      "type": "text"
+    },
+    "FeeAmountchange": {
+      "locator": "app-cheque-detail-grid>table>tr>td:nth-child(4)>div:nth-child(2)>div>input",
+      "type": "text"
+    },
+    "RoadsideFarm": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4']",
+      "type": "text",
+      "index": "0"
+    },
+
+    "RenewFeeAmount": {
+      "locator": "[aria-rowindex='2'] [aria-colindex='11'] span",
+      "type": "text"
+    },
+
+    "BondNo": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] input",
+      "type": "text",
+      "index": "1"
+    },
+    "BondCompanyName": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] span",
+      "type": "text",
+      "index": "0"
+    },
+    "ACADIAINSURANCECO": {
+      "locator": "ACADIA INSURANCE CO",
+      "type": "button",
+      "role": "option"
+    },
+    "BondExpirtiondate": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] input",
+      "type": "text",
+      "index": "2",
+      "autoGen": "getDateBetween(1000, 2000, '%Y')"
+    },
+    "SpinLoader": {
+      "locator": ".overlay",
+      "type": "button"
+    },
+    "SaveAsDraft": {
+      "locator": "text=Save As Draft",
+      "type": "button",
+      "index": "0"
+    }
+  }
+}
+
+

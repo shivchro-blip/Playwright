@@ -1,0 +1,9 @@
+{
+  "fields": {
+    "applicationsList": {
+      "locator": "#applicationsTable .card.mb-3",
+      "type": "table",
+      "index": "0"
+    }
+  }
+}

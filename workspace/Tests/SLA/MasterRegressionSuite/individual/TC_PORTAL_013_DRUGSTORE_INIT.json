@@ -1,0 +1,34 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_013_DRUGSTORE_SUMBIT",
+      "system": "SLA",
+      "env": "dev",
+      "module": "Individual",
+      "tags": [ "all", "portal", "individual", "TC_PORTAL_013_DRUGSTORE_SUMBIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE",
+          "override": "NYBESearchApplications|searchBox|Drug Store Permit"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" },
+        { "commonAction": "saveAppIdFromDash" }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_013_DRUGSTORE_LEAP_APPROVAL",
+      "system": "LEAP",
+      "env": "dev",
+      "module": "Individual",
+      "tags": [ "all", "portal", "subIndividual", "TC_PORTAL_013_DRUGSTORE_SUMBIT" ],
+      "steps": [
+        { "commonAction": "LeapApproval" }
+      ]
+    }
+  ]
+}

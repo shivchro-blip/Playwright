@@ -1,0 +1,45 @@
+{
+	"fields": {
+		"LicensesOrPermits": {
+			"locator": "[name='licPermType']",
+			"type": "select"
+		},
+		"QueueType": {
+			"locator": "select[name='queueType']",
+			"type": "select"
+		},
+		"LicensesPermits": {
+			"locator": "select[name=\"licPermType\"]",
+			"type": "select"
+		},
+		"IdFilter": {
+			"tableId": ".k-grid",
+			"type": "table",
+			"index": "0"
+		},
+		"Edit": {
+			"locator": "[title='Edit']",
+			"type": "button",
+			"index": "0",
+			"waitForNewTab": true
+
+		},
+		"EditExaminer": {
+			"tableId": ".k-grid",
+			"type": "table",
+			"index": "0",
+			"waitForNewTab": true
+
+		},
+		"IdFilterLeap": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"ApplicationID": {
+			"locator": "tr:has-text('DICT.InitAppID') a",
+			"type": "text",
+			"index": "0"
+		}
+	}
+}

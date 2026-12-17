@@ -1,0 +1,138 @@
+{
+  "fields": {
+
+    "ProviderName": {
+      "locator": "input[placeholder='Provider Name']",
+      "type": "text"
+
+
+    },
+
+    "AddressLine1": {
+      "locator": "app-atap-seesion-form>div>div:nth-child(2)>form>div:nth-child(3)>div>app-address>div:nth-child(1)>div:nth-child(1)>div:nth-child(2)>input",
+      "type": "text",
+      "autoGen": "addressLine1"
+
+    },
+
+    "City": {
+      "locator": "app-atap-seesion-form>div>div:nth-child(2)>form>div:nth-child(3)>div>app-address>div:nth-child(1)>div:nth-child(3)>div:nth-child(2)>div>input",
+      "type": "text",
+      "autoGen": "city"
+
+    },
+
+    "Zip": {
+      "type": "text",
+      "index": "0",
+      "placeholder": "Zip Code",
+      "autoGen": "zipcode"
+    },
+
+    "County": {
+      "locator": "app-atap-seesion-form>div>div:nth-child(2)>form>div:nth-child(3)>div>app-address>div:nth-child(1)>div:nth-child(4)>div:nth-child(4)>div>select",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "validateAddress": {
+      "locator": "text=Validate Address",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "suggestedAddress": {
+      "locator": "[name='address']",
+      "type": "radio",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "continueAddress": {
+      "locator": "text=Continue ",
+      "type": "button"
+    },
+
+    "StartTime": {
+      "locator": "[title='Toggle time list']",
+      "type": "button",
+      "index": "0"
+    },
+    "EndTime": {
+      "locator": "[title='Toggle time list']",
+      "type": "button",
+      "index": "1"
+    },
+    "StartTimeSet": {
+      "locator": "text=set",
+      "type": "button",
+      "index": "0"
+    },
+    "EndTimeSet": {
+      "locator": "text=set",
+      "type": "button",
+      "index": "0"
+    },
+    "SessionDatebutton": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0"
+    },
+    "Today": {
+      "locator": "text='Today'",
+      "type": "button"
+    },
+    "SessionMonthAug": {
+      "locator": "li:has-text('Aug')",
+      "type": "button",
+      "index": "0"
+    },
+
+    "SessionDateClose": {
+      "role": "textbox",
+      "type": "text",
+      "index": "0",
+      "autoGen": "name"
+    },
+
+    "searchButton": {
+      "locator": "app-atap-seesion-form>div>div:nth-child(2)>form>div>div:nth-child(2)>div>button>i",
+      "type": "button",
+      "index": "0"
+    },
+
+    "schoolOffSign": {
+      "locator": "text=Yes",
+      "type": "button",
+      "autoGen": "click"
+    },
+
+    "Submit": {
+      "locator": "text=Submit",
+      "type": "button",
+      "index": "0"
+    },
+
+    "Yes": {
+      "locator": "span:text('Yes')",
+      "type": "button",
+      "index": "0"
+    },
+    "SelectCounty": {
+      "locator": "kendo-dropdownlist[formcontrolname='county']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SearchboxCounty": {
+      "locator": "input[role='searchbox']",
+      "type": "text",
+      "autoGen": "county"
+    },
+    "SelectCountyList": {
+      "locator": "li[role='option']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    }
+  }
+}
+

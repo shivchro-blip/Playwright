@@ -1,0 +1,53 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_COUNSEL_0530_Download_File_Verification_Counsel_Generic_Search",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Counsel",
+      "tags": [ "all", "Counsel", "Download_File_Verification", "TC_LEAP_COUNSEL_0530_Download_File_Verification_Counsel_Generic_Search" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "CounselSupportStaffDashboard": "click"
+          }
+        },
+        {
+          "screen": "CounselSupportStaffDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "CaseReferralID|CaseReferralID|",
+            "CUSTOMFIELD_SAVEFIELD|2": "LegalName|LegalName|",
+            "CUSTOMFIELD_SAVEFIELD|3": "ApplicationID|ApplicationID|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "CounselGenericSearch": "click"
+          }
+        },
+        {
+          "screen": "CounselGenericSearch",
+          "formData": {
+            "SelectParameter": "License/Application ID",
+            "SelectValue": "DICT.ApplicationID",
+            "Submit": "click",
+            "CUSTOMFIELD_WAIT": 5,
+            "CUSTOMFIELD_DOWNLOAD|1": "ExportToExcel|download/downloadCounselGSFiles|Default|True|filePathKey"
+          }
+        }
+      ]
+    }
+  ]
+}

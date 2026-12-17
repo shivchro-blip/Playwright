@@ -1,0 +1,54 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_HEARING_0530_Download_File_Verification_Hearing_Search",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Hearing",
+      "tags": [ "all", "Hearing", "Download_File_Verification", "TC_LEAP_HEARING_0530_Download_File_Verification_Hearing_Search" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "HEARING": "click",
+            "HearingBureauReportReviewDashboard": "click"
+          }
+        },
+        {
+          "screen": "HearBureauReportDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "AssertCaseID|AssertCaseID|",
+            "CUSTOMFIELD_SAVEFIELD|2": "LegalName|LegalName|",
+            "CUSTOMFIELD_SAVEFIELD|3": "LicensePermitID|LicensePermitID|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "HEARING": "click",
+            "HeaSearch": "click"
+          }
+        },
+        {
+          "screen": "HeaSearch",
+          "formData": {
+            "SelectParameter": "Case ID",
+            "SelectValue": "DICT.AssertCaseID",
+            "Submit": "click",
+            "CUSTOMFIELD_WAIT": 5,
+            "CUSTOMFIELD_DOWNLOAD|1": "ExportToExcel|download/downloadHearSFiles|Default|True|filePathKey"
+          }
+
+        }
+      ]
+    }
+  ]
+}

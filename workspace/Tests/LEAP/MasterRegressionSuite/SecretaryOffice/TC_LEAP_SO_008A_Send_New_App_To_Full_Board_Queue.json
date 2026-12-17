@@ -1,0 +1,119 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_SO_008A_Send_New_App_To_Full_Board_Queue",
+      "system": "LEAP",
+      "env": "UT",
+      "module": "SecretaryOffice",
+      "tags": [ "all", "SecretaryOffice", "SendNewAppToFullBoardQueue", "TC_LEAP_SO_008A_Send_New_App_To_Full_Board_Queue" ],
+      "developer": "Amadou",
+      "steps": [
+
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "NewApplication": "click",
+            "NewLicense": "click",
+            "CountyDropDown": "click",
+            "Albany": "click",
+            "LicenseDropDown": "click",
+            "AircraftBeer": "click",
+            "AddPermitButton": "click",
+            "Next": "click",
+            "Continue": "click"
+          }
+        },
+        {
+          "commonAction": "LeapCommonApplication"
+
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "PreviewSubmit": "click",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "WaitForSubmission",
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "IdFilterLeap": "DICT.InitAppID",
+            "CUSTOMFIELD_CONFIRMTEXT": "LicenseDescription|Aircraft-Beer",
+            "CUSTOMFIELD_CONFIRMTEXT|": "ApplicationID|DICT.InitAppID",
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        { "commonAction": "ApplicationAssignmentPageUT" },
+        {
+          "commonAction": "dashToLBQueue",
+          "override": "InitialReviewPage|Decision|Send to Full Board Preview Team"
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "FBPTQueue": "click"
+          }
+        },
+        {
+          "screen": "FBPTQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "TableOneIdFilter|DICT.InitAppID|ApplicationID|5",
+            "CUSTOMFIELD_WAIT": 2,
+            "CUSTOMFIELD_WAITWHILELOADING|": "TableLoaders",
+            "EditExaminer": "click"
+          }
+        },
+        {
+          "screen": "NotesPage",
+          "formData": {
+            "Notes": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "InitialReviewPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "AdditionalInfoReqNo": "click",
+            "FullBoardReqYes": "click",
+            "Submit": "click",
+            "ConfirmYes": "click"
+          }
+        }
+      ]
+    }
+  ]
+}

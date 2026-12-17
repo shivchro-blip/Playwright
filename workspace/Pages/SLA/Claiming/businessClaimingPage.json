@@ -1,0 +1,42 @@
+{
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "hasPin": {
+      "locator": "[id='hasPin']",
+      "type": "radio"
+    },
+    "noPin": {
+      "locator": "[id='noPin']",
+      "type": "radio"
+    },
+    "pin": {
+      "locator": "input[id='pin']",
+      "type": "text"
+    },
+    "entityType": {
+      "locator": "select[name='EntityType']",
+      "type": "select"
+    },
+    "legalName": {
+      "locator": "input[name='LegalName']",
+      "type": "text"
+    },
+    "feinRadio": {
+      "locator": "radio[value='FEIN']",
+      "type": "radio"
+    },
+    "ssnRadio": {
+      "locator": "radio[value='SSN']",
+      "type": "radio"
+    },
+    "feinOrSsn": {
+      "locator": "input[name='FeinOrSsn']",
+      "type": "text"
+    },
+    "Continue": {
+      "locator": "button[class='btn btn-primary']",
+      "type": "button"
+    }
+  }
+}

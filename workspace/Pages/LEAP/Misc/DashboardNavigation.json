@@ -1,0 +1,448 @@
+{
+  "fields": {
+    "LICENSING": {
+      "locator": "#menu46",
+      "type": "button"
+    },
+    "updatebusinessinfo": {
+      "locator": "text=Update Business Info",
+      "type": "button"
+    },
+    "UpdateBondInfo": {
+      "locator": "text=Update Bond Info",
+      "type": "button"
+    },
+    "ExaminerWorkload": {
+      "locator": "text=Examiner Workload",
+      "type": "button"
+    },
+    "RescindDecision": {
+      "locator": "text=Rescind Decision",
+      "type": "button"
+    },
+    "ChangePriority": {
+      "locator": "text=Change Priority",
+      "type": "button"
+    },
+    "EventSearch": {
+      "locator": "text=Event Search",
+      "type": "button"
+    },
+    "ENFORCEMENT": {
+      "locator": "#menu39",
+      "type": "button"
+    },
+    "COUNSEL": {
+      "locator": "#menu34",
+      "type": "button"
+    },
+    "HEARING": {
+      "locator": "#menu37",
+      "type": "button"
+    },
+    "SECRETARYOFFICE": {
+      "locator": "#menu38",
+      "type": "button"
+    },
+    "ATAP": {
+      "locator": "#menu21",
+      "type": "button"
+    },
+    "REFUND": {
+      "locator": "#menu267",
+      "type": "button"
+    },
+    "REPORTS": {
+      "locator": "#menu27",
+      "type": "button"
+    },
+    "ADMINISTRATION": {
+      "locator": "#menu1",
+      "type": "button",
+      "index": "0"
+    },
+    "Dashboard": {
+      "locator": "text=Dashboard",
+      "type": "button",
+      "index": "0"
+    },
+    "ClericalQueue": {
+      "locator": "text=Clerical Queue",
+      "type": "button"
+    },
+    "ExaminerSupervisorQueue": {
+      "locator": "text=Examiner Supervisor Queue",
+      "type": "button"
+    },
+    "ExaminerQueue": {
+      "locator": "text=Examiner Queue",
+      "type": "button",
+      "index": "0"
+    },
+    "LbQueue": {
+      "locator": "text=LB Queue",
+      "type": "button"
+    },
+    "FBPTQueue": {
+      "locator": "text=FBPT Queue",
+      "type": "button"
+    },
+    "PhoneStaffQueue": {
+      "locator": "text=Phone Staff Queue",
+      "type": "button"
+    },
+    "DeputyCommissionerOfLicensing": {
+      "locator": "text=Deputy Commissioner of Licensing (DCOL) Queue",
+      "type": "button"
+    },
+    "AdminSupportQueue": {
+      "locator": "text=Admin Support Queue",
+      "type": "button"
+    },
+    "Search": {
+      "locator": "text=Search",
+      "type": "button",
+      "index": "0"
+    },
+    "GeneratePin": {
+      "locator": "text=Generate PIN",
+      "type": "button"
+    },
+    "SafeKeeping": {
+      "locator": "text=Safekeeping",
+      "type": "button"
+    },
+    "ReferToEnforcement": {
+      "locator": "text=Refer to Enforcement",
+      "type": "button"
+    },
+    "ExecutiveSearch": {
+      "locator": "text=Executive Search",
+      "type": "button",
+      "index": "0"
+    },
+    "SupportOppositionSearch": {
+      "locator": "text=Support/Opposition Search",
+      "type": "button"
+    },
+    "UploadSupportOpposition": {
+      "locator": "text=Upload Support/Opposition",
+      "type": "button"
+    },
+    "ChangeApplicationType": {
+      "locator": "text=Change Application Type",
+      "type": "button"
+    },
+    "DueDateExtensionSearch": {
+      "locator": "text=Due Date Extension",
+      "type": "button"
+    },
+    "ReassignPaymentSearch": {
+      "locator": "text=Reassign Payment Search",
+      "type": "button"
+    },
+    "AssociateMasterFileCombinedCraftChainRestaurantStatus": {
+      "locator": "name=Associate Master File/",
+      "type": "button"
+    },
+    "CombinedCraftAppID": {
+      "locator": "td[class='app-id'] a",
+      "type": "text"
+    },
+    "ReturnedCheckSearch": {
+      "locator": "text=Returned Check Search",
+      "type": "button"
+    },
+    "MiscIntakeItem": {
+      "locator": "text=Misc. Intake Item",
+      "type": "button",
+      "index": "4"
+    },
+    "SupportStaffDashboard": {
+      "locator": "text=Support Staff Dashboard",
+      "type": "button",
+      "index": "0"
+    },
+    "SupervisorDashboard": {
+      "locator": "text=Supervisor Dashboard",
+      "type": "button"
+    },
+    "InvestigatorDashboard": {
+      "locator": "text=Investigator Dashboard",
+      "type": "button"
+    },
+    "ComplaintIntakeForm": {
+      "locator": "text=Complaint Intake Form",
+      "type": "button"
+    },
+    "AssignmentIntakeForm": {
+      "locator": "text=Assignment Intake Form",
+      "type": "button"
+    },
+    "MeetingTrainingAssignmentIntakeForm": {
+      "locator": "text=Meeting/Training Assignment Intake Form",
+      "type": "button"
+    },
+    "EnfSearch": {
+      "locator": "ul>li:nth-child(3)>ul>li:nth-child(7)>a",
+      "type": "button"
+    },
+    "UnassignedCaseSearch": {
+      "locator": "text=Unassigned Case Search",
+      "type": "button"
+    },
+    "ViewWorkload": {
+      "locator": "text=View Workload",
+      "type": "button"
+    },
+    "EnfExecutiveSearch": {
+      "locator": "text=Executive Search",
+      "type": "button",
+      "index": "1"
+    },
+    "ComplaintSearch": {
+      "locator": "text=Complaint Search",
+      "type": "button"
+    },
+    "EnfMiscIntakeItem": {
+      "locator": "text=Misc. Intake Item",
+      "type": "button"
+    },
+    "GenericSearch": {
+      "locator": "text=Generic Search",
+      "type": "button",
+      "index": "1"
+    },
+    "ChairDashboard": {
+      "locator": "text=Chair Dashboard",
+      "type": "button",
+      "index": "1"
+    },
+    "AttorneyCustomSearch": {
+      "locator": "text=Attorney Custom Search",
+      "type": "button"
+    },
+    "GeneralCounselDashboard": {
+      "locator": "text=General Counsel Dashboard",
+      "type": "button"
+    },
+    "CounselSupportStaffDashboard": {
+      "locator": "text=Counsel Support Staff Dashboard",
+      "type": "button",
+      "index": "0"
+    },
+    "AttorneyDashboard": {
+      "locator": "li a:text('Attorney Dashboard')",
+      "type": "button"
+    },
+    "ExternalIntakeReferral": {
+      "locator": "text=External Intake Referral",
+      "type": "button"
+    },
+    "ReferralSearch": {
+      "locator": "text=Referral Search",
+      "type": "button"
+    },
+    "CounselGenericSearch": {
+      "locator": "text=Generic Search",
+      "type": "button",
+      "index": "0"
+    },
+    "SupportStaffCustomSearch": {
+      "locator": "text=Support Staff Custom Search",
+      "type": "button"
+    },
+    "DeputyGeneralCounselDashboard": {
+      "locator": "text=Deputy General Counsel Dashboard",
+      "type": "button"
+    },
+    "MergeCases": {
+      "locator": "text=Merge Cases",
+      "type": "button"
+    },
+    "CouExecutiveSearch": {
+      "locator": "text=Executive Search",
+      "type": "button",
+      "index": "2"
+    },
+    "CouMiscIntakeItem": {
+      "locator": "text=Misc. Intake Item",
+      "type": "button"
+    },
+    "HearingBureauReportReviewDashboard": {
+      "locator": "text=Hearing Bureau Report Review Dashboard",
+      "type": "button"
+    },
+    "HearingBureauDashboard": {
+      "locator": "text=Hearing Bureau Dashboard",
+      "type": "button"
+    },
+    "ALJDashboard": {
+      "locator": "text=ALJ Dashboard",
+      "type": "button"
+    },
+    "HeaViewWorkload": {
+      "locator": "text=View Workload",
+      "type": "button"
+    },
+    "HeaSearch": {
+      "locator": "ul>li:nth-child(5)>ul>li:nth-child(4)>a",
+      "type": "button"
+    },
+    "HeaExecutiveSearch": {
+      "locator": "text=Executive Search",
+      "type": "button",
+      "index": "3"
+    },
+    "HeaMiscIntakeItem": {
+      "locator": "text=Misc. Intake Item",
+      "type": "button"
+    },
+    "SecretarysLevel1Dashboard": {
+      "locator": "text=Secretary's Level 1 Dashboard",
+      "type": "button"
+    },
+    "SecretarysLevel2Dashboard": {
+      "locator": "text=Secretary's Level 2 Dashboard",
+      "type": "button"
+    },
+    "BoardMemberDashboard": {
+      "locator": "text=Board Member Dashboard",
+      "type": "button",
+      "index": "1"
+    },
+    "RefundSearch": {
+      "locator": "text=Refund Search",
+      "type": "button"
+    },
+    "PIODashboard": {
+      "locator": "text=PIO Dashboard",
+      "type": "button"
+    },
+    "SecChairDashboard": {
+      "locator": "text=Chair Dashboard",
+      "type": "button"
+    },
+    "ItemSearch": {
+      "locator": "text=Item Search",
+      "type": "button"
+    },
+    "SecExecutiveSearch": {
+      "locator": "text=Executive Search",
+      "type": "button",
+      "index": "4"
+    },
+    "RescindAlternatePenalty": {
+      "locator": "text=Rescind Alternate Penalty",
+      "type": "button"
+    },
+    "ScheduleFullBoard": {
+      "locator": "text=Schedule Full Board",
+      "type": "button"
+    },
+    "SecMiscIntakeItem": {
+      "locator": "text=Misc. Intake Item",
+      "type": "button"
+    },
+    "IntakeScheduleSessionForm": {
+      "locator": "text=Intake Schedule Session Form",
+      "type": "button"
+    },
+    "ATAPReviewDashboard": {
+      "locator": "text=ATAP Review Dashboard",
+      "type": "button"
+    },
+    "ApplicationSearch": {
+      "locator": "text=Application Search",
+      "type": "button"
+    },
+    "IntakeApplication": {
+      "locator": "text=Intake Application",
+      "type": "button"
+    },
+    "AtaChairDashboard": {
+      "locator": "text=Chair Dashboard",
+      "type": "button"
+    },
+    "ATAPSupportStaffDashboard": {
+      "locator": "text=ATAP Support Staff Dashboard",
+      "type": "button"
+    },
+    "ClassRoomSearch": {
+      "locator": "text=Class Room Search",
+      "type": "button"
+    },
+    "AtaGenericSearch": {
+      "locator": "ul>li:nth-child(7)>ul>li:nth-child(7)>a",
+      "type": "button"
+    },
+    "AtaExecutiveSearch": {
+      "locator": "text=Executive Search",
+      "type": "button",
+      "index": "5"
+    },
+    "AtaMiscIntakeItem": {
+      "locator": "text=Misc. Intake Item",
+      "type": "button"
+    },
+    "RefundQueue": {
+      "locator": "text=Refund Queue",
+      "type": "button",
+      "index": "0"
+    },
+    "DOLQueue": {
+      "locator": "text=DOL Queue",
+      "type": "button"
+    },
+    "DTFQueue": {
+      "locator": "text=DTF Queue",
+      "type": "button"
+    },
+    "RefRefundSearch": {
+      "locator": "text=Refund Search",
+      "type": "button"
+    },
+    "ManageLetterTemplate": {
+      "locator": "text=Mange Letter Template",
+      "type": "button"
+    },
+    "MasterReferenceDate": {
+      "locator": "text=Master Reference Data",
+      "type": "button"
+    },
+    "AdmExecutiveSearch": {
+      "locator": "text=Executive Search",
+      "type": "button",
+      "index": "6"
+    },
+    "ManageEmailTemplate": {
+      "locator": "text=Manage Email Template",
+      "type": "button"
+    },
+    "FormBuilder": {
+      "locator": "text=Form Builder",
+      "type": "button"
+    },
+    "ManageDataSource": {
+      "locator": "text=Manage Data Source",
+      "type": "button"
+    },
+    "ManageRolesAndPermissions": {
+      "locator": "text=Manage Role(s) and Permissions",
+      "type": "button"
+    },
+    "WorkflowStateManagement": {
+      "locator": "text=Workflow State Management",
+      "type": "button"
+    },
+    "user": {
+      "locator": "table label",
+      "type": "text"
+    },
+    "ManageLicensePermit": {
+      "locator": "text=Manage License/Permit",
+      "type": "button"
+    }
+
+  }
+}

@@ -1,0 +1,591 @@
+{
+  "commonActions": {
+    "startApplication": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "DevTools": "click"
+          }
+        },
+        {
+          "screen": "developerToolsPage",
+          "override": "true",
+          "formData": {
+            "applicationType": "df9f8143:4f5663d5",
+            "StartAppButton": "click"
+          }
+        },
+        {
+          "screen": "selectABusinessPage",
+          "formData": {
+            "bizNotListedRadio": "click",
+            "StartAppButton": "click"
+          }
+        }
+      ]
+    },
+    "startApplicationNYBE": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "NYBEDashboard",
+          "formData": {
+            "searchApplications": "click"
+          }
+        },
+        {
+          "screen": "NYBESearchApplications",
+          "override": "true",
+          "overrideTemplate": "NYBESearchApplications|searchBox|Bottling Permit (Licensee)",
+          "formData": {
+            "searchBox": "Aircraft Permit (Three Years)",
+            "searchButton": "click",
+            "CUSTOMFIELD_SAVEFIELD": "licenseType|searchBox|",
+            "howToApply": "click"
+          }
+        },
+        {
+          "screen": "NYBEPermitPage",
+          "formData": {
+            "applyOnline": "click",
+            "proceed": "click"
+          }
+        },
+        {
+          "screen": "SLALandingPage",
+          "formData": {
+            "loginToMylicenseNyGov": "click"
+          }
+        },
+        {
+          "screen": "selectABusinessPage",
+          "formData": {
+            "bizNotListedRadio": "click",
+            "StartAppButton": "click"
+          }
+        }
+      ]
+    },
+    "startApplicationNYBEOverview": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "NYBEDashboard",
+          "formData": {
+            "searchApplications": "click"
+          }
+        },
+        {
+          "screen": "NYBESearchApplications",
+          "override": "true",
+          "overrideTemplate": "NYBESearchApplications|searchBox|Bottling Permit (Licensee)",
+          "formData": {
+            "searchBox": "Aircraft Permit (Three Years)",
+            "searchButton": "click",
+            "CUSTOMFIELD_SAVEFIELD": "licenseType|searchBox|",
+            "overview": "click"
+          }
+        },
+        {
+          "screen": "NYBEPermitPage",
+          "formData": {
+            "applyOnlineHeader": "click"
+          }
+        },
+        {
+          "screen": "SLALandingPage",
+          "formData": {
+            "loginToMylicenseNyGov": "click"
+          }
+        },
+        {
+          "screen": "selectABusinessPage",
+          "formData": {
+            "bizNotListedRadio": "click",
+            "StartAppButton": "click"
+          }
+        }
+      ]
+    },
+    "startApplicationNYBEBase": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "NYBEDashboard",
+          "formData": {
+            "searchApplications": "click"
+          }
+        },
+        {
+          "screen": "NYBESearchApplications",
+          "override": "true",
+          "overrideTemplate": "NYBESearchApplications|searchBox|Bottling Permit (Licensee)",
+          "formData": {
+            "searchBox": "Aircraft Permit (Three Years)",
+            "searchButton": "click",
+            "CUSTOMFIELD_SAVEFIELD": "licenseType|searchBox|",
+            "howToApply": "click"
+          }
+        },
+        {
+          "screen": "NYBEPermitPage",
+          "formData": {
+            "applyOnline": "click",
+            "proceed": "click"
+          }
+        },
+        {
+          "screen": "SLALandingPage",
+          "formData": {
+            "loginToMylicenseNyGov": "click"
+          }
+        }
+      ]
+    },
+    "appDocUpload": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "docUploadPage",
+          "formData": {
+            "documentType": null,
+            "uploadButton": null,
+            "saveAndContinue": "click"
+          }
+        }
+      ]
+    },
+    "summaryToConfirmWithNoPayment": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "summaryPage",
+          "formData": {
+            "nextButton": "click"
+          }
+        },
+        {
+          "screen": "attestationPage",
+          "formData": {
+            "attestationConfirmed": "click",
+            "fullNameAttestation": "Tested with Playwright Automation",
+            "saveAndContinue": "click"
+          }
+        },
+        {
+          "screen": "paymentTypePage",
+          "formData": {
+            "submit": "click"
+          }
+        },
+        {
+          "screen": "appConfirmPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "confirm|application was successfully submitted"
+          }
+        }
+      ]
+    },
+    "summaryToConfirmSubmission": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "summaryPage"
+        },
+        {
+          "screen": "attestationPage"
+        },
+        {
+          "screen": "paymentTypePage"
+        },
+        {
+          "screen": "orderSummaryPage"
+        },
+        {
+          "screen": "paymentDetailsPage",
+          "formData": {
+            "cardNumber": "4888777777777774",
+            "exp_date": "0930",
+            "cvv": "123",
+            "company": "Test Company 1",
+            "firstName": "First Name",
+            "lastName": "Last Name",
+            "address": "100 Central Ave",
+            "city": "Albany",
+            "state": "NY",
+            "zip": "12206",
+            "chargesApplied": "click",
+            "submitPayment": "click",
+            "CUSTOMFIELD_WAIT": 10
+          }
+        },
+        {
+          "screen": "appConfirmPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "confirm|application was successfully submitted"
+          }
+        }
+      ]
+    },
+    "summaryToConfirmSubmissionNoFee": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "summaryPage"
+        },
+        {
+          "screen": "attestationPage"
+        },
+        {
+          "screen": "paymentTypePage"
+        },
+        {
+          "screen": "appConfirmPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "confirm|application was successfully submitted"
+          }
+        }
+      ]
+    },
+    "saveAppIdFromDash": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "viewSummaryAppID": "click"
+          }
+        },
+        {
+          "screen": "dashboardSummaryPage",
+          "formData": {
+            "CUSTOMFIELD_WAITFORCONTAINS": "error|Unable to find application.|NA-|RE-|SU-|TA-"
+          }
+        },
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "viewSummaryAppID": "click"
+          }
+        },
+        {
+          "screen": "dashboardSummaryPage",
+          "formData": {
+            "CUSTOMFIELD_WAITFORCONTAINS": "appID|NA-|RE-|SU-|TA-",
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|appID|Application ID:\\s*(.*?)\\s*[\\r\\n]"
+          }
+        }
+      ]
+    },
+    "selectSummary": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "applicationsTable|Application ID:|DICT.InitAppID|View Summary"
+          }
+        }
+      ]
+    },
+    "ClaimLicenseInPortal": {
+      "system": "SLA",
+      "env": "qa",
+      "steps": [
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "MyLicenses": "click"
+          }
+        },
+        {
+          "screen": "myLicensesPage",
+          "formData": {
+            "claimLicense": "click"
+          }
+        },
+        {
+          "screen": "businessClaimingPage",
+          "formData": {
+            "entityType": "DICT.entityType",
+            "legalName": "DICT.legalName",
+            "feinOrSsn": "DICT.FEIN",
+            "Continue": "click"
+          }
+        },
+        {
+          "screen": "businessClaimingPrincipalPage",
+          "formData": {
+            "PrincipalSsn": "DICT.principalSSN",
+            "Continue": "click"
+          }
+        },
+        {
+          "screen": "businessClaimingConfirmationPage",
+          "formData": {
+            "CUSTOMFIELD_SAVEFIELD": "claimPin|PinAlert|",
+            "Ok": "click"
+          }
+        },
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "MyLicenses": "click"
+          }
+        },
+        {
+          "screen": "myLicensesPage",
+          "formData": {
+            "claimLicense": "click"
+          }
+        },
+        {
+          "screen": "businessClaimingPage",
+          "formData": {
+            "hasPin": "click",
+            "pin": "DICT.claimPin",
+            "entityType": "DICT.entityType",
+            "legalName": "DICT.legalName",
+            "feinOrSsn": "DICT.FEIN",
+            "Continue": "click"
+          }
+        },
+        {
+          "screen": "businessClaimingPrincipalPage",
+          "formData": {
+            "PrincipalSsn": "DICT.principalSSN",
+            "Continue": "click"
+          }
+        },
+        {
+          "screen": "businessClaimingConfirmationPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "PinAlert|PIN verification is complete",
+            "Ok": "click"
+          }
+        },
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "MyLicenses": "click"
+          }
+        },
+        {
+          "screen": "myLicensesPage",
+          "formData": {
+            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "licensesTable|License Number:|DICT.LicenseID|View License Details",
+            "CUSTOMFIELD_WAIT": 10
+          }
+        }
+      ]
+    },
+    "appInfoToRepresentativePage": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "applicantInfoPage",
+          "formData": {
+            "businessEntityType": null,
+            "corporateStructure": null,
+            "fein": null,
+            "legalName": null,
+            "validateBusiness": null,
+            "CUSTOMFIELD_SAVEFIELD": "ApplicationID|saveApplicationID|:\\s*([A-Z]{2}-\\d{2}-\\d{6}-[A-Z])",
+            "CUSTOMFIELD_CONFIRMTEXT": "businessRecordNotFound|This business record was not found in our system. Please continue and it will be created after your application is approved.",
+            "addressLine1": null,
+            "city": null,
+            "country": null,
+            "state": null,
+            "county": null,
+            "validateAddress": null,
+            "useSelectedAddress": null,
+            "phoneCountryCode": null,
+            "phone": null,
+            "phoneExtension": null,
+            "useBusinessAddress": null,
+            "email": null,
+            "confirmEmail": null,
+            "website": null,
+            "validateBusiness|0": null,
+            "saveAndContinue": null
+          }
+        },
+        { "screen": "principalPage" },
+        { "screen": "representativePage" }
+      ]
+    },
+    "appInfoToRepresentativePageNoBusiness": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "applicantInfoPage",
+          "formData": {
+            "businessEntityType": null,
+            "corporateStructure": null,
+            "fein": null,
+            "legalName": null,
+            "validateBusiness": null,
+            "CUSTOMFIELD_SAVEFIELD": "ApplicationID|saveApplicationID|:\\s*([A-Z]{2}-\\d{2}-\\d{6}-[A-Z])",
+            "CUSTOMFIELD_CONFIRMTEXT": "businessRecordNotFound|This business record was not found in our system. Please continue and it will be created after your application is approved.",
+            "addressLine1": null,
+            "city": null,
+            "country": null,
+            "state": null,
+            "county": null,
+            "validateAddress": null,
+            "useSelectedAddress": null,
+            "phoneCountryCode": null,
+            "phone": null,
+            "phoneExtension": null,
+            "email": null,
+            "confirmEmail": null,
+            "website": null,
+            "validateBusiness|0": null,
+            "saveAndContinue": null
+          }
+        },
+        { "screen": "principalPage" },
+        { "screen": "representativePage" }
+      ]
+    },
+    "appInfoToRepresentativePageFromLicense": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "applicantInfoPage",
+          "formData": {
+            "validateAddress": null,
+            "useSelectedAddress": null,
+            "phoneCountryCode": null,
+            "phone": null,
+            "phoneExtension": null,
+            "saveAndContinue": null
+          }
+        },
+        {
+          "screen": "principalPage",
+          "formData": {
+            "validateAddress": null,
+            "useSelectedAddress": null,
+            "phoneCountryCode": null,
+            "phone": null,
+            "phoneExtension": null,
+            "saveAndContinue": null
+          }
+        },
+        { "screen": "representativePage" }
+      ]
+    },
+    "appInfoToRepresentativePageSave": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "applicantInfoPage",
+          "formData": {
+            "saveAndContinue": null
+          }
+        },
+        {
+          "screen": "principalPage",
+          "formData": {
+            "saveAndContinue": null
+          }
+        },
+        {
+          "screen": "representativePage",
+          "formData": {
+            "saveAndContinue": null
+          }
+        }
+      ]
+    },
+    "appInfoAndRepresentativePageSave": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "applicantInfoPage",
+          "formData": {
+            "saveAndContinue": null
+          }
+        },
+        {
+          "screen": "representativePage",
+          "formData": {
+            "saveAndContinue": null
+          }
+        }
+      ]
+    },
+    "withdrawApplication": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "applicationsTable|Application ID:|DICT.InitAppID|Withdraw Application"
+          }
+        },
+        { "screen": "withdrawalPage" }
+      ]
+    },
+    "SurrenderLicense": {
+      "system": "SLA",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "10",
+            "MyLicenses": "click"
+          }
+        },
+        {
+          "screen": "myLicensesPage",
+          "formData": {
+            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "licensesTable|License Number:|DICT.LicenseID|Surrender"
+          }
+        },
+        { "screen": "adSurrenderPage" },
+        { "screen": "docUploadPage" },
+        { "screen": "summaryPage" },
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "300",
+            "MyLicenses": "click",
+            "Home": "click",
+            "CUSTOMFIELD_WAIT|": "10",
+            "viewSummaryButton": "click"
+          }
+        },
+        {
+          "screen": "dashboardSummaryPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "10",
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|appID|Application ID:\\s*(.*?)\\s*[\\r\\n]"
+          }
+        }
+      ]
+    }
+
+  }
+}

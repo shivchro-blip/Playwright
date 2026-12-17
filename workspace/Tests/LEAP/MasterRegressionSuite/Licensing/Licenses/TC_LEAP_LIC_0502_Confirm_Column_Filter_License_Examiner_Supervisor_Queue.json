@@ -1,0 +1,192 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_LIC_0502_Confirm_Column_Filter_License_Examiner_Supervisor_Queue_Licenses_New",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Licensing",
+      "tags": [ "all", "Licensing", "Confirm_Column_Filter", "Confirm_Column_Filter_License", "TC_LEAP_LIC_0502_Confirm_Column_Filter_License_Examiner_Supervisor_Queue_Licenses_New" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "LicNewID|LicNewID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "LicNewIDFilter|DICT.LicNewID|LicNewApplicationsGrid|1|String|1|LicNewApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|2": "LicNewCounty|LicNewCounty|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "LicNewCountyFilter|DICT.LicNewCounty|LicNewApplicationsGrid|2|String|1|LicNewApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|3": "LicNewSubmitDate|LicNewSubmitDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "LicNewSubmitDateFilter|DICT.LicNewSubmitDate|LicNewApplicationsGrid|3|Date|1|LicNewApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|4": "LicNewLicenseDescription|LicNewLicenseDescription|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "LicNewLicenseDescriptionFilter|DICT.LicNewLicenseDescription|LicNewApplicationsGrid|4|String|1|LicNewApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|5": "LicNewLegalName|LicNewLegalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "LicNewLegalNameFilter|DICT.LicNewLegalName|LicNewApplicationsGrid|5|String|1|LicNewApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|6": "LicNewPriority|LicNewPriority|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "LicNewPriorityFilter|DICT.LicNewPriority|LicNewApplicationsGrid|6|String|1|LicNewApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|7": "LicNew500Ft|LicNew500Ft|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|7": "LicNew500FtFilter|DICT.LicNew500Ft|LicNewApplicationsGrid|7|String|1|LicNewApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|8": "LicNewStatus|LicNewStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|8": "LicNewStatusFilter|DICT.LicNewStatus|LicNewApplicationsGrid|8|String|1|LicNewApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|9": "LicNewLastUpdateDate|LicNewLastUpdateDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|9": "LicNewLastUpdateDateFilter|DICT.LicNewLastUpdateDate|LicNewApplicationsGrid|9|Date|1|LicNewApplicationsGridPageButton|3|False"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "LicNewID|LicNewID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "LicNewIDFilter|DICT.LicNewID|LicNewApplicationsGrid|1|String|1|LicNewApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|2": "LicNewCounty|LicNewCounty|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "LicNewCountyFilter|DICT.LicNewCounty|LicNewApplicationsGrid|2|String|1|LicNewApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|3": "LicNewSubmitDate|LicNewSubmitDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "LicNewSubmitDateFilter|DICT.LicNewSubmitDate|LicNewApplicationsGrid|3|Date|1|LicNewApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|4": "LicNewLicenseDescription|LicNewLicenseDescription|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "LicNewLicenseDescriptionFilter|DICT.LicNewLicenseDescription|LicNewApplicationsGrid|4|String|1|LicNewApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|5": "LicNewLegalName|LicNewLegalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "LicNewLegalNameFilter|DICT.LicNewLegalName|LicNewApplicationsGrid|5|String|1|LicNewApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|6": "LicNewPriority|LicNewPriority|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "LicNewPriorityFilter|DICT.LicNewPriority|LicNewApplicationsGrid|6|String|1|LicNewApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|7": "LicNew500Ft|LicNew500Ft|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|7": "LicNew500FtFilter|DICT.LicNew500Ft|LicNewApplicationsGrid|7|String|1|LicNewApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|8": "LicNewStatus|LicNewStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|8": "LicNewStatusFilter|DICT.LicNewStatus|LicNewApplicationsGrid|8|String|1|LicNewApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|9": "LicNewLastUpdateDate|LicNewLastUpdateDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|9": "LicNewLastUpdateDateFilter|DICT.LicNewLastUpdateDate|LicNewApplicationsGrid|9|Date|1|LicNewApplicationsGridPageButton|3|True"
+          }
+        }
+
+      ]
+    },
+
+    {
+      "testCaseID": "TC_LEAP_LIC_0502_Confirm_Column_Filter_License_Examiner_Supervisor_Queue_Permits_New",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Licensing",
+      "tags": [ "all", "Licensing", "Confirm_Column_Filter", "Confirm_Column_Filter_License", "TC_LEAP_LIC_0502_Confirm_Column_Filter_License_Examiner_Supervisor_Queue_Permits_New" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "LicensesOrPermits": "Permits",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "PerNewID|PerNewID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "PerNewIDFilter|DICT.PerNewID|PerNewApplicationsGrid|1|String|1|PerNewApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|2": "PerNewSubmitDate|PerNewSubmitDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "PerNewSubmitDateFilter|DICT.PerNewSubmitDate|PerNewApplicationsGrid|2|Date|1|PerNewApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|3": "PerNewLicenseDescription|PerNewLicenseDescription|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "PerNewLicenseDescriptionFilter|DICT.PerNewLicenseDescription|PerNewApplicationsGrid|3|String|1|PerNewApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|4": "PerNewEventDate|PerNewEventDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "PerNewEventDateFilter|DICT.PerNewEventDate|PerNewApplicationsGrid|4|Date|1|PerNewApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|5": "PerNewLegalName|PerNewLegalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "PerNewLegalNameFilter|DICT.PerNewLegalName|PerNewApplicationsGrid|5|String|1|PerNewApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|6": "PerNewPriority|PerNewPriority|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "PerNewPriorityFilter|DICT.PerNewPriority|PerNewApplicationsGrid|6|String|1|PerNewApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|7": "PerNewAddressEvent|PerNewAddressEvent|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|7": "PerNewAddressEventFilter|DICT.PerNewAddressEvent|PerNewApplicationsGrid|7|String|1|PerNewApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|8": "PerNewStatus|PerNewStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|8": "PerNewStatusFilter|DICT.PerNewStatus|PerNewApplicationsGrid|8|String|1|PerNewApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|9": "PerNewLastUpdateDate|PerNewLastUpdateDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|9": "PerNewLastUpdateDateFilter|DICT.PerNewLastUpdateDate|PerNewApplicationsGrid|9|Date|1|PerNewApplicationsGridPageButton|3|False"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "LicensesOrPermits": "Permits",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "PerNewID|PerNewID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "PerNewIDFilter|DICT.PerNewID|PerNewApplicationsGrid|1|String|1|PerNewApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|2": "PerNewSubmitDate|PerNewSubmitDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "PerNewSubmitDateFilter|DICT.PerNewSubmitDate|PerNewApplicationsGrid|2|Date|1|PerNewApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|3": "PerNewLicenseDescription|PerNewLicenseDescription|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "PerNewLicenseDescriptionFilter|DICT.PerNewLicenseDescription|PerNewApplicationsGrid|3|String|1|PerNewApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|4": "PerNewEventDate|PerNewEventDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "PerNewEventDateFilter|DICT.PerNewEventDate|PerNewApplicationsGrid|4|Date|1|PerNewApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|5": "PerNewLegalName|PerNewLegalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "PerNewLegalNameFilter|DICT.PerNewLegalName|PerNewApplicationsGrid|5|String|1|PerNewApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|6": "PerNewPriority|PerNewPriority|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "PerNewPriorityFilter|DICT.PerNewPriority|PerNewApplicationsGrid|6|String|1|PerNewApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|7": "PerNewAddressEvent|PerNewAddressEvent|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|7": "PerNewAddressEventFilter|DICT.PerNewAddressEvent|PerNewApplicationsGrid|7|String|1|PerNewApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|8": "PerNewStatus|PerNewStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|8": "PerNewStatusFilter|DICT.PerNewStatus|PerNewApplicationsGrid|8|String|1|PerNewApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|9": "PerNewLastUpdateDate|PerNewLastUpdateDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|9": "PerNewLastUpdateDateFilter|DICT.PerNewLastUpdateDate|PerNewApplicationsGrid|9|Date|1|PerNewApplicationsGridPageButton|3|True"
+          }
+        }
+
+      ]
+    }
+
+
+
+
+
+
+
+  ]
+}

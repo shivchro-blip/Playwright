@@ -1,0 +1,168 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_COUNSEL_006_Plea_Accepted_Non_Calendar_Yes_-_Validate_received_in_Sec_Level_1_as_Non_Calendar_with_Offer",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Counsel",
+      "tags": [ "all", "Counsel", "TC_LEAP_COUNSEL_006_Plea_Accepted_Non_Calendar_Yes_-_Validate_received_in_Sec_Level_1_as_Non_Calendar_with_Offer" ],
+      "developer": "Owen",
+      "steps": [
+        { "commonAction": "CounselIntakeToAttachNOPResponse" },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "AttorneyDashboard": "click"
+          }
+        },
+        {
+          "screen": "AttorneyDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_SEARCHREFRESH": "MyQueueFilter|DICT.CaseID|AssertMyQueueID|5",
+            "PleaCaseID": null
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "TaskDecision": "Plea Accepted"
+          }
+        },
+        {
+          "screen": "PrepareMemoPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "NonCalendarItemValidate|Non Calendar Item?:",
+            "CivilPenalty": "1000",
+            "Cancellation": null,
+            "Memo": null,
+            "NonCalendarYes": null,
+            "Submit": null,
+            "Yes": null
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel1Dashboard",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "CUSTOMFIELD_SEARCHREFRESH": "DisciplinaryCaseFilter|DICT.CaseID|AssertDisciplicaryCaseID|5",
+            "EditCaseID": null
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "RecommendForReturnNo": null,
+            "NotesTextarea": null,
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel2Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel2Dashboard",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "CUSTOMFIELD_SEARCHREFRESH": "DisciplinaryCaseFilter|DICT.CaseID|AssertApplicationID|5",
+            "EditCaseID": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "AssignMember_QA": "DICT.username[2]|DICT.username[1]",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "BoardMemberDashboard": "click"
+          }
+        },
+        {
+          "screen": "BoardMemberDashboard",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "ReviewNonFullBoardCalendarItemGrid": "fill|2|Case ID|DICT.CaseID",
+            "CUSTOMFIELD_WAIT|": 5,
+            "Edit": null
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "ReducedToCivilPenalty": "500",
+            "ReducedToLetterOfWarning": null,
+            "Approved": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel1Dashboard",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "CUSTOMFIELD_SEARCHREFRESH": "DisciplinaryCaseFilter|DICT.CaseID|AssertDisciplicaryCaseID|5",
+            "EditCaseID": null
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Preview": "click",
+            "CUSTOMFIELD_WAIT": 5,
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "ItemSearch": "click"
+          }
+        },
+        {
+          "screen": "ItemSearch",
+          "formData": {
+            "SelectParameter": "Case ID",
+            "SelectValueInput": "DICT.CaseID",
+            "CUSTOMFIELD_WAIT": 3,
+            "Submit": "click",
+            "CUSTOMFIELD_WAIT|": 3,
+            "ValidateCase": null
+          }
+        },
+        {
+          "screen": "CommunicationsPage",
+          "formData": {
+            "CommunicationsTab": "click"
+
+          }
+        }
+      ]
+    }
+  ]
+}

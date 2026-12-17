@@ -1,0 +1,294 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_HEARING_004_Adjournment_Granted_Approved",
+      "system": "LEAP",
+      "env": "UT",
+      "module": "Hearing",
+      "tags": [ "all", "Hearing", "TC_LEAP_HEARING_004_Adjournment_Granted_Approved" ],
+      "developer": "Tyrell",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 3,
+            "NewApplication": "click",
+            "NewLicense": "click",
+            "CountyDropDown": "click",
+            "Albany": "click",
+            "LicenseDropDown": "click",
+            "BottleClubLiquor": "click",
+            "AddPermitButton": "click",
+            "Next": "click",
+            "Continue": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "5",
+            "ApplicantInfoTab": "click"
+          }
+        },
+        {
+          "screen": "ApplicationInformation",
+          "formData": {
+            "IndividualOrganization": "1",
+            "CorporateStructure": "1",
+            "FirstName": null,
+            "MiddleName": null,
+            "LastName": null,
+            "Suffix": "1",
+            "SSN": null,
+            "AddressLine1": null,
+            "SelectCountryRegion": null,
+            "SearchboxCountryRegion": null,
+            "SelectCountryRegionList": null,
+            "SelectStateProvince": null,
+            "SearchboxStateProvince": null,
+            "SelectStateProvinceList": null,
+            "City": null,
+            "Zip": null,
+            "ValidateAddress": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "PleaseConfirm|Please Confirm",
+            "SuggestedAddress": "click",
+            "ValidateContinue": "click",
+            "PhoneNumberType": "1",
+            "CountryCode": "1",
+            "ContactPhoneNumber": null,
+            "Extension": "123",
+            "Email": null,
+            "ConfirmEmail": null,
+            "BusinessWebsite": null,
+            "DBA": null,
+            "IsMailingAddressSame": "null",
+            "IsMailingAddressSame|": "click",
+            "PremisesAddressLine1": "1 E 3rd St",
+            "PremisesCity": "New York",
+            "SelectPremisesCountryRegion": null,
+            "SearchboxPremisesCountryRegion": null,
+            "SelectPremisesCountryRegionList": null,
+            "SelectPremisesStateProvince": null,
+            "SearchboxPremisesStateProvince": null,
+            "SelectPremisesStateProvinceList": null,
+            "PremisesZip": "10003",
+            "ValidateAddressBus": "click",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "PleaseConfirm|Please Confirm",
+            "SuggestedAddressBus": "click",
+            "ValidateContinueBus": "click",
+            "PhoneNumberTypeBus": "1",
+            "CountryCodeBus": "1",
+            "ContactPhoneNumberBus": "5183900829",
+            "ExtensionBus": "123",
+            "Save": "click",
+            "Next": "click"
+          }
+        },
+        {
+          "screen": "PrincipalPage",
+          "formData": {
+            "FirstName": null,
+            "MiddleName": null,
+            "LastName": null,
+            "Suffix": "1",
+            "SSN": null,
+            "SSN|": "click",
+            "CUSTOMFIELD_KEYBOARD": "SSN|Tab",
+            "CUSTOMFIELD_KEYBOARD|": "SSN|Tab",
+            "CUSTOMFIELD_TYPEDATE": "-|7700",
+            "CUSTOMFIELD_KEYBOARD|8": "SSN|Enter",
+            "Search": "click",
+            "CUSTOMFIELD_WAIT": 1,
+            "Ok": "click",
+            "ConvictedOfCrime": "1",
+            "AddressLine1": "1 E 3rd St",
+            "AddressLine2": "Apt 3",
+            "City": "New York",
+            "Zip": "10003",
+            "SelectCounty": null,
+            "SearchboxCounty": null,
+            "SelectCountyList": null,
+            "ValidateAddress": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "PleaseConfirm|Please Confirm",
+            "SuggestedAddress": "click",
+            "ValidateContinue": "click",
+            "PhoneNumberType": "1",
+            "ContactPhoneNumber": null,
+            "Email": null,
+            "ConfirmEmail": null,
+            "PercentageOfOwnership": "99",
+            "FingerPrintReviewed": "click",
+            "PrincipalTitle": "1",
+            "NumberOfShares": "2",
+            "SignatureYes": "setchecked",
+            "AddPrincipal": "click",
+            "Save": "click",
+            "Next": "click"
+          }
+        },
+        {
+          "screen": "Representative",
+          "formData": {
+            "FeesAndBond": "click"
+          }
+        },
+        {
+          "screen": "FeesAndBond",
+          "override": "true",
+          "formData": {
+            "AddCheck": "click",
+            "CUSTOMFIELD_SAVEFIELD": "Fee|FeeAmount|\\$(\\d+)",
+            "PaymentSource": "click",
+            "Lockbox": "click",
+            "CheckMoneyOrderNo": "556445",
+            "BatchNo": "123454",
+            "ItemNo": "12348794",
+            "SLAReceivedDate": "click",
+            "Today": "click",
+            "Amount": "DICT.Fee",
+            "ApplyPayments": "click",
+            "DollarSign": "click",
+            "checkMoneyOrder": "click",
+            "PaymentOption": "click",
+            "PlusSign": "click",
+            "Save": "click",
+            "Next": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "PreviewSubmit": "click",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "WaitForSubmission",
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|AssertAppID|5",
+                "EditId": null
+            }
+        },
+        {
+          "screen": "HearingPage",
+          "formData": {
+            "ActionsTab": "click",
+            "Schedule500FootHear": null,
+            "HearingDate": null,
+            "HearingDateToday": null,
+            "HearingTime": null,
+            "HearingTimeNow": null,
+            "HearingLocation500Ft": "New York State Liquor Authority - NYC",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "HEARING": "click",
+            "HearingBureauDashboard": "click"
+          }
+        },
+        {
+          "screen": "HearBureauDashboardPage",
+            "formData": {
+                "SelectQueue": "Licensing",
+                "CUSTOMFIELD_SEARCHREFRESH": "AppIdFilter|DICT.InitAppID|AssertCaseID|5",
+                "EditCaseId": "click"
+            }
+        },
+        {
+          "screen": "HearBureauDashboardPage",
+          "formData": {
+            "Documents": "click"
+          }
+        },
+        {
+          "screen": "HearDocumentsPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "DocDescription": null,
+            "DocType": "REQUEST FOR ADJOURNMENT",
+            "ReceivedDate": null,
+            "TodaySelect": null,
+            "AttachDisapprovalDoc": null,
+            "CUSTOMFIELD_WAIT|1": 5,
+            "Confirm": "click",
+            "Actions": "click"
+          }
+        },
+
+        {
+          "screen": "HearAssignmentPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "AssignedALJ": "DICT.username[2]|DICT.username[1]",
+            "AssignedALJSelect": "click",
+            "CUSTOMFIELD_WAIT|1": 5,
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "HEARING": "click",
+            "ALJDashboard": "click"
+          }
+        },
+        {
+          "screen": "HearALJQueuePage",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "CaseAppIdFilter|DICT.InitAppID|AssertCaseID|5",
+                "EditCaseAppId": "click"
+            }
+        },
+        {
+          "screen": "HearingDetails",
+            "formData": {
+                "GrandHearing": "click",
+                "CommunicationType_QA": "Email",
+                "Submit": "click",
+                "Yes": "click"
+
+            }
+        }
+      ]
+
+
+
+    }
+  ]
+}

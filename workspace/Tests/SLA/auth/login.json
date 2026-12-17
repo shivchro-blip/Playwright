@@ -1,0 +1,24 @@
+{
+  "steps": [
+    {
+      "screen": "NYBEcusthelp",
+      "formData": {
+        "loginregister": "click"
+      }
+    },
+    {
+      "screen": "SLALandingPage",
+      "formData": {
+        "login": "click"
+      }
+    },
+    {
+      "screen": "SLALoginPage",
+      "formData": {
+        "username": "ENV.SLA_DEV_USERNAME",
+        "password": "ENV.SLA_DEV_PASSWORD",
+        "submit": "click"
+      }
+    }
+  ]
+}

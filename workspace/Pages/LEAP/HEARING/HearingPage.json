@@ -1,0 +1,78 @@
+{
+    "fields": {
+        "HearingTab": {
+            "locator": "//span[normalize-space()='Hearing']",
+            "type": "button",
+            "index": "0"
+        },
+        "ActionsTab": {
+            "locator": "//span[normalize-space()='Actions']",
+            "type": "button",
+            "index": "0"
+        },
+        "WitnessAttendeesClick": {
+            "locator": "kendo-searchbar input",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "WitnessAttendeesClick_QA": {
+            "locator": "input[kendosearchbar]",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "AddWitness": {
+            "locator": "li[role='option']",
+            "type": "button",
+            "index": "0",
+            "autoGen": "click"
+        },
+        "HearingDate": {
+            "locator": "button[aria-label='Toggle calendar']",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "HearingDateToday": {
+            "locator": "span:text('Today')",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "HearingDateToday_QA": {
+            "locator": "span:text('Today')",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "HearingTime": {
+            "locator": "button[aria-label='Toggle time list']",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "HearingTimeNow": {
+            "locator": "button[title='Select now']",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "HearingLocation": {
+            "locator": "select[formcontrolname='hearingLocationId']",
+            "type": "select"
+        },
+        "HearingLocation500Ft": {
+            "locator": "select[name='selectedLocation']",
+            "type": "select"
+        },
+        "Submit": {
+            "locator": "input[value='Submit']",
+            "type": "button"
+        },
+        "Yes": {
+            "locator": ".k-button-text:text('Yes')",
+            "type": "button"
+        },
+        "Schedule500FootHear": {
+            "locator": "input[id='is500FootApprovedYes']",
+            "type": "button",
+            "autoGen": "click"
+        }
+
+    }
+
+}

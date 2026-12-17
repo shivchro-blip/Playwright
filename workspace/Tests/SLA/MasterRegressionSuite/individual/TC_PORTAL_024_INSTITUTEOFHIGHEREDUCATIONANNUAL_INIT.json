@@ -1,0 +1,22 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_024_INSTITUTEOFHIGHEREDUCATIONANNUAL_INIT",
+      "system": "SLA",
+      "env": "dev",
+      "module": "Individual",
+      "tags": [ "all", "portal", "individual", "TC_PORTAL_024_INSTITUTEOFHIGHEREDUCATIONANNUAL_INIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE",
+          "override": "NYBESearchApplications|searchBox|Institution of Higher Education (Annual)"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicationDetailsPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" },
+        { "commonAction": "saveAppIdFromDash" }
+      ]
+    }
+  ]
+}

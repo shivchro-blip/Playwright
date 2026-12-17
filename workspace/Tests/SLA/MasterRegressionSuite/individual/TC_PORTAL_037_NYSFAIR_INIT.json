@@ -1,0 +1,22 @@
+{
+	"testCases": [
+		{
+			"testCaseID": "TC_PORTAL_037_NYSFAIR_INIT",
+			"system": "SLA",
+			"env": "dev",
+			"module": "Individual",
+			"tags": [ "all", "portal", "individual", "TC_PORTAL_037_NYSFAIR_INIT" ],
+			"steps": [
+				{
+					"commonAction": "startApplicationNYBEOverview",
+					"override": "NYBESearchApplications|searchBox|NYS Fair Permit"
+				},
+				{ "commonAction": "appInfoToRepresentativePageNoBusiness" },
+				{ "screen": "applicationDetailsPage" },
+				{ "commonAction": "appDocUpload" },
+				{ "commonAction": "summaryToConfirmSubmission" },
+				{ "commonAction": "saveAppIdFromDash" }
+			]
+		}
+	]
+}

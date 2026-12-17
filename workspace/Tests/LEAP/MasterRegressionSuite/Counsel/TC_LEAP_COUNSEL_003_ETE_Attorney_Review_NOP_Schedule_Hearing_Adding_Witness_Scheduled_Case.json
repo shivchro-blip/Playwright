@@ -1,0 +1,160 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_COUNSEL_003_ETE_Attorney_Review_NOP_Schedule_Hearing_Adding_Witness_Scheduled_Case",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Counsel",
+      "tags": [ "all", "Counsel", "TC_LEAP_COUNSEL_003_ETE_Attorney_Review_NOP_Schedule_Hearing_Adding_Witness_Scheduled_Case" ],
+      "developer": "Owen",
+      "steps": [
+        { "commonAction": "CounselIntakeToAttachNOPResponse" },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "AttorneyDashboard": "click"
+          }
+        },
+        {
+          "screen": "AttorneyDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_SEARCHREFRESH": "MyQueueFilter|DICT.CaseID|AssertMyQueueID|5",
+            "PleaCaseID": null
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "TaskDecisionClick": null,
+            "TaskDecision": "Prepare Acknowledgment & Discovery"
+          }
+        },
+        {
+          "screen": "DiscoveryPage",
+          "formData": {
+            "DiscoveryTab": "click",
+            "DiscoveryTemplateOtherPlea": null,
+            "NotGuilty": null,
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "AttorneyDashboard": "click"
+          }
+        },
+        {
+          "screen": "AttorneyDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_SEARCHREFRESH": "MyQueueFilter|DICT.CaseID|AssertMyQueueID|5",
+            "WorkflowHistoryCaseID": null
+          }
+        },
+        {
+          "screen": "CommunicationsPage",
+          "formData": {
+            "CommunicationsTab": "click"
+          }
+        },
+        {
+          "screen": "Documents",
+          "formData": {
+            "DocumentsTab": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "AttorneyDashboard": "click"
+          }
+        },
+        {
+          "screen": "AttorneyDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_SEARCHREFRESH": "MyQueueFilter|DICT.CaseID|AssertMyQueueID|5",
+            "EditCaseID": null
+          }
+        },
+        {
+          "screen": "WitnessPage",
+          "formData": {
+            "WitnessTab": "click",
+            "WitnessType": "PD",
+            "WitnessFirstName": null,
+            "WitnessLastName": null,
+            "WitnessEmailAddress": null,
+            "AddressLine1": null,
+            "AddressLine2": null,
+            "City": null,
+            "Zip": null,
+            "ValidateAddress": null,
+            "SuggestedAddress": null,
+            "ValidateContinue": null,
+            "DocumentType": null,
+            "NoticeOfPleading": null,
+            "AttachDocument": null,
+            "Confirm": null,
+            "AddWitness": null
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "AttorneyDashboard": "click"
+          }
+        },
+        {
+          "screen": "AttorneyDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_SEARCHREFRESH": "MyQueueFilter|DICT.CaseID|AssertMyQueueID|5",
+            "EditCaseID": null
+          }
+        },
+        {
+          "screen": "HearingPage",
+          "formData": {
+            "HearingTab": "click",
+            "WitnessAttendeesClick_QA": null,
+            "AddWitness": null,
+            "HearingDate": null,
+            "HearingDateToday_QA": null,
+            "HearingTime": null,
+            "HearingTimeNow": null,
+            "HearingLocation": "New York State Liquor Authority - NYC",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "HEARING": "click",
+            "HearingBureauDashboard": "click"
+          }
+        },
+        {
+          "screen": "HearingBureauDashboard",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "CUSTOMFIELD_SEARCHREFRESH": "DisciplinaryCaseFilter|DICT.CaseID|AssertCaseID|5",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditCaseID": null
+          }
+        },
+        {
+          "screen": "Documents",
+          "formData": {
+            "DocumentsTab": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "DocumentList|Notice of Pleading"
+          }
+        }
+      ]
+    }
+  ]
+}

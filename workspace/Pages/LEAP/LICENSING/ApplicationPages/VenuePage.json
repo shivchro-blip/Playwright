@@ -1,0 +1,103 @@
+{
+    "fields": {
+        "VenueTab": {
+            "locator": "//span[normalize-space()='Venue']",
+            "type": "button"
+        },
+        "WhereEventHeld": {
+            "locator": "kendo-svgicon",
+            "type": "button",
+            "index": "0"
+        },
+        "WhereEventHeldButton": {
+            "locator": "kendo-svgicon",
+            "type": "button",
+            "index": "2"
+        },
+        "Inside": {
+            "locator": "text=Inside",
+            "type": "button",
+            "index": "0"
+        },
+        "NumberOfEntrances": {
+            "locator": "input",
+            "type": "text",
+            "index": "1",
+            "autoGen": "getIntBetween(1, 10)"
+        },
+        "NumberOfRestrooms": {
+            "locator": "input",
+            "type": "text",
+            "index": "2",
+            "autoGen": "getIntBetween(1,10)"
+        },
+        "NumberOfAttendees": {
+            "locator": "input",
+            "type": "text",
+            "index": "3",
+            "autoGen": "getIntBetween(1,10)"
+        },
+        "HeldOnLicensedPremises": {
+            "locator": "kendo-svgicon",
+            "type": "button",
+            "index": "2"
+        },
+        "HeldOnLicensedPremisesButton": {
+            "locator": "kendo-svgicon",
+            "type": "button",
+            "index": "2"
+        },
+        "HeldOnLicensedPremiseNo": {
+            "locator": "[role='option']",
+            "type": "button",
+            "index": "0"
+        },
+        "HasPremisesEverBeenLicensed": {
+            "locator": "kendo-svgicon",
+            "type": "button",
+            "index": "2"
+        },
+        "HasPremisesEverBeenLicensedButton": {
+            "locator": "kendo-combobox button",
+            "type": "button",
+            "index": "2"
+        },
+        "Unknown": {
+            "locator": "text=Unknown",
+            "type": "button",
+            "index": "0"
+        },
+        "NameOfPlace": {
+            "locator": "input",
+            "type": "text",
+            "index": "6",
+            "autoGen": "name"
+        },
+        "TelephoneNumber": {
+            "locator": "input",
+            "type": "text",
+            "index": "7",
+            "autoGen": "phone"
+        },
+        "NameOfLandlord": {
+            "locator": "input",
+            "type": "text",
+            "index": "8",
+            "autoGen": "name"
+        },
+        "Save": {
+            "locator": "Save",
+            "type": "button",
+            "role": "button"
+        },
+        "Next": {
+            "locator": "text=Next",
+            "type": "button"
+        },
+        "Security": {
+            "locator": "//span[normalize-space()='Security']",
+            "type": "button",
+            "index": "0"
+        }
+    }
+}

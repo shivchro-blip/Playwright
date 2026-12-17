@@ -1,0 +1,63 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_S001_SURRENDER_MAIN",
+      "system": "SLA",
+      "env": "qa",
+      "module": "Regression",
+      "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_SURRENDER_MAIN" ],
+      "steps": [
+        {
+          "testCase": "TC_PORTAL_001_AIRCRAFT3YR_INIT"
+        },
+        {
+          "testCase": "TC_PORTAL_LEAP_APPROVAL"
+        },
+        {
+          "testCase": "TC_PORTAL_S001_SURRENDER"
+        }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_LEAP_APPROVAL",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Regression",
+      "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_SURRENDER" ],
+      "steps": [
+        { "commonAction": "LeapApproval" },
+        { "commonAction": "LeapGetLicenseFromApp" }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_S001_SURRENDER",
+      "system": "SLA",
+      "env": "qa",
+      "module": "Regression",
+      "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_SURRENDER" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE"
+        },
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "300",
+            "MyLicenses": "click"
+          }
+        },
+        {
+          "screen": "myLicensesPage",
+          "formData": {
+            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "licensesTable|License Number:|DICT.LicenseID|Surrender"
+          }
+        },
+        { "screen": "adSurrenderPage" },
+        { "screen": "docUploadPage" },
+        { "screen": "summaryPage" },
+        { "commonAction": "saveAppIdFromDash" }
+
+      ]
+    }
+  ]
+}

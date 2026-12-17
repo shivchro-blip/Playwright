@@ -1,0 +1,96 @@
+{
+    "fields": {
+        "GISReportTab": {
+            "locator": "//span[normalize-space()='GIS Report']",
+            "type": "button",
+            "index": "0"
+        },
+        "ID": {
+            "locator": "text=ID:",
+            "index": 0
+        },
+        "LegalName": {
+            "locator": "text=Legal Name:",
+            "index": 0
+        },
+        "ClosestLiquorStores": {
+            "locator": "span:has-text('Closest Liquor Stores')",
+            "index": 0
+        },
+        "ChurchesWithin500Feet": {
+            "locator": "span:has-text('Churches Within 500 Feet')",
+            "index": 0
+        },
+        "SchoolsWithin500Feet": {
+            "locator": "span:has-text('Schools Within 500 Feet')",
+            "index": 0
+        },
+        "OnPremiseLicensesWithin750Feet": {
+            "locator": "span:has-text('On Premise Licenses Within 750 Feet')",
+            "index": 0
+        },
+        "PendingLicensesWithin750Feet": {
+            "locator": "span:has-text('Pending Licenses Within 750 Feet')",
+            "index": 0
+        },
+        "#ColumnHeader": {
+            "locator": "th[role='columnheader'] span:has-text('#')",
+            "index": 0
+        },
+        "NameColumnHeader": {
+            "locator": "th[role='columnheader'] span:has-text('Name')",
+            "index": 0
+        },
+        "AddressColumnHeader": {
+            "locator": "th[role='columnheader'] span:has-text('Address')",
+            "index": 0
+        },
+        "ApproxDistanceColumnHeader": {
+            "locator": "th[role='columnheader'] span:has-text('Approx. Distance')",
+            "index": 0
+        },
+        "ReportReceivedColumnHeader": {
+            "locator": "th[role='columnheader'] span:has-text('Gross Sales Report Received')",
+            "index": 0
+        },
+        "SendToEnforcementColumnHeader": {
+            "locator": "th[role='columnheader'] span:has-text('Send To Enforcement')",
+            "index": 0
+        },
+        "MailNotificationColumnHeader": {
+            "locator": "th[role='columnheader'] span:has-text('Mail 200 Foot Notification')",
+            "index": 0
+        },
+        "Checkbox": {
+            "locator": "input[class='ng-star-inserted']",
+            "type": "checkbox",
+            "index": 0
+        },
+        "RequestGrossSalesReport": {
+            "locator": "text=Request Gross Sales Report",
+            "type": "button",
+            "index": 0
+        },
+        "Ok": {
+            "locator": "text=Ok",
+            "type": "button"
+        },
+        "Next": {
+            "locator": "text=Next",
+            "type": "button",
+            "index": 0
+        },
+        "SchoolsSendToEnforcement": {
+            "locator": "div[class='col-12 col-md-12 mx-auto form-wrapper']:has(span:text('Schools Within 500 Feet')) [aria-colindex='5'] input",
+            "type": "button"
+        },
+        "SchoolsMail200Notification": {
+            "locator": "div[class='col-12 col-md-12 mx-auto form-wrapper']:has(span:text('Schools Within 500 Feet')) [aria-colindex='6'] input",
+            "type": "button"
+        },
+        "SchoolsGenerate200FootRequestNotification": {
+            "locator": "button:text('Generate 200 foot request notification')",
+            "type": "button"
+        }
+    }
+}

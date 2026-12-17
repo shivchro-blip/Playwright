@@ -1,0 +1,55 @@
+{
+	"commonActions": {
+		"dashToLBQueue": {
+			"system": "SLA",
+			"env": "dev",
+			"steps": [
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"LICENSING": "click",
+						"Dashboard": "hover",
+						"ExaminerQueue": "click"
+					}
+				},
+				{
+					"screen": "ExaminerQueuePage",
+					"formData": {
+						"Queue": "Licensing Examiner Queue",
+						"CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+						"CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|ApplicationID|5",
+						"Edit": "click"
+					}
+				},
+
+				{
+					"screen": "NotesPage",
+					"formData": {
+						"Notes": "click",
+						"CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+						"Actions": "click"
+					}
+				},
+				{
+					"screen": "InitialReviewPage",
+					"override": "true",
+					"formData": {
+						"CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+						"CUSTOMFIELD_CONFIRMTEXT": "Decision|Select",
+						"Decision": "Send to Licensing Board",
+						"Submit": "click",
+						"Yes": "click"
+					}
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"LICENSING": "click",
+						"Dashboard": "hover",
+						"LbQueue": "click"
+					}
+				}
+			]
+		}
+	}
+}

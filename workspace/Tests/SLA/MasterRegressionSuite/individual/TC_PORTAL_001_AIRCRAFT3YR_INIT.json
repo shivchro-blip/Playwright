@@ -1,0 +1,23 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_001_AIRCRAFT3YR_INIT",
+      "system": "SLA",
+      "env": "qa",
+      "module": "Individual",
+      "tags": [ "all", "portal", "individual", "TC_PORTAL_001_AIRCRAFT3YR_INIT"],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE",
+          "override": "NYBESearchApplications|searchBox|Aircraft Permit (Three Years)"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "corporateInformationPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" },
+        { "commonAction": "saveAppIdFromDash" }
+      ]
+    }
+  ]
+}

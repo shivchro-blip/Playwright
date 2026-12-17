@@ -1,3 +1,169 @@
 {
-  "endpoints": {}
+  "endpoints": {
+    "apiTest1": {
+      "method": "GET",
+      "url": "https://slalicensingapi-[ENV].ny.gov/internalapi/api/test/log",
+      "headers": {
+        "Authorization": "TEST1"
+      },
+      "save": {
+        "status": "$status_code",
+        "raw": "$raw"
+      }
+    },
+    "apiTest2": {
+      "method": "GET",
+      "url": "https://slalicensingapi-[ENV].ny.gov/internalapi/api/template/test/getcertificateids/{APITESTID2}",
+      "headers": {
+        "Authorization": "TEST2",
+        "Content-Type": "application/json"
+      },
+      "body": {
+      },
+      "save": {
+        "status": "$status_code",
+        "raw": "$raw"
+      }
+    },
+    "apiTest3": {
+        "method": "GET",
+        "url": "https://slalicensingapi-[ENV].ny.gov/internalapi/api/application/{APITESTID3}",
+        "headers": {
+            "Authorization": "Bearer DICT.authToken",
+            "Content-Type": "application/json"
+        },
+        "body": {
+        },
+        "save": {
+            "status": "$status_code",
+            "raw": "$raw"
+        }
+    },
+    "AdvanceWorkflowTimerApplication": {
+        "method": "GET",
+        "url": "https://slalicensingapi-[ENV].ny.gov/internalapi/api/AdvanceWorkflowTimer/{InitAppID}/Application",
+        "headers": {
+            "Authorization": "Bearer DICT.authToken",
+            "Content-Type": "application/json"
+        },
+        "body": {
+        },
+        "save": {
+            "status": "$status_code",
+            "raw": "$raw"
+        }
+    },
+    "AdvanceWorkflowTimerCase": {
+        "method": "GET",
+        "url": "https://slalicensingapi-[ENV].ny.gov/internalapi/api/AdvanceWorkflowTimer/{InitAppID}/Case",
+        "headers": {
+            "Authorization": "Bearer DICT.authToken",
+            "Content-Type": "application/json"
+        },
+        "body": {
+        },
+        "save": {
+            "status": "$status_code",
+            "raw": "$raw"
+        }
+    },
+    "HF-WorkFlowService": {
+        "method": "GET",
+        "url": "https://slalicensingapi-[ENV].ny.gov/internalapi/api/TriggerHangfireJob/WorkflowService",
+        "headers": {
+            "Authorization": "Bearer DICT.authToken",
+            "Content-Type": "application/json"
+        },
+        "body": {
+        },
+        "save": {
+            "status": "$status_code",
+            "raw": "$raw"
+        }
+    },
+    "HF-CounselLetterDailyService": {
+        "method": "GET",
+        "url": "https://slalicensingapi-[ENV].ny.gov/internalapi/api/TriggerHangfireJob/CounselLetterDailyService",
+        "headers": {
+            "Authorization": "Bearer DICT.authToken",
+            "Content-Type": "application/json"
+        },
+        "body": {
+        },
+        "save": {
+            "status": "$status_code",
+            "raw": "$raw"
+        }
+    },
+    "HF-NopResponseDatePassed": {
+        "method": "GET",
+        "url": "https://slalicensingapi-[ENV].ny.gov/internalapi/api/TriggerHangfireJob/NopResponseDatePassed",
+        "headers": {
+            "Authorization": "Bearer DICT.authToken",
+            "Content-Type": "application/json"
+        },
+        "body": {
+        },
+        "save": {
+            "status": "$status_code",
+            "raw": "$raw"
+        }
+    },
+    "ChangeLicenseExpirationDate": {
+        "method": "GET",
+        "url": "https://slalicensingapi-[ENV].ny.gov/internalapi/api/ChangeLicenseExpirationDate/{LicenseID}/{date1}",
+        "headers": {
+            "Authorization": "Bearer DICT.authToken",
+            "Content-Type": "application/json"
+        },
+        "body": {
+        },
+        "save": {
+            "status": "$status_code",
+            "raw": "$raw"
+        }
+    },
+    "ChangeLicenseExpirationDate2": {
+        "method": "GET",
+        "url": "https://slalicensingapi-[ENV].ny.gov/internalapi/api/ChangeLicenseExpirationDate/{LicenseID}/{date2}",
+        "headers": {
+            "Authorization": "Bearer DICT.authToken",
+            "Content-Type": "application/json"
+        },
+        "body": {
+        },
+        "save": {
+            "status": "$status_code",
+            "raw": "$raw"
+        }
+    },
+    "ChangeLicenseExpirationDate3": {
+        "method": "GET",
+        "url": "https://slalicensingapi-[ENV].ny.gov/internalapi/api/ChangeLicenseExpirationDate/{LicenseID}/{date3}",
+        "headers": {
+            "Authorization": "Bearer DICT.authToken",
+            "Content-Type": "application/json"
+        },
+        "body": {
+        },
+        "save": {
+            "status": "$status_code",
+            "raw": "$raw"
+        }
+    },
+    "RunRenewalAdvisoryBatchJob": {
+        "method": "GET",
+        "url": "https://slalicensingapi-[ENV].ny.gov/internalapi/api/RunRenewalAdvisory",
+        "headers": {
+            "Authorization": "Bearer DICT.authToken",
+            "Content-Type": "application/json"
+        },
+        "body": {
+        },
+        "save": {
+            "status": "$status_code",
+            "raw": "$raw"
+        }
+    }
+  }
 }

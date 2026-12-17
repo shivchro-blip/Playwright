@@ -1,0 +1,127 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_SO_005_Schedule_Full_Board_Date",
+      "system": "LEAP",
+      "env": "UT",
+      "module": "SecretaryOffice",
+      "tags": [ "all", "SecretaryOffice", "TC_LEAP_SO_005_Schedule_Full_Board_Date" ],
+      "developer": "Amadou",
+      "steps": [
+        {
+                    "testCase": "TC_LEAP_SO_000_Create_Case_PreReq"
+        },
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "ScheduleFullBoard": "click"
+          }
+        },
+        {
+          "screen": "ScheduleFullBoard",
+          "formData": {
+            "FullBoardDateCalendar": "click",
+            "CUSTOMFIELD_KEYBOARD": "FullBoardDateCalendar|ArrowRight",
+            "CUSTOMFIELD_KEYBOARD|": "FullBoardDateCalendar|ArrowRight",
+            "CUSTOMFIELD_KEYBOARD|1": "FullBoardDateCalendar|ArrowRight",
+            "CUSTOMFIELD_KEYBOARD|2": "FullBoardDateCalendar|ArrowRight",
+            "CUSTOMFIELD_KEYBOARD|3": "FullBoardDateCalendar|ArrowRight",
+            "CUSTOMFIELD_KEYBOARD|4": "FullBoardDateCalendar|ArrowRight",
+            "CUSTOMFIELD_KEYBOARD|5": "FullBoardDateCalendar|ArrowRight",
+            "CUSTOMFIELD_KEYBOARD|6": "FullBoardDateCalendar|Enter",
+            "Location": "Zone 1",
+            "FullBoardStartTime": "click",
+            "Now": "click",
+            "Submit": "click",
+            "ConfirmYes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel2Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel2Dashboard",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "CUSTOMFIELD_WAIT": 1,
+            "DisciplinaryStatusFilter": "Awaiting Review",
+            "CUSTOMFIELD_WAIT|": 1,
+            "EditDisciplenaryCase": null
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "RecommendForReturnNo": null,
+            "AgendaIdSelect2": "DICT.agendaNo",
+            "Submit": "click",
+            "SubmitYes": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel2Dashboard",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "2",
+            "SelectQueue": "Full Board Schedule Queue",
+            "FullBoardScheduleStatusFilter": "Scheduled",
+            "CUSTOMFIELD_SEARCHREFRESH": "AgendaIdFilter|DICT.agendaNo|AssertAgendaID|3",
+            "CUSTOMFIELD_WAIT|": "2",
+            "CUSTOMFIELD_SAVEFIELD": "agendaID|AgendaId|",
+            "EditButton": "click"
+          }
+        },
+        {
+          "screen": "FullBoardScheduleEdit",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1,
+            "ScheduledRecord": "click",
+            "CUSTOMFIELD_KEYBOARD": "ScheduledRecord|Tab",
+            "CUSTOMFIELD_KEYBOARD|": "ScheduledRecord|Space",
+            "RemoveButton": null,
+            "CUSTOMFIELD_WAIT|1": 1,
+            "Save": "click",
+            "CUSTOMFIELD_WAIT|": 5,
+            "AddToCalender": "click",
+            "CUSTOMFIELD_KEYBOARD||": "AddToCalender|Tab",
+            "CUSTOMFIELD_KEYBOARD|||": "AddToCalender|Space",
+            "AddButton": "click",
+            "CUSTOMFIELD_WAIT||": 5,
+            "Save|": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel2Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel2Dashboard",
+          "formData": {
+            "SelectQueue": "Full Board Schedule Queue",
+            "CUSTOMFIELD_SEARCHREFRESH": "AgendaIdFilter|DICT.agendaID|AssertAgendaID|3",
+            "AgendaId": "click"
+          }
+        },
+        {
+          "screen": "FullBoardScheduleView",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5
+          }
+        }
+      ]
+    }
+  ]
+}

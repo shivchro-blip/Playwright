@@ -1,0 +1,70 @@
+{
+    "fields": {
+        "ScheduleTab": {
+            "locator": "//span[normalize-space()='Schedule']",
+            "type": "button",
+            "index": "0"
+        },
+        "DateOfEvent": {
+            "locator": "input[role='combobox']",
+            "type": "text",
+            "index": "0"
+        },
+        "RainDate": {
+            "locator": "input[role='combobox']",
+            "type": "text",
+            "index": "1"
+        },
+        "NumberofBars": {
+            "locator": "[formcontrolname='noOfBars']",
+            "type": "text",
+            "autoGen": "getIntBetween(1,9)",
+            "index": "0"
+        },
+        "StartTime": {
+            "locator": "[formcontrolname='startTime']",
+            "type": "select",
+            "index": "0"
+        },
+        "EndTime": {
+            "locator": "[formcontrolname='endTime']",
+            "type": "select",
+            "index": "0"
+        },
+        "NumberofBars2": {
+            "locator": "[formcontrolname='noOfBars']",
+            "type": "text",
+            "autoGen": "getIntBetween(1,9)",
+            "index": "1"
+        },
+        "StartTime2": {
+            "locator": "[formcontrolname='startTime']",
+            "type": "select",
+            "index": "1"
+        },
+        "EndTime2": {
+            "locator": "[formcontrolname='endTime']",
+            "type": "select",
+            "index": "1"
+        },
+        "Save": {
+            "locator": "Save",
+            "type": "button",
+            "role": "button"
+        },
+        "Next": {
+            "locator": "text=Next",
+            "type": "button"
+        },
+        "AddSchedule": {
+            "locator": ".fa-plus-circle",
+            "type": "button"
+        },
+        "AttestationTab": {
+            "locator": "//span[normalize-space()='Attestation']",
+            "type": "button",
+            "index": "0"
+        }
+
+    }
+}

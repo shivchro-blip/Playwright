@@ -1,0 +1,40 @@
+{
+  "fields": {
+    "SelectApplication": {
+      "locator": "input[value='applicationID']",
+      "type": "radio",
+      "autoGen": "click"
+    },
+    "SelectValue": {
+      "locator": "input[type=\"text\"]",
+      "type": "text",
+      "index": "0"
+    },
+    "SearchButton": {
+      "locator": "button:has-text('Search')",
+      "type": "button"
+    },
+    "ConfirmArrest": {
+      "locator": "input[type='checkbox']",
+      "type": "checkbox"
+    },
+    "ArrestDate": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "Submit": {
+      "locator": "text=Submit",
+      "type": "button"
+    },
+    "Yes": {
+      "locator": "text=Yes",
+      "type": "button"
+    },
+    "Ok": {
+      "locator": "text=OK",
+      "type": "button"
+    }
+  }
+}

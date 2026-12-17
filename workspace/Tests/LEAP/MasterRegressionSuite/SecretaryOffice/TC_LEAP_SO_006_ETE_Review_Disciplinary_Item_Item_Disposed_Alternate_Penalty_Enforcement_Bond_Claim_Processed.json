@@ -1,0 +1,398 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_SO_006_ETE_Review_Disciplinary_Item_Item_Disposed_Alternate_Penalty_Enforcement_Bond_Claim_Processed",
+      "system": "LEAP",
+      "env": "UT",
+      "module": "SecretaryOffice",
+      "tags": [ "all", "SecretaryOffice", "TC_LEAP_SO_006" ],
+      "developer": "Amadou",
+      "steps": [
+         {
+                    "testCase": "TC_LEAP_SO_000_Create_Case_PreReq"
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel1Dashboard",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "DisciplinaryStatusFilter": "Awaiting Review",
+            "DisciplinaryTypeFilter": "Full Board Calendar Item",
+            "CaseIDFilter": "DICT.CaseID",
+            "TypeFilterOperators": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "FilterOperators|Is equal to",
+            "Equalfilter": "click",
+            "EditCaseID": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeCaseDetailsActions",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1,
+            "DocumentsTab": "click"
+          }
+        },
+
+        {
+          "screen": "Documents",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1
+          }
+        },
+        {
+          "screen": "SecretarysOfficeCaseDetailsActions",
+          "formData": {
+            "AgendaTab": "click"
+          }
+        },
+        {
+          "screen": "AgendaPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1
+          }
+        },
+        {
+          "screen": "SecretarysOfficeCaseDetailsActions",
+          "formData": {
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1,
+            "RecommendForReturnNo": "click",
+            "NotesMISC": "This is the test of the notes section I would like to fill a decent amount of data here since it is a rather large box. That is the reason there is such a verbose line in the code and why you are seeing this now and the text box should have a decent amount of information at the end of this. The end. Thank you for your time also this is a test!",
+            "Submit": "click",
+            "SubmitYes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel1Dashboard",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "CaseIDFilter": "DICT.CaseID",
+            "CUSTOMFIELD_WAIT": 2
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel2Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel2Dashboard",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "CaseId": "DICT.CaseID",
+            "Notes": "click"
+          }
+        },
+        {
+          "screen": "NotesPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 2
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "ScheduleFullBoard": "click"
+          }
+        },
+        {
+          "screen": "ScheduleFullBoard",
+          "formData": {
+            "FullBoardDateCalendar": "click",
+            "CUSTOMFIELD_KEYBOARD": "FullBoardDateCalendar|ArrowRight",
+            "CUSTOMFIELD_KEYBOARD|": "FullBoardDateCalendar|ArrowRight",
+            "CUSTOMFIELD_KEYBOARD|1": "FullBoardDateCalendar|ArrowRight",
+            "CUSTOMFIELD_KEYBOARD|2": "FullBoardDateCalendar|ArrowRight",
+            "CUSTOMFIELD_KEYBOARD|3": "FullBoardDateCalendar|ArrowRight",
+            "CUSTOMFIELD_KEYBOARD|4": "FullBoardDateCalendar|ArrowRight",
+            "CUSTOMFIELD_KEYBOARD|5": "FullBoardDateCalendar|ArrowRight",
+            "CUSTOMFIELD_KEYBOARD|6": "FullBoardDateCalendar|Enter",
+            "Location": "Zone 1",
+            "FullBoardStartTime": "click",
+            "Now": "click",
+            "Submit": "click",
+            "ConfirmYes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel2Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel2Dashboard",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 2,
+            "SelectQueue": "Full Board Schedule Queue",
+            "FullBoardScheduleStatusFilter": "Scheduled",
+            "AgendaIdFilter": "DICT.agendaNo",
+            "CUSTOMFIELD_WAIT|": "1",
+            "CUSTOMFIELD_SAVEFIELD": "agendaID|AgendaId|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel2Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel2Dashboard",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "CaseId": "DICT.CaseID",
+            "EditCaseID": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "RecommendForReturnNo": "click",
+            "AgendaIdSelect": "DICT.agendaID",
+            "Submit": "click",
+            "SubmitYes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel2Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel2Dashboard",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "CaseId": "DICT.CaseID",
+            "CUSTOMFIELD_WAIT": 2
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel2Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel2Dashboard",
+          "formData": {
+            "SelectQueue": "Full Board Schedule Queue",
+            "AgendaIdFilter": "DICT.agendaID",
+            "EditButton": "click"
+
+          }
+        },
+        {
+          "screen": "FullBoardScheduleEdit",
+          "formData": {
+            "ScheduledCaseIdFilter": "DICT.CaseID",
+            "ScheduledCaseNewApp": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeCaseDetailsActions",
+          "formData": {
+            "CommunicationsTab": "click"
+          }
+        },
+        {
+          "screen": "CommunicationsPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 2,
+            "CUSTOMFIELD_CONFIRMTEXT": "FullBoardNotification|Full Board Notice"
+          }
+        },
+        { "commonAction": "FinalizeAgenda" },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "ItemSearch": "click"
+          }
+        },
+        {
+          "screen": "ItemSearch",
+          "formData": {
+            "SelectParameter": "Case ID",
+            "CUSTOMFIELD_WAIT": 1,
+            "SelectValue": "DICT.CaseID",
+            "Submit": "click",
+            "CUSTOMFIELD_WAIT|": 10,
+            "CaseId": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeCaseDetailsActions",
+          "formData": {
+            "DocumentsTab": "click",
+            "CUSTOMFIELD_WAIT": 2
+          }
+        },
+        {
+          "screen": "MiscDocuments",
+          "formdata": {
+            "DocumentDescription": null,
+            "AttachDisapprovalDoc": null,
+            "DocType": "click",
+            "DocTypeSelect": "click",
+            "CUSTOMFIELD_WAIT": 1,
+            "Confirm": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel2Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel2Dashboard",
+          "formData": {
+            "SelectQueue": "Full Board Schedule Queue",
+            "AgendaIdFilter": "DICT.agendaID",
+            "AgendaId": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel1Dashboard",
+          "formData": {
+            "SelectQueue": "Agenda",
+            "AgendaIdFilter": "DICT.agendaID"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "ItemSearch": "click"
+          }
+        },
+        {
+          "screen": "ItemSearch",
+          "formData": {
+            "SelectParameter": "Case ID",
+            "CUSTOMFIELD_WAIT": 1,
+            "SelectValue": "DICT.CaseID",
+            "Submit": "click",
+            "CUSTOMFIELD_WAIT|": 5,
+            "CaseId": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel1Dashboard",
+          "formData": {
+            "SelectQueue": "Agenda",
+            "AgendaIdFilter": "DICT.agendaID",
+            "AgendaId": "click"
+
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel1Dashboard",
+          "formData": {
+            "SelectQueue": "Agenda",
+            "AgendaIdFilter": "DICT.agendaID",
+            "AgendaId": "click"
+
+          }
+        },
+        {
+          "screen": "ItemQueue",
+          "formData": {
+            "VoteRecord": "click"
+          }
+        },
+        {
+          "screen": "VoteRecord",
+          "formData": {
+            "ChairManVote": "321",
+            "BoardMember1Vote": "321",
+            "BoardMember2Vote": "321",
+            "ChairManDecision": "1",
+            "FinalDisposition": "1",
+            "Save": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel2Dashboard": "click",
+            "SECRETARYOFFICE|": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel1Dashboard",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "CaseIDFilter": "DICT.CaseID",
+            "CUSTOMFIELD_WAIT": 2
+          }
+        }
+      ]
+    }
+  ]
+}

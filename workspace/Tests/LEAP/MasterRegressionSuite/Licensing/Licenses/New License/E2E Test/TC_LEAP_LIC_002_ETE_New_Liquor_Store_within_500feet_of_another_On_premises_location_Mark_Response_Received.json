@@ -1,0 +1,84 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_LIC_002_ETE_New_Liquor_Store_within_500feet_Of_Another_On_Premises_Response_Received",
+      "system": "LEAP",
+      "env": "UT",
+      "module": "Licensing - E2E",
+      "tags": [ "all", "Licensing", "TC_LEAP_LIC_002_ETE_New_Liquor_Store_within_500feet_Of_Another_On_Premises_Response_Received" ],
+      "developer": "Roshani",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 6,
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 6,
+
+            "NewApplication": "click",
+            "NewLicense": "click",
+            "CountyDropDown": "click",
+            "Albany": "click",
+            "LicenseDropDown": "click",
+            "SummerRestaurantLiquor": "click",
+            "AddPermitButton": "click",
+
+            "NoOfMonths": "click",
+            "Month": "6",
+            "StartDate": "click",
+            "Today": "click",
+            "Next": "click",
+            "Continue": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "5",
+            "ApplicantInfoTab": "click"
+          }
+        },
+        {
+          "screen": "ApplicationInformation",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "ApplicantInformation|Applicant Information",
+            "PrincipalTab": "click"
+          }
+        },
+        {
+          "screen": "PrincipalPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "PrincipalTab|Principal",
+            "CUSTOMFIELD_CONFIRMTEXT|0": "Representative|Representative",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "PersonalQuestionnaire|Personal Questionnaire",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "NoticeForm|Notice Form",
+            "CUSTOMFIELD_CONFIRMTEXT|3": "EstablishmentQuestionnaire|Establishment Questionnaire",
+            "CUSTOMFIELD_CONFIRMTEXT|4": "MethodofOperation|Method of Operation",
+            "CUSTOMFIELD_CONFIRMTEXT|5": "RighttoPremises|Right to Premises",
+            "CUSTOMFIELD_CONFIRMTEXT|6": "500Foot|500 Foot",
+            "CUSTOMFIELD_CONFIRMTEXT|7": "StatementofArea|Statement of Area",
+            "CUSTOMFIELD_CONFIRMTEXT|8": "AppStatement|Applicant Statement",
+            "CUSTOMFIELD_CONFIRMTEXT|9": "FeesAndBondTab|Fees & Bond"
+
+
+          }
+        }
+
+
+      ]
+    }
+    ]
+}

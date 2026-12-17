@@ -1,0 +1,117 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_LIC_REN_001_Seasonal_License_Renewal_Approved",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Licensing - Renewal",
+      "tags": [ "all", "TC_LEAP_LIC_REN_001_Seasonal_License_Renewal_Approved", "Licensing", "Renewal" ],
+      "developer": "Roshani",
+
+      "steps": [
+
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "testCase": "TC_LEAP_LIC_REN_0001A_Seasonal_License_Renewal_Approved"
+        },
+
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 3,
+            "NewRenewal": "click",
+            "LicenseID": "DICT.LicenseID",
+            "Search": "click",
+            "SelectToRenew": "click",
+            "Next": "click",
+            "Continue": "click"
+          }
+        },
+
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "FeesAndBond": "click"
+          }
+        },
+        {
+          "screen": "FeesAndBond",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1,
+            "AddCheck": "click",
+            "CUSTOMFIELD_SAVEFIELD": "Fee|RenewFeeAmount|\\$(\\d+)",
+            "PaymentSource": "click",
+            "Lockbox": "click",
+            "CheckMoneyOrderNo": "123456",
+            "BatchNo": "123456",
+            "ItemNo": "123456",
+            "SLAReceivedDate": "click",
+            "Today": "click",
+            "Amount": "DICT.Fee",
+            "ApplyPayments": "click",
+            "DollarSign": "click",
+            "checkMoneyOrder": "click",
+            "PaymentOption": "click",
+            "PlusSign": "click",
+            "BondNo": "12344",
+            "BondCompanyName": "click",
+            "ACADIAINSURANCECO": "click",
+            "BondExpirtiondate": null,
+            "Save": "click",
+            "Next": "click",
+            "PreviewSubmitTab": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "2",
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID|"
+          }
+        },
+
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Search": "click"
+          }
+        },
+        {
+          "screen": "LicensingSearchPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1,
+            "SelectParameter": "ApplicationId",
+            "CUSTOMFIELD_FILLFIELD": "InitAppID|SelectValue",
+            "Submit": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "ConfirmStatus|Awaiting Review"
+          }
+        }
+
+
+      ]
+    }
+  ]
+}

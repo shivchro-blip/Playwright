@@ -1,0 +1,85 @@
+{
+  "fields": {
+    "LegalName": {
+      "locator": "input[formcontrolname='legalName']",
+      "type": "text",
+      "index": "0"
+    },
+    "AddressLine1": {
+      "locator": "input[formcontrolname='addressLine1']",
+      "type": "text",
+      "index": "0"
+    },
+    "City": {
+      "locator": "input[formcontrolname='city']",
+      "type": "text",
+      "index": "0"
+    },
+    "ZipCode": {
+      "locator": "input[formcontrolname='zipCode']",
+      "type": "text",
+      "index": "0"
+    },
+    "County": {
+      "locator": "input[formcontrolname='county']",
+      "type": "text",
+      "index": "0"
+    },
+    "FirstName": {
+      "locator": "input[formcontrolname='firstName']",
+      "type": "text",
+      "index": "0"
+    },
+    "PhoneNo": {
+      "locator": "input[formcontrolname='phoneNo']",
+      "type": "text",
+      "index": "0"
+    },
+    "Email": {
+      "locator": "input[formcontrolname='email']",
+      "type": "text",
+      "index": "0"
+    },
+    "DateIncident": {
+      "locator": "input[id='datepicker-4']",
+      "type": "text",
+      "index": "0"
+    },
+    "Evidence": {
+      "locator": "label[for='isEvidenceOfIncidentNo']",
+      "type": "button",
+      "index": "0"
+    },
+
+    "AdditionalDetail": {
+      "locator": "textarea[formcontrolname='additionalDetail']",
+      "type": "text",
+      "index": "0"
+    },
+    "IncidentKnownReason": {
+      "locator": "textarea[formcontrolname='incidentKnownReason']",
+      "type": "text",
+      "index": "0"
+    },
+    "IncidentDuration": {
+      "locator": "input[formcontrolname='incidentDuration']",
+      "type": "text",
+      "index": "0"
+    },
+    "NoiseSource": {
+      "locator": "textarea[formcontrolname='noiseSource']",
+      "type": "text",
+      "index": "0"
+    },
+    "ComplaintInvolvePeopleReason": {
+      "locator": "textarea[formcontrolname='complaintInvolvePeopleReason']",
+      "type": "text",
+      "index": "0"
+    },
+    "NatureOfIncident": {
+      "locator": "textarea[formcontrolname='natureOfIncident']",
+      "type": "text",
+      "index": "0"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "fields": {
+    "ATAPReview": {
+      "tableId": "app-atap-review-queue>div>div:nth-child(2)>div>kendo-grid>div",
+      "type": "table",
+      "index": "0"
+    },
+    "Edit": {
+      "locator": "tbody>tr:nth-child(1)>td:nth-child(5)>a:nth-child(1)>i",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "ValidateText": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4']",
+      "type": "text",
+      "index": "0"
+    },
+    "TableLoaders": {
+        "locator": "span:has-text('Loading information')",
+        "type": "text"
+    },
+    "ProviderNameFilter": {
+        "locator": "input[aria-label='Provider Name Filter']",
+        "type": "text"
+    },
+    "AssertProviderName": {
+        "locator": "app-atap-review-queue [aria-rowindex='3'] [aria-colindex='2']",
+        "type": "text"
+    }
+  }
+}
+

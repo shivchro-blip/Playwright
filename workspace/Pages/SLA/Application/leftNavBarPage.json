@@ -1,0 +1,9 @@
+{
+  "fields": {
+    "navBarList": {
+      "locator": "ul[class='pl-0 ulSectionMenu'] li",
+      "type": "table",
+      "index": "0"
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+    "fields": {
+        "Text": {
+            "locator": "textarea",
+            "index": "0",
+            "autoGen": "word"
+        },
+        "Preview": {
+            "locator": "button[type='submit']:text('Preview')",
+            "type": "button"
+        }
+    }
+}

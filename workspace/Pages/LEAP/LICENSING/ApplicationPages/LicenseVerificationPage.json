@@ -1,0 +1,28 @@
+{
+    "fields": {
+        "ActiveLicense": {
+            "locator": "text=No",
+            "type": "button",
+            "index": "1"
+        },
+        "Save": {
+            "locator": "Save",
+            "type": "button",
+            "role": "button"
+        },
+        "Next": {
+            "locator": "text=Next",
+            "type": "button"
+        },
+        "Venue": {
+            "locator": "//span[normalize-space()='Venue']",
+            "type": "button",
+            "index": "0"
+        },
+        "EventInformationTab": {
+            "locator": "//span[normalize-space()='Event Information']",
+            "type": "button",
+            "index": "0"
+        }
+    }
+}

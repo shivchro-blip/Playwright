@@ -1,0 +1,95 @@
+{
+  "fields": {
+    "DocumentsTab": {
+      "locator": "//span[normalize-space()='Documents']",
+      "type": "button",
+      "index": "0"
+    },
+    "AttestationTab": {
+      "locator": "//span[normalize-space()='Attestation']",
+      "type": "button",
+      "index": "0"
+    },
+    "AttachDisapprovalDoc": {
+      "locator": "[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "DocType": {
+      "locator": "role=button",
+      "type": "button",
+      "index": "0"
+    },
+    "DocTypeSelect": {
+      "locator": "DEFICIENCY LETTERS",
+      "type": "button",
+      "role": "option"
+    },
+    "DocumentList": {
+      "locator": "kendo-grid-list",
+      "type": "text"
+    },
+    "DocumentDescription": {
+      "role": "textbox",
+      "type": "text",
+      "index": "0",
+      "autoGen": "desc"
+    },
+    "RequestForReconsideration": {
+      "locator": "li span:text('REQUEST FOR RECONSIDERATION')",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "DocumentType": {
+      "locator": "kendo-combobox button[aria-label='Select']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "AttachDocument": {
+      "locator": "input[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "Confirm": {
+      "locator": "text=Confirm",
+      "type": "button"
+    },
+    "Next": {
+      "locator": "text=Next",
+      "type": "button"
+    },
+    "DocumentDescriptionValidate": {
+      "locator": "label:text('Document Description')"
+    },
+    "DocumentTypeValidate": {
+      "locator": "label:text('Document Type')"
+    },
+    "AttachDocumentValidate": {
+      "locator": "label[id='labelImport']:text('No file Chosen')"
+    },
+    "ReceivedDateValidate": {
+      "locator": "label:text('Received Date')"
+    },
+    "DocumentGridHeaderValidate": {
+      "locator": "app-document-grid thead"
+    },
+    "WorkflowHistoryTab": {
+      "locator": "//span[normalize-space()='Workflow History']",
+      "type": "button",
+      "index": "0"
+    },
+    "CertificateNotification": {
+      "locator": "text=Certificate.pdf",
+      "type": "text"
+    },
+    "ScanFile": {
+      "locator": "button[class='btn btn-submit']",
+      "type": "button"
+    },
+    "ResponseToArrestNotification": {
+      "locator": "li span:text('RESPONSE TO ARREST NOTIFICATION')",
+      "type": "button",
+      "autoGen": "click"
+    }
+  }
+}

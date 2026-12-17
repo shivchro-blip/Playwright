@@ -1,0 +1,34 @@
+{
+  "fields": {
+    "Next": {
+      "locator": "text=Next",
+      "type": "button"
+    },
+    "CustomConditions": {
+      "role": "textbox",
+      "name": "Use this box to add custom",
+      "type": "text",
+      "autoGen": "getStrBetween('Custom Conditions ', 50)"
+    },
+    "Add": {
+      "name": "Add",
+      "role": "button",
+      "type": "button",
+      "index": "1"
+    },
+    "AddSelectConditions": {
+      "name": "Add",
+      "role": "button",
+      "type": "button",
+      "index": "0"
+    },
+    "SelectConditions": {
+      "locator": "select",
+      "type": "select",
+      "index": "0"
+    }
+
+
+
+  }
+}

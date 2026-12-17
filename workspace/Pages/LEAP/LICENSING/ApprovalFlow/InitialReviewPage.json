@@ -1,0 +1,142 @@
+{
+  "fields": {
+    "Decision": {
+      "locator": "[name='selectedDecision']",
+      "type": "select"
+    },
+    "Recommended": {
+      "locator": "[name='recommendedDecisionId']",
+      "type": "select"
+    },
+    "FormFieldDeficiencies": {
+      "locator": "text=Form field deficiencies",
+      "type": "button"
+    },
+    "SectionName": {
+      "locator": "select[name='selectedSection']",
+      "type": "select"
+    },
+    "SectionDetail": {
+      "locator": "select",
+      "type": "select",
+      "index": "4"
+    },
+    "SectionDetailAdd": {
+      "locator": "button:has-text('Add')",
+      "type": "button",
+      "index": "2"
+    },
+    "AddToDeficiency": {
+      "locator": "text=Add to Deficiency",
+      "type": "button"
+    },
+    "SelectDeficiencies0": {
+      "locator": "select:has-text('500 Foot Statement Missing')",
+      "type": "button",
+      "index": "0"
+    },
+    "SelectDeficiencies": {
+      "locator": "select",
+      "type": "select",
+      "index": "1"
+    },
+    "Add": {
+      "locator": "button:has-text('Add')",
+      "type": "button",
+      "index": "0"
+    },
+    "Submit": {
+      "locator": "input[type='button'][value='Submit']",
+      "type": "button"
+    },
+    "Yes": {
+      "locator": "text=Yes",
+      "type": "button"
+    },
+    "RenewalYes": {
+      "locator": "text=Yes",
+      "type": "button",
+      "index": "1"
+    },
+    "TableLoaders": {
+      "locator": "span:has-text('Loading information')",
+      "type": "text"
+    },
+    "ActionsTab": {
+      "locator": "//span[normalize-space()='Actions']",
+      "type": "button",
+      "index": "0"
+    },
+    "AdditionalInfoReqNo": {
+      "locator": "label[for='mat-radio-0-input']",
+      "type": "radio"
+    },
+    "FullBoardReqYes": {
+      "locator": "label[for='mat-radio-3-input']",
+      "type": "radio"
+    },
+    "ConfirmYes": {
+      "locator": "text=Yes",
+      "type": "button",
+      "index": "2"
+    },
+    "DeficiencyReceivedCheckbox": {
+      "locator": "input[class='mdc-checkbox__native-control']",
+      "type": "checkbox"
+    },
+    "DeficiencyReceivedCheckboxUT": {
+      "locator": "span[class='mat-checkbox-inner-container mat-checkbox-inner-container-no-side-margin']",
+      "type": "checkbox",
+      "index": "0"
+    },
+
+    "SelectDeficiency": {
+      "locator": "select[ name='selectedDeficiency']",
+      "type": "select",
+      "index": "0"
+    },
+    "AllDeficiencymet": {
+      "locator": "input[ name='deficiencyMet']",
+      "type": "radio",
+      "index": "0"
+    },
+    "AllDeficiencymetNo": {
+      "locator": "input[ name='deficiencyMet']",
+      "type": "radio",
+      "index": "1"
+    },
+    "DefineAdditionalDeficiencyYes": {
+      "locator": "input[ name='additionalDeficiency']",
+      "type": "radio",
+      "index": "0"
+    },
+    "Deficiencymet": {
+      "role": "combobox",
+      "type": "select",
+      "index": "5",
+      "value": "true"
+    },
+    "Deficiencymet2": {
+      "role": "combobox",
+      "type": "select",
+      "index": "6",
+      "value": "true"
+    },
+    "Next": {
+      "locator": "text=Next",
+      "type": "button"
+    },
+    "Actions": {
+      "locator": "text=Actions",
+      "type": "button"
+    },
+    "Documents": {
+      "locator": "text=Documents",
+      "type": "button"
+    },
+    "ReviewDigest": {
+      "locator": "text='Review Digest'",
+      "type": "text"
+    }
+  }
+  }

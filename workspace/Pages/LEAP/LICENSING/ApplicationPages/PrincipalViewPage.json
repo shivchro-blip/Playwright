@@ -1,0 +1,23 @@
+{
+  "titleLocator": ".col-12 .w-100.mb-3.ng-star-inserted",
+  "titleContains": "Principals",
+  "fields": {
+    "ViewPrincipal": {
+      "locator": "[class='px-1 fas fa-eye ng-star-inserted']",
+      "type": "button"
+    },
+    "PopupViewSSN": {
+      "locator": "app-principal-view i",
+      "type": "button"
+    },
+    "PopupSSN": {
+      "locator": "[formcontrolname='socialSecurityNo']",
+      "type": "text"
+    },
+    "PopupClose": {
+      "role": "button",
+      "name": "Close",
+      "type": "button"
+    }
+  }
+}

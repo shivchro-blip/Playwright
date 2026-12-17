@@ -1,0 +1,12 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Application Summary",
+  "fields": {
+    "nextButton": {
+      "locator": "id=summaryNextBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

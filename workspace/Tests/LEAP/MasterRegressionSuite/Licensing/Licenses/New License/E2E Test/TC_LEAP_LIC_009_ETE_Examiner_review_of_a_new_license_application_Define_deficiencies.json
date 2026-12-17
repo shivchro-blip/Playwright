@@ -1,0 +1,280 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_LIC_009_ETE_Examiner_review_of_a_new_license_application_Define_deficiencies",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Licensing - E2E",
+      "tags": [ "all", "TC_LEAP_LIC_009_ETE_Examiner_review_of_a_new_license_application_Define_deficiencies", "Licensing" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "testCase": "TC_LEAP_LIC_003_Clerical_EXQ_Intake_Deficiencies&Submit"
+        },
+
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Licensing Examiner Queue",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        },
+        {
+          "screen": "NotesPage",
+          "formData": {
+            "Notes": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "InitialReviewPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "AllDeficiencymetNo": "click",
+            "DefineAdditionalDeficiencyYes": "click",
+            "Deficiencymet": "Deficiency Met",
+            "CUSTOMFIELD_WAIT": 2,
+            "SelectDeficiencies0": "click",
+            "Add": "click",
+            "Submit": "click",
+            "ConfirmYes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Search": "click"
+          }
+        },
+        {
+          "screen": "LicensingSearchPage",
+          "formData": {
+            "SelectParameter": "ApplicationId",
+            "CUSTOMFIELD_FILLFIELD": "InitAppID|SelectValue",
+            "Submit": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "SearchLicensingPageTable": "save|3|Assigned To|Assignee",
+            "IntakeDeficienciesandConditions": "click"
+          }
+        },
+        {
+          "screen": "IntakeDeficienciesorConditions",
+          "formData": {
+            "Deficiencies": "click",
+            "ApplicationId": "DICT.InitAppID",
+            "Search": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "Edit": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectDeficiencies": "Additional Funds Required",
+            "UploadTextResponse": "click",
+            "AddTextResponse": "Add Additional Funds Required",
+            "save": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Search": "click"
+          }
+        },
+        {
+          "screen": "LicensingSearchPage",
+          "formData": {
+            "SelectParameter": "ApplicationId",
+            "CUSTOMFIELD_FILLFIELD": "InitAppID|SelectValue",
+            "Submit": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "SearchLicensingPageTable": "save|3|Assigned To|Assignee",
+            "IntakeDeficienciesandConditions": "click"
+          }
+        },
+        {
+          "screen": "IntakeDeficienciesorConditions",
+          "formData": {
+            "Deficiencies": "click",
+            "ApplicationId": "DICT.InitAppID",
+            "Search": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "Edit": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectDeficiencies": "Additional Funds Required",
+            "UploadTextResponse": "click",
+            "AddTextResponse": "Add Additional Funds Required",
+            "save": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Search": "click"
+          }
+        },
+        {
+          "screen": "LicensingSearchPage",
+          "formData": {
+            "SelectParameter": "ApplicationId",
+            "CUSTOMFIELD_FILLFIELD": "InitAppID|SelectValue",
+            "Submit": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "SearchLicensingPageTable": "save|3|Assigned To|Assignee",
+            "IntakeDeficienciesandConditions": "click"
+          }
+        },
+        {
+          "screen": "IntakeDeficienciesorConditions",
+          "formData": {
+            "Deficiencies": "click",
+            "ApplicationId": "DICT.InitAppID",
+            "Search": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "Edit": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 2,
+            "SelectDeficiencies": "Additional Funds Required",
+            "UploadDocument": "click",
+            "DocDescription": "Testtest",
+            "DocumentType": "click",
+            "DocTypeSelect": "21 DAY NOTICE",
+            "AttachDocument": null,
+            "ReceivedDate": null,
+            "CUSTOMFIELD_KEYBOARD": "Confirm|Enter",
+            "Confirm": "click",
+            "CUSTOMFIELD_WAIT|1": 10,
+            "AddToDeficiency": "click",
+            "Addcomments": "test test",
+            "DeficiencyReceived1": "click",
+            "Submit": "click",
+            "SubmitYes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "CUSTOMFIELD_WAIT": 2,
+            "ExaminerQueue": "click",
+            "CUSTOMFIELD_WAIT|": 2
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Licensing Examiner Queue",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        },
+        {
+          "screen": "NotesPage",
+          "formData": {
+            "Notes": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "InitialReviewPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "AllDeficiencymet": "click",
+            "Deficiencymet2": "Deficiency Met",
+            "CUSTOMFIELD_WAIT": 2,
+            "Next": "click",
+            "Decision": "Send to Licensing Board",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|AssertNewAppID|5",
+            "ClaimExaminerLicense": "click",
+            "CUSTOMFIELD_SEARCHREFRESH|": "MyQueueIdFilter|DICT.InitAppID|AssertMyQueueAppID|5",
+            "EditExaminer": "click"
+          }
+        },
+        {
+          "screen": "NotesPage",
+          "formData": {
+            "Notes": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders"
+          }
+        },
+        {
+          "screen": "FinalApprovalPage",
+          "formData": {
+            "Actions": "click",
+            "Decision": "Approved",
+            "TextAddComments": "Approve Comment",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        }
+
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_FP_005_Load_Hearing_Bureau_Queue",
+      "system": "LEAP",
+      "env": "UT",
+      "module": "Preservation",
+      "tags": [ "FilterPreservation", "all", "TC_LEAP_FP_005_Load_Hearing_Bureau_Queue" ],
+      "developer": "Andy",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "HEARING": "click",
+            "HearingBureauDashboard": "click"
+          }
+        },
+        {
+          "screen": "HearingBureauQueue",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT|1": "SelectQueue|All",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "SelectQueue|Disciplinary Cases",
+            "CUSTOMFIELD_CONFIRMTEXT|3": "SelectQueue|Licensing"
+          }
+        },
+        {
+          "screen": "HearingBureauQueue",
+          "formData": {
+            "SelectedQueue": "Disciplinary Cases",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "TableHead|Case ID",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "TableHead|License/Permit ID",
+            "CUSTOMFIELD_CONFIRMTEXT|3": "TableHead|Hearing Date",
+            "CUSTOMFIELD_CONFIRMTEXT|4": "TableHead|Hearing Time",
+            "CUSTOMFIELD_CONFIRMTEXT|5": "TableHead|Legal Name",
+            "CUSTOMFIELD_CONFIRMTEXT|6": "TableHead|DBA",
+            "CUSTOMFIELD_CONFIRMTEXT|7": "TableHead|Status",
+            "CUSTOMFIELD_CONFIRMTEXT|8": "TableHead|County",
+            "CUSTOMFIELD_CONFIRMTEXT|9": "TableHead|Zone",
+            "CUSTOMFIELD_CONFIRMTEXT|10": "TableHead|Supplemental Documents Due Date",
+            "CUSTOMFIELD_CONFIRMTEXT|11": "TableHead|Controversion Due Date",
+            "CUSTOMFIELD_CONFIRMTEXT|12": "TableHead|Actions"
+          }
+        },
+        {
+          "screen": "HearingBureauQueue",
+          "formData": {
+            "CaseId|1": "click",
+            "CaseId|2": "click",
+            "LicensePermitID|1": "click",
+            "LicensePermitID|2": "click",
+            "HearingDate|1": "click",
+            "HearingDate|2": "click",
+            "HearingTime|1": "click",
+            "HearingTime|2": "click",
+            "LegalName|1": "click",
+            "LegalName|2": "click",
+            "DBA|1": "click",
+            "DBA|2": "click",
+            "Status|1": "click",
+            "Status|2": "click",
+            "County|1": "click",
+            "County|2": "click",
+            "Zone|1": "click",
+            "Zone|2": "click",
+            "SupplementalDocumentsDueDate|1": "click",
+            "SupplementalDocumentsDueDate|2": "click",
+            "ControversionDueDate|1": "click",
+            "ControversionDueDate|2": "click"
+          }
+        },
+        {
+          "screen": "HearingBureauQueue",
+            "formData": {
+                "CUSTOMFIELD_CONFIRMICON|1": "EditIcon|fas fa-edit",
+                "CUSTOMFIELD_CONFIRMICON|2": "CommentsIcon|fas fa-comment",
+                "CUSTOMFIELD_CONFIRMICON|3": "NotesIcon|fas fa-list-ul",
+                "CUSTOMFIELD_CONFIRMICON|4": "WorkflowIcon|fas fa-history",
+                "CUSTOMFIELD_CONFIRMICON|5": "CommunicationsIcon|far fa-envelope"
+            }
+        },
+        {
+          "screen": "HearingBureauQueue",
+          "formData": {
+            "SelectedQueue": "Licensing",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "TableHead|Application ID",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "TableHead|Hearing Date",
+            "CUSTOMFIELD_CONFIRMTEXT|3": "TableHead|Hearing Time",
+            "CUSTOMFIELD_CONFIRMTEXT|4": "TableHead|Legal Name",
+            "CUSTOMFIELD_CONFIRMTEXT|5": "TableHead|DBA",
+            "CUSTOMFIELD_CONFIRMTEXT|6": "TableHead|Hearing Type",
+            "CUSTOMFIELD_CONFIRMTEXT|7": "TableHead|Status",
+            "CUSTOMFIELD_CONFIRMTEXT|8": "TableHead|County",
+            "CUSTOMFIELD_CONFIRMTEXT|9": "TableHead|Zone",
+            "CUSTOMFIELD_CONFIRMTEXT|10": "TableHead|Supplemental Documents Due Date",
+            "CUSTOMFIELD_CONFIRMTEXT|11": "TableHead|Actions"
+          }
+        },
+        {
+          "screen": "HearingBureauQueue",
+          "formData": {
+            "ApplicationID|1": "click",
+            "ApplicationID|2": "click",
+            "HearingDate|1": "click",
+            "HearingDate|2": "click",
+            "HearingTime|1": "click",
+            "HearingTime|2": "click",
+            "LegalName|1": "click",
+            "LegalName|2": "click",
+            "DBA|1": "click",
+            "DBA|2": "click",
+            "HearingType|1": "click",
+            "HearingType|2": "click",
+            "Status|1": "click",
+            "Status|2": "click",
+            "County|1": "click",
+            "County|2": "click",
+            "Zone|1": "click",
+            "Zone|2": "click",
+            "SupplementalDocumentsDueDate|1": "click",
+            "SupplementalDocumentsDueDate|2": "click"
+          }
+        },
+        {
+          "screen": "HearingBureauQueue",
+            "formData": {
+                "CUSTOMFIELD_CONFIRMICON|1": "EditIcon|fas fa-edit",
+                "CUSTOMFIELD_CONFIRMICON|2": "CommentsIcon|fas fa-comment",
+                "CUSTOMFIELD_CONFIRMICON|3": "NotesIcon|fas fa-list-ul",
+                "CUSTOMFIELD_CONFIRMICON|4": "WorkflowIcon|fas fa-history",
+                "CUSTOMFIELD_CONFIRMICON|5": "CommunicationsIcon|far fa-envelope"
+            }
+        }
+      ]
+    }
+  ]
+}

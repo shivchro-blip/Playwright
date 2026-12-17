@@ -1,0 +1,270 @@
+{
+  "errorLocators": [],
+  "errorContains": [],
+  "fields": {
+    "appID": {
+      "locator": "span[class='app-number']",
+      "type": "text"
+
+    },
+    "Actions": {
+      "locator": "text=Actions",
+      "type": "button",
+      "index": 0
+    },
+
+    "taskDecision": {
+      "locator": "[formcontrolname='taskDecision']",
+      "type": "select"
+
+    },
+    "Submit": {
+      "locator": "input[value='Submit']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Yes": {
+      "locator": "span:text('Yes')",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "CheckNo": {
+      "locator": "input[formcontrolname='checkNumber']",
+      "type": "text",
+      "autoGen": "aeb_cardNum"
+
+    },
+    "ItemNo": {
+      "locator": "input[id='itemNumber']",
+      "type": "text",
+      "autoGen": "aeb_cvv2"
+
+    },
+    "AmtRec": {
+      "locator": "input[role='spinbutton']",
+      "type": "text",
+      "autoGen": "amt_Rec"
+
+    },
+    "BAtchNo": {
+      "locator": "input[id='batchNumber']",
+      "type": "text",
+      "autoGen": "aeb_cvv2"
+
+    },
+    "AddCheck": {
+      "locator": "text=Add Check",
+      "type": "button",
+      "autoGen": "click"
+
+    },
+    "SubmitPayment": {
+      "locator": "input[value='Submit']",
+      "type": "button",
+      "autoGen": "click"
+
+    },
+    "YesPayment": {
+      "locator": "span:text('Yes')",
+      "type": "button",
+      "autoGen": "click"
+    },
+
+    "AddInfoReq": {
+      "locator": "label[for='infoReqNo']",
+      "type": "radio",
+      "autoGen": "click"
+    },
+    "Applicant": {
+      "role": "combobox",
+      "type": "select",
+      "index": "1"
+    },
+    "DeliveryAddress": {
+      "role": "combobox",
+      "type": "select",
+      "index": "1"
+    },
+
+    "SubmitRefund": {
+      "locator": "input[value='Submit']",
+      "type": "button"
+    },
+    "YesRefund": {
+      "locator": "span:text('Yes')",
+      "type": "button"
+    },
+    "VoucherNumber": {
+      "locator": "app-validate-refund>div>div:nth-child(2)>div:nth-child(2)>div:nth-child(2)>input",
+      "type": "text"
+    },
+    "PersonOrgGroupAssocSodalityAuxilaryNotForProfit": {
+      "locator": "textarea",
+      "type": "text"
+    },
+    "AddressLine1": {
+      "locator": "[formcontrolname='addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+
+    },
+    "AddressLine2": {
+      "locator": "[formcontrolname='addressLine2']",
+      "type": "text"
+    },
+    "City": {
+      "locator": "[formcontrolname='city']",
+      "type": "text",
+      "autoGen": "city"
+
+    },
+    "zipCode": {
+      "locator": "[formcontrolname='zipCode']",
+      "type": "text",
+      "autoGen": "zipcode"
+
+    },
+    "SelectCountryRegion": {
+      "locator": "kendo-dropdownlist[formcontrolname='countryId']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SearchboxCountryRegion": {
+      "locator": "input[role='searchbox']",
+      "type": "text",
+      "autoGen": "CountryRegion"
+    },
+    "SelectCountryRegionList": {
+      "locator": "li[role='option']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SelectStateProvince": {
+      "locator": "kendo-dropdownlist[formcontrolname='stateId']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SearchboxStateProvince": {
+      "locator": "input[role='searchbox']",
+      "type": "text",
+      "autoGen": "StateProvince"
+    },
+    "SelectStateProvinceList": {
+      "locator": "li[role='option']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SelectCounty": {
+      "locator": "kendo-dropdownlist[formcontrolname='county']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SearchboxCounty": {
+      "locator": "input[role='searchbox']",
+      "type": "text",
+      "autoGen": "county"
+    },
+    "SelectCountyList": {
+      "locator": "li[role='option']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "PhoneNumberType": {
+      "locator": "kendo-searchbar",
+      "type": "text"
+    },
+    "CountryCode": {
+      "locator": "app-field input",
+      "type": "text",
+      "index": "1"
+    },
+    "ContactPhoneNumber": {
+      "locator": "app-field input",
+      "type": "text",
+      "index": "2"
+    },
+    "Extension": {
+      "locator": "app-field input",
+      "type": "text",
+      "index": "3"
+    },
+    "Save": {
+      "locator": "text=Save",
+      "type": "button",
+      "index": "0"
+    },
+    "ApplicationdetailsTab": {
+      "locator": "//span[normalize-space()='Application Details']",
+      "type": "button",
+      "index": "0"
+    },
+    "ValidateAddress": {
+      "locator": "text=Validate Address",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SuggestedAddress": {
+      "locator": "[name='address']",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "ValidateContinue": {
+      "locator": "text=Continue",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "PleaseConfirm": {
+      "locator": ".dialogFont",
+      "type": "text",
+      "index": "0"
+    },
+    "FeesAndBond": {
+      "locator": "//span[normalize-space()='Fees & Bond']",
+      "type": "button",
+      "index": "0"
+    },
+    "AddressText": {
+      "locator": "input[formcontrolname='addressLine1']",
+      "type": "text",
+      "index": "0"
+    },
+    "SelectPrincipal": {
+      "role": "combobox",
+      "type": "select",
+      "index": "2"
+    },
+    "AddressTextInputfield": {
+      "locator": "input[formcontrolname='city']",
+      "type": "text",
+      "index": "0"
+    },
+    "AddComments": {
+      "locator": "textarea",
+      "type": "text"
+    },
+    "ValidateRefund": {
+      "role": "combobox",
+      "type": "select",
+      "index": "0"
+    },
+    "DateOfSale": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "Today": {
+      "locator": "text=Today",
+      "type": "button",
+      "index": "0"
+    }
+  }
+}

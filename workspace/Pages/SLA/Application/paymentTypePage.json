@@ -1,0 +1,32 @@
+{
+  "titleLocator": "[class='p-0 mt-3 page-header']",
+  "titleContains": "Payment",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "appInfoQuestion1": {
+      "locator": "select[name='paymentmehtod']",
+      "type": "select",
+      "autoGen": "paymentMethod"
+    },
+    "accept": {
+      "locator": "#payment-charges-modal___BV_modal_footer_ > button.btn.btn-primary.m-0",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    },
+    "submit": {
+      "locator": "id=requestNoFeeAppBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    },
+
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}
