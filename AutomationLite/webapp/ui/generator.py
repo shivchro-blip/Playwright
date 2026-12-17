@@ -256,7 +256,8 @@ class TestEditor:
             table.add_slot("body-cell-test_id", f'''
                 <q-td :props="props">
                   <div class="any-tc-name"
-                       :title="props.row.description ? props.row.test_id + '\\n\\n' + props.row.description : props.row.test_id">{{{{ props.row.name }}}}
+                       :title="props.row.description ? props.row.test_id + '\\n\\n' + props.row.description
+                               : props.row.test_id">{{{{ props.row.name }}}}
                     <span v-if="props.row.dup" class="any-dup" title="Duplicate test ID"
                           aria-label="Duplicate test ID">{svg("triangle-alert")}</span></div>
                   <div v-if="props.row.code" class="any-tc-code">{{{{ props.row.code }}}}</div>

@@ -158,13 +158,14 @@ def test_the_lists_filter_by_folder_and_show_the_description(workspace: Path, tm
         page = browser.new_page(viewport={"width": 1440, "height": 1100})
         page.goto(url, wait_until="networkidle")
         open_generator(page, "Test cases")
-        expect(page.get_by_text("Fills the search box in AAA")).to_be_visible()
-        expect(page.get_by_text("Fills the search box in BBB")).to_be_visible()
+        expect(page.get_by_text("Fills the search box in AAA")).to_have_count(0)  # the description is the hover text
+        expect(page.locator("[title*='Fills the search box in AAA']")).to_have_count(1)
+        expect(page.locator("[title*='Fills the search box in BBB']")).to_have_count(1)
         expect(page.get_by_text("TC_AAA_1", exact=True)).to_have_count(1)  # the tag that repeats the ID is not shown
         page.get_by_test_id("test-folder-filter").click()
         page.get_by_role("option", name="BBB (1)").click()
-        expect(page.get_by_text("Fills the search box in AAA")).to_be_hidden()
-        expect(page.get_by_text("Fills the search box in BBB")).to_be_visible()
+        expect(page.locator("[title*='Fills the search box in AAA']")).to_have_count(0)
+        expect(page.locator("[title*='Fills the search box in BBB']")).to_have_count(1)
         open_generator(page, "Pages")
         page.get_by_test_id("page-folder-filter").click()
         page.get_by_role("option", name="AAA (1)").click()
@@ -182,7 +183,7 @@ def test_control_filters_by_folder_runs_only_that_folder_and_asks_before_a_big_r
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1440, "height": 1100})
         page.goto(url, wait_until="networkidle")
-        expect(page.get_by_text("First of AAA")).to_be_visible()  # the description under the name
+        expect(page.locator("[title*='First of AAA']")).to_have_count(1)  # the description is the hover text
         # the tag picker offers the tags, not every test ID
         page.locator("#sel-tags").click()
         options = [o.inner_text() for o in page.locator(".q-menu .q-item").all()]

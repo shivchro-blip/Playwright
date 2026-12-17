@@ -9,6 +9,7 @@ Checks (exit code 1 if any ERROR):
   ERROR  a POM or test file is not valid JSON
   ERROR  a test step uses a screen that has no POM
   ERROR  a test step fills a field that the screen's POM does not define
+  ERROR  a POM "fullpath" that is not a full URL (the page cannot be opened with it; use "path" or remove it)
   ERROR  test case metadata: testCaseID must equal the file name, tags must be [<SYSTEM>, <code>, "smoke", <testCaseID>]
   ERROR  description empty or cut off (ends with "and", "complete", "...", ",")
   WARN   a test step calls a common action that <workspace>/Tests/com does not define
@@ -27,6 +28,7 @@ import os
 import re
 import sys
 from collections import defaultdict
+from urllib.parse import urlparse
 
 SKIP_PREFIXES = ("CUSTOMFIELD_",)
 
@@ -156,6 +158,26 @@ def autogen_problems(pages_dir, rules):
     return out
 
 
+def fullpath_problems(pages_dir):
+    """One line per POM whose "fullpath" is not an absolute URL: page.goto() fails on it ("invalid URL")."""
+    out = []
+    for dirpath, _, filenames in os.walk(pages_dir):
+        for fn in sorted(filenames):
+            if not fn.endswith(".json"):
+                continue
+            try:
+                value = load(os.path.join(dirpath, fn)).get("fullpath")
+            except (OSError, ValueError, AttributeError):
+                continue  # reported as an invalid POM
+            if value is None:
+                continue
+            parts = urlparse(value.strip()) if isinstance(value, str) else None
+            if not parts or not ((parts.scheme in ("http", "https") and parts.netloc) or parts.scheme in ("file", "about")):
+                rel = os.path.relpath(os.path.join(dirpath, fn), pages_dir).replace(os.sep, "/")
+                out.append(f"{rel}: \"fullpath\" {value!r} is not a full URL (use \"path\", or remove it)")
+    return out
+
+
 def main(argv):
     argv = list(argv)
     if any(a in ("-h", "--help") for a in argv[1:]):
@@ -177,6 +199,7 @@ def main(argv):
     rules = autogen_rules(workspace)
     warnings = []
     poms, errors = scan_poms(pages_dir, order)
+    errors += fullpath_problems(pages_dir)
     used = set()
     for dirpath, _, filenames in os.walk(tests_dir):
         for fn in sorted(filenames):

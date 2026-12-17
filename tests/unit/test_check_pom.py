@@ -123,3 +123,16 @@ def test_no_warnings_when_everything_is_defined(tmp_path, capsys):
     assert code == 0 and "0 warning(s)" in out
     assert check_pom.main(["check_pom.py", str(pages), str(tests), "--strict"]) == 0
 
+
+
+def test_fullpath_that_is_not_a_url_is_an_error(tmp_path, capsys):
+    write(tmp_path / "Pages" / "SYS" / "Dash.json", {"fullpath": "SlaDashboardPageFullPath",
+                                                      "fields": {"go": {"locator": "#go"}}})
+    write(tmp_path / "Pages" / "SYS" / "Ok.json", {"fullpath": "https://example.org/a", "fields": {}})
+    write(tmp_path / "Pages" / "SYS" / "Rel.json", {"path": "/app", "fields": {}})
+    write(tmp_path / "tests" / "AAA" / "TC_SYS_AAA_001.json",
+          case("TC_SYS_AAA_001", [{"screen": "Dash", "formData": {"go": "click"}}]))
+    code, out = run(tmp_path / "Pages" / "SYS", tmp_path / "tests", capsys)
+    assert code == 1
+    assert "Dash.json: \"fullpath\" 'SlaDashboardPageFullPath' is not a full URL" in out
+    assert "Ok.json" not in out.split("INFO")[0] and "Rel.json" not in out.split("INFO")[0]
