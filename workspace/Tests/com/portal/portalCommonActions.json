@@ -155,8 +155,7 @@
         {
           "screen": "docUploadPage",
           "formData": {
-            "documentType": null,
-            "uploadButton": null,
+            "requiredDocs": null,
             "saveAndContinue": "click"
           }
         }
