@@ -291,6 +291,8 @@ async def customField_Pause_CreateAction(pomFields, field_value):
 async def customField_SearchRefresh_CreateAction(pomFields,field_value):
     logger.info(f"customField_SearchRefresh_CreateAction: field_value: {field_value}")
     count = field_value.count('|')
+    searchButtonFieldConfig = {}
+    hasSearchButton = False
 
     if count == 3:
         searchBoxFieldName, searchValue, confirmFieldName, retryCount = field_value.split('|')
