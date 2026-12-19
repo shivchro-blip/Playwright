@@ -355,7 +355,7 @@ def test_a_grid_gives_filters_cells_a_row_picker_and_its_action_icons():
                                 "index": "0"}
     assert fields["SelectRow"].cfg == {"locator": ".k-grid tr:has-text('{value}') label.mdc-label", "type": "click"}
     assert fields["SelectRow"].kind == "row"
-    assert fields["Edit"].cfg == {"locator": "[title='Edit']", "type": "button", "index": "0"}
+    assert fields["Edit"].cfg == {"locator": ".k-grid [title='Edit']", "type": "button", "index": "0"}
 
 
 def test_grid_controls_are_not_read_a_second_time_as_form_fields():
@@ -367,3 +367,138 @@ def test_a_grid_without_a_data_row_is_reported():
     empty = GRID[:GRID.index("<tbody>") + 7] + GRID[GRID.index("</tbody>"):]
     d = hp.build(empty)
     assert not any(f.name == "ID" for f in d.fields) and any("no data row" in n for n in d.notes)
+
+
+WIDGETS = (
+    '<app-root ng-version="21.0.0"><app-loader></app-loader>'
+    '<kendo-dropdownlist formcontrolname="queue" role="combobox" aria-label="Queue"></kendo-dropdownlist>'
+    '<mat-select role="combobox" aria-label="County" id="mat-select-4"></mat-select>'
+    '<mat-slide-toggle formcontrolname="rush"><button role="switch"></button></mat-slide-toggle>'
+    '<input data-testid="ein" type="text" required id="k-1234abcd-1">'
+    '<div class="d-none"><input formcontrolname="spouse" type="text"></div>'
+    '<div hidden><input formcontrolname="extra" type="text"></div></app-root>')
+
+
+def test_a_component_dropdown_is_one_dropdown_field_the_step_gives_the_option_text():
+    d = hp.build(WIDGETS)
+    fields = by_name(d)
+    assert fields["QueueDropdown"].cfg == {"locator": "[formcontrolname='queue']", "type": "dropdown"}
+    assert fields["CountyDropdown"].cfg == {"locator": "mat-select[aria-label='County']", "type": "dropdown"}
+    assert any("QueueDropdown" in n and "option" in n for n in d.notes)
+
+
+def test_a_switch_is_one_click_found_by_its_role():
+    assert by_name(hp.build(WIDGETS))["Rush"].cfg == {"locator": "[formcontrolname='rush'] [role='switch']",
+                                                      "type": "click"}
+
+
+def test_the_sites_own_test_id_is_the_locator_and_the_name():
+    ein = by_name(hp.build(WIDGETS))["Ein"]
+    assert ein.cfg["locator"] == "input[data-testid='ein']" and ein.required  # the required attribute counts
+
+
+def test_what_the_page_hides_by_attribute_or_class_stays_out_of_the_step():
+    d = hp.build(WIDGETS)
+    fields = by_name(d)
+    assert fields["Spouse"].hidden and fields["Extra"].hidden
+    assert "Spouse" not in d.steps()[0]["formData"] and "Extra" not in d.steps()[0]["formData"]
+
+
+def test_a_loading_indicator_is_reported():
+    assert any("loading indicator" in n for n in hp.build(WIDGETS).notes)
+    assert not any("loading indicator" in n for n in hp.build(GRID).notes)
+
+
+# ───────────── Angular screens with sections, read-only values, tabs, buttons and several grids ─────────────
+
+PREVIEW = (
+    '<app-root ng-version="21.0.0"><h1 class="page-header">Application Details: Grocery Store: NA-0081-24-311444</h1>'
+    '<ul role="tablist"><li role="tab" id="k-tabstrip-tab-1df6b7f5-0"><span>Applicant Information</span></li>'
+    '<li role="tab" id="k-tabstrip-tab-1df6b7f5-1"><span>Principal</span></li></ul>'
+    '<div class="form-title"><span>Business Information</span></div>'
+    '<div class="row"><div class="col-3"><label for="Fingerprints"> City: </label></div>'
+    '<div class="col-4"><input readonly class="form-control"></div></div>'
+    '<div class="form-title"><span>Mailing Address</span></div>'
+    '<div class="row"><div class="col-3"><label> City: </label></div>'
+    '<div class="col-4"><input readonly class="form-control"></div></div>'
+    '<div class="custom-control custom-checkbox"><input type="checkbox" class="custom-control-input" '
+    'id="isHighlyDeficient" name="isHighlyDeficient" disabled>'
+    '<label class="custom-control-label" for="isHighlyDeficient">Is Application Highly Deficient</label></div>'
+    '<div class="form-title"><span>Fees Information</span></div>'
+    '<kendo-grid class="k-grid"><div role="grid"><table><thead><tr role="row" aria-rowindex="1">'
+    '<th role="columnheader" aria-colindex="1" aria-label="#"></th>'
+    '<th role="columnheader" aria-colindex="2" aria-label="License Name"></th>'
+    '<th role="columnheader" aria-colindex="3" aria-label="Comments"></th></tr></thead><tbody>'
+    '<tr class="k-master-row" role="row" aria-rowindex="2"><td role="gridcell" aria-colindex="1">1</td>'
+    '<td role="gridcell" aria-colindex="2">Temporary retail</td><td role="gridcell" aria-colindex="3">x</td></tr>'
+    '<tr class="k-footer-template" role="row" aria-rowindex="3"><td role="gridcell" aria-colindex="2">Total</td>'
+    '</tr></tbody></table></div></kendo-grid>'
+    '<div class="form-title"><span>Feedback</span></div>'
+    '<kendo-grid class="k-grid"><div role="grid"><table><thead><tr role="row" aria-rowindex="1">'
+    '<th role="columnheader" aria-colindex="1" aria-label="#"></th>'
+    '<th role="columnheader" aria-colindex="2" aria-label="Comments"></th></tr>'
+    '<tr class="k-filter-row" role="row" aria-rowindex="2"><td aria-colindex="2" aria-label="Comments Filter">'
+    '<input id="k-e5cb10af-6866" type="text" aria-label="Comments Filter"></td></tr></thead><tbody>'
+    '<tr class="k-grid-norecords"><td colspan="2">No records available.</td></tr></tbody></table></div>'
+    '</kendo-grid>'
+    '<input type="button" value="Add Feedback" class="btn" disabled>'
+    '<input type="button" value="Back" class="btn"><input type="button" value="Next" class="btn">'
+    '<app-loader></app-loader></app-root>')
+
+
+def test_the_page_name_is_the_screen_not_the_record_shown_on_it():
+    assert hp.build(PREVIEW).page_name == "ApplicationDetails"
+
+
+def test_a_value_with_only_a_label_before_it_is_read_from_that_label_and_named_by_its_section():
+    fields = by_name(hp.build(PREVIEW))
+    assert fields["City"].cfg == {"locator": "xpath=(//label[normalize-space()='City:'])[1]/following::input[1]",
+                                  "type": "text"}
+    assert fields["City"].kind == "readonly"
+    assert fields["MailingAddressCity"].cfg["locator"] == \
+        "xpath=(//label[normalize-space()='City:'])[2]/following::input[1]"
+
+
+def test_a_bootstrap_checkbox_is_clicked_through_its_label_and_a_disabled_one_is_not_in_the_step():
+    d = hp.build(PREVIEW)
+    box = by_name(d)["IsApplicationHighlyDeficient"]
+    assert box.cfg == {"locator": "label.custom-control-label[for='isHighlyDeficient']", "type": "click"}
+    assert box.disabled and box.name not in d.steps()[0]["formData"]
+
+
+def test_each_tab_is_a_click_named_by_its_text():
+    fields = by_name(hp.build(PREVIEW))
+    assert fields["PrincipalTab"].cfg == {
+        "locator": "[role='tab']:text-is('Principal'), [role='tab']:has(:text-is('Principal'))", "type": "click"}
+
+
+def test_buttons_are_fields_and_the_step_ends_with_the_forward_one():
+    d = hp.build(PREVIEW)
+    fields = by_name(d)
+    assert fields["Next"].cfg == {"locator": "input[type='button'][value='Next']", "type": "button"}
+    assert fields["AddFeedback"].disabled
+    assert d.steps() == [{"screen": "ApplicationDetails", "formData": {"Next": "click"}}]
+
+
+def test_several_grids_are_held_by_a_column_only_they_have_else_by_position_and_named_by_section():
+    fields = by_name(hp.build(PREVIEW))
+    assert fields["FeesInformationLicenseName"].cfg["locator"] == \
+        ".k-grid:has([role='columnheader'][aria-label='License Name']) [aria-rowindex='2'] [aria-colindex='2']"
+    # every column of the Feedback grid is also in the Fees grid: it is held by its position among the grids
+    assert fields["FeedbackCommentsFilter"].cfg["locator"] == \
+        ":nth-match(.k-grid, 2) [aria-rowindex='2'] [aria-colindex='2'] [aria-label='Comments Filter']"
+    assert "FeesInformation" not in fields and "Feedback" not in fields  # "#" is not a column to read
+
+
+def test_a_grid_with_no_records_gives_its_filters_and_says_so_and_a_footer_is_not_a_data_row():
+    d = hp.build(PREVIEW)
+    assert any("Feedback" in n and "no records" in n for n in d.notes)
+    assert "FeesInformationLicenseName" in by_name(d)
+    assert "(row 2)" in next(n for n in d.notes if "FeesInformation" in n)
+
+
+def test_a_field_name_starts_with_a_letter():
+    html = ('<app-root ng-version="21"><kendo-grid class="k-grid"><div role="grid"><table><tr role="row" '
+            'aria-rowindex="2" class="k-filter-row"><td aria-colindex="8" aria-label="500\' Filter">'
+            '<input aria-label="500\' Filter"></td></tr></table></div></kendo-grid></app-root>')
+    assert [f.name for f in hp.build(html).fields] == ["Field500Filter"]

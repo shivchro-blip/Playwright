@@ -14,6 +14,7 @@ TEMPLATES = {
     "Fill by label": {"type": "text", "label": "Email"},
     "Sequential typing": {"type": "text", "typeKeys": True, "label": "Account number"},
     "Native dropdown": {"type": "select", "label": "Country"},
+    "Custom dropdown (Kendo, Material)": {"type": "dropdown", "label": "County"},
     "Searchable input": {"type": "text", "role": "combobox", "name": "City"},
     "Date input": {"type": "text", "label": "Start date"},
     "Date picker": {"type": "datepicker", "label": "Start date"},

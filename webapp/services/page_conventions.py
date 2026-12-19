@@ -57,6 +57,18 @@ GENERIC: dict = {
                 "submit application": "Submit application", "back": "Back",
                 "exit application": "Exit application"},
     "default_common_action": "Save and continue",
+    # attributes a site's developers add for tests: the first one a control has is its locator
+    "test_id_attrs": ["data-testid", "data-test", "data-cy", "data-qa"],
+    # classes that hide an element (an element with the hidden attribute is always hidden)
+    "hidden_classes": [],
+    # classes of a section title (besides h2-h6 and legend): a label used in two sections is named by its section
+    "section_title_classes": [],
+    # every button becomes a field (and the step clicks the forward one) instead of a common action
+    "button_fields": False,
+    # the button text (lower case) that moves a page on, in order of preference
+    "forward_buttons": ["save & continue", "save and continue", "next", "continue", "submit", "save"],
+    # tags or classes of a loading indicator: the page says to wait for it
+    "loader_markers": [],
     # ids that change between loads or between pages (regexes): never a locator, even when they look stable
     "unstable_ids": [],
     # when a control has no usable name or id: the attribute (in this order) its locator is built from
@@ -88,9 +100,13 @@ ANGULAR: dict = {
     "name": "Angular",
     "detect": ["ng-version", "_ngcontent-", "formcontrolname"],
     "id_attribute": "formcontrolname",
-    "checkbox_label_class": "mdc-label",
+    "checkbox_label_class": "mdc-label custom-control-label",  # Material, then Bootstrap's styled checkbox
     "unstable_ids": [r"^k-[0-9a-f]{8}-", r"^(?:mat|cdk|ng)-[a-z-]*\d+", r"^datepicker-\d+$"],
     "locator_attrs": ["aria-label"],
+    "hidden_classes": ["d-none"],
+    "section_title_classes": ["form-title", "card-header", "k-card-title", "section-title"],
+    "button_fields": True,
+    "loader_markers": ["app-loader", "k-loading-mask", "mat-spinner", "mat-progress-spinner", "mat-progress-bar"],
     "grid_role": "grid",
     "grid_action_class": "grid-action-icons",
 }
@@ -157,8 +173,10 @@ def _validate(profile: dict) -> str:
         return "autogen_by_label must be a list of [pattern, rule] pairs"
     patterns += [str(r[0]) for r in rules]
     unstable = profile.get("unstable_ids")
-    if not isinstance(unstable, list) or not isinstance(profile.get("locator_attrs"), list):
-        return "unstable_ids and locator_attrs must be lists"
+    lists = ("unstable_ids", "locator_attrs", "test_id_attrs", "hidden_classes", "loader_markers",
+             "section_title_classes", "forward_buttons")
+    if not all(isinstance(profile.get(k), list) for k in lists):
+        return ", ".join(lists) + " must be lists"
     patterns += [str(u) for u in unstable]
     for pattern in patterns:
         try:
