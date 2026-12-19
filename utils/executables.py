@@ -243,6 +243,42 @@ async def selectAction(page, dictionaryContext, element ,action, target, waitFor
         page = new_page
     return page
 
+DROPDOWN_POPUP = "[role='listbox']:visible"
+
+
+async def dropdownAction(page, dictionaryContext, element, action, target):
+    """A dropdown that is not a <select> (Kendo DropDownList / ComboBox, Angular Material mat-select, any
+    role="combobox" component): open it with a click, then click the option whose text is the value. The library
+    puts the options in a popup at the end of the page, so they are found by their role (listbox / option) on the
+    page, not inside the field. The value is the option's text (exact, else the first option containing it),
+    "index=N" for the Nth option, or ENV.NAME / DICT.KEY."""
+    try:
+        value = action.get("value")
+        value = "" if value is None else str(value)
+        if value.startswith("ENV."):
+            value = os.getenv(value[4:].strip(), "")
+        elif value.startswith("DICT."):
+            value = str(dictionaryContext.get(value[5:].strip()) or "")
+        if not value:
+            raise ValueError(f"'{target}' is a dropdown: the step must give the option's text (or index=N)")
+        await expect(element).to_be_visible()
+        await element.click()
+        listbox = page.locator(DROPDOWN_POPUP).last
+        await listbox.wait_for(state="visible", timeout=10000)
+        options = listbox.locator("[role='option']")
+        if value.startswith("index="):
+            option = options.nth(int(value[6:].strip()))
+        else:
+            exact = options.filter(has_text=re.compile(rf"^\s*{re.escape(value)}\s*$"))
+            option = exact.first if await exact.count() else options.filter(has_text=value).first
+        await option.click()
+        await expect(listbox).to_be_hidden(timeout=5000)
+        logger.info(f"Picked '{value}' in '{target}'")
+    except Exception as e:
+        await attach_allure_failure_details(page, action=action, name="Dropdown Action Failure")
+        await addFail(f"Dropdown action failed for element {element}: {e}")
+
+
 async def numberAction(page, element, value):
     try:
         await element.press(value)

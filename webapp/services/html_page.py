@@ -112,6 +112,13 @@ def _q(value: str) -> str:
     return value.replace("\\", "\\\\").replace("'", "\\'")
 
 
+def _exact_text(selector: str, text: str) -> str:
+    """The element of `selector` whose text is exactly `text`, whether the text is its own or in a child
+    (<li role="tab"><span>Principal</span></li>): Playwright's :text-is matches only the element holding the text."""
+    quoted = f"'{_q(text)}'"
+    return f"{selector}:text-is({quoted}), {selector}:has(:text-is({quoted}))"
+
+
 @dataclass
 class FieldDraft:
     name: str
@@ -125,6 +132,8 @@ class FieldDraft:
     options: list[tuple[str, str]] = field(default_factory=list)  # a select's (value, label)
     preselected: bool = False       # a select that already shows an option
     hidden_root: int = 0            # the outermost hidden wrapper it sits in: fields of one wrapper appear together
+    disabled: bool = False          # the page showed it disabled: it cannot be filled, so no step fills it
+    forward: bool = False           # the button that moves on: the main step ends by clicking it
 
 
 @dataclass
@@ -146,7 +155,10 @@ class PageDraft:
         names: set[str] = set()
         answered: set[str] = set()
         for f in self.fields:
-            if f.hidden and not include_hidden:
+            if f.hidden and not include_hidden or f.disabled:
+                continue
+            if f.forward:
+                names.add(f.name)
                 continue
             if not (f.required or include_optional or (f.hidden and f.kind != "checkbox")):
                 continue
@@ -177,7 +189,7 @@ class PageDraft:
                     continue
                 answered.add(f.group)
                 data[f.name] = "click"
-            elif f.kind == "checkbox":
+            elif f.kind in ("checkbox", "switch", "button", "tab"):
                 data[f.name] = "click"
             elif f.kind == "select":
                 if f.cfg.get("autoGen"):
@@ -202,15 +214,17 @@ def _find_page_name(root: Node) -> str:
         for node in root.walk():
             if node.tag in ("h1", "h2") and (not in_header or any("page-header" in a.classes()
                                                                    for a in node.ancestors())):
-                text = node.text()
-                if text:
-                    return pascal(text)
+                text = node.text().split(":")[0]  # "Application Details: <type>: <id>" -> the screen, not the record
+                if text.strip():
+                    return pascal(text, 60)
     return ""
 
 
-def _hidden_by_ancestor(node: Node, hidden_attr: str) -> bool:
+def _hidden_by_ancestor(node: Node, hidden_attr: str, hidden_classes=()) -> bool:
     for n in node.ancestors():
         if hidden_attr and n.attrs.get(hidden_attr) == "1":
+            return True
+        if "hidden" in n.attrs or n.classes() & set(hidden_classes):
             return True
         if "display:none" in (n.attrs.get("style") or "").replace(" ", "").lower():
             return True
@@ -263,11 +277,50 @@ class _Builder:
         for n in self.root.walk():
             if n.tag == "label" and n.attrs.get("for"):
                 self.labels_for.setdefault(n.attrs["for"], n)
+        self.check_classes = set((profile["checkbox_label_class"] or "").split())
+        # document order: a label sits before its box, a section title before its fields and grids
+        self.order: list[Node] = list(self.root.walk())
+        self.position = {id(n): i for i, n in enumerate(self.order)}
+        ids = {n.attrs["id"] for n in self.order if n.attrs.get("id")}
+        self.next_box: dict[int, Node] = {}      # a label that names no control (no for=) -> the first control after it
+        self.label_before: dict[int, Node] = {}  # that control -> the nearest such label before it
+        pending: list[Node] = []
+        for n in self.order:
+            if n.tag == "label" and n.attrs.get("for", "") not in ids and n.text():
+                pending.append(n)
+            elif n.tag in ("input", "select", "textarea") and (n.attrs.get("type") or "").lower() not in \
+                    SKIP_INPUT_TYPES and pending:
+                for lab in pending:
+                    self.next_box[id(lab)] = n
+                if not n.attrs.get("id") or n.attrs["id"] not in self.labels_for:
+                    self.label_before[id(n)] = pending[-1]
+                pending = []
 
     # ── names and locators
 
-    def unique(self, name: str) -> str:
+    def section_of(self, node: Node) -> str:
+        """The title of the section a node sits in: the last heading (h1-h6, legend, a title class) before it."""
+        titles = self.profile["section_title_classes"]
+        for n in reversed(self.order[:self.position.get(id(node), 0)]):
+            if n.tag in ("h2", "h3", "h4", "h5", "h6", "legend") or n.attrs.get("role") == "heading" \
+                    or n.classes() & set(titles):
+                text = n.text().split(":")[0].strip()
+                if text:
+                    return text
+        return ""
+
+    def label_class(self, lab: Node | None) -> str:
+        """The configured clickable-label class this label has ("" when none)."""
+        if lab is None:
+            return ""
+        return next((c for c in sorted(lab.classes()) if c in self.check_classes), "")
+
+    def unique(self, name: str, section: str = "") -> str:
+        if section and name in self.taken and pascal(section, 30) + name not in self.taken:
+            name = pascal(section, 30) + name  # the same label in another section: name it by the section
         base = name or "Field"
+        if base[:1].isdigit():  # "500' Filter": a field name starts with a letter
+            base = "Field" + base
         final, n = base, 2
         while final in self.taken:
             final, n = f"{base}{n}", n + 1
@@ -278,13 +331,17 @@ class _Builder:
         if container is not None:
             value = container.attrs[self.attr]
             return pascal(self.strip.sub("", value) if self.strip else value) or pascal(label, 40) or "Field"
-        return pascal(label, 40) or pascal(ctl.attrs.get("name", ""), 40) or pascal(ctl.attrs.get("id", ""), 40) \
-            or "Field"
+        test_id = next((ctl.attrs[a] for a in self.profile["test_id_attrs"] if ctl.attrs.get(a)), "")
+        return pascal(label, 40) or pascal(test_id, 40) or pascal(ctl.attrs.get("name", ""), 40) \
+            or pascal(ctl.attrs.get("id", ""), 40) or "Field"
 
     def where(self, container: Node | None, ctl: Node) -> str | None:
         """The locator prefix for a control; None when the page gives it nothing stable to hold on to."""
         if container is not None:
             return f"[{self.attr}='{_q(container.attrs[self.attr])}']"
+        for attr in self.profile["test_id_attrs"]:  # what the developers added for tests beats every other hold
+            if ctl.attrs.get(attr):
+                return f"{ctl.tag}[{attr}='{_q(ctl.attrs[attr])}']"
         name, cid = ctl.attrs.get("name", ""), ctl.attrs.get("id", "")
         if name and not self.generated(name):
             return f"{ctl.tag}[name='{_q(name)}']"
@@ -293,6 +350,13 @@ class _Builder:
         for attr in self.profile["locator_attrs"]:
             if ctl.attrs.get(attr):
                 return f"{ctl.tag}[{attr}='{_q(ctl.attrs[attr])}']"
+        lab = self.label_before.get(id(ctl))
+        if lab is not None:  # "<label>Status</label> ... <input>": the box that comes first after its label
+            text = lab.text()
+            quoted = f"'{text}'" if "'" not in text else f'"{text}"' if '"' not in text else ""
+            if quoted:
+                same = [n for n in self.order[:self.position[id(lab)] + 1] if n.tag == "label" and n.text() == text]
+                return f"xpath=(//label[normalize-space()={quoted}])[{len(same)}]/following::{ctl.tag}[1]"
         return None
 
     def generated(self, value: str) -> bool:
@@ -307,14 +371,14 @@ class _Builder:
         """The container's own label: the first one that does not belong to an option, a caption or an error."""
         for n in container.walk():
             if n.tag == "label" and n.attrs.get("for", "") not in own_ids and not (
-                    n.classes() & {self.profile["radio_label_class"], self.profile["checkbox_label_class"],
-                                   self.profile["upload"]["button_class"] or "-", "error"}):
+                    n.classes() & ({self.profile["radio_label_class"], self.profile["upload"]["button_class"] or "-",
+                                    "error"} | self.check_classes)):
                 if n.text():
                     return n.text()
         return ""
 
     def label_of(self, ctl: Node, question: str) -> str:
-        lab = self.labels_for.get(ctl.attrs.get("id", ""))
+        lab = self.labels_for.get(ctl.attrs.get("id", "")) or self.label_before.get(id(ctl))
         return (lab.text() if lab else "") or question or ctl.attrs.get("placeholder", "") \
             or ctl.attrs.get("aria-label", "")
 
@@ -334,6 +398,9 @@ class _Builder:
         for container, ctls in groups.values():
             self.container(container, ctls)
         self.grids()
+        self.widgets()
+        if self.profile["button_fields"]:
+            self.buttons()
         self.finish()
         return self.draft
 
@@ -346,20 +413,24 @@ class _Builder:
         own_ids = {c.attrs.get("id", "") for c in ctls}
         question = self.question(container, own_ids) if container is not None else ""
         required = bool(container is not None and p["required_class"] in container.classes()) or \
-            any(c.attrs.get("aria-required") == "true" for c in ctls)
-        hidden = _hidden_by_ancestor(ctls[0], p["hidden_attr"]) or \
+            any(c.attrs.get("aria-required") == "true" or "required" in c.attrs for c in ctls)
+        hidden = _hidden_by_ancestor(ctls[0], p["hidden_attr"], p["hidden_classes"]) or \
             (container is not None and p["hidden_attr"] and container.attrs.get(p["hidden_attr"]) == "1") or \
             all((c.attrs.get("name") or "").startswith("hidden-") for c in ctls)
         self.hidden_root = next((id(a) for a in reversed(list(ctls[0].ancestors()))
                                  if p["hidden_attr"] and a.attrs.get(p["hidden_attr"]) == "1"), 0)
         ctx = (container, question, required, hidden)
+        first = len(self.draft.fields)
         if kinds["radio"]:
             self.radios(kinds["radio"], *ctx)
-            return
-        self.uploads(kinds["file"], kinds["text"], *ctx)
-        self.checkboxes(kinds["checkbox"], *ctx)
-        self.selects(kinds["select"], *ctx)
-        self.texts(kinds["text"], *ctx)
+        else:
+            self.uploads(kinds["file"], kinds["text"], *ctx)
+            self.checkboxes(kinds["checkbox"], *ctx)
+            self.selects(kinds["select"], *ctx)
+            self.texts(kinds["text"], *ctx)
+        if all("disabled" in c.attrs for c in ctls):
+            for f in self.draft.fields[first:]:
+                f.disabled = True
 
     def radios(self, radios, container, question, required, hidden) -> None:
         p = self.profile
@@ -423,7 +494,6 @@ class _Builder:
             texts[:] = [t for t in texts if not (t.tag == "textarea" and t.attrs.get("data-hidden") == "1")]
 
     def checkboxes(self, checks, container, question, required, hidden) -> None:
-        cls = self.profile["checkbox_label_class"]
         for c in checks:
             base = self.base_name(container, question or self.label_of(c, question), c)
             loc = self.where(container, c)
@@ -431,9 +501,14 @@ class _Builder:
                 self.skipped += 1
                 continue
             lab = self.labels_for.get(c.attrs.get("id", ""))
-            cfg = ({"locator": f"{loc} label.{cls}", "type": "click"}
-                   if lab is not None and cls in lab.classes() and container is not c
-                   else {"locator": self.inside(loc, container, c, "input[type='checkbox']"), "type": "checkbox"})
+            cls = self.label_class(lab)
+            cid = c.attrs.get("id", "")
+            if cls and container is not None and container is not c:
+                cfg = {"locator": f"{loc} label.{cls}", "type": "click"}  # the styled label is what a person clicks
+            elif cls and cid and not self.generated(cid):
+                cfg = {"locator": f"label.{cls}[for='{_q(cid)}']", "type": "click"}
+            else:
+                cfg = {"locator": self.inside(loc, container, c, "input[type='checkbox']"), "type": "checkbox"}
             self.add(FieldDraft(self.unique(base), cfg, self.label_of(c, question), "checkbox", required, hidden))
 
     def parts(self, ctls: list[Node], tag: str) -> dict[int, dict]:
@@ -516,69 +591,148 @@ class _Builder:
                 rule = _autogen(p, label, placeholder)
                 if rule:
                     cfg["autoGen"] = rule
-            self.add(FieldDraft(self.unique(base if len(texts) == 1 else f"{base}{index + 1}"), cfg,
-                                label or placeholder, "text", required, hidden))
+            name = base if len(texts) == 1 else f"{base}{index + 1}"
+            shown = "readonly" in t.attrs  # a value the page shows: read and checked, never typed
+            if shown:
+                cfg.pop("autoGen", None)
+                cfg.pop("typeKeys", None)
+            self.add(FieldDraft(self.unique(name, self.section_of(t)), cfg, label or placeholder,
+                                "readonly" if shown else "text", required and not shown, hidden))
+
+    # ── widgets that are not form controls: a component dropdown, a switch and the tabs of a tab strip
+
+    def widgets(self) -> None:
+        """A dropdown that is not a <select> (role=combobox on a component: Kendo DropDownList, Material mat-select)
+        is a `dropdown` field: the step gives the option's text and the engine opens it and picks that option.
+        A switch (role=switch) is one click; a tab (role=tab) is one click, named by its text."""
+        dropdowns = []
+        for node in self.order:
+            role = node.attrs.get("role")
+            if role not in ("combobox", "switch", "tab") or self.in_grid(node):
+                continue
+            if role in ("combobox", "switch") and node.tag in ("input", "select", "textarea"):
+                continue  # a typed combobox (an autocomplete, a date input) is read as a text box
+            hidden = _hidden_by_ancestor(node, self.profile["hidden_attr"], self.profile["hidden_classes"])
+            if role == "tab":
+                text = node.text()
+                if text:
+                    self.add(FieldDraft(self.unique(pascal(text, 40) + "Tab"),
+                                        {"locator": _exact_text("[role='tab']", text), "type": "click"},
+                                        text, "tab", hidden=hidden))
+                continue
+            container = _container(node, self.attr)
+            label = node.attrs.get("aria-label", "") or self.label_of(node, "")
+            loc = self.where(container, node)
+            if loc is None:
+                self.skipped += 1
+                continue
+            base = self.base_name(container, label, node)
+            is_dropdown = role == "combobox"
+            name = base + ("Dropdown" if is_dropdown and not base.lower().endswith("dropdown") else "")
+            cfg = {"locator": self.inside(loc, container, node, f"[role='{role}']"),
+                   "type": "dropdown" if is_dropdown else "click"}
+            f = FieldDraft(self.unique(name, self.section_of(node)), cfg, label or base,
+                           "dropdown" if is_dropdown else "switch",
+                           node.attrs.get("aria-required") == "true", hidden)
+            f.disabled = "disabled" in node.attrs or node.attrs.get("aria-disabled") == "true"
+            self.add(f)
+            if is_dropdown:
+                dropdowns.append(f.name)
+        if dropdowns:
+            self.draft.notes.append(
+                "Dropdowns (type dropdown) take the option's text in the step, e.g. "
+                f'"{dropdowns[0]}": "<option text>" (or "index=0"): '
+                + ", ".join(dropdowns[:6]) + (" ..." if len(dropdowns) > 6 else "") + ".")
 
     # ── data grids (a table with role="grid", as Kendo draws it)
+
+    SKIP_ROWS = {"k-filter-row", "k-grouping-row", "k-footer-template", "k-grid-norecords", "k-detail-row",
+                 "k-group-footer"}
 
     def in_grid(self, node: Node) -> bool:
         role = self.profile["grid_role"]
         return bool(role) and any(a.attrs.get("role") == role for a in node.ancestors())
-
-    def grids(self) -> None:
-        """A grid is read as: a filter field per filterable column, a text field per column holding the first data
-        row's cell, a row picker (by the row's text) for a checkbox column and a button per row action icon."""
-        role = self.profile["grid_role"]
-        found = [n for n in self.root.walk() if role and n.attrs.get("role") == role]
-        for number, grid in enumerate(found):
-            self.grid(grid, number, len(found))
 
     @staticmethod
     def _index(node: Node, attr: str = "aria-colindex") -> int:
         value = node.attrs.get(attr, "")
         return int(value) if value.isdigit() else 0
 
-    def grid(self, grid: Node, number: int, total: int) -> None:
+    def _heads(self, grid: Node) -> list[Node]:
+        return [n for n in grid.walk() if n.tag == "th" and n.attrs.get("role") == "columnheader"
+                and self._index(n)]
+
+    @staticmethod
+    def _title(th: Node) -> str:
+        return (th.attrs.get("aria-label") or th.text()).strip()
+
+    def grids(self) -> None:
+        """A grid is read as: a filter field per filterable column, a text field per column holding the first data
+        row's cell, a row picker (by the row's text) for a checkbox column and a button per row action icon.
+        With more than one grid on the page each is held by a column only it has, and named by its section."""
+        role = self.profile["grid_role"]
+        found = [n for n in self.order if role and n.attrs.get("role") == role]
+        titles = [{self._title(th) for th in self._heads(g)} for g in found]
+        used: set[str] = set()
+        for number, grid in enumerate(found):
+            owner = next((a for a in grid.ancestors() if "k-grid" in a.classes()), None)
+            base = ".k-grid" if owner is not None else f"[role='{role}']"
+            name = ""
+            if len(found) > 1:
+                others = set().union(*(t for i, t in enumerate(titles) if i != number))
+                own = next((th for th in self._heads(grid) if pascal(self._title(th))
+                            and self._title(th) not in others), None)
+                if own is not None:
+                    title = self._title(own)
+                    has = f"[aria-label='{_q(title)}']" if own.attrs.get("aria-label") else f":text-is('{_q(title)}')"
+                    prefix = f"{base}:has([role='columnheader']{has})"
+                else:  # no column of its own: its position among the grids
+                    prefix = f":nth-match({base}, {number + 1})"
+                name = pascal(self.section_of(grid), 30) or (pascal(self._title(own), 30) if own is not None
+                                                             else "") or f"Grid{number + 1}"
+                while name in used:
+                    name += str(number + 1)
+                used.add(name)
+            else:
+                prefix = base
+            self.grid(grid, prefix, name)
+
+    def grid(self, grid: Node, prefix: str, tag: str) -> None:
         p, d = self.profile, self.draft
         rows = [n for n in grid.walk() if n.tag == "tr"]
-        heads = {self._index(n): (n.attrs.get("aria-label") or n.text()) for n in grid.walk()
-                 if n.tag == "th" and n.attrs.get("role") == "columnheader" and self._index(n)}
+        heads = {self._index(th): self._title(th) for th in self._heads(grid)}
         filter_row = next((r for r in rows if "k-filter-row" in r.classes()), None)
-        data_row = next((r for r in rows if "k-master-row" in r.classes()), None) or next(
-            (r for r in rows if any(c.tag == "td" and c.attrs.get("role") == "gridcell" for c in r.children
-                                    if isinstance(c, Node)) and r is not filter_row
-             and "k-grouping-row" not in r.classes()), None)
-        owner = next((a for a in grid.ancestors() if "k-grid" in a.classes()), None)
-        prefix = ".k-grid" if owner is not None else f"[role='{p['grid_role']}']"
-        tag = f"Grid{number + 1}" if total > 1 else ""
-        index = {"index": str(number)}
+        data_rows = [r for r in rows if not r.classes() & self.SKIP_ROWS and self._index(r, "aria-rowindex")
+                     and any(isinstance(c, Node) and c.tag == "td" and c.attrs.get("role") == "gridcell"
+                             for c in r.children)]
+        data_row = next((r for r in data_rows if "k-master-row" in r.classes()), None) or \
+            next(iter(data_rows), None)
+        index = {"index": "0"}
         count = 0
-
-        def cell_at(row: Node, column: int) -> Node | None:
-            return next((c for c in row.children if isinstance(c, Node) and self._index(c) == column), None)
-
+        label = f"Grid {tag}" if tag else "Grid"
         if filter_row is not None:
             row_no = self._index(filter_row, "aria-rowindex")
             for cell in (c for c in filter_row.children if isinstance(c, Node)):
                 box = next((n for n in cell.walk() if n.tag == "input"
                             and (n.attrs.get("type") or "text").lower() not in ("checkbox", "radio")), None)
-                label = cell.attrs.get("aria-label", "")
-                if box is None or not label:
+                title = cell.attrs.get("aria-label", "")
+                if box is None or not title:
                     continue
-                column = self._index(cell)
-                where = f"{prefix} [aria-rowindex='{row_no}'] [aria-colindex='{column}']"
-                cfg = {"locator": f"{where} [aria-label='{_q(box.attrs.get('aria-label') or label)}']"
-                       if box.attrs.get("aria-label") or label else f"{where} input", "type": "text", **index}
+                where = f"{prefix} [aria-rowindex='{row_no}'] [aria-colindex='{self._index(cell)}']"
+                cfg = {"locator": f"{where} [aria-label='{_q(box.attrs.get('aria-label') or title)}']",
+                       "type": "text", **index}
                 placeholder = box.attrs.get("placeholder", "")
                 if _is_date_box(box, placeholder):
                     cfg["typeKeys"], cfg["autoGen"] = True, p["date_autogen"]
-                elif _autogen(p, label, placeholder):
-                    cfg["autoGen"] = _autogen(p, label, placeholder)
-                self.add(FieldDraft(self.unique(f"{tag}{pascal(label)}"), cfg, label, "text"))
+                elif _autogen(p, title, placeholder):
+                    cfg["autoGen"] = _autogen(p, title, placeholder)
+                self.add(FieldDraft(self.unique(f"{tag}{pascal(title)}"), cfg, title, "text"))
                 count += 1
         if data_row is None:
-            d.notes.append("A grid was found with no data row, so its cell fields are left out: capture the page "
-                           "with at least one row.")
+            empty = any("k-grid-norecords" in r.classes() for r in rows)
+            d.notes.append(f"{label}: {count} filter field(s); it had "
+                           f"{'no records' if empty else 'no data row'} when the page was captured, so its cell "
+                           "and row action fields are left out: capture it with at least one row.")
             return
         row_no = self._index(data_row, "aria-rowindex")
         for cell in (c for c in data_row.children if isinstance(c, Node) and c.tag == "td"):
@@ -589,27 +743,62 @@ class _Builder:
             icons = [n for n in cell.walk() if n.attrs.get("title") and p["grid_action_class"]
                      and p["grid_action_class"] in n.classes()]
             if box is not None:  # one row picker: the test says which row, by its text
-                lab = self.labels_for.get(box.attrs.get("id", ""))
-                sel = f"label.{p['checkbox_label_class']}" if lab is not None \
-                    and p["checkbox_label_class"] in lab.classes() else "input[type='checkbox']"
+                cls = self.label_class(self.labels_for.get(box.attrs.get("id", "")))
+                sel = f"label.{cls}" if cls else "input[type='checkbox']"
                 self.add(FieldDraft(self.unique(f"{tag}SelectRow"),
                                     {"locator": f"{prefix} tr:has-text('{{value}}') {sel}", "type": "click"},
                                     title or "select a row", "row"))
             elif icons:
                 for icon in icons:
                     self.add(FieldDraft(self.unique(f"{tag}{pascal(icon.attrs['title'])}"),
-                                        {"locator": f"[title='{_q(icon.attrs['title'])}']", "type": "button",
-                                         "index": "0"}, icon.attrs["title"], "action"))
-            elif title and column:
+                                        {"locator": f"{prefix} [title='{_q(icon.attrs['title'])}']",
+                                         "type": "button", **index}, icon.attrs["title"], "action"))
+            elif pascal(title) and column:  # "#" (the row number) is not a value to read
                 self.add(FieldDraft(self.unique(f"{tag}{pascal(title)}"),
                                     {"locator": f"{prefix} [aria-rowindex='{row_no}'] [aria-colindex='{column}']",
                                      "type": "text", **index}, title, "cell"))
             else:
                 continue
             count += 1
-        d.notes.append(f"Grid{' ' + str(number + 1) if total > 1 else ''}: {count} field(s) from its filters, "
-                       f"the first data row (row {row_no}) and its row actions. Cell fields read the first row; "
-                       "filter on the record's ID first. Row pickers need the row's text in the step.")
+        d.notes.append(f"{label}: {count} field(s) from its filters, the first data row (row {row_no}) and its row "
+                       "actions. Cell fields and row actions use the first row: filter on the record first. "
+                       "Row pickers need the row's text in the step.")
+
+    # ── buttons (profiles with button_fields): one field each, the forward one clicked by the main step
+
+    def buttons(self) -> None:
+        p = self.profile
+        found: list[FieldDraft] = []
+        for n in self.order:
+            if n.tag == "input" and (n.attrs.get("type") or "").lower() in ("button", "submit"):
+                text = n.attrs.get("value", "").strip()
+                loc = f"input[type='{n.attrs['type'].lower()}'][value='{_q(text)}']"
+            elif n.tag == "button" or (n.tag == "a" and "btn" in n.classes()):
+                text = n.text()
+                loc = _exact_text("a.btn" if n.tag == "a" else n.tag, text)
+            else:
+                continue
+            if not text or text.isdigit() or self.in_grid(n) or "kendopagerfocusable" in n.attrs \
+                    or any(a.tag == "kendo-pager" for a in n.ancestors()):
+                continue
+            name = pascal(text, 40)
+            if not name:
+                continue
+            f = FieldDraft(self.unique(name if name not in self.taken else name + "Button"),
+                           {"locator": loc, "type": "button"}, text, "button",
+                           hidden=_hidden_by_ancestor(n, p["hidden_attr"], p["hidden_classes"]))
+            f.disabled = "disabled" in n.attrs
+            self.add(f)
+            found.append(f)
+        usable = [f for f in found if not f.disabled and not f.hidden]
+        for wanted in p["forward_buttons"]:
+            pick = next((f for f in usable if f.label.lower() == wanted), None)
+            if pick is not None:
+                pick.forward = True
+                break
+        if found and not any(f.forward for f in found):
+            self.draft.notes.append("None of the buttons is a known forward button ("
+                                    + ", ".join(p["forward_buttons"]) + "); add the click that moves on yourself.")
 
     # ── what was left to decide
 
@@ -640,7 +829,9 @@ class _Builder:
         d.common_action = next((a for a, primary in forward if primary), forward[0][0] if forward else "")
         if not d.fields:
             d.notes.append("No fields were found in this HTML.")
-        if not buttons:
+        if p["button_fields"]:  # the buttons are fields: the main step clicks the forward one itself
+            d.common_action = ""
+        elif not buttons:
             d.notes.append("The HTML has no buttons, so the step ends with the default common action "
                            f"({p['default_common_action']}); check it is the one this page needs.")
             d.common_action = p["default_common_action"]
@@ -659,6 +850,9 @@ class _Builder:
                    and not f.cfg.get("autoGen") and not f.preselected and f.options]
         if no_rule:
             d.notes.append("Required selects with no rule use their first option: " + ", ".join(no_rule) + ".")
+        if any(n.tag in p["loader_markers"] or n.classes() & set(p["loader_markers"]) for n in self.root.walk()):
+            d.notes.append("The page has a loading indicator: start the step with a wait for it to go "
+                           "(CUSTOMFIELD_WAITWHILELOADING) so the first field is not filled while it spins.")
         rows = [f.name for f in d.fields if f.kind == "row"]
         if rows:
             d.notes.append("A list of records to pick from: " + ", ".join(rows)

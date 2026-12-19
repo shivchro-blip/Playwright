@@ -61,6 +61,7 @@ FIELD_TYPE_DEFAULT_ACTION = {
 
     # selects & numbers
     "select":            "select",
+    "dropdown":          "dropdown",   # a role="combobox" component: click it, then the option by its text
     "number":            "type_number",
 
     # documents
@@ -524,7 +525,7 @@ async def generate_action(dictionaryContext, field_name, raw_value, field_config
     if lv in {"click","kendodate","setchecked","check","dblclick","hover"}:
         action_type, value = lv, None
 
-    elif field_type in {"select","document","sladocument","correctionDocument","fileChooserDocument"} and isinstance(raw_value, str):
+    elif field_type in {"select","dropdown","document","sladocument","correctionDocument","fileChooserDocument"} and isinstance(raw_value, str):
         action_type, value = field_type, raw_value
 
     elif isinstance(raw_value, dict):
@@ -548,7 +549,7 @@ async def generate_action(dictionaryContext, field_name, raw_value, field_config
                 raw_value = gen
 
         action_type = FIELD_TYPE_DEFAULT_ACTION.get(field_type, "fill")
-        value = raw_value if action_type in {"fill","select","type_number","document","sladocument","correctionDocument", "fileChooserDocument", "muidate"} else None
+        value = raw_value if action_type in {"fill","select","dropdown","type_number","document","sladocument","correctionDocument", "fileChooserDocument", "muidate"} else None
 
     # 4) assemble the action dict
     action = {

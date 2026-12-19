@@ -31,6 +31,7 @@ Tests are data, not code. One parametrized pytest test (`tests/dynamic_test_suit
 | `button`, `link`, `checkbox`, `radio`, `table` | click |
 | `text`, `input`, `textarea` | fill |
 | `select` | select option |
+| `dropdown` | open a component dropdown (`role="combobox"`: Kendo, Angular Material) and click the option with the value's text (`index=N` for the Nth) |
 | `number` | type number |
 | `document`, `sladocument`, `correctionDocument`, `fileChooserDocument` | upload file |
 
