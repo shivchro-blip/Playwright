@@ -104,7 +104,7 @@ def parse(html: str) -> Node:
 
 
 def pascal(text: str, limit: int | None = None) -> str:
-    out = "".join(w[:1].upper() + w[1:] for w in re.findall(r"[A-Za-z0-9]+", text or ""))
+    out = "".join(w[:1].upper() + w[1:] for w in re.findall(r"[A-Za-z0-9]+", re.sub(r"['\u2019]", "", text or "")))
     return out[:limit] if limit else out
 
 
@@ -233,6 +233,12 @@ def _controls(root: Node):
             yield n
 
 
+def _is_date_box(node: Node, placeholder: str) -> bool:
+    """A date typed key by key: a placeholder that shows the format, or a date picker component around the input."""
+    return bool(re.fullmatch(r"(?i)\s*(mm/dd/yyyy|dd/mm/yyyy)\s*", placeholder)
+                or any(a.tag.endswith(("datepicker", "dateinput")) for a in node.ancestors()))
+
+
 def _autogen(profile: dict, label: str, placeholder: str) -> str:
     for pattern, rule in profile["autogen_by_label"]:
         if re.search(pattern, label or "", re.I):
@@ -250,6 +256,8 @@ class _Builder:
         self.attr = profile["id_attribute"]
         self.strip = re.compile(profile["name_strip"]) if profile["name_strip"] else None
         self.taken: set[str] = set()
+        self.unstable = re.compile("|".join(f"(?:{u})" for u in profile["unstable_ids"])) \
+            if profile["unstable_ids"] else None
         self.skipped = 0
         self.labels_for: dict[str, Node] = {}
         for n in self.root.walk():
@@ -278,11 +286,22 @@ class _Builder:
         if container is not None:
             return f"[{self.attr}='{_q(container.attrs[self.attr])}']"
         name, cid = ctl.attrs.get("name", ""), ctl.attrs.get("id", "")
-        if name and not GENERATED.search(name):
+        if name and not self.generated(name):
             return f"{ctl.tag}[name='{_q(name)}']"
-        if cid and not GENERATED.search(cid):
+        if cid and not self.generated(cid):
             return f"#{cid}"
+        for attr in self.profile["locator_attrs"]:
+            if ctl.attrs.get(attr):
+                return f"{ctl.tag}[{attr}='{_q(ctl.attrs[attr])}']"
         return None
+
+    def generated(self, value: str) -> bool:
+        return bool(GENERATED.search(value) or (self.unstable and self.unstable.search(value)))
+
+    @staticmethod
+    def inside(loc: str, container: Node | None, ctl: Node, selector: str) -> str:
+        """The control's locator: the container's, then the control in it; just the locator when it is the control."""
+        return loc if container is None or container is ctl else f"{loc} {selector}"
 
     def question(self, container: Node, own_ids: set[str]) -> str:
         """The container's own label: the first one that does not belong to an option, a caption or an error."""
@@ -308,10 +327,13 @@ class _Builder:
     def run(self) -> PageDraft:
         groups: dict[int, tuple[Node | None, list[Node]]] = {}
         for ctl in _controls(self.root):
+            if self.in_grid(ctl):  # a grid's filters, row checkboxes and icons are read as the grid (see grids)
+                continue
             c = _container(ctl, self.attr)
             groups.setdefault(id(c) if c is not None else id(ctl), (c, []))[1].append(ctl)
         for container, ctls in groups.values():
             self.container(container, ctls)
+        self.grids()
         self.finish()
         return self.draft
 
@@ -409,8 +431,9 @@ class _Builder:
                 self.skipped += 1
                 continue
             lab = self.labels_for.get(c.attrs.get("id", ""))
-            cfg = ({"locator": f"{loc} label.{cls}", "type": "click"} if lab is not None and cls in lab.classes()
-                   else {"locator": f"{loc} input[type='checkbox']", "type": "checkbox"})
+            cfg = ({"locator": f"{loc} label.{cls}", "type": "click"}
+                   if lab is not None and cls in lab.classes() and container is not c
+                   else {"locator": self.inside(loc, container, c, "input[type='checkbox']"), "type": "checkbox"})
             self.add(FieldDraft(self.unique(base), cfg, self.label_of(c, question), "checkbox", required, hidden))
 
     def parts(self, ctls: list[Node], tag: str) -> dict[int, dict]:
@@ -436,7 +459,7 @@ class _Builder:
                 self.skipped += 1
                 continue
             part = tell.get(id(s), {})
-            cfg: dict = {"locator": f"{loc} select", "type": "select"}
+            cfg: dict = {"locator": self.inside(loc, container, s, "select"), "type": "select"}
             name = base
             if part:
                 known = parts_cfg.get(part["class"], {})
@@ -482,13 +505,12 @@ class _Builder:
             if loc is None:
                 self.skipped += 1
                 continue
-            cfg = {"locator": f"{loc} {'textarea' if t.tag == 'textarea' else 'input'}" if container is not None
-                   else loc, "type": "text"}
+            cfg = {"locator": self.inside(loc, container, t, "textarea" if t.tag == "textarea" else "input"),
+                   "type": "text"}
             if container is not None and len(texts) > 1:
                 cfg["index"] = index
             placeholder = t.attrs.get("placeholder", "")
-            if (p["datepicker_class"] and p["datepicker_class"] in t.classes()) or \
-                    re.fullmatch(r"(?i)\s*(mm/dd/yyyy|dd/mm/yyyy)\s*", placeholder):
+            if (p["datepicker_class"] and p["datepicker_class"] in t.classes()) or _is_date_box(t, placeholder):
                 cfg["typeKeys"], cfg["autoGen"] = True, p["date_autogen"]
             else:
                 rule = _autogen(p, label, placeholder)
@@ -496,6 +518,98 @@ class _Builder:
                     cfg["autoGen"] = rule
             self.add(FieldDraft(self.unique(base if len(texts) == 1 else f"{base}{index + 1}"), cfg,
                                 label or placeholder, "text", required, hidden))
+
+    # ── data grids (a table with role="grid", as Kendo draws it)
+
+    def in_grid(self, node: Node) -> bool:
+        role = self.profile["grid_role"]
+        return bool(role) and any(a.attrs.get("role") == role for a in node.ancestors())
+
+    def grids(self) -> None:
+        """A grid is read as: a filter field per filterable column, a text field per column holding the first data
+        row's cell, a row picker (by the row's text) for a checkbox column and a button per row action icon."""
+        role = self.profile["grid_role"]
+        found = [n for n in self.root.walk() if role and n.attrs.get("role") == role]
+        for number, grid in enumerate(found):
+            self.grid(grid, number, len(found))
+
+    @staticmethod
+    def _index(node: Node, attr: str = "aria-colindex") -> int:
+        value = node.attrs.get(attr, "")
+        return int(value) if value.isdigit() else 0
+
+    def grid(self, grid: Node, number: int, total: int) -> None:
+        p, d = self.profile, self.draft
+        rows = [n for n in grid.walk() if n.tag == "tr"]
+        heads = {self._index(n): (n.attrs.get("aria-label") or n.text()) for n in grid.walk()
+                 if n.tag == "th" and n.attrs.get("role") == "columnheader" and self._index(n)}
+        filter_row = next((r for r in rows if "k-filter-row" in r.classes()), None)
+        data_row = next((r for r in rows if "k-master-row" in r.classes()), None) or next(
+            (r for r in rows if any(c.tag == "td" and c.attrs.get("role") == "gridcell" for c in r.children
+                                    if isinstance(c, Node)) and r is not filter_row
+             and "k-grouping-row" not in r.classes()), None)
+        owner = next((a for a in grid.ancestors() if "k-grid" in a.classes()), None)
+        prefix = ".k-grid" if owner is not None else f"[role='{p['grid_role']}']"
+        tag = f"Grid{number + 1}" if total > 1 else ""
+        index = {"index": str(number)}
+        count = 0
+
+        def cell_at(row: Node, column: int) -> Node | None:
+            return next((c for c in row.children if isinstance(c, Node) and self._index(c) == column), None)
+
+        if filter_row is not None:
+            row_no = self._index(filter_row, "aria-rowindex")
+            for cell in (c for c in filter_row.children if isinstance(c, Node)):
+                box = next((n for n in cell.walk() if n.tag == "input"
+                            and (n.attrs.get("type") or "text").lower() not in ("checkbox", "radio")), None)
+                label = cell.attrs.get("aria-label", "")
+                if box is None or not label:
+                    continue
+                column = self._index(cell)
+                where = f"{prefix} [aria-rowindex='{row_no}'] [aria-colindex='{column}']"
+                cfg = {"locator": f"{where} [aria-label='{_q(box.attrs.get('aria-label') or label)}']"
+                       if box.attrs.get("aria-label") or label else f"{where} input", "type": "text", **index}
+                placeholder = box.attrs.get("placeholder", "")
+                if _is_date_box(box, placeholder):
+                    cfg["typeKeys"], cfg["autoGen"] = True, p["date_autogen"]
+                elif _autogen(p, label, placeholder):
+                    cfg["autoGen"] = _autogen(p, label, placeholder)
+                self.add(FieldDraft(self.unique(f"{tag}{pascal(label)}"), cfg, label, "text"))
+                count += 1
+        if data_row is None:
+            d.notes.append("A grid was found with no data row, so its cell fields are left out: capture the page "
+                           "with at least one row.")
+            return
+        row_no = self._index(data_row, "aria-rowindex")
+        for cell in (c for c in data_row.children if isinstance(c, Node) and c.tag == "td"):
+            column = self._index(cell)
+            title = heads.get(column, "")
+            box = next((n for n in cell.walk() if n.tag == "input" and (n.attrs.get("type") or "") == "checkbox"),
+                       None)
+            icons = [n for n in cell.walk() if n.attrs.get("title") and p["grid_action_class"]
+                     and p["grid_action_class"] in n.classes()]
+            if box is not None:  # one row picker: the test says which row, by its text
+                lab = self.labels_for.get(box.attrs.get("id", ""))
+                sel = f"label.{p['checkbox_label_class']}" if lab is not None \
+                    and p["checkbox_label_class"] in lab.classes() else "input[type='checkbox']"
+                self.add(FieldDraft(self.unique(f"{tag}SelectRow"),
+                                    {"locator": f"{prefix} tr:has-text('{{value}}') {sel}", "type": "click"},
+                                    title or "select a row", "row"))
+            elif icons:
+                for icon in icons:
+                    self.add(FieldDraft(self.unique(f"{tag}{pascal(icon.attrs['title'])}"),
+                                        {"locator": f"[title='{_q(icon.attrs['title'])}']", "type": "button",
+                                         "index": "0"}, icon.attrs["title"], "action"))
+            elif title and column:
+                self.add(FieldDraft(self.unique(f"{tag}{pascal(title)}"),
+                                    {"locator": f"{prefix} [aria-rowindex='{row_no}'] [aria-colindex='{column}']",
+                                     "type": "text", **index}, title, "cell"))
+            else:
+                continue
+            count += 1
+        d.notes.append(f"Grid{' ' + str(number + 1) if total > 1 else ''}: {count} field(s) from its filters, "
+                       f"the first data row (row {row_no}) and its row actions. Cell fields read the first row; "
+                       "filter on the record's ID first. Row pickers need the row's text in the step.")
 
     # ── what was left to decide
 

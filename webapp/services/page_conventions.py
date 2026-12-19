@@ -57,6 +57,13 @@ GENERIC: dict = {
                 "submit application": "Submit application", "back": "Back",
                 "exit application": "Exit application"},
     "default_common_action": "Save and continue",
+    # ids that change between loads or between pages (regexes): never a locator, even when they look stable
+    "unstable_ids": [],
+    # when a control has no usable name or id: the attribute (in this order) its locator is built from
+    "locator_attrs": [],
+    # the role that marks a data grid ("" = the builder does not read grids) and the class of its row action icons
+    "grid_role": "",
+    "grid_action_class": "",
 }
 
 OPA: dict = {
@@ -75,7 +82,20 @@ OPA: dict = {
               "dmyday": {"name": "Day", "autoGen": "getIntBetween(1, 29)"}},
 }
 
-PROFILES = {"opa": OPA}
+# Angular sites (Kendo grids and pickers, Angular Material): the field's own name is `formcontrolname`; the ids the
+# libraries generate (k-<uuid>, mat-mdc-checkbox-3, datepicker-1) change with the page, so labels (aria-label) are used.
+ANGULAR: dict = {
+    "name": "Angular",
+    "detect": ["ng-version", "_ngcontent-", "formcontrolname"],
+    "id_attribute": "formcontrolname",
+    "checkbox_label_class": "mdc-label",
+    "unstable_ids": [r"^k-[0-9a-f]{8}-", r"^(?:mat|cdk|ng)-[a-z-]*\d+", r"^datepicker-\d+$"],
+    "locator_attrs": ["aria-label"],
+    "grid_role": "grid",
+    "grid_action_class": "grid-action-icons",
+}
+
+PROFILES = {"opa": OPA, "angular": ANGULAR}
 _KNOWN = set(GENERIC)
 
 
@@ -136,6 +156,10 @@ def _validate(profile: dict) -> str:
     if not isinstance(rules, list) or any(not (isinstance(r, list) and len(r) == 2) for r in rules):
         return "autogen_by_label must be a list of [pattern, rule] pairs"
     patterns += [str(r[0]) for r in rules]
+    unstable = profile.get("unstable_ids")
+    if not isinstance(unstable, list) or not isinstance(profile.get("locator_attrs"), list):
+        return "unstable_ids and locator_attrs must be lists"
+    patterns += [str(u) for u in unstable]
     for pattern in patterns:
         try:
             re.compile(pattern)

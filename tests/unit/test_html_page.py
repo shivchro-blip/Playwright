@@ -287,3 +287,83 @@ def test_the_dialog_renames_fields_in_a_step_without_touching_the_values():
     from webapp.ui.html_page_dialog import renamed
     assert renamed({"A_No": "click", "B": None, "C": "NY"}, {"A_No": "Taxed_No", "B": "Email"}) == \
         {"Taxed_No": "click", "Email": None, "C": "NY"}
+
+
+# ───────────── Angular sites: field names, generated ids, grids ─────────────
+
+ANGULAR_FORM = (
+    '<app-root ng-version="21.0.0"><div class="col-4"><kendo-datepicker formcontrolname="birthDate" '
+    'placeholder="MM/DD/YYYY"><kendo-dateinput><input id="datepicker-1" placeholder="MM/DD/YYYY" role="combobox">'
+    '</kendo-dateinput><button aria-label="Toggle calendar"></button></kendo-datepicker></div>'
+    '<label for="n">Notes</label><input formcontrolname="notes" id="n" type="text">'
+    '<select name="licPermType"><option value="L">Licenses</option></select>'
+    '<mat-checkbox><input type="checkbox" formcontrolname="agree" id="mat-mdc-checkbox-9-input">'
+    '<label class="mdc-label" for="mat-mdc-checkbox-9-input">I agree</label></mat-checkbox>'
+    '<input id="k-c0a611e9-9a02-4129-9a0d-2882bb85cb77" type="text">'
+    '<button class="btn btn-primary">Next</button></app-root>')
+
+
+def test_the_angular_profile_is_chosen_and_names_fields_by_formcontrolname():
+    assert pc.detect('<app-root ng-version="21.0.0">')["name"] == "Angular"
+    fields = by_name(hp.build(ANGULAR_FORM))
+    assert fields["BirthDate"].cfg == {"locator": "[formcontrolname='birthDate'] input", "type": "text",
+                                       "typeKeys": True, "autoGen": "getDateBetween(-30, 0, '%m/%d/%Y')"}
+    assert fields["Notes"].cfg["locator"] == "[formcontrolname='notes']"  # the attribute is on the input itself
+
+
+def test_a_control_that_is_its_own_container_is_not_searched_for_inside_itself():
+    fields = by_name(hp.build(ANGULAR_FORM))
+    assert fields["Agree"].cfg == {"locator": "[formcontrolname='agree']", "type": "checkbox"}
+    assert fields["LicPermType"].cfg == {"locator": "select[name='licPermType']", "type": "select"}
+
+
+def test_ids_the_libraries_generate_are_never_a_locator():
+    d = hp.build(ANGULAR_FORM)
+    assert not any("k-c0a611e9" in f.cfg["locator"] or "datepicker-1" in f.cfg["locator"] for f in d.fields)
+    assert any("1 control(s)" in n for n in d.notes)
+
+
+GRID = (
+    '<kendo-grid class="k-grid"><div role="grid"><table><thead><tr role="row" aria-rowindex="1">'
+    '<th role="columnheader" aria-colindex="1" aria-label="Select"></th>'
+    '<th role="columnheader" aria-colindex="2" aria-label="ID"></th>'
+    '<th role="columnheader" aria-colindex="3" aria-label="Submit Date"></th>'
+    '<th role="columnheader" aria-colindex="4" aria-label="Actions"></th></tr>'
+    '<tr class="k-filter-row" role="row" aria-rowindex="2">'
+    '<td aria-colindex="1"><input type="checkbox" id="mat-mdc-checkbox-0-input"></td>'
+    '<td aria-colindex="2" aria-label="ID Filter"><input id="k-1111aaaa-2222" type="text" aria-label="ID Filter"></td>'
+    '<td aria-colindex="3" aria-label="Submit Date Filter"><kendo-datepicker><kendo-dateinput>'
+    '<input id="datepicker-1" aria-label="Submit Date Filter"></kendo-dateinput></kendo-datepicker></td>'
+    '<td aria-colindex="4"></td></tr></thead><tbody>'
+    '<tr class="k-master-row" role="row" aria-rowindex="4">'
+    '<td role="gridcell" aria-colindex="1"><input type="checkbox" id="mat-mdc-checkbox-1-input">'
+    '<label class="mdc-label" for="mat-mdc-checkbox-1-input"></label></td>'
+    '<td role="gridcell" aria-colindex="2"><a>NA-0100-23-221576</a></td>'
+    '<td role="gridcell" aria-colindex="3">09/28/2023</td>'
+    '<td role="gridcell" aria-colindex="4"><span title="Edit" class="grid-action-icons"></span></td></tr>'
+    '</tbody></table></div></kendo-grid>')
+GRID = '<app-root ng-version="21.0.0">' + GRID + '</app-root>'
+
+
+def test_a_grid_gives_filters_cells_a_row_picker_and_its_action_icons():
+    fields = by_name(hp.build(GRID))
+    assert fields["IDFilter"].cfg == {
+        "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='ID Filter']",
+        "type": "text", "index": "0"}
+    assert fields["SubmitDateFilter"].cfg["typeKeys"] is True  # a date picker component around the input
+    assert fields["ID"].cfg == {"locator": ".k-grid [aria-rowindex='4'] [aria-colindex='2']", "type": "text",
+                                "index": "0"}
+    assert fields["SelectRow"].cfg == {"locator": ".k-grid tr:has-text('{value}') label.mdc-label", "type": "click"}
+    assert fields["SelectRow"].kind == "row"
+    assert fields["Edit"].cfg == {"locator": "[title='Edit']", "type": "button", "index": "0"}
+
+
+def test_grid_controls_are_not_read_a_second_time_as_form_fields():
+    names = [f.name for f in hp.build(GRID).fields]
+    assert not any(n.startswith("MatMdc") for n in names) and len(names) == len(set(names))
+
+
+def test_a_grid_without_a_data_row_is_reported():
+    empty = GRID[:GRID.index("<tbody>") + 7] + GRID[GRID.index("</tbody>"):]
+    d = hp.build(empty)
+    assert not any(f.name == "ID" for f in d.fields) and any("no data row" in n for n in d.notes)
