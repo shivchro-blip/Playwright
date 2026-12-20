@@ -1,19 +1,8 @@
 """Clear all: delete what previous runs left behind, and nothing else.
 
-What a run leaves, and where (see RunManager._execute: pytest runs with the repo root as its working directory):
-
-    <runs dir>/<run id>/            console.log, run.json, allure-results, allure-report, report.html, screenshots,
-                                    traces, saved states (checkpoints): one folder per run
-    <workspace>/logs/automation.log*    the suite's rotating log file
-    <repo>/logs/context_log_*.json      the suite's per-test context logs
-    <repo>/reports/videos, downloads, screenshots, traces   recordings, files the site under test let the browser
-                                    download, and what the framework saves when a test fails
-
-Never touched: source, .env and settings, credentials and the secret store, systemData.json, pages, tests, data
-sets and the user's input files (Data/Documents), the edit history of workspace files, users and API tokens, the
-audit trail, schedules, monitors, release packs, quarantine and heal decisions, and anything an active run uses.
-A run that is queued or running keeps its folder, and the shared locations above are left alone until no run is
-active, because a running test writes to them.
+Finished run folders, logs, and reports/videos, downloads, screenshots and traces. Source, settings, data, users,
+history and audit are never touched. Active runs keep their folder, and the shared locations are left alone while
+any run is active, because a running test writes to them.
 """
 from __future__ import annotations
 
@@ -88,12 +77,12 @@ def shared_targets(repo_root: Path, workspace: Path) -> list[tuple[str, Path]]:
 
 @dataclass
 class Preview:
-    finished: int = 0  # runs that will be deleted
+    finished: int = 0
     active: int = 0  # runs in progress or waiting: kept
     orphans: int = 0  # leftover run folders no run owns
     run_bytes: int = 0
     shared: list[tuple[str, str, int]] = field(default_factory=list)  # (what, path, bytes)
-    shared_skipped: bool = False  # a run is active, so the shared locations stay as they are
+    shared_skipped: bool = False
 
     @property
     def shared_bytes(self) -> int:
@@ -124,7 +113,7 @@ class Report:
 
 
 def preview(runs, repo_root: Path, workspace: Path) -> Preview:
-    """What clear_all would delete right now (reads sizes; deletes nothing). `runs` is the RunManager."""
+    """What clear_all would delete now; deletes nothing. `runs` is the RunManager."""
     p = Preview()
     owned = {r.id for r in runs.list()}
     for run in runs.list():
@@ -143,8 +132,7 @@ def preview(runs, repo_root: Path, workspace: Path) -> Preview:
 
 
 def clear_all(runs, repo_root: Path, workspace: Path) -> Report:
-    """Delete every finished run (its folder, its entry in the history and the results index), leftover run folders,
-    and, while no run is active, the shared files runs write. Failures are collected, never raised."""
+    """Delete finished runs, leftover run folders and (when no run is active) shared run output; never raises."""
     report = Report()
     removed = runs.purge_finished()
     report.runs, report.orphans = len(removed.runs), len(removed.orphans)

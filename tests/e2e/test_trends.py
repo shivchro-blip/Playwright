@@ -40,7 +40,7 @@ def test_trends_dialog_shows_days_slowest_tests_and_failures(workspace: Path, tm
         slowest = dialog.get_by_test_id("trend-slowest")
         expect(slowest.locator(".any-hbar-row").first).to_contain_text("TC-SLOW")
         expect(slowest).to_contain_text("35 s avg, 40 s max")
-        expect(dialog.get_by_test_id("trend-spots")).to_contain_text("(no step detail)")  # no Allure results here
+        expect(dialog.get_by_test_id("trend-spots")).to_contain_text("(no step detail)")
         dialog.get_by_label("Period").click()
         page.get_by_role("option", name="Last 7 days").click()
         expect(days.locator(".any-bar")).to_have_count(7)

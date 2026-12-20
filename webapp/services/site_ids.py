@@ -1,12 +1,7 @@
-"""Find out how a site marks its elements, so nobody has to type it in.
+"""Detect a site's own id attribute (data-qa, data-automation-id, ...) and the prefix its values share.
 
-Many applications put their own identifier on elements (data-attribute-id, data-automation-id, data-qa,
-data-hook...), often with a common prefix on every value (app_form_TaxNotPaid, app-checkout-PayButton). Locators built
-on it are the most stable ones a site offers. Instead of asking each user for the attribute and the prefix,
-the page is examined: a data-* attribute is taken to be the site's id attribute when at least three elements carry
-it, nearly all its values are different, they are not generated (long numbers, hashes) and are not tiny; one whose
-name says it is an identifier (id, key, qa, test, cy, e2e, auto, hook, ref, field...) wins over the others. The
-prefix is the part every value starts with, up to a separator (_ - . :), when there is one.
+A data-* attribute qualifies when at least three elements carry it and its values are nearly all distinct, not
+generated and not tiny; names that say "id" (id, key, qa, test, hook, ...) win.
 """
 from __future__ import annotations
 

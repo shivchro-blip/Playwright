@@ -1,13 +1,9 @@
-"""Pages that update when something changes, not on a timer: subscribe a refresh to the event bus.
+"""Pages that refresh on event-bus events instead of a timer.
 
     live(svc.bus, ["run"], self.table_view.refresh)
 
-calls the refresh on the page's own event loop, inside the page's context, a moment (DEBOUNCE seconds) after the
-first of a burst of events: thirty test results arriving at once refresh the page once. `when(event)` narrows the
-events that count (e.g. only runs of the system shown). A slow `fallback` timer still refreshes now and then, for
-what no event covers (the clock moving a schedule's next run, a file edited outside the app); it is cheap because
-it only refreshes when something was published since, unless `always` is set. The subscription ends with the page
-(its client closes or the element is removed).
+A burst of events refreshes once, DEBOUNCE seconds after the first. The `fallback` timer only refreshes if something
+was published since, unless `always` is set. The subscription ends with the page.
 """
 from __future__ import annotations
 

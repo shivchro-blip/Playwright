@@ -1,15 +1,4 @@
-"""Hide sensitive values (SSNs, card numbers, anything you describe) in run logs, messages and failure details.
-
-Test data looks real, and logs and reports get shared. Masking is applied to console output as it arrives, to test
-messages, and to the failure details shown in the app. Screenshots and raw files in the run folder are NOT changed.
-
-Configure it in <workspace>/Data/maskPatterns.json (optional):
-
-    { "builtin": ["ssn", "card"],                      # also available: "routing"
-      "custom": [ { "name": "policy", "pattern": "POL-\\\\d{6}", "replacement": "POL-******" } ] }
-
-Without the file, "ssn" and "card" are on. "builtin": [] turns the built-in rules off.
-"""
+"""Mask sensitive values (SSNs, card numbers, Data/maskPatterns.json rules) in run logs and failure details."""
 from __future__ import annotations
 
 import json
@@ -61,7 +50,6 @@ class Masker:
         self._rules: list[Callable[[str], str]] = []
         self._load()
 
-    # ───── configuration ─────
 
     def _load(self) -> None:
         stamp = None
@@ -110,7 +98,6 @@ class Masker:
                 raise ValueError(f'custom rule {i}: {e}') from e
         return builtin, custom
 
-    # ───── use ─────
 
     def mask(self, text: str) -> str:
         if not text:

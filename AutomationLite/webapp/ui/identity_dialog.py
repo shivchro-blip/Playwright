@@ -1,5 +1,4 @@
-"""Generator Pages: a field's element identity (what it is, its fallback locators, how healthy it is), promoting a
-fallback, and learning identities for a page's existing fields from the live page (utils/element_identity.py)."""
+"""Generator Pages: field element identity, fallback promotion, and learning identities from the live page."""
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

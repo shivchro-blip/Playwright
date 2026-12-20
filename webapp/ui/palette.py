@@ -1,9 +1,4 @@
-"""The command palette: Ctrl+K (Cmd+K on a Mac), or the search button in the header, opens one box that finds
-any section, action, test case, page, field, journey or recent run and goes there (webapp/services/commands.py).
-
-Up and Down move through the results, Enter opens the highlighted one, Esc closes. What "opens" means is the
-shell's business (`run_command`), so the palette itself only finds things.
-"""
+"""Command palette (Ctrl+K / Cmd+K): only finds things; opening them is the shell's `run_command`."""
 from __future__ import annotations
 
 from webapp.ui import workbench

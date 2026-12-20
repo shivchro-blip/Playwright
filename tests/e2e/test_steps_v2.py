@@ -35,7 +35,7 @@ def test_v2_steps_and_parameters_run(workspace: Path, tmp_path: Path):
     run = run_and_wait(workspace, tmp_path, tags=["v2"])
     log = "\n".join(run.log)
     assert run.status == "passed", "\n".join(run.log[-60:])
-    assert "from the parameter" in log and "the default" in log  # each call with its own values
+    assert "from the parameter" in log and "the default" in log
     assert "{{text}}" not in log
 
 
@@ -54,19 +54,18 @@ def test_the_editor_shows_v2_steps_as_rows_and_keeps_them_v2(workspace: Path, tm
         box.press("Enter")
         expect(page.locator("#tc-id")).to_have_value("TC-V2-1")
         editor = page.get_by_role("region", name="Test case editor")
-        page.get_by_test_id("tc-more").click()  # the step format is in the More menu
+        page.get_by_test_id("tc-more").click()
         expect(page.get_by_test_id("tc-format")).to_contain_text("Step format: explicit")
         page.keyboard.press("Escape")
-        expect(editor.locator("input[value='second']")).to_have_count(1)  # the repeated field is its own row
-        # each switch redraws the editor: open the menu again only once the redraw is done (its notice shows) and
-        # the menu closed, or the click lands on the menu of the editor being replaced
+        expect(editor.locator("input[value='second']")).to_have_count(1)
+        # each switch redraws the editor: reopen the menu only once the redraw is done, or the click hits the old one
         page.get_by_test_id("tc-more").click()
-        page.get_by_test_id("tc-format").click()  # to classic
+        page.get_by_test_id("tc-format").click()
         expect(page.get_by_text("Classic steps (formData)")).to_be_visible()
         expect(page.get_by_test_id("tc-format")).to_have_count(0)
         page.get_by_test_id("tc-more").click()
         expect(page.get_by_test_id("tc-format")).to_contain_text("Step format: classic")
-        page.get_by_test_id("tc-format").click()  # and back: explicit
+        page.get_by_test_id("tc-format").click()
         expect(page.get_by_text("Explicit steps: each action listed in order")).to_be_visible()
         expect(page.get_by_test_id("tc-format")).to_have_count(0)
         page.get_by_test_id("tc-more").click()

@@ -39,7 +39,7 @@ def test_mistakes_are_named():
         to_v1({"screen": "S", "do": [{"value": "x"}]})
     with pytest.raises(StepError, match="say one of"):
         to_v1({"screen": "S", "do": [{"field": "a", "value": "x", "click": True}]})
-    assert form_data({"screen": "S", "do": [{"value": "x"}]}) == {}  # readers never crash on a bad step
+    assert form_data({"screen": "S", "do": [{"value": "x"}]}) == {}
 
 
 def test_every_step_in_the_repository_round_trips():
@@ -78,12 +78,10 @@ def test_common_action_parameters():
                                                       "note": "hello ann, {{unknown}}"}}]
     again = expand_common(action, {"commonAction": "login"})
     assert again[0]["formData"]["username"] == "demo"
-    assert action["steps"][0]["do"][0]["value"] == "{{user}}"  # the action itself is never changed
+    assert action["steps"][0]["do"][0]["value"] == "{{user}}"
     assert params_used(action["steps"]) == {"user", "remember", "unknown"}
     assert apply_params({"a": ["{{x}}", 1]}, {"x": {"deep": True}}) == {"a": [{"deep": True}, 1]}
 
-
-# ───────────── a common action call's "loop" and "override" ─────────────
 
 @pytest.mark.parametrize("value, expected", [(1, 1), (3, 3), (0, 0), ("3", 3), (" 2 ", 2), (2.0, 2), ("+4", 4)])
 def test_loop_count_takes_numbers_and_numbers_written_as_text(value, expected):

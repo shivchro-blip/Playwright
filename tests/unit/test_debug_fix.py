@@ -1,4 +1,3 @@
-"""Fixes from a paused run: add a field to a step, put a locator on a page's field, list what changed since."""
 from __future__ import annotations
 
 import json
@@ -41,8 +40,8 @@ def test_a_field_goes_where_asked_in_a_step_and_a_repeat_gets_a_pipe():
     assert list(insert_field(step, "zip", "click")["formData"]) == ["name", "zip", "zip|"]  # at the end, repeated
     assert insert_field(step, "ok", "check", position=0)["formData"] == {"ok": "check", "name": "Ann", "zip": "1"}
     assert insert_field(step, "k", "press", "Tab", 99)["formData"]["k"] == {"type": "keyboard", "value": "Tab"}
-    assert step["formData"] == {"name": "Ann", "zip": "1"}  # the original is not touched
-    assert insert_field({"screen": "Form"}, "a", "fill", "x")["formData"] == {"a": "x"}  # a step with no fields yet
+    assert step["formData"] == {"name": "Ann", "zip": "1"}
+    assert insert_field({"screen": "Form"}, "a", "fill", "x")["formData"] == {"a": "x"}
 
 
 def test_an_explicit_step_stays_explicit_and_only_a_page_step_takes_a_field():
@@ -61,7 +60,7 @@ def test_the_field_is_added_to_the_saved_test_case_at_the_failed_place(tmp_path)
     file = debug_fix.add_field_to_test(tests, "S", "TC-1", 1, "city", "fill", "Austin", position=1)
     case, _ = tests.get("S", file, 0)
     assert list(case["steps"][0]["formData"].items()) == [("name", "Ann"), ("city", "Austin"), ("zip", "1")]
-    assert case["steps"][1]["formData"] == {"zip": "2"}  # the other step is as it was
+    assert case["steps"][1]["formData"] == {"zip": "2"}
     with pytest.raises(DebugFixError, match="no step 3"):
         debug_fix.add_field_to_test(tests, "S", "TC-1", 3, "a", "fill")
     with pytest.raises(DebugFixError, match="not found"):

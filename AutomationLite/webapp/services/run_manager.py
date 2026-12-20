@@ -1,12 +1,5 @@
-"""Runs the framework as background jobs: one pytest subprocess per run, own folder per run.
-
-runs/<id>/
-    run.json          status, config, per-test results (history)
-    console.log       full console output
-    allure-results/   raw allure-pytest output
-    allure-report/    generated HTML report (if the Allure CLI is available)
-    report.html       built-in report: summary, failures, recent results per test, trend (no Allure needed)
-"""
+"""Runs the framework as background jobs: one pytest subprocess and one runs/<id>/ folder (run.json, console.log,
+allure-*, report.html) per run."""
 from __future__ import annotations
 
 import json
@@ -46,12 +39,11 @@ PAUSE_OPTIONS = ("debugOnFailure", "debugPauseBefore")  # only for a run a perso
 ENV_KEY_RE = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,63}$")
 SUITE = "tests/dynamic_test_suite.py"
 ACTIVE = ("queued", "running")
-INDEX_SUFFIX = ".results.db"  # the results index: <runs folder name>.results.db beside the runs folder
+INDEX_SUFFIX = ".results.db"
 
 
 def index_path(runs_dir: Path) -> Path:
-    """Where the results index of a runs folder lives (webapp/services/results_index.py): next to the folder,
-    not in it, so the folder holds only run folders."""
+    """The results index lives beside the runs folder, not in it, so the folder holds only run folders."""
     runs_dir = Path(runs_dir)
     return runs_dir.parent / f"{runs_dir.name}{INDEX_SUFFIX}"
 RUNNER_SILENCE_SECONDS = 90  # a remote run whose runner has not called in this long is marked as lost
@@ -80,8 +72,7 @@ class RunConfig:
     options: dict[str, object] = field(default_factory=dict)
     # Optional: run only these testCaseIDs (still filtered by tags first)
     test_ids: list[str] = field(default_factory=list)
-    # "" = this machine; otherwise a registered remote runner's name, or "label:<x>" for any free runner with that
-    # label (webapp/services/runners.py)
+    # "" = this machine; else a runner name or "label:<x>" for any free runner with it (webapp/services/runners.py)
     runner: str = ""
 
 
@@ -252,8 +243,7 @@ def pytest_command(run: Run, python_exe: str, repo_root: Path) -> list[str]:
     cmd = [
         python_exe, "-m", "pytest", SUITE,
         "-p", "webapp.pytest_events",
-        # Ignore the local (gitignored) pytest.ini addopts - they need plugins not
-        # every machine has - and set what the web app relies on explicitly.
+        # ignore the local pytest.ini addopts (plugins not every machine has); set what the app relies on explicitly
         "-o", "addopts=",
         "-o", "log_cli=true",
         "-o", f"log_cli_level={cfg.options.get('LOG_LEVEL') or 'INFO'}",
@@ -273,7 +263,6 @@ def pytest_command(run: Run, python_exe: str, repo_root: Path) -> list[str]:
 
 
 def pytest_environment(run: Run, workspace: Path) -> dict[str, str]:
-    """The environment of a run's pytest process."""
     cfg = run.config
     env = dict(os.environ)
     # The suite loads .env with override=False, so these per-run values win
@@ -296,7 +285,7 @@ def pytest_environment(run: Run, workspace: Path) -> dict[str, str]:
         "runTags": ",".join(cfg.tags),
         "browsers": ",".join(cfg.browsers),
         "runTestIds": ",".join(cfg.test_ids),
-        "del_allure": "false",  # each run has its own fresh results folder
+        "del_allure": "false",
         "reportsDir": str(run.results_dir),
         "AUTOPLAY_WORKSPACE": str(workspace),
         "PYTHONUNBUFFERED": "1",
@@ -331,7 +320,6 @@ class RunManager:
         self.index = self._open_index()
         self._load_history()
 
-    # ───────────── queries ─────────────
 
     def get(self, run_id: str) -> Run | None:
         return self._runs.get(run_id)
@@ -342,9 +330,7 @@ class RunManager:
     def query(self, system: str | None = None, env: str | None = None, *, since: str | None = None,
               until: str | None = None, finished_only: bool = False, trigger: str | None = None,
               trigger_prefix: str | None = None, limit: int | None = None) -> list[Run]:
-        """The runs matching a scope, newest first, picked through the results index (the live Run objects).
-        Same answer as filtering list(): runs of `system`/`env`, created in [since, until), finished
-        (passed/failed/error/cancelled) when finished_only, with exactly `trigger` or starting `trigger_prefix`."""
+        """Runs matching a scope, newest first, via the results index; same answer as filtering list()."""
         filters = dict(since=since, until=until, finished_only=finished_only, trigger=trigger,
                        trigger_prefix=trigger_prefix, limit=limit)
         if self.index is not None:
@@ -357,12 +343,10 @@ class RunManager:
     def allure_available(self) -> bool:
         return shutil.which(self.allure_cmd) is not None
 
-    # ───────────── commands ─────────────
 
     def start_compared(self, config: RunConfig, envs: list[str], expected: int = 0, trigger: str = "",
                        credentials: dict[str, str] | None = None) -> list[Run]:
-        """Start `config` and the same selection on each environment in `envs`; the runs are paired so the
-        comparison opens with its partner. Returns the main run first."""
+        """Start `config` on each env in `envs` as paired runs for comparison; returns the main run first."""
         extra = [e for e in dict.fromkeys(str(e).strip() for e in envs) if e and e != config.env]
         first = self.start(config, expected, trigger, credentials)
         runs = [first]
@@ -493,7 +477,6 @@ class RunManager:
         return ids.index(run_id) + 1 if run_id in ids else None
 
     def _dispatch(self) -> None:
-        """Start queued runs while slots are free."""
         while True:
             with self._lock:
                 running = sum(1 for r in self._runs.values() if r.status == "running" and not r.config.runner)
@@ -525,8 +508,7 @@ class RunManager:
 
     @staticmethod
     def jump_range(paused: dict | None) -> tuple[int, int] | None:
-        """The first and last step number (in the test case) a paused run can jump to, or None when it cannot jump
-        (it is not waiting, or waits for the sign-in, which is no step)."""
+        """First and last step a paused run can jump to; None when it isn't waiting or waits for the sign-in."""
         if not paused or paused.get("kind") == "login":
             return None
         try:
@@ -539,15 +521,12 @@ class RunManager:
         return first, first + total - 1
 
     def debug_command(self, run_id: str, do: str, to: int | None = None) -> bool:
-        """Tell a run that waits after a failure what to do: retry, restep, skip, jump or abort
-        (utils/debug_pause.py). `to` is the step number "jump" carries on from (the steps before it were done by
-        hand). False when the run is not waiting (it may have gone on, or ended, in the meantime) or the command is
-        not valid."""
+        """Send retry/restep/skip/jump/abort to a run waiting after a failure (`to`: where jump resumes); False if not
+        waiting or invalid."""
         run = self._runs.get(run_id)
         paused = run.paused if run else None
         if run and run.active and not paused and do == "abort":
-            # "End the test" a moment after the test was resumed: it is not waiting yet, but the person still wants it
-            # ended, so the abort waits for its next pause (utils/debug_pause.py ends the same test there)
+            # "End the test" right after a resume: not waiting yet, so the abort waits for the next pause
             paused = run.last_pause
         if not run or not run.active or not paused or do not in DEBUG_COMMANDS:
             return False
@@ -564,15 +543,12 @@ class RunManager:
         command = {"do": do, "seq": paused.get("seq"), "test": paused.get("test")}
         if do == "jump":
             command["to"] = to
-        # a temporary file of its own: two clicks in quick succession must not move each other's file (the second
-        # replace() then failed with FileNotFoundError in the click handler)
+        # own temp file: two quick clicks must not move each other's file (replace() raised FileNotFoundError)
         atomic_write_text(folder / "command.json", json.dumps(command))
         return True
 
     def request_pause(self, run_id: str) -> str:
-        """Ask a running test to wait before its next step (utils/debug_pause.py: stop_before). Returns "" when asked,
-        else why not: the run is not running, already waits, or was started without Pause on failure (only such a
-        run can wait for a person)."""
+        """Ask a running test to pause before its next step; "" when asked, else why not (needs Pause on failure)."""
         run = self._runs.get(run_id)
         if not run or run.status != "running":
             return "The run is not running."
@@ -607,9 +583,7 @@ class RunManager:
                          env=run.config.env)
 
     def purge_finished(self) -> "Purged":
-        """Delete every finished run's folder, and leftover run folders no run owns. Runs in progress or waiting
-        are never touched. A run whose folder could not be removed completely stays listed (and is reported), so
-        the history never claims something is gone that is still on disk."""
+        """Delete finished runs' folders and orphaned run folders; a run not fully removed stays listed."""
         with self._lock:  # start() creates a run's folder under this lock: no new run can look like a leftover
             finished = [r for r in self._runs.values() if not r.active]
             owned = set(self._runs)
@@ -622,7 +596,7 @@ class RunManager:
             size = tree_size(folder)
             failures = remove_tree(folder)
             out.failures += failures
-            if folder.exists():  # not completely gone: keep it listed
+            if folder.exists():
                 out.bytes_freed += max(size - tree_size(folder), 0)
                 continue
             out.bytes_freed += size
@@ -640,8 +614,8 @@ class RunManager:
         return out
 
     def rerun(self, run_id: str, without_pause: bool = False) -> Run:
-        """A new run with the same configuration (on the same runner) and typed logins. `without_pause` drops the
-        pause options, for a re-run nobody is watching (one started from a script or pipeline)."""
+        """A new run with the same config, runner and typed logins; `without_pause` drops the pause options for
+        unattended re-runs."""
         old = self._runs.get(run_id)
         if not old:
             raise ValueError("Run not found.")
@@ -655,8 +629,8 @@ class RunManager:
         return self.start(config, expected=old.collected or old.expected, credentials=old._secrets)
 
     def rerun_test(self, run_id: str, test_id: str, browser: str = "") -> Run:
-        """A new run of just one test case from a finished run (the same system, environment, tags, options and typed
-        logins), on `browser` if given, else on the run's browsers. The id may carry a data-set suffix ("TC-1[set]")."""
+        """Re-run one test case of a finished run on `browser` (or the run's browsers); the id may carry a data-set
+        suffix ("TC-1[set]")."""
         old = self._runs.get(run_id)
         if not old:
             raise ValueError("Run not found.")
@@ -669,7 +643,6 @@ class RunManager:
                            options=dict(cfg.options), test_ids=[base_id], runner=cfg.runner)
         return self.start(config, expected=len(browsers), credentials=old._secrets)
 
-    # ───────────── internals ─────────────
 
     def _command(self, run: Run) -> list[str]:
         return pytest_command(run, self.python_exe, self.repo_root)
@@ -704,7 +677,7 @@ class RunManager:
             for raw in run._proc.stdout:
                 self._ingest_line(run, console, raw)
             run.exit_code = run._proc.wait()
-        except Exception as e:  # spawn failure etc.
+        except Exception as e:
             logger.exception("Run %s failed", run.id)
             run.error = str(e)
             self._append(run, f"[webapp] ERROR: {e}")
@@ -730,8 +703,7 @@ class RunManager:
         self._append(run, line)
 
     def read_steps(self, run: Run) -> None:
-        """Take the step events written since the last look (utils/step_events.py; one file per pytest worker)
-        into the results: each test's steps, and the step it is on now."""
+        """Fold step events written since the last look (one file per pytest worker) into each test's steps."""
         with self._steps_lock:
             self._read_steps(run)
 
@@ -743,8 +715,7 @@ class RunManager:
             self.read_steps(run)
 
     def _follow_steps(self, run: Run) -> None:
-        """Read the run's step events every STEP_POLL_SECONDS while it runs, so the step each test is on is
-        published even while pytest prints nothing (a slow page)."""
+        """Poll step events every STEP_POLL_SECONDS so a slow page still shows the current step."""
         def follow() -> None:
             while run.active and run._proc is not None:
                 time.sleep(STEP_POLL_SECONDS)
@@ -841,7 +812,6 @@ class RunManager:
         self._publish(run, "finished")
         self._dispatch()
 
-    # ───────────── remote runners ─────────────
 
     def claim(self, runner: str) -> Run | None:
         """The next queued run for this runner, now marked running. A runner does one run at a time."""

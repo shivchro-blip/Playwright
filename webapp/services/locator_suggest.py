@@ -1,10 +1,6 @@
-"""Suggest a replacement for a locator that no longer finds its element.
+"""Suggest replacements for broken locators by ranking live page elements against what each field still says.
 
-After "Check all locators" lists the fields that broke, this scans the live page (the same visit the Add-fields-from-
-the-page scan makes) and ranks the elements it finds against each broken field by what the field still says: its
-name (searchBox), its old locator (#search-box), its label, placeholder or text, and its type. Elements that a
-working field already uses are left out. The result is a short, scored list per field to review and accept, not an
-automatic fix: a redesign can move a label to a different field.
+A scored list to review, not an automatic fix: a redesign can move a label to a different field.
 """
 from __future__ import annotations
 
@@ -27,7 +23,7 @@ TOP = 3
 class Suggestion:
     cfg: dict  # locator keys to put on the field (+ index when several elements match)
     type: str
-    label: str  # what a person sees
+    label: str
     score: int  # 0-99
     reason: str
 

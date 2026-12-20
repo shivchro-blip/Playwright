@@ -33,13 +33,13 @@ def test_the_map_shows_screens_moves_and_untested_screens(workspace: Path, tmp_p
         page.goto(url, wait_until="networkidle")
         page.get_by_role("tab", name="Map").click()
         expect(page.get_by_test_id("map-summary")).to_contain_text("untested")
-        expect(page.get_by_test_id("map-graph").locator("svg")).to_be_visible()  # Mermaid drew it
+        expect(page.get_by_test_id("map-graph").locator("svg")).to_be_visible()
         expect(page.get_by_test_id("map-graph")).to_contain_text("Orphan")
         page.get_by_test_id("map-filter").get_by_text("Needs attention").click()
         screens = page.get_by_test_id("map-screens")
         expect(screens.locator("[data-screen=Orphan]")).to_contain_text("untested")
         expect(screens.locator("[data-screen=SmokeHome]")).to_have_count(0)
         screens.locator("[data-screen=Orphan]").get_by_role("button", name="Orphan").click()
-        expect(page.get_by_role("heading", name="Orphan", level=2)).to_be_visible()  # opened in the Generator
+        expect(page.get_by_role("heading", name="Orphan", level=2)).to_be_visible()
         browser.close()
     assert problems == []

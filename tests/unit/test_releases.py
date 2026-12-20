@@ -26,8 +26,6 @@ def pack(decision="go", journeys=None, **extra):
             "decision": decision, "reasons": [], "warnings": [], "journeys": journeys or [], "runs": [], **extra}
 
 
-# ───── policy and decision ─────
-
 def test_policy_defaults_and_refusals():
     p = Policy.from_dict({})
     assert (p.block, p.max_age_days, p.since) == (["critical", "high"], 7, "")
@@ -43,7 +41,7 @@ def test_go_when_every_blocking_journey_passes():
                                           journey("Renew", "normal", "failing", [result("TC-2", "failed")])],
                                          Policy())
     assert decision == "go" and reasons == []
-    assert warnings == ["Renew (normal) is failing: TC-2"]  # a normal journey warns, it does not block
+    assert warnings == ["Renew (normal) is failing: TC-2"]
 
 
 def test_no_go_names_each_blocking_problem():
@@ -70,8 +68,6 @@ def test_quarantine_and_retries_are_disclosed_and_an_empty_check_is_no_go():
                                                                                               "normal"]))[0] == "no-go"
 
 
-# ───── signing ─────
-
 def test_a_saved_pack_verifies_and_any_change_is_detected(tmp_path):
     store = ReleaseStore(tmp_path)
     saved = store.save(pack(journeys=[journey("Register", "critical", "passing", [result("TC-1")])]))
@@ -87,9 +83,9 @@ def test_a_saved_pack_verifies_and_any_change_is_detected(tmp_path):
     path.write_text(json.dumps(data))
     assert store.verify(store.get(saved["id"])) == {"fingerprint_ok": True, "signature_ok": False}
     other_server = ReleaseStore(tmp_path / "elsewhere")
-    assert other_server.verify(saved)["signature_ok"] is False  # another server's key
+    assert other_server.verify(saved)["signature_ok"] is False
     with pytest.raises(FileExistsError):
-        store.save(pack())  # the same id is never overwritten
+        store.save(pack())
 
 
 def test_ids_are_checked_and_listing_is_newest_first(tmp_path):
@@ -101,8 +97,6 @@ def test_ids_are_checked_and_listing_is_newest_first(tmp_path):
     for bad in ("../x", "nope", ""):
         assert store.get(bad) is None
 
-
-# ───── sign-off ─────
 
 def test_signoffs_record_who_why_and_what_they_signed(tmp_path):
     store = ReleaseStore(tmp_path)
@@ -135,8 +129,6 @@ def test_approving_a_no_go_needs_an_accepted_risk_and_edited_evidence_cannot_be_
         store.add_signoff("20260101-000000-none", "bo", "admin", "approve", "")
 
 
-# ───── report ─────
-
 def test_the_report_shows_the_decision_reasons_evidence_and_escapes_everything():
     p = pack(decision="no-go", reasons=["Register (critical) is failing: TC-1"], warnings=["<script>x</script>"],
              journeys=[journey("Register <b>", "critical", "failing",
@@ -157,4 +149,4 @@ def test_the_report_shows_the_decision_reasons_evidence_and_escapes_everything()
 def test_only_editors_and_admins_sign_off():
     from webapp.services.users import allowed
     assert [r for r in ("viewer", "runner", "editor", "admin") if allowed(r, "signoff")] == ["editor", "admin"]
-    assert allowed("runner", "run")  # a runner can check a release, not approve it
+    assert allowed("runner", "run")

@@ -1,11 +1,5 @@
-"""Common actions (Tests/com/*.json): steps shared by many test cases, called with {"commonAction": "<name>"}.
-
-A file holds {"commonActions": {"<name>": {"steps": [{"screen": ..., "formData": {...}}, ...]}}}. A test case can
-change one value of a call with  "override": "<screen>|<field>|<value>"  and repeat it with  "loop": N, so the
-fields of the action's steps are its parameters. This service lists the actions, saves one into its file (the file's
-hash protects against overwriting somebody else's edit, and the edit history keeps the old version), checks it,
-renames it everywhere it is called, and says who calls it.
-"""
+"""Common actions (Tests/com/*.json): shared steps, called as {"commonAction": name}, tweaked by "override":
+"screen|field|value" and "loop": N."""
 from __future__ import annotations
 
 import re
@@ -55,7 +49,6 @@ class CommonActionService:
     def folder(self) -> Path:
         return self.workspace / "Tests" / "com"
 
-    # ───────────── read ─────────────
 
     def _files(self) -> list[Path]:
         return sorted(self.folder.rglob("*.json")) if self.folder.is_dir() else []
@@ -130,7 +123,6 @@ class CommonActionService:
                                          value if isinstance(value, str) else repr(value)))
         return out
 
-    # ───────────── check ─────────────
 
     def check(self, action) -> Check:
         result = Check()
@@ -165,7 +157,6 @@ class CommonActionService:
         return result
 
     def _pages(self) -> dict[str, set[str]]:
-        """page name -> field names, across every system."""
         out: dict[str, set[str]] = {}
         for system in self.tests.systems() or []:
             for ref in self.tests.pom.list_pages(system):
@@ -177,7 +168,6 @@ class CommonActionService:
                     self.tests.pom.expanded_fields(system, data))
         return out
 
-    # ───────────── write ─────────────
 
     def save(self, name: str, action: dict, expected_hash: str) -> str:
         """Replace the action in its file; returns the file's new hash."""
@@ -217,7 +207,6 @@ class CommonActionService:
         write_json(path, data, sha)
 
     def rename_preview(self, old: str, new: str) -> list[str]:
-        """The test files whose steps will change, as display paths."""
         self._check_rename(old, new)
         return sorted({s.label for s in list_sources(self.tests) if s.kind == "test"
                        and self._calls(s.path, old)})
@@ -240,7 +229,7 @@ class CommonActionService:
                         step["commonAction"] = new
                         touched += 1
             if touched:
-                write_json(source.path, data, sha)  # the history keeps the file as it was
+                write_json(source.path, data, sha)
                 changed += touched
         path, data, sha = self.locate(old) or (None, None, None)
         data["commonActions"] = {(new if k == old else k): v for k, v in data["commonActions"].items()}

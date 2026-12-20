@@ -39,15 +39,15 @@ def test_actions_choose_index_and_open_page(workspace: Path, tmp_path: Path):
 
         actions = page.get_by_label("Action", exact=True)
         expect(actions).to_have_count(5)
-        expect(actions.nth(0)).to_have_value("Choose option")  # {value} field: the test names the answer
+        expect(actions.nth(0)).to_have_value("Choose option")
         expect(actions.nth(1)).to_have_value("Verify text")
         expect(actions.nth(2)).to_have_value("Generate a value")
         expect(actions.nth(3)).to_have_value("Fill")
         index = page.get_by_label("Occurrence (index, from 0)")
-        expect(index).to_have_count(2)  # both steps are on a page with an indexed field
+        expect(index).to_have_count(2)
         expect(index.nth(1)).to_have_value("1")
 
-        actions.nth(2).click()  # Generate -> Click
+        actions.nth(2).click()
         page.get_by_role("option", name="Click", exact=True).click()
         expect(actions.nth(2)).to_have_value("Click")
         page.get_by_role("button", name="Save").click()

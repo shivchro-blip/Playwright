@@ -37,8 +37,6 @@ def load(root: Path, *parts: str) -> dict:
     return json.loads(root.joinpath(*parts).read_text(encoding="utf-8"))
 
 
-# ───── the engine ─────
-
 def test_expand_puts_component_fields_first_with_prefix_and_container():
     pages = {"Address": ADDRESS, "Header": HEADER, "Nav": NAV}
     origins: dict = {}
@@ -46,7 +44,7 @@ def test_expand_puts_component_fields_first_with_prefix_and_container():
     assert list(fields) == ["home", "logo", "mailing.street", "mailing.city", "home.street", "home.city", "submit"]
     assert fields["mailing.street"] == {"locator": "input.street", "type": "text", "within": "#mailing"}
     assert "within" not in fields["home.street"]
-    assert fields["home.city"] == {"locator": "#own-city", "type": "text"}  # the page's own replaces it
+    assert fields["home.city"] == {"locator": "#own-city", "type": "text"}
     assert origins == {"home": "Header", "logo": "Header", "mailing.street": "Address", "mailing.city": "Address",
                        "home.street": "Address"}
     assert pc.expand(APPLY, pages.get)["path"] == "/apply" and APPLY["fields"].keys() == {"submit", "home.city"}
@@ -83,7 +81,7 @@ def test_file_lookup_reads_each_file_once(tmp_path):
     lookup = pc.file_lookup(paths)
     assert lookup("Address") == ADDRESS and lookup("Nope") is None
     (tmp_path / "components" / "Address.json").unlink()
-    assert lookup("Address") == ADDRESS  # cached
+    assert lookup("Address") == ADDRESS
 
 
 def test_build_locator_looks_inside_the_container():
@@ -102,8 +100,6 @@ def test_build_locator_looks_inside_the_container():
     assert el.chain == "page.locator('#mailing').first.locator('input.street')"
     assert desc == "page.locator('#mailing').first.locator('input.street')"
 
-
-# ───── the app ─────
 
 @pytest.fixture
 def ws(tmp_path: Path):
@@ -136,11 +132,11 @@ def test_pom_lists_components_and_reads_pages_as_the_runner_does(ws):
 def test_field_home_finds_where_a_field_is_defined(ws):
     _, pom, _ = ws
     assert pom.field_home("SYS", "Apply", "mailing.city") == ("Address", "city")
-    assert pom.field_home("SYS", "Apply", "home") == ("Nav", "home")  # through Header
-    assert pom.field_home("SYS", "Apply", "home.city") == ("Apply", "home.city")  # its own
+    assert pom.field_home("SYS", "Apply", "home") == ("Nav", "home")
+    assert pom.field_home("SYS", "Apply", "home.city") == ("Apply", "home.city")
     assert pom.field_home("SYS", "Apply", "nope") is None
     aliases = pom.aliases("SYS", "Address")
-    assert sorted(aliases["city"]) == [("Address", "city"), ("Apply", "mailing.city")]  # home.city is Apply's own
+    assert sorted(aliases["city"]) == [("Address", "city"), ("Apply", "mailing.city")]
     assert sorted(aliases["street"]) == [("Address", "street"), ("Apply", "home.street"), ("Apply", "mailing.street")]
 
 
@@ -183,7 +179,7 @@ def test_renaming_a_component_field_renames_it_on_every_page_that_uses_it(ws):
     assert list(load(root, "Pages", "SYS", "components", "Address.json")["fields"]) == ["street", "town"]
     case = load(root, "Tests", "SYS", "MasterRegressionSuite", "T.json")["testCases"][0]
     assert case["steps"][1]["override"] == "Apply|mailing.town|Albany"
-    assert load(root, "Pages", "SYS", "Apply.json")["fields"].keys() == {"submit", "home.city"}  # its own stays
+    assert load(root, "Pages", "SYS", "Apply.json")["fields"].keys() == {"submit", "home.city"}
 
 
 def test_a_component_field_cannot_be_renamed_on_the_page(ws):
@@ -196,7 +192,7 @@ def test_removing_a_component_field_still_used_by_a_page_is_refused(ws):
     _, pom, tests = ws
     with pytest.raises(RefactorError, match="mailing.street still used"):
         Refactor(pom, tests).remove_fields("SYS", "Address", ["street"])
-    with pytest.raises(RefactorError, match="still used"):  # through the override
+    with pytest.raises(RefactorError, match="still used"):
         Refactor(pom, tests).remove_fields("SYS", "Address", ["city"])
 
 
@@ -223,7 +219,7 @@ def test_moving_fields_into_a_component_keeps_their_names(ws):
         "component": True, "fields": {"submit": APPLY["fields"]["submit"]}}
     page = load(root, "Pages", "SYS", "Apply.json")
     assert list(page) == ["path", "use", "fields"] and page["use"][-1] == "Actions"
-    assert pom.field_configs("SYS", "Apply").keys() == before.keys()  # the same fields, the tests untouched
+    assert pom.field_configs("SYS", "Apply").keys() == before.keys()
     with pytest.raises(RefactorError, match="already exists"):
         Refactor(pom, tests).extract_component("SYS", "Apply", ["home.city"], "Actions")
 
@@ -242,9 +238,9 @@ def test_a_plan_that_creates_a_file_is_undone_when_it_fails(ws, monkeypatch):
 def test_tidy_counts_a_component_field_used_through_a_page(ws):
     _, pom, tests = ws
     findings = {f.kind: f for f in analyze(pom, tests, "SYS", "Address")}
-    assert "unused" not in findings  # street and city are used as mailing.* on Apply
+    assert "unused" not in findings
     header = {f.kind: f for f in analyze(pom, tests, "SYS", "Header")}
-    assert "unused" not in header  # logo is used on Apply
+    assert "unused" not in header
     nav = {f.kind: f for f in analyze(pom, tests, "SYS", "Nav")}
     assert nav["unused"].names == ["home"]  # on Apply through Header, but no step uses it
     apply = {f.kind: f for f in analyze(pom, tests, "SYS", "Apply")}
@@ -271,4 +267,4 @@ def test_accepting_a_heal_of_a_component_field_fixes_the_component(ws):
     assert load(root, "Pages", "SYS", "components", "Address.json")["fields"]["city"] == {
         "type": "text", "locator": "input[name=city]"}
     assert "within" not in load(root, "Pages", "SYS", "components", "Address.json")["fields"]["city"]
-    assert service.pending() == []  # already applied, through the component
+    assert service.pending() == []

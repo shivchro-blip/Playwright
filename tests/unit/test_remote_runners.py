@@ -1,4 +1,3 @@
-"""Remote runners: the token store, the zip exchange and RunManager's claim/events/finish path (no real pytest)."""
 from __future__ import annotations
 
 import json
@@ -179,8 +178,6 @@ def test_protocol_is_a_positive_int():
     assert isinstance(PROTOCOL, int) and PROTOCOL >= 1
 
 
-# ───── labels ─────
-
 def test_labels_are_checked_stored_and_matched(store):
     store.add("win1", ["Windows", "chrome", "windows"])
     store.add("lin1", ["linux"])
@@ -204,7 +201,7 @@ def test_a_label_run_goes_to_the_first_free_runner_with_that_label(manager, stor
     with pytest.raises(ValueError, match="Unknown runner"):
         manager.start(cfg(runner="label:mac"))
     assert manager.claim("lab1") is first and first.claimed_by == "lab1"
-    assert manager.claim("lab1") is None  # busy
+    assert manager.claim("lab1") is None
     assert manager.claim("lab2") is second and second.claimed_by == "lab2"
     assert manager.remote_run(first.id, "lab2") is None and manager.remote_run(first.id, "lab1") is first
     manager.remote_finish(first, 0)

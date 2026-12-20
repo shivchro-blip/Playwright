@@ -43,7 +43,7 @@ def test_the_hub_says_whether_each_environment_is_safe(workspace: Path, tmp_path
         expect(matrix.locator("[data-journey=search] [data-env=dev]")).to_contain_text("passing")
         expect(matrix.locator("[data-journey=broken] [data-env=dev]")).to_contain_text("failing")
 
-        journeys(workspace, "critical")  # the broken flow turns out to matter: the environment is blocked
+        journeys(workspace, "critical")
         page.reload(wait_until="networkidle")
         expect(card).to_have_attribute("data-verdict", "blocked")
         expect(card).to_contain_text("critical")

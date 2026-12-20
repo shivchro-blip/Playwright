@@ -1,11 +1,6 @@
 """Check every field of a page against the live page in one visit.
 
-One headless browser opens the page once and each field's locator is resolved with the framework's own rules
-(locator_check.build_locator): how many elements it matches, whether the one a run would use is visible. After a
-site change this turns "the nightly run failed somewhere" into a short list of fields to fix.
-
-A page that needs earlier clicks to reach (a wizard screen) reports its fields missing or hidden: that is a fact
-about the page as loaded, not always a broken locator.
+A wizard screen that needs earlier clicks reports its fields missing or hidden: not always a broken locator.
 """
 from __future__ import annotations
 

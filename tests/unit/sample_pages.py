@@ -9,7 +9,6 @@ MARKER = re.compile(r"^<!-- page: (\w+) -->\n", re.M)
 
 
 def sample(name: str) -> str:
-    """The HTML of the page called `name` in sample_pages.html."""
     parts = MARKER.split(FILE.read_text(encoding="utf-8"))  # [intro, name, html, name, html, ...]
     pages = dict(zip(parts[1::2], parts[2::2]))
     if name not in pages:

@@ -1,7 +1,4 @@
-"""End-to-end fixtures: a local web page and a SMOKE workspace, so real runs need no external site.
-
-Needs Playwright's Chromium (`python -m playwright install chromium`). Run with: python -m pytest tests/e2e
-"""
+"""End-to-end fixtures: a local web page and a SMOKE workspace. Needs Playwright's Chromium."""
 from __future__ import annotations
 
 import functools
@@ -44,10 +41,7 @@ PORTS_PER_WORKER = 400
 
 
 def free_port() -> int:
-    """A free port for a web app a test starts. The port is only reserved again when the app binds it, so each
-    pytest-xdist worker draws from its own range, below the ports the OS hands out for port 0 (which the other
-    servers here use): two workers can't pick the same port in that moment. Room is left at the top of the range
-    for the ports after it (the control plane gives its tenants first, first + 1, ...)."""
+    """A free port for a test's app; each xdist worker has its own range, below the OS ephemeral ports."""
     worker = os.environ.get("PYTEST_XDIST_WORKER", "gw0")
     n = int(worker[2:]) if worker[2:].isdigit() else 0
     base = 20000 + (n % 30) * PORTS_PER_WORKER
@@ -56,7 +50,7 @@ def free_port() -> int:
             try:
                 s.bind(("127.0.0.1", port))
             except OSError:
-                continue  # something else has it
+                continue
             return port
     raise RuntimeError(f"no free port in {base}-{base + PORTS_PER_WORKER}")
 

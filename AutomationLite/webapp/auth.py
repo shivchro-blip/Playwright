@@ -1,16 +1,4 @@
-"""Sign-in, roles and the audit trail for the web app.
-
-- Login is off for the local single-user app; on when AUTOPLAY_AUTH_ENABLED=true or the app listens on a
-  network address (Settings.login_required). Without login every action is done by "local" (admin).
-- Browsers sign in on /login (a plain form POST, so no password goes over the UI websocket); the user name is
-  kept in a signed, HttpOnly, SameSite=Lax session cookie that expires after SESSION_HOURS.
-- Scripts and CI use API tokens:  Authorization: Bearer any_...  (python -m webapp.users token NAME).
-- Single sign-on (OpenID Connect) when AUTOPLAY_OIDC_ISSUER and AUTOPLAY_OIDC_CLIENT_ID are set: /login/sso and
-  its callback (webapp/services/oidc.py); the provider's groups can set roles, also per system and environment.
-- A role can differ per system and environment (User.grants): guard() and authorize() take the system and
-  environment an action is for.
-- Every change (runs, tests, pages, schedules, settings) and every refused attempt goes to the audit log.
-"""
+"""Sign-in, roles and the audit trail; login is off for the local single-user app (Settings.login_required)."""
 from __future__ import annotations
 
 import html
@@ -48,8 +36,6 @@ ACTIONS = {  # permission -> what the refusal message says
     "signoff": "sign off a release",
 }
 
-
-# ───────────── who is acting ─────────────
 
 def _session_user(session: dict) -> User | None:
     svc = services()
@@ -103,8 +89,7 @@ def refusal(user: User | None, permission: str, system: str | None = None, env: 
 
 def guard(permission: str, action: str = "", target: str = "", *, system: str | None = None,
           env: str | None = None) -> bool:
-    """UI: may the current user do this (in this system and environment, when the action is for one)? Refusals
-    are shown and audited."""
+    """UI permission check for the current user; refusals are shown and audited."""
     user = ui_user()
     if user and user.can(permission, system, env):
         return True
@@ -134,9 +119,7 @@ def require_user():
 
 
 def require(permission: str, scoped: bool = False):
-    """API dependency: the request's user, who must have `permission` (401/403 otherwise). With scoped=True a role
-    for some system or environment is enough to get in: the endpoint then calls authorize() with the system and
-    environment it acts on."""
+    """API dependency: user with `permission`; with scoped=True the endpoint calls authorize() itself."""
     def dependency(request: Request) -> User:
         user = request_user(request)
         if user is None:
@@ -148,8 +131,6 @@ def require(permission: str, scoped: bool = False):
         return user
     return Depends(dependency)
 
-
-# ───────────── middleware and the sign-in page ─────────────
 
 class AuthMiddleware:
     """Sends signed-out browsers to /login; answers 401 to API calls without a session or token."""
@@ -202,9 +183,7 @@ class ApiAuditMiddleware:
 
 
 def _safe_next(target: str) -> str:
-    """A path on this app to open after signing in; "/" for anything else. Browsers read "\\" as "/" and drop tabs and
-    line breaks, so "/\\evil.example" or "/<tab>/evil.example" lead off this app: refused (an open redirect would turn
-    a link to this sign-in page into a phishing page right after a real sign-in)."""
+    """Same-app path to open after sign-in, else "/" (blocks open redirects via backslash or tab/newline tricks)."""
     target = str(target or "/")
     if not target.startswith("/") or target.startswith("//") or any(c == "\\" or ord(c) < 32 or ord(c) == 127
                                                                      for c in target):
@@ -236,8 +215,6 @@ def _login_page(error: str = "", next_path: str = "/") -> HTMLResponse:
 <h1 id="t">Sign in</h1>{message}{sso}{password}</form></main></body></html>""",
                         headers={"Cache-Control": "no-store"})
 
-
-# ───────────── single sign-on ─────────────
 
 _sso: dict[tuple, OIDCClient] = {}
 
@@ -273,9 +250,7 @@ def _callback_url(request: Request, settings: Settings) -> str:
 
 
 def secure_cookie(settings: Settings) -> bool:
-    """Mark the session cookie Secure (sent over HTTPS only) when the app says it is served over HTTPS
-    (AUTOPLAY_PUBLIC_URL=https://...). Without that the app may be reached over plain http, where a Secure cookie
-    would never come back and nobody could stay signed in."""
+    """Secure cookie only when AUTOPLAY_PUBLIC_URL is https; over plain http it would never come back."""
     return str(settings.public_url or "").strip().lower().startswith("https://")
 
 
@@ -286,7 +261,7 @@ def _throttled(key: str) -> bool:
     while attempts and time.time() - attempts[0] > FAILURE_WINDOW:
         attempts.popleft()
     if not attempts:
-        del _failures[key]  # nothing recent: forget the name
+        del _failures[key]
         return False
     return len(attempts) >= MAX_FAILURES
 

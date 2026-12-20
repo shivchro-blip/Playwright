@@ -1,8 +1,4 @@
-"""Read/write the framework .env while preserving comments, order and unknown keys.
-
-Secret keys (credentials) are never returned or written by this service; the UI only
-shows whether they are set.
-"""
+"""Read/write the framework .env, preserving comments, order and unknown keys. Secrets are never read or written."""
 from __future__ import annotations
 
 import re
@@ -14,8 +10,7 @@ from webapp.services.private_files import write_private
 # NOTIFY_*: notification webhook URLs and SMTP settings (a webhook URL is a credential)
 SECRET_PATTERN = re.compile(r"(USERNAME|PASS|PWD|SECRET|TOKEN|APIKEY|API_KEY|_KEY|KEY_|CREDENTIAL|AUTH|COOKIE|PRIVATE"
                             r"|^NOTIFY_)", re.IGNORECASE)
-# Line breaks other than \n (\r, \v, \f, \x1c-\x1e, \x85, \u2028, \u2029) and other control characters:
-# str.splitlines() and python-dotenv would read them as new lines, i.e. new keys.
+# \r, \v, \f, \x1c-\x1e, \x85, \u2028, \u2029 etc.: splitlines() and python-dotenv treat them as line breaks
 _CONTROL_CHARS = re.compile(r"[\x00-\x1f\x7f-\x9f\u2028\u2029]+")
 
 
@@ -31,7 +26,7 @@ class EnvField:
 
 LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR")
 
-# Typed settings the Control tab edits (same keys the C# EnvConfigService handled)
+# typed settings edited in the Control tab
 FIELDS: tuple[EnvField, ...] = (
     EnvField("systemConfig", "str", "", "Run", "System"),
     EnvField("envConfig", "str", "", "Run", "Environment"),
@@ -50,10 +45,9 @@ FIELDS: tuple[EnvField, ...] = (
     EnvField("retryFailed", "int", "0", "Debug", "Run a failed test again (up to 2 times)"),
     EnvField("selfHeal", "bool", "false", "Artifacts", "Self-heal locators that find nothing"),
     EnvField("selfHealMinScore", "int", "60", "Debug", "Lowest score a healed locator may have"),
-    # Keep the browser open when a step fails; fix the test, resume (utils/debug_pause.py). A run option only: it is
-    # never saved to .env, and scheduled, remote and command-line runs cannot use it
+    # run option only: never saved to .env; scheduled, remote and CLI runs can't use it
     EnvField("debugOnFailure", "bool", "false", "Debug", "Pause on failure: keep the browser open and resume"),
-    # With debugOnFailure: also wait before these steps ("all", or numbers such as "3,5") to walk a test step by step
+    # with debugOnFailure: also pause before these steps ("all" or "3,5")
     EnvField("debugPauseBefore", "str", "", "Debug", "Pause before these steps: all, or numbers like 3,5"),
     EnvField("a11yScan", "bool", "false", "Artifacts", "Accessibility scan of each screen"),
     EnvField("stepCapture", "bool", "false", "Artifacts", "Step pictures: the page after each step (time travel)"),
@@ -146,7 +140,6 @@ class EnvConfigService:
 
 
 def format_value(value: object) -> str:
-    """Serialize a setting the way the framework's .env readers expect."""
     if isinstance(value, bool):
         return "true" if value else "false"
     if isinstance(value, (list, tuple)):

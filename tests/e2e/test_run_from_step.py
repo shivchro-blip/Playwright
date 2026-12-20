@@ -1,8 +1,4 @@
-"""Run a test case from a step: checkpoints saved by one run, resumed by the next, on a local three-step page.
-
-The page keeps its progress in localStorage and a token in sessionStorage; step 3's Finish button stays disabled
-without the token, so a run from step 3 only passes if the saved browser state really was restored.
-"""
+"""Run from a step: step 3's Finish needs a sessionStorage token, so resuming passes only if state was restored."""
 from __future__ import annotations
 
 import json
@@ -55,13 +51,13 @@ def test_a_run_saves_checkpoints_and_the_next_run_resumes_from_one(workspace: Pa
     assert sorted(saved) == [1, 2, 3] and saved[2].run_id == full.id and saved[2].url.endswith("/steps.html")
     state = json.loads(saved[2].path.read_text(encoding="utf-8"))
     origin = next(o for o in state["storage_state"]["origins"] if o["origin"].startswith("http"))
-    assert {"name": "step", "value": "3"} in origin["localStorage"]  # progress after step 2
-    assert state["session_storage"]["items"] == {"token": "t-123"}  # and the sessionStorage token
+    assert {"name": "step", "value": "3"} in origin["localStorage"]
+    assert state["session_storage"]["items"] == {"token": "t-123"}
 
     resumed = run_and_wait(workspace, tmp_path, tags=["resume"], test_ids=[TEST_ID],
                            options={"headlessMode": True, "runFromStep": 3, "resumeCheckpoint": str(saved[2].path)})
     assert outcomes(resumed) == {TEST_ID: "passed"}, "\n".join(resumed.log[-40:])
-    assert screens_run(resumed) == ["- Screen: Wiz3 -"]  # steps 1 and 2 were not run again
+    assert screens_run(resumed) == ["- Screen: Wiz3 -"]
     assert any("Running steps 3-3 of 3" in line for line in resumed.log)
 
 
@@ -81,8 +77,7 @@ def test_to_step_stops_early_and_start_url_opens_a_page_after_signing_in(workspa
 
 
 def test_without_the_saved_state_the_same_run_fails(workspace: Path, tmp_path: Path, site_url: str):
-    """The control for the resume test: opening the page without the restored state leaves step 3's button
-    disabled, so the run only passes above because the browser state really came back."""
+    """Control for the resume test: without the restored state, step 3's button stays disabled."""
     make_flow(workspace)
     run = run_and_wait(workspace, tmp_path, tags=["resume"], test_ids=[TEST_ID],
                        options={"headlessMode": True, "runFromStep": 3, "startUrl": f"{site_url}/steps.html"})
@@ -109,7 +104,7 @@ def test_from_step_dialog_offers_the_saved_state_and_starts_the_run(workspace: P
         expect(dialog.get_by_test_id("rs-mode")).to_contain_text("Saved state after step 2")
         expect(dialog.get_by_test_id("rs-mode")).to_contain_text(full.id)
         dialog.get_by_test_id("rs-run").click()
-        expect(page.get_by_test_id("tc-run-status")).to_have_text("Passed", timeout=180_000)  # shown in place
+        expect(page.get_by_test_id("tc-run-status")).to_have_text("Passed", timeout=180_000)
         browser.close()
     runs = sorted((tmp_path / "runs").glob("*/run.json"))
     options = json.loads(runs[-1].read_text(encoding="utf-8"))["config"]["options"]

@@ -1,8 +1,4 @@
-"""Tenants: who they are, where they run, and the token the control plane reads them with.
-
-<dir>/tenants.json holds the tenants; <dir>/secrets.env (readable by its owner only) holds each tenant's service
-token as TENANT_<ID>_TOKEN. A token may also come from the environment under the same name.
-"""
+"""Tenants (<dir>/tenants.json) and their service tokens (owner-only <dir>/secrets.env, TENANT_<ID>_TOKEN)."""
 from __future__ import annotations
 
 import json
@@ -76,8 +72,6 @@ class TenantStore:
         self.secrets_path = self.folder / "secrets.env"
         self._lock = threading.RLock()
 
-    # ───── tenants ─────
-
     def list(self) -> list[Tenant]:
         try:
             items = json.loads(self.path.read_text(encoding="utf-8")).get("tenants", [])
@@ -138,8 +132,7 @@ class TenantStore:
             return gone
 
     def next_port(self, first: int) -> int:
-        """The first port from `first` that no tenant has and nothing on this machine listens on or holds (on
-        Windows, outgoing connections take ports one after another, so the next number is often taken)."""
+        """First port from `first` no tenant has and nothing holds (Windows hands out outgoing ports sequentially)."""
         used = {t.port for t in self.list()}
         port = first
         while port in used or not port_free(port):
@@ -147,8 +140,6 @@ class TenantStore:
             if port > 65535:
                 raise TenantError(f"No free port from {first}.")
         return port
-
-    # ───── tokens ─────
 
     def token(self, tenant: Tenant) -> str:
         if os.environ.get(tenant.token_key):
@@ -167,20 +158,16 @@ class TenantStore:
             else:
                 values[tenant.token_key] = token
             self.folder.mkdir(parents=True, exist_ok=True)
-            # service tokens: created readable by this account only (writing first and calling chmod afterwards
-            # left a window in which another account on the machine could read them)
+            # created owner-only: writing then chmod-ing left a window for other accounts to read them
             write_private(self.secrets_path, "".join(f"{k}={v}\n" for k, v in values.items() if v), PRIVATE)
 
-
-# ───────────── a new tenant ─────────────
 
 SKIP = shutil.ignore_patterns("reports", ".history", ".env", "locatorProfiles", "heals.json", "quarantine.json",
                               "monitors.json", "schedules.json", "__pycache__", ".git")
 
 
 def create_workspace(folder: Path, template: Path | None = None) -> None:
-    """A tenant's own workspace: a copy of `template` without its runs, users, secrets and app state, or an empty
-    one. It always gets its own (empty) .env, so it never falls back to anybody else's logins."""
+    """`template` minus runs, users, secrets and app state (or empty), always with its own empty .env."""
     folder = Path(folder)
     if folder.exists() and any(folder.iterdir()):
         raise TenantError(f"{folder} already exists and is not empty.")
@@ -199,8 +186,7 @@ def create_workspace(folder: Path, template: Path | None = None) -> None:
 
 
 def create_accounts(folder: Path, admin: str, password: str = "") -> tuple[str, str]:
-    """In the tenant's own users file: its first admin, and a read-only service account for the control plane.
-    Returns (the admin's password, generated when not given; the service token)."""
+    """Create the tenant's first admin and a read-only service account. Returns (admin password, service token)."""
     from webapp.services.users import UserStore
     users = UserStore(Path(folder) / "reports" / "users.json")
     password = password or pysecrets.token_urlsafe(12)

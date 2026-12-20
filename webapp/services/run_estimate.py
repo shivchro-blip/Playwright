@@ -18,11 +18,8 @@ def format_duration(seconds: float) -> str:
 
 
 def estimate(runs: Iterable, system: str, env: str, test_ids: Iterable[str]) -> tuple[float, int, int] | None:
-    """(seconds for one pass over the tests, how many of them have a past duration, how many there are).
-
-    A test's time is the median of its finished results on this system and environment; a test with no history is
-    given the median of the ones that have, so the total is a fair guess rather than a lower bound. None when no
-    test of the set has ever run here."""
+    """(seconds per pass, tests with history, total tests), or None; a test with no history counts as the median of the
+    rest."""
     ids = list(dict.fromkeys(test_ids))
     wanted = set(ids)
     durations: dict[str, list[float]] = {}

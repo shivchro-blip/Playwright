@@ -1,5 +1,4 @@
-"""The Studio end to end: open the live page, pick elements on its picture, run each step, save, and the saved test
-case passes a real run."""
+"""The Studio end to end: pick elements on the live page's picture, run steps, save, and the test passes a real run."""
 from __future__ import annotations
 
 import json
@@ -85,7 +84,6 @@ def test_author_a_test_on_the_live_page(workspace: Path, tmp_path: Path, site_ur
     assert list(case["steps"][0]["formData"].values()) == ["studio search", "made in the studio"]
     assert problems == []
 
-    # the saved test case passes a real run
     with running_app(tmp_path) as url:
         run = api(url, "api/v1/runs", {"system": "SMOKE", "env": "dev", "tags": ["studio"],
                                        "browsers": ["chromium"], "options": {"headlessMode": True}})

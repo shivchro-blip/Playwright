@@ -66,7 +66,7 @@ def test_what_does_not_match_is_said_never_guessed():
                       PAGES)
     status = [(r.status, r.note) for r in c.rows]
     assert status[0][0] == "unresolved" and "favourite colour" in status[0][1]
-    assert status[1][0] == "ambiguous" and len(c.rows[1].candidates) >= 2  # first name, last name, user name
+    assert status[1][0] == "ambiguous" and len(c.rows[1].candidates) >= 2
     assert status[2] == ("unresolved", "Not a step the rules can read.")
     assert status[3][0] == "unresolved" and "moon" in status[3][1]
     assert status[4][0] == "unresolved" and "which field" in status[4][1]
@@ -82,7 +82,7 @@ def test_ai_fills_gaps_but_only_with_real_fields():
                 "Make up a field": {"page": "ApplyForm", "field": "noSuchField", "action": "click"}}
 
     c = compile_lines('Open apply form\nLook for shoes\nMake up a field\nTick I agree', PAGES, resolve_rest=ai)
-    assert asked == [["Look for shoes", "Make up a field"]]  # only what the rules left
+    assert asked == [["Look for shoes", "Make up a field"]]
     assert c.rows[1].status == "resolved" and c.rows[1].source == "ai" and c.rows[1].value == "shoes"
     assert c.rows[2].status == "unresolved" and "does not exist: ignored" in c.rows[2].note
     assert c.steps == [{"screen": "ApplyForm", "do": [{"field": "search", "value": "shoes"},

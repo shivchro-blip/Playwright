@@ -1,8 +1,4 @@
-"""Failure details for one test of a run: error, traceback, screenshots, DOM snapshot, trace, video, log.
-
-Opened from the results tables (Control and History). Everything shown comes from the run's own files;
-attachment text is rendered as text, and HTML snapshots open in a new tab that the app serves sandboxed.
-"""
+"""Failure details for one test of a run. Attachment text renders as text; HTML snapshots open sandboxed."""
 from __future__ import annotations
 
 import json
@@ -104,7 +100,6 @@ STEP_KIND = {"page": "page", "common": "common action", "test": "reused test", "
 
 
 def step_list(steps: list[dict]) -> None:
-    """A test's own steps as they ran: number, what it did, result, time, and the error of the failing one."""
     with ui.element("section").classes("any-run-steps").props('data-testid="test-steps"'):
         text("div", "Steps", "any-eyebrow")
         with ui.element("ol").classes("any-run-step-list"):
@@ -131,8 +126,7 @@ def open_test_details(run: Run, row: dict) -> None:
     name, code = split_test_id(test_id)
     outcome = str(row.get("outcome") or (item.status if item else ""))
 
-    # at the page's layout, not in the History view that opened it: that view redraws when a run's events arrive,
-    # and would take an open dialog with it
+    # page layout, not the History view: that view redraws on run events and would take the dialog with it
     with ui.context.client.layout, ui.dialog().props("maximized=false") as dialog, \
             ui.card().classes("any-app any-dialog any-details").props('role="dialog" aria-label="Test details"'):
         with ui.element("div").classes("any-details-head"):
@@ -242,10 +236,7 @@ def open_test_details(run: Run, row: dict) -> None:
 
 
 def refocus_details_chip(test_id: str) -> None:
-    """Give the keyboard back its place. A dialog returns focus to the element that opened it, but the results
-    table redraws its rows while the dialog opens and closes (adding or removing the dialog redraws the page, so do
-    a run's events), so that element is gone and focus falls to the page. Then focus the test's Details chip again
-    (its new copy), for a moment, in case a redraw comes after; never while focus is anywhere but the page itself."""
+    """Refocus the test's Details chip: the table redraws while the dialog opens/closes, so the opener is gone."""
     label = json.dumps(f"Details of {test_id}")
     ui.run_javascript(
         "(() => { let left = 20; const again = () => { const a = document.activeElement;"

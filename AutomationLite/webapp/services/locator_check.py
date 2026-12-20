@@ -1,8 +1,7 @@
-"""Live locator check for the Generator: open a page in headless Chromium and see what a field's locator matches.
+"""Live locator check: open a page in headless Chromium and see what a field's locator matches.
 
-Builds the Playwright locator with the same precedence as utils.dynamic_form_handler.get_element, so a match
-here means the framework will find the element too. Runs Playwright's sync API in the caller's thread (the UI
-calls it through nicegui.run.io_bound) so it never depends on the web server's event loop.
+Same precedence as utils.dynamic_form_handler.get_element. Sync Playwright in the caller's thread (the UI uses
+run.io_bound), so it never depends on the server's event loop.
 """
 from __future__ import annotations
 
@@ -37,6 +36,8 @@ class LocatorCheck:
     html: str = ""  # the page's HTML, when asked for (AI locator suggestions)
 
 
+ROW_BY_CELL = ":has(:text-is('{value}'))"  # as utils/dynamic_form_handler.py: the grid row holding a cell
+
 def page_url(base_url: str, page_config: dict) -> str:
     """The URL the framework opens for a page: base_url + path, or fullpath."""
     if page_config.get("path"):
@@ -50,6 +51,8 @@ def build_locator(page, cfg: dict):
     placeholder, contains, label, text = cfg.get("placeholder"), cfg.get("contains"), cfg.get("label"), cfg.get("text")
     if cfg.get("nested"):
         raise ValueError("Nested locator chains aren't supported by the checker yet.")
+    if locator and ROW_BY_CELL in locator:  # the row a step names: any row here
+        locator = locator.replace(ROW_BY_CELL, "")
     within = str(cfg.get("within") or "").strip()  # a shared component's container (utils/page_components.py)
     root = page.locator(within).first if within else page
     if locator and not role:
@@ -86,6 +89,11 @@ def _prepare(cfg: dict) -> LocatorCheck:
         if TOKEN_RE.search(str(cfg.get(key) or "")):
             result.warnings.append(f"'{key}' uses DICT./ENV. values, which only exist during a run; "
                                    "they are checked literally here.")
+    if ROW_BY_CELL in str(cfg.get("locator") or ""):
+        result.warnings.append("The step's value picks the row (the one with a cell of exactly that text); "
+                               "checked here against every row.")
+    elif "{value}" in str(cfg.get("locator") or ""):
+        result.warnings.append("'{value}' is filled from the step's value during a run; it is checked literally here.")
     index = cfg.get("index")
     result.index = int(index) if isinstance(index, (int, float)) or str(index or "").isdigit() else None
     if cfg.get("hasTextDirty"):
@@ -192,9 +200,7 @@ def check_open_page(page, cfg: dict) -> LocatorCheck:
 
 
 def count_on_html(html: str, configs: list[dict]) -> list[int | str]:
-    """How many elements each config matches in saved HTML (e.g. a failure's DOM snapshot): no site visited.
-
-    Scripts don't run (JavaScript is disabled), so this checks the markup as it was captured."""
+    """How many elements each config matches in saved HTML (e.g. a failure's DOM snapshot), with JavaScript off."""
     from playwright.sync_api import Error as PlaywrightError
     from playwright.sync_api import sync_playwright
 

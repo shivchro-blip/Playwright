@@ -1,18 +1,5 @@
-"""How a site's pages are built, as data: the conventions the "page from HTML" builder follows.
-
-A profile says which attribute is the site's own id, how its Yes/No radios, checkboxes, date pickers and uploads are
-clicked, how its fields are named, and which autoGen rule suits which label. The built-in OPA profile is the one
-Oracle Policy Automation pages follow (`rn_OpaControl`, `data-attributeid`, `boolRadioY_`); it is chosen when the
-pasted HTML looks like it. A workspace changes or adds to it, per system, in `Data/pageConventions.json`:
-
-    {"MYSYSTEM": {"name_strip": "^(?:LSI|CDI)_(?:[A-Z0-9]{2,8}_)?",
-                  "autogen_by_label": [["\\\\bnickname\\\\b", "name"]]},
-     "*": {"required_class": "mandatory"}}
-
-"*" applies to every system; a system's entry wins over "*"; both win over the built-in profile. A list value
-replaces the built-in list (so copy the entries you want to keep), a dict value is merged key by key.
-No UI imports here: the profile is plain data and unit-tested.
-"""
+"""Per-site conventions for the "page from HTML" builder; overridden per system ("*" for all) in
+Data/pageConventions.json."""
 from __future__ import annotations
 
 import copy
@@ -36,6 +23,8 @@ GENERIC: dict = {
     "upload": {"button_class": "", "type": "document", "autoGen": "document"},
     "split_inputs": [],            # inputs that together make one value: [{"suffixes": [...], "names": [...], ...}]
     "date_autogen": "getDateBetween(-30, 0, '%m/%d/%Y')",
+    "time_autogen": "getDateBetween(0, 0, '%I:%M %p')",
+    "datetime_autogen": "getDateBetween(-30, 0, '%m/%d/%Y %I:%M %p')",
     # controls that share one id container (a date in three selects): by a class of their own -> a name part and rule
     "parts": {},
     "autogen_by_label": [
@@ -67,6 +56,11 @@ GENERIC: dict = {
     "button_fields": False,
     # the button text (lower case) that moves a page on, in order of preference
     "forward_buttons": ["save & continue", "save and continue", "next", "continue", "submit", "save"],
+    # links (outside the navigation and data tables) and titled icons become click fields
+    "link_fields": False,
+    "icon_fields": False,
+    # tags or classes of the site's navigation (header menu, navbar): read once on its own page, not on every page
+    "nav_markers": [],
     # tags or classes of a loading indicator: the page says to wait for it
     "loader_markers": [],
     # ids that change between loads or between pages (regexes): never a locator, even when they look stable
@@ -94,8 +88,7 @@ OPA: dict = {
               "dmyday": {"name": "Day", "autoGen": "getIntBetween(1, 29)"}},
 }
 
-# Angular sites (Kendo grids and pickers, Angular Material): the field's own name is `formcontrolname`; the ids the
-# libraries generate (k-<uuid>, mat-mdc-checkbox-3, datepicker-1) change with the page, so labels (aria-label) are used.
+# Angular: the name is `formcontrolname`; generated ids (k-<uuid>, mat-mdc-checkbox-3) change per load, so use labels
 ANGULAR: dict = {
     "name": "Angular",
     "detect": ["ng-version", "_ngcontent-", "formcontrolname"],
@@ -106,6 +99,9 @@ ANGULAR: dict = {
     "hidden_classes": ["d-none"],
     "section_title_classes": ["form-title", "card-header", "k-card-title", "section-title"],
     "button_fields": True,
+    "link_fields": True,
+    "icon_fields": True,
+    "nav_markers": ["nav", "header", "app-header", "navbar"],
     "loader_markers": ["app-loader", "k-loading-mask", "mat-spinner", "mat-progress-spinner", "mat-progress-bar"],
     "grid_role": "grid",
     "grid_action_class": "grid-action-icons",
@@ -174,7 +170,7 @@ def _validate(profile: dict) -> str:
     patterns += [str(r[0]) for r in rules]
     unstable = profile.get("unstable_ids")
     lists = ("unstable_ids", "locator_attrs", "test_id_attrs", "hidden_classes", "loader_markers",
-             "section_title_classes", "forward_buttons")
+             "section_title_classes", "forward_buttons", "nav_markers")
     if not all(isinstance(profile.get(k), list) for k in lists):
         return ", ".join(lists) + " must be lists"
     patterns += [str(u) for u in unstable]

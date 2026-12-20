@@ -1,4 +1,3 @@
-"""Failure intelligence: failures grouped by cause across tests and runs, and explained with their evidence."""
 from __future__ import annotations
 
 from pathlib import Path

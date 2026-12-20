@@ -1,5 +1,4 @@
-"""AutoPlay Lite, built into a temporary folder and started from there: three sections, no Recorder or Studio,
-no REST API, and a run from Control works end to end."""
+"""AutoPlay Lite built into a temp folder: three sections, no Recorder/Studio/REST API, and a Control run works."""
 from __future__ import annotations
 
 import importlib.util

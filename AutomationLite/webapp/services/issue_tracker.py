@@ -1,16 +1,5 @@
-"""File a bug for a failed test in GitHub Issues or Jira, with the failure already written up.
-
-Configure it in the workspace .env (or the environment); nothing is stored in the app:
-
-    ISSUE_TRACKER=github                      # or jira
-    ISSUE_GITHUB_REPO=owner/repo              ISSUE_GITHUB_TOKEN=...      (needs permission to create issues)
-    ISSUE_GITHUB_LABELS=bug,autoplay          ISSUE_GITHUB_API_URL=https://api.github.com  (GitHub Enterprise: yours)
-    ISSUE_JIRA_URL=https://yourcompany.atlassian.net   ISSUE_JIRA_PROJECT=QA   ISSUE_JIRA_TYPE=Bug
-    ISSUE_JIRA_USER=you@company.com  ISSUE_JIRA_TOKEN=...   (leave the user empty for a Jira Server personal token)
-
-The report links use AUTOPLAY_PUBLIC_URL, so they open for the people who read the issue. Issues filed from a run are
-remembered in its folder (issues.json) so the same failure is not filed twice by accident.
-"""
+"""File a bug for a failed test in GitHub Issues or Jira (ISSUE_* keys in .env); filed issues are kept in the run's
+issues.json."""
 from __future__ import annotations
 
 import base64
@@ -37,8 +26,8 @@ class IssueError(Exception):
 @dataclass
 class Issue:
     title: str
-    markdown: str  # GitHub
-    wiki: str  # Jira
+    markdown: str
+    wiki: str
 
 
 @dataclass
@@ -113,7 +102,6 @@ class IssueTracker:
             return f"Set {', '.join(missing)} in .env to file issues."
         return ""
 
-    # ───── remembered issues ─────
 
     @staticmethod
     def _memory(run) -> Path:
@@ -135,7 +123,6 @@ class IssueTracker:
                                         "at": time.strftime("%Y-%m-%dT%H:%M:%S")}
         self._memory(run).write_text(json.dumps(data, indent=2), encoding="utf-8")
 
-    # ───── filing ─────
 
     def file(self, run, test_id: str, browser: str, issue: Issue) -> Filed:
         reason = self.blocker()

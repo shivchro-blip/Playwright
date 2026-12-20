@@ -1,7 +1,4 @@
-"""Fixes made from a paused run: put a locator on a page's field, or add a field to a step of the test case.
-
-Both change the files the run reads again when it resumes (utils/debug_pause.py), through the same services the
-Generator saves with, so a file that changed on disk since it was read is refused, not overwritten."""
+"""Fixes from a paused run: put a locator on a page field, or add a field to a test step."""
 from __future__ import annotations
 
 import copy
@@ -17,7 +14,6 @@ class DebugFixError(Exception):
 
 
 def encode_action(action: str, value: str = "") -> object:
-    """What formData stores for an action on a field: a value to type or choose, a word, or a key press."""
     if action in ("fill", "select"):
         return value
     if action in ("click", "check"):
@@ -36,8 +32,7 @@ def unique_key(form: dict, name: str) -> str:
 
 
 def insert_field(step: dict, name: str, action: str, value: str = "", position: int | None = None) -> dict:
-    """The step with a field added at `position` among its fields (the end when None). A step written as an explicit
-    list of actions ("do") stays one. Raises DebugFixError for a step with no fields to add to (not a page step)."""
+    """The step with a field inserted at `position` (end when None); DebugFixError if it isn't a page step."""
     if "screen" not in step and not is_v2(step):
         raise DebugFixError("Only a step on a page can have a field added.")
     v2 = is_v2(step)
@@ -53,7 +48,7 @@ def insert_field(step: dict, name: str, action: str, value: str = "", position: 
 
 def add_field_to_test(tests, system: str, test_id: str, step_number: int, name: str, action: str, value: str = "",
                       position: int | None = None) -> str:
-    """Add a field to step `step_number` (1-based, in the test case) of a test case and save it. Returns the file."""
+    """Add a field to step `step_number` (1-based) of a test case and save it; returns the file."""
     refs, _errors = tests.list_tests(system)
     ref = next((r for r in refs if r.test_id == test_id), None)
     if ref is None:
@@ -68,8 +63,7 @@ def add_field_to_test(tests, system: str, test_id: str, step_number: int, name: 
 
 
 def apply_locator(pom, system: str, screen: str, field: str, cfg: dict, field_type: str = "") -> str:
-    """Put a locator on a page's field (a new field when the page has none of that name) and save the page. Keeps the
-    field's other settings (type, autoGen, ...). Returns the page's file."""
+    """Set a field's locator (adding the field if missing), keeping its other settings; returns the page file."""
     rel = pom.screen_index(system).get(screen)
     if not rel:
         raise DebugFixError(f"Page {screen} was not found in Pages/{system}.")
@@ -85,8 +79,7 @@ def apply_locator(pom, system: str, screen: str, field: str, cfg: dict, field_ty
 
 
 def changed_since(workspace, system: str, since: float, limit: int = 8) -> list[tuple[str, float]]:
-    """Files of the workspace saved after `since` (a time.time()): the system's pages, every test file and the Data
-    files, newest first, as (path relative to the workspace, when). What a paused run will read again."""
+    """Workspace files saved after `since` (time.time()), newest first: what a paused run re-reads."""
     from pathlib import Path
     root = Path(workspace)
     found: list[tuple[str, float]] = []

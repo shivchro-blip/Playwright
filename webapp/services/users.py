@@ -1,12 +1,7 @@
-"""Accounts for a shared web app: users, roles, hashed passwords and API tokens.
+"""Users, roles, hashed passwords and API tokens for the shared web app.
 
-A user has a role everywhere, and can have a different role for one system, one environment, or one environment
-of one system (grants): "editor, but only a viewer in production", "runner, and an editor on PORTAL". The most
-specific grant that matches wins; an action without a system or environment uses the user's own role.
-
-Login is off by default for the local, single-user app (AUTOPLAY_AUTH_ENABLED). Users live in
-<workspace>/reports/users.json (git-ignored), passwords as scrypt hashes and API tokens as SHA-256 hashes,
-so the file never holds a usable secret. Manage them with:  python -m webapp.users --help
+The most specific grant (system+env > system > env) wins over the user's own role. Stored in reports/users.json
+as scrypt password hashes and SHA-256 token hashes. Login is off by default (AUTOPLAY_AUTH_ENABLED).
 """
 from __future__ import annotations
 
@@ -210,8 +205,7 @@ class UserStore:
         return user
 
     def grant(self, username: str, role: str, system: str = "*", env: str = "*") -> User:
-        """Give the user `role` in a system, an environment, or one environment of one system (replacing a grant
-        for exactly that place)."""
+        """Give `role` in a system, env, or system+env, replacing any grant for exactly that place."""
         new = check_grant({"system": system, "env": env, "role": role})
         with self._lock:
             users = self._read()
@@ -238,9 +232,8 @@ class UserStore:
 
     def sso_user(self, username: str, role: str | None, grants: list[dict] | None, default_role: str = "",
                  vouched: bool = True) -> User:
-        """The user who just signed in through single sign-on, created or updated. `role` and `grants` come from
-        the identity provider's groups when it sends any that are mapped (it is then the source of truth);
-        otherwise a known user keeps their role here and a new one gets `default_role` (none: refused)."""
+        """Create or update a user after SSO. Mapped provider groups decide role and grants; otherwise a known user
+        keeps their role and a new one gets `default_role` (None: refused)."""
         if not NAME_RE.match(username or ""):
             raise ValueError(f"The identity provider's user name {username!r} is not usable here.")
         with self._lock:
@@ -254,8 +247,7 @@ class UserStore:
             elif user.disabled:
                 raise PermissionError(f"{username} is disabled.")
             elif user.password_hash and not vouched:
-                # an account that signs in with a password here is only taken over by single sign-on when the
-                # provider vouches for the name: an email it did not verify can be anyone's (and can be an admin's)
+                # only take over a password account when the provider verified the email (else it could be anyone's)
                 raise PermissionError(f"{username} signs in with a password here, and the identity provider did not "
                                       "confirm this address (email_verified). Sign in with the password, or ask an "
                                       "admin to set AUTOPLAY_OIDC_USERNAME_CLAIM to a claim the provider controls.")
@@ -287,8 +279,6 @@ class UserStore:
         if user.disabled or not check_password(password or "", user.password_hash):
             return None
         return user
-
-    # ───── API tokens (scripts, CI) ─────
 
     def new_token(self, username: str, name: str = "token") -> str:
         """Create a token; it is shown once and only its hash is stored."""

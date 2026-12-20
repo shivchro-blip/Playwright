@@ -1,8 +1,4 @@
-"""The run strip in the top bar: the run in progress (or how the last one ended) on every tab, one click from Control.
-
-It shows the newest run that is running or waiting; when that run ends it stays, with its result, until it is opened or
-dismissed, so a failure is never missed because you were on another tab. It is hidden on Control itself, which shows
-the run in full. Updates when a run changes (the event bus), not on a timer."""
+"""Top-bar run strip: the active run, or how the last one ended, kept until opened or dismissed. Hidden on Control."""
 from __future__ import annotations
 
 from typing import Callable

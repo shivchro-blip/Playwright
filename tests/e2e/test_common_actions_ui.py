@@ -15,7 +15,7 @@ ACTION = {"steps": [{"screen": "SmokeHome", "formData": {"searchBox": "from a co
 
 def set_code(page, editor, content: str) -> None:
     """Replace the whole editor text (select all, then insert: no auto-closing brackets, no leftovers)."""
-    expect(editor).to_contain_text('"steps"')  # the editor holds the action's JSON before it is replaced
+    expect(editor).to_contain_text('"steps"')
     editor.click()
     page.keyboard.press("ControlOrMeta+A")
     page.keyboard.insert_text(content)
@@ -52,7 +52,7 @@ def test_create_edit_save_rename_and_delete(workspace: Path, tmp_path: Path):
 
         editor = page.get_by_test_id("common-code").locator(".cm-content")
         set_code(page, editor, json.dumps(ACTION, indent=2))
-        expect(page.get_by_text("unsaved")).to_be_visible()  # the app has seen the edit
+        expect(page.get_by_text("unsaved")).to_be_visible()
         page.get_by_test_id("common-save").click()
         expect(page.get_by_text("Saved fill search")).to_be_visible()
         expect(page.get_by_test_id("common-params")).to_contain_text("Values a test can change (1)")

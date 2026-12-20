@@ -1,5 +1,4 @@
-"""Deploy-aware releases end to end: a deploy runs the journeys, a release check is made from that run, and GO is
-reported to the pipeline's callback and as a GitHub commit status (both served here by a local stand-in)."""
+"""Deploy-aware releases end to end: a deploy runs the journeys and GO reaches the pipeline and GitHub stand-ins."""
 from __future__ import annotations
 
 import json

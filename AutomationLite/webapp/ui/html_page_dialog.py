@@ -129,7 +129,7 @@ def open_html_page(editor: PageEditor) -> None:
                             text("span", f.cfg.get("type", ""), "any-tag")
                             with ui.element("div").classes("min-w-0 flex-1"):
                                 text("div", _describe({k: v for k, v in f.cfg.items() if k in
-                                                       ("locator", "index")}), "any-small mono truncate")
+                                                       ("within", "locator", "index")}), "any-small mono truncate")
                                 extra = ", ".join(f"{k}={v}" for k, v in f.cfg.items() if k in ("autoGen", "typeKeys"))
                                 flags = [x for x in (f.label[:60], extra, "required" if f.required else "",
                                                      "hidden when captured" if f.hidden else "",
@@ -165,6 +165,9 @@ def open_html_page(editor: PageEditor) -> None:
             if not added:
                 ui.notify("Tick the fields to add.", type="warning")
                 return
+            title = state["draft"].title  # the run then checks it is on this screen before it fills anything
+            if title and not editor.page.get("titleLocator") and not editor.page.get("titleContains"):
+                editor.page.update(title)
             editor.field_filter = ""
             editor.touch()
             editor.fields_view.refresh()

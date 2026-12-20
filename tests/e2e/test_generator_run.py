@@ -17,23 +17,22 @@ def test_run_stays_on_the_page_and_runs_only_this_test_case(workspace: Path, tmp
         page.get_by_role("tab", name="Generator").click()
         page.get_by_role("tab", name="Test cases").click()
         page.get_by_text("TC-SMOKE-002").first.click()
-        expect(page.locator("#tc-id")).to_have_value("TC-SMOKE-002-NotesAutoGen")  # opened before Run
+        expect(page.locator("#tc-id")).to_have_value("TC-SMOKE-002-NotesAutoGen")
         page.get_by_role("region", name="Test case editor").get_by_role("button", name="Run", exact=True).click()
         panel = page.get_by_test_id("tc-run")
         expect(panel).to_contain_text("TC-SMOKE-002-NotesAutoGen on dev")
-        expect(page.get_by_role("tab", name="Generator")).to_have_attribute("aria-selected", "true")  # no jump
+        expect(page.get_by_role("tab", name="Generator")).to_have_attribute("aria-selected", "true")
         expect(page.get_by_test_id("tc-run-status")).to_have_text("Passed", timeout=180_000)
         results = page.get_by_test_id("tc-run-result")
         expect(results).to_have_count(1)
         expect(results).to_contain_text("passed")
         expect(results).to_contain_text("TC-SMOKE-002-NotesAutoGen")
-        steps = panel.get_by_test_id("test-steps")  # the test's steps, with their result and time
+        steps = panel.get_by_test_id("test-steps")
         expect(steps).to_contain_text("SmokeHome")
         expect(steps).to_contain_text("passed")
 
-        # a failing one says where it failed, and Details opens the failure
         page.get_by_text("TC-SMOKE-004").first.click()
-        expect(page.locator("#tc-id")).to_have_value("TC-SMOKE-004-MissingElement")  # not the previous one
+        expect(page.locator("#tc-id")).to_have_value("TC-SMOKE-004-MissingElement")
         page.get_by_role("region", name="Test case editor").get_by_role("button", name="Run", exact=True).click()
         expect(page.get_by_test_id("tc-run-status")).to_have_text("Failed", timeout=180_000)
         expect(page.get_by_test_id("tc-run-result")).to_contain_text("SmokeHome > missing")
@@ -41,11 +40,11 @@ def test_run_stays_on_the_page_and_runs_only_this_test_case(workspace: Path, tmp
         page.get_by_test_id("tc-run-details").click()
         details = page.get_by_role("dialog", name="Test details")
         expect(details).to_be_visible()
-        expect(details.get_by_test_id("test-steps")).to_contain_text("SmokeHome")  # which step failed, and why
+        expect(details.get_by_test_id("test-steps")).to_contain_text("SmokeHome")
         expect(details.get_by_test_id("test-steps")).to_contain_text("failed")
         page.keyboard.press("Escape")
 
-        page.get_by_test_id("tc-run-control").click()  # the full view is one click away
+        page.get_by_test_id("tc-run-control").click()
         expect(page.get_by_role("tab", name="Control")).to_have_attribute("aria-selected", "true")
         browser.close()
     runs = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((tmp_path / "runs").glob("*/run.json"))]

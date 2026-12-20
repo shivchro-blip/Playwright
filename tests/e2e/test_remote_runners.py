@@ -66,7 +66,7 @@ def test_a_run_goes_to_a_runner_and_comes_back_with_results(workspace, tmp_path)
     token = store.add("lab1")
     with running_app(tmp_path) as url:
         run_id = new_run(url, "lab1")
-        assert call(f"{url}api/runs/{run_id}")[1]["status"] == "queued"  # nothing runs here
+        assert call(f"{url}api/runs/{run_id}")[1]["status"] == "queued"
         listed = call(f"{url}api/runners")[1]
         assert [(r["name"], r["online"], r["labels"], r["host"]) for r in listed] == [("lab1", False, [], "")]
         agent = start_agent(url, token, tmp_path)
@@ -92,16 +92,15 @@ def test_the_runner_api_checks_tokens_runs_and_versions(workspace, tmp_path):
     one, two = store.add("lab1"), store.add("lab2")
     with running_app(tmp_path) as url:
         base = f"{url}runner-api"
-        assert call(f"{base}/claim", "POST", {"protocol": PROTOCOL})[0] == 401  # no token
+        assert call(f"{base}/claim", "POST", {"protocol": PROTOCOL})[0] == 401
         assert call(f"{base}/claim", "POST", {"protocol": PROTOCOL}, token="apr_wrong")[0] == 401
         assert call(f"{base}/claim", "POST", {"protocol": PROTOCOL}, token="not-a-runner-token")[0] == 401
-        assert call(f"{base}/claim", "POST", {"protocol": PROTOCOL}, token=one)[0] == 204  # nothing queued
+        assert call(f"{base}/claim", "POST", {"protocol": PROTOCOL}, token=one)[0] == 204
         status, detail = call(f"{base}/claim", "POST", {"protocol": PROTOCOL + 1}, token=one)
         assert status == 409 and "update the runner" in detail
         run_id = new_run(url, "lab1")
         status, claimed = call(f"{base}/claim", "POST", {"protocol": PROTOCOL}, token=one)
         assert status == 200 and claimed["run"]["id"] == run_id and claimed["run"]["config"]["runner"] == "lab1"
-        # another runner cannot read or change lab1's run
         for method, path, body in (("GET", "workspace", None), ("POST", "events", {"lines": ["x"]}),
                                    ("POST", "finish", {"exit_code": 0})):
             assert call(f"{base}/runs/{run_id}/{path}", method, body, token=two)[0] == 404
@@ -111,7 +110,6 @@ def test_the_runner_api_checks_tokens_runs_and_versions(workspace, tmp_path):
         assert call(f"{base}/runs/{run_id}/events", "POST", {"lines": []}, token=one) == (200, {"cancel": True})
         assert call(f"{base}/runs/{run_id}/finish", "POST", {"exit_code": -15}, token=one)[0] == 200
         assert call(f"{url}api/runs/{run_id}")[1]["status"] == "cancelled"
-        # finished: the run is closed to its runner
         assert call(f"{base}/runs/{run_id}/events", "POST", {"lines": []}, token=one)[0] == 404
 
 
@@ -120,7 +118,7 @@ def test_cancelling_stops_the_agent_and_the_run(workspace, tmp_path):
     token = store.add("lab1")
     with running_app(tmp_path) as url:
         run_id = new_run(url, "lab1")
-        assert call(f"{url}api/runs/{run_id}/cancel", "POST")[0] == 200  # cancelled while it waits
+        assert call(f"{url}api/runs/{run_id}/cancel", "POST")[0] == 200
         assert call(f"{url}api/runs/{run_id}")[1]["status"] == "cancelled"
         run_id = new_run(url, "lab1")
         agent = start_agent(url, token, tmp_path)
@@ -147,10 +145,10 @@ def test_run_on_menu_sends_a_run_to_the_chosen_runner(workspace, tmp_path):
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
         page.goto(url, wait_until="networkidle")
-        expect(page.locator("#sel-runner")).to_be_hidden()  # no runners yet: nothing to choose
+        expect(page.locator("#sel-runner")).to_be_hidden()
         RunnerStore(tmp_path / "runners.json").add("lab1")
         select = page.locator("#sel-runner")
-        expect(select).to_be_visible()  # the page notices the new runner by itself
+        expect(select).to_be_visible()
         select.click()
         page.get_by_role("option", name="lab1 (offline)").click()
         page.get_by_test_id("run-button").click()
@@ -209,7 +207,6 @@ def test_run_on_offers_labels_and_a_labelled_run_waits_for_a_matching_runner(wor
         assert call(f"{url}api/runs/{run_id}")[1]["config"]["runner"] == "label:windows"
         assert call(f"{url}api/runs", "POST", {"system": "SMOKE", "env": "dev", "tags": ["smoke"],
                                                "runner": "label:mac"})[0] == 400
-        # the linux runner never sees it; the windows runner takes it
         lin = store.add("lin2", ["linux"])
         assert call(f"{url}runner-api/claim", "POST", {"protocol": PROTOCOL}, token=lin)[0] == 204
         status, claimed = call(f"{url}runner-api/claim", "POST",

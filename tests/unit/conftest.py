@@ -1,4 +1,3 @@
-"""Unit-test fixtures shared by every file."""
 from __future__ import annotations
 
 import sys

@@ -45,10 +45,10 @@ def test_fix_the_page_while_paused_and_the_same_browser_goes_on_from_the_failed_
         expect(banner).to_contain_text("Paused: the browser is still open")
         expect(banner).to_contain_text("field 'missing'")
         expect(page.get_by_test_id("debug-error")).to_contain_text("missing")
-        expect(banner.locator("img")).to_be_visible()  # the page as it was
-        expect(page.get_by_test_id("tc-run-status")).to_have_text("Running")  # still one run, still going
+        expect(banner.locator("img")).to_be_visible()
+        expect(page.get_by_test_id("tc-run-status")).to_have_text("Running")
 
-        banner.get_by_test_id("debug-open-page").click()  # jumps to the page to fix
+        banner.get_by_test_id("debug-open-page").click()
         expect(page.get_by_role("tab", name="Pages")).to_have_attribute("aria-selected", "true")
         expect(page.get_by_role("region", name="Page editor")).to_contain_text("SmokeHome")
 
@@ -62,12 +62,12 @@ def test_fix_the_page_while_paused_and_the_same_browser_goes_on_from_the_failed_
         expect(page.get_by_test_id("debug-banner")).to_have_count(0)
         browser.close()
     log = console(tmp_path)
-    assert log.count("Performing FILL on 'searchBox'") == 1  # it did not start over: no second login or first fields
+    assert log.count("Performing FILL on 'searchBox'") == 1
     assert log.count("Performing FILL on 'notes'") == 1
-    assert log.count("Performing FILL on 'missing'") == 2  # the failed attempt and the one after the fix
+    assert log.count("Performing FILL on 'missing'") == 2
     assert "[debug] PAUSED at step 1" in log and "[debug] RESUMING (retry) from step 1, in the same browser" in log
     run = json.loads(next((tmp_path / "runs").glob("*/run.json")).read_text(encoding="utf-8"))
-    assert run["status"] == "passed" and run["debug_pauses"] == 1  # a clean pass would say 0
+    assert run["status"] == "passed" and run["debug_pauses"] == 1
     assert [r["outcome"] for r in run["results"]] == ["passed"]
 
 
@@ -126,12 +126,12 @@ def test_fixing_a_common_action_while_paused(workspace: Path, tmp_path: Path):
         expect(banner).to_contain_text("field 'missing'")
 
         common["commonActions"]["fill the form"]["steps"][1]["formData"] = {"notes": "second", "phone": None}
-        common_file.write_text(json.dumps(common), encoding="utf-8")  # the fix: the common action's 2nd screen
+        common_file.write_text(json.dumps(common), encoding="utf-8")
         page.get_by_test_id("debug-retry").click()
         expect(page.get_by_test_id("tc-run-status")).to_have_text("Passed", timeout=180_000)
         browser.close()
     log = console(tmp_path)
-    assert log.count("Performing FILL on 'searchBox'") == 1  # the common action's 1st screen did not run again
+    assert log.count("Performing FILL on 'searchBox'") == 1
     assert log.count("Performing FILL on 'phone'") == 1 and "[debug] RESUMING (retry) from step 1" in log
 
 
@@ -146,7 +146,7 @@ def test_fixing_the_test_case_itself_while_paused(workspace: Path, tmp_path: Pat
         page.get_by_role("region", name="Test case editor").get_by_role("button", name="Debug").click()
         expect(page.get_by_test_id("debug-banner")).to_be_visible(timeout=180_000)
 
-        fixed = json.loads(json.dumps(DEBUG_TESTS))  # the save in the editor: the 3rd field is another one
+        fixed = json.loads(json.dumps(DEBUG_TESTS))
         fixed["testCases"][0]["steps"][0]["formData"] = {"searchBox": "Playwright", "notes": "hello", "phone": None}
         test_file.write_text(json.dumps(fixed), encoding="utf-8")
         page.get_by_test_id("debug-retry").click()
@@ -166,10 +166,10 @@ def test_a_test_file_that_is_broken_while_paused_is_reported_and_the_run_keeps_w
         open_debug_test(page, url)
         page.get_by_role("region", name="Test case editor").get_by_role("button", name="Debug").click()
         expect(page.get_by_test_id("debug-banner")).to_be_visible(timeout=180_000)
-        test_file.write_text(good[:-5], encoding="utf-8")  # half-saved JSON
+        test_file.write_text(good[:-5], encoding="utf-8")
         page.get_by_test_id("debug-retry").click()
         expect(page.get_by_test_id("debug-notice")).to_contain_text("Could not read the edited files", timeout=60_000)
-        expect(page.get_by_test_id("tc-run-status")).to_have_text("Running")  # still waiting, nothing crashed
+        expect(page.get_by_test_id("tc-run-status")).to_have_text("Running")
         page.get_by_test_id("debug-abort").click()
         expect(page.get_by_test_id("tc-run-status")).to_have_text("Failed", timeout=120_000)
         browser.close()
@@ -181,7 +181,7 @@ def test_pause_on_failure_from_the_control_tab(workspace: Path, tmp_path: Path):
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
         page.goto(url, wait_until="networkidle")
-        page.get_by_label("Remove tag smoke").click()  # only the debug test
+        page.get_by_label("Remove tag smoke").click()
         page.locator("#sel-tags").click()
         page.locator(".q-menu .q-item", has_text="debugtest").click()
         page.keyboard.press("Escape")
@@ -191,18 +191,17 @@ def test_pause_on_failure_from_the_control_tab(workspace: Path, tmp_path: Path):
         expect(page.locator(".any-headline")).to_have_text("Paused: waiting for you", timeout=180_000)
         banner = page.get_by_test_id("debug-banner")
         expect(banner).to_contain_text("field 'missing'")
-        expect(page.get_by_test_id("cancel-run")).to_be_visible()  # the whole run can still be cancelled
+        expect(page.get_by_test_id("cancel-run")).to_be_visible()
         page.get_by_test_id("debug-abort").click()
         expect(page.locator(".any-headline")).to_have_text("Failed", timeout=120_000)
         expect(page.get_by_test_id("debug-banner")).to_have_count(0)
-        page.get_by_role("button", name="Save as defaults").click()  # never saved as a default
+        page.get_by_role("button", name="Save as defaults").click()
         browser.close()
     assert "debugOnFailure" not in (tmp_path / "ui.env").read_text(encoding="utf-8")
 
 
 def test_continue_in_studio_adds_the_next_page_to_the_paused_test_case(workspace: Path, tmp_path: Path):
-    """From a paused test: the Studio takes over its browser, a page is captured there, and its steps are inserted
-    into the test case that paused, without running the test from its first step again."""
+    """The Studio takes over a paused test's browser; captured steps are inserted without rerunning from step 1."""
     import re
 
     add_debug_test(workspace)
@@ -236,7 +235,7 @@ def test_continue_in_studio_adds_the_next_page_to_the_paused_test_case(workspace
 
         page.get_by_test_id("studio-page").fill("NextPage")
         page.keyboard.press("Enter")
-        expect(page.get_by_test_id("studio-after")).to_have_value("1")  # after the step that paused
+        expect(page.get_by_test_id("studio-after")).to_have_value("1")
         page.get_by_test_id("studio-save").click()
         expect(page.get_by_text("added its steps to the test case after step 1")).to_be_visible(timeout=15_000)
 
@@ -278,8 +277,8 @@ def test_jump_to_step_skips_the_steps_done_by_hand_and_goes_on_in_the_same_brows
         banner = page.get_by_test_id("debug-banner")
         expect(banner).to_contain_text("Paused before step 1")
         jump_to = page.get_by_test_id("in-jump-to")
-        expect(jump_to).to_have_value("2")  # the step after the one it waits before
-        jump_to.fill("9")  # not a step of this test: said, and the run keeps waiting
+        expect(jump_to).to_have_value("2")
+        jump_to.fill("9")
         page.get_by_test_id("debug-jump").click()
         expect(page.get_by_text("Type a step number between 1 and 3.")).to_be_visible()
         expect(banner).to_be_visible()

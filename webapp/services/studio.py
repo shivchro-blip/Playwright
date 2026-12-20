@@ -1,14 +1,7 @@
-"""Studio: author a test on the live page, one step at a time.
+"""Studio: author a test step by step on a live headless browser page.
 
-A Studio session is a browser (headless Chromium on the app's machine) showing the system's page. The editor shows
-a picture of it; clicking the picture picks the element under the click: what it is (its fingerprint) and every
-locator that finds that element and only it (webapp/services/page_scan.py), the best one first, the others kept as
-its identity (utils/element_identity.py). The person names it as a field, says what to do (fill, click, select,
-check, press a key) with what value, and the step runs at once on the live page, so they see it work before they
-move on. Saving writes the fields to a page (merged into an existing one of that name) and the steps as a test case,
-the same way a recording is saved (webapp/services/recorder.py: save_recording).
-
-One session per editor; it is closed when the editor closes or the person leaves the page.
+Clicking the screenshot picks an element and its unique locators; each step runs at once. Saving works like
+save_recording. One session per editor.
 """
 from __future__ import annotations
 

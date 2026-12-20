@@ -40,7 +40,7 @@ def test_used_by_rename_and_tidy(workspace: Path, tmp_path: Path):
         expect(page.get_by_role("heading", name="AppForm", level=2)).to_be_visible()
 
         row = page.get_by_role("region", name="Pages").locator("tbody tr", has_text="AppForm")
-        expect(row).to_contain_text("1")  # used by TC-MAINT
+        expect(row).to_contain_text("1")
         lonely = page.get_by_role("region", name="Pages").locator("tbody tr", has_text="Lonely")
         expect(lonely).to_contain_text("unused")
         # AppForm is already open (the Generator opens the first page); clicking its row would re-render it
@@ -48,23 +48,21 @@ def test_used_by_rename_and_tidy(workspace: Path, tmp_path: Path):
         expect(used).to_contain_text("Used by 1 test")
         used.click()
         expect(page.get_by_role("button", name="TC-MAINT")).to_be_visible()
-        expect(page.locator(".is-unused")).to_have_count(1)  # only Spare is unused
+        expect(page.locator(".is-unused")).to_have_count(1)
 
-        # rename a field: page and test change together, after a preview
         page.get_by_test_id("page-maintain").click()
         page.get_by_text("Rename a field...").click()
         dialog = page.get_by_role("dialog")
         dialog.get_by_test_id("rename-new").fill("BusinessName")
         dialog.get_by_test_id("refactor-preview").click()
         expect(dialog.get_by_text("These files will change:")).to_be_visible()
-        assert "BusName" in read(pages / "AppForm.json")["fields"]  # the preview wrote nothing
+        assert "BusName" in read(pages / "AppForm.json")["fields"]
         dialog.get_by_test_id("refactor-apply").click()
         expect(dialog).to_be_hidden()
         assert "BusinessName" in read(pages / "AppForm.json")["fields"]
         step = read(tests)["testCases"][0]["steps"][0]
         assert list(step["formData"]) == ["BusinessName", "Save", "Save1"]
 
-        # tidy: merge the identical Save fields, drop the redundant autoGen and the unused field
         page.get_by_test_id("page-maintain").click()
         page.get_by_text("Tidy up this page...").click()
         dialog = page.get_by_role("dialog")
@@ -79,7 +77,6 @@ def test_used_by_rename_and_tidy(workspace: Path, tmp_path: Path):
         step = read(tests)["testCases"][0]["steps"][0]
         assert list(step["formData"]) == ["BusinessName", "Save", "Save|"]
 
-        # rename the page itself
         page.get_by_test_id("page-maintain").click()
         page.get_by_text("Rename page...").click()
         dialog = page.get_by_role("dialog")

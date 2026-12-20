@@ -57,7 +57,7 @@ def test_dialog_lists_problems_first_and_can_show_everything(workspace, tmp_path
         page.goto(url, wait_until="networkidle")
         page.get_by_role("tab", name="Generator").click()
         page.get_by_role("tab", name="Pages").click()
-        expect(page.get_by_role("heading", name="Health", level=2)).to_be_visible()  # the first page opens itself
+        expect(page.get_by_role("heading", name="Health", level=2)).to_be_visible()
         page.get_by_test_id("page-maintain").click()
         page.get_by_text("Check all locators on the live page...").click()
         dialog = page.get_by_role("dialog", name="Check all locators")
@@ -69,8 +69,8 @@ def test_dialog_lists_problems_first_and_can_show_everything(workspace, tmp_path
         expect(summary).to_contain_text("1 several matches")
         results = dialog.get_by_test_id("health-results")
         expect(results).to_contain_text("gone")
-        expect(results).not_to_contain_text("begin")  # problems only by default
-        expect(results.locator(".any-scan-row").first).to_contain_text("not found")  # worst first
+        expect(results).not_to_contain_text("begin")
+        expect(results.locator(".any-scan-row").first).to_contain_text("not found")
         dialog.get_by_test_id("health-filter").click()
         expect(results).to_contain_text("begin")
         browser.close()
@@ -95,7 +95,7 @@ def test_suggest_fixes_ranks_replacements_and_use_updates_the_field(workspace, t
         page.goto(url, wait_until="networkidle")
         page.get_by_role("tab", name="Generator").click()
         page.get_by_role("tab", name="Pages").click()
-        expect(page.get_by_role("heading", name="AfterRedesign", level=2)).to_be_visible()  # opens itself
+        expect(page.get_by_role("heading", name="AfterRedesign", level=2)).to_be_visible()
         page.get_by_test_id("page-maintain").click()
         page.get_by_text("Check all locators on the live page...").click()
         dialog = page.get_by_role("dialog", name="Check all locators")
@@ -106,7 +106,7 @@ def test_suggest_fixes_ranks_replacements_and_use_updates_the_field(workspace, t
         expect(zip_row).to_contain_text("#applicantZipCode", timeout=60_000)
         expect(zip_row).to_contain_text("Zip code")
         expect(dialog.get_by_test_id("suggest-phone")).to_contain_text("#contactPhone")
-        expect(dialog.get_by_text("No element on the page looks like this field.")).to_be_visible()  # birthDate
+        expect(dialog.get_by_text("No element on the page looks like this field.")).to_be_visible()
         dialog.get_by_test_id("suggest-use-zip").click()
         expect(page.get_by_text("zip now uses")).to_be_visible()
         browser.close()

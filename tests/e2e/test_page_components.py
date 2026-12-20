@@ -1,5 +1,4 @@
-"""Shared page components end to end: one component used twice on a page runs for real, each copy inside its own
-block, and the page editor shows, adds and moves fields into components."""
+"""Shared page components: one component used twice runs inside its own block; the editor manages components."""
 from __future__ import annotations
 
 import json
@@ -78,7 +77,6 @@ def test_the_page_editor_shows_uses_and_moves_fields_into_components(workspace: 
         expect(section).to_contain_text("mailing.street")
         expect(section).to_contain_text("inside #home")
 
-        # move the page's own "send" into a new component: previewed, then page and component written together
         page.get_by_test_id("page-maintain").click()
         page.get_by_text("Move fields into a component...").click()
         dialog = page.get_by_role("dialog")
@@ -91,7 +89,6 @@ def test_the_page_editor_shows_uses_and_moves_fields_into_components(workspace: 
         dialog.get_by_test_id("refactor-apply").click()
         expect(section.locator("[data-component=Actions]")).to_have_count(1)
 
-        # open the component from the page: it says who uses it
         section.locator("[data-component=Address]").first.get_by_role("button", name="Address").click()
         expect(page.get_by_role("heading", name="Address", level=2)).to_be_visible()
         expect(page.get_by_test_id("page-components")).to_contain_text("Shared: used by TwoAddresses")

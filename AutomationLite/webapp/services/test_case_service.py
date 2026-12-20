@@ -60,7 +60,6 @@ class TestCaseService:
         root = self.workspace / "Tests"
         return sorted(p.name for p in root.iterdir() if (p / SUITE_DIR).is_dir()) if root.is_dir() else []
 
-    # ───────────── listing ─────────────
 
     def files(self, system: str) -> list[str]:
         base = self.suite_dir(system)
@@ -106,7 +105,6 @@ class TestCaseService:
             ids.update(r.test_id for r in refs if r.test_id)
         return sorted(ids, key=str.casefold)
 
-    # ───────────── read / write ─────────────
 
     def load_file(self, system: str, rel: str) -> tuple[dict, str]:
         data, sha, _ = read_json(safe_path(self.suite_dir(system), rel))
@@ -164,7 +162,6 @@ class TestCaseService:
             raise PathError("File name: letters, digits, spaces, '_', '-' or '/' only.")
         return name
 
-    # ───────────── validation ─────────────
 
     def validate(self, system: str, tc: dict) -> Validation:
         v = Validation()

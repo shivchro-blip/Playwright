@@ -1,22 +1,7 @@
-"""Automations: "when something happens, do something", in one place.
+"""Automations: rules that react to events (run finished, deploy, journey down/recovered) with actions.
 
-A rule says when (a run finished, a deploy was announced, a monitored journey went down or recovered), optionally
-narrowed to a system, an environment and an outcome, and what to do then: run test cases by tag, run journeys,
-send a notification. Rules live in Data/automations.json:
-
-    {"automations": [{"id": "after-deploy", "name": "Smoke after each deploy", "enabled": true,
-                      "when": {"on": "deploy", "system": "PORTAL", "env": "uat"},
-                      "do": [{"type": "run_tests", "tags": ["smoke"]},
-                             {"type": "notify", "channels": [{"type": "slack"}]}]}]}
-
-An action's system and environment default to the event's (the deploy's, the run's), so one rule serves every
-environment it matches. The engine listens on the event bus (webapp/services/events.py) and does a matching rule's
-actions on its own thread, so a slow channel never holds up a run. Runs it starts carry the trigger
-"automation:<rule id>" and are never themselves matched by "run finished" rules: a rule cannot set off itself or
-another rule in a loop. Each firing is kept in reports/automations.jsonl.
-
-Schedules (a time) and monitors (journeys every few minutes) stay where they are; the Automations tab lists them
-beside the rules.
+Rules live in Data/automations.json. Runs a rule starts carry the trigger "automation:<rule id>" and never match
+"run finished" rules, so rules cannot set each other off in a loop. Firings are logged to reports/automations.jsonl.
 """
 from __future__ import annotations
 
@@ -112,7 +97,6 @@ def validate(item: dict) -> Rule:
 
 
 def matches(rule: Rule, event: dict) -> bool:
-    """Does this event (from the event bus, or a deploy) set off this rule?"""
     if not rule.enabled:
         return False
     w, topic = rule.when, event.get("topic")
@@ -203,7 +187,6 @@ class AutomationEngine:
         self._worker: threading.Thread | None = None
         self._lock = threading.Lock()
 
-    # ───── hearing ─────
 
     def on_event(self, event: dict) -> None:
         """Event bus subscriber: cheap, on the publisher's thread; the work happens on the engine's own."""
@@ -244,7 +227,6 @@ class AutomationEngine:
             time.sleep(0.05)
         return False
 
-    # ───── doing ─────
 
     def handle(self, event: dict) -> list[dict]:
         """Every rule this event sets off, fired in name order. Returns the log entries."""

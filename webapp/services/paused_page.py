@@ -1,10 +1,5 @@
-"""Look at the page of a paused test (utils/debug_pause.py) from the web app.
-
-A run that pauses on failure launches its Chromium browser with a remote debugging port on this machine (127.0.0.1
-only). This connects to it to check a field's locator against the page exactly as the test left it, or to rank
-replacements for a locator that finds nothing, without opening another browser and without moving the page.
-Playwright's sync API in a worker thread, like the other live checks (the UI calls these through run.io_bound).
-Connecting and disconnecting never closes the browser the test is using."""
+"""Inspect a paused test's page over its Chromium debugging port (127.0.0.1) without moving the page or closing the
+browser."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field

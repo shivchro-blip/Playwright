@@ -1,10 +1,6 @@
-"""Fix on the live page: work on the page of a paused test without leaving the browser it is in.
+"""Fix on the live page: inspect the paused Chromium browser in place, pick elements, check and replace locators.
 
-The paused browser (Chromium, launched with a remote debugging port: utils/debug_pause.py) is looked at in place: its
-picture is shown, a click on it picks the element under the click and finds the most reliable locator for it (as the
-Studio does), the field's current locator can be checked against the page as it is now, and replacements for it can
-be ranked. Accepting one writes the page file; adding a field writes the test case; nothing moves the page, and the
-run is only resumed by an explicit button."""
+Nothing navigates the page; the run only resumes on an explicit button."""
 from __future__ import annotations
 
 import base64
@@ -50,8 +46,7 @@ async def open_fix_dialog(run, paused: dict, on_fixed: Callable[[str, str, str],
     state: dict = {"picked": None, "busy": False, "asked": 0}
 
     def ask() -> int:
-        """Number this check, suggestion or pick: the newest one owns the results, so a slower, older answer (a
-        suggestion still being worked out when the person clicks the picture) does not replace it."""
+        """Number this request: the newest owns the results, so a slower, older answer cannot overwrite it."""
         state["asked"] += 1
         return state["asked"]
 

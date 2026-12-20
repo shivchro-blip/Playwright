@@ -32,7 +32,7 @@ def test_a_browser_that_would_not_start_is_one_cause_not_n_errors():
     assert s.shared.kind == "browser-start" and s.shared.action == "headless"
     assert "4 tests did not run" in s.shared.headline and "Headless" in s.shared.hint
     one = summarize([row(1, "error", LAUNCH)])
-    assert "1 test did not run" in one.shared.headline  # even a single test: nothing ran at all
+    assert "1 test did not run" in one.shared.headline
 
 
 def test_site_down_and_sign_in_need_more_than_one_test_to_count_as_the_run_s_cause():
@@ -55,6 +55,6 @@ def test_the_console_shows_the_last_lines_and_says_how_many_it_left_out():
     shown = shown_lines(lines)
     assert len(shown) == 1501 and shown[-1] == "line 1999" and shown[1] == "line 500"
     assert shown[0].startswith("[webapp] ... 500 earlier lines are not shown here")
-    assert shown_lines(["a", "b"]) == ["a", "b"]  # nothing left out: no note
+    assert shown_lines(["a", "b"]) == ["a", "b"]
     assert shown_lines(["a"], dropped=1)[0].startswith("[webapp] ... 1 earlier line is not shown")
     assert shown_lines(lines[:1500], dropped=0) == lines[:1500]

@@ -72,7 +72,7 @@ def test_save_writes_into_the_actions_own_file_and_keeps_the_rest(svc, ws):
     assert data["commonActions"]["other"]["steps"][0]["formData"] == {"go": "click"} and new_sha
     assert "login" in json.loads((ws / "Tests/com/commonActions.json").read_text())["commonActions"]
     with pytest.raises(ConflictError):
-        svc.save("other", {"steps": []}, sha)  # stale hash
+        svc.save("other", {"steps": []}, sha)
     with pytest.raises(ValueError, match="screen"):
         svc.save("other", {"steps": [{"formData": {}}]}, new_sha)
 
@@ -103,7 +103,7 @@ def test_rename_updates_every_call_and_the_history_keeps_the_old_files(svc, ws):
     assert list(json.loads((ws / "Tests/com/commonActions.json").read_text())["commonActions"]) == ["sign in", "logout"]
     assert svc.used_by("sign in") and not svc.used_by("login")
     from webapp.services import history
-    assert history.versions(ws / "Tests/S/MasterRegressionSuite/A.json")  # undo is possible
+    assert history.versions(ws / "Tests/S/MasterRegressionSuite/A.json")
     with pytest.raises(PathError, match="already exists"):
         svc.rename("sign in", "logout")
     with pytest.raises(PathError, match="No common action"):

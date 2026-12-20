@@ -1,12 +1,4 @@
-"""The API v1 contract: every path, method and parameter scripts may rely on, kept in docs/api/v1-contract.json.
-
-    python -m webapp.api_contract           check the API against the snapshot (exit 1 on a difference)
-    python -m webapp.api_contract --write   update the snapshot after an intended, compatible change
-
-tests/unit/test_api_contract.py runs the check. A breaking change (a path, method or parameter removed, a parameter
-made required, a body field removed) fails with what broke: such changes belong in /api/v2. An addition fails too,
-until the snapshot is written, so every change to the contract is visible in review.
-"""
+"""API v1 contract snapshot (docs/api/v1-contract.json); `python -m webapp.api_contract [--write]`."""
 from __future__ import annotations
 
 import json

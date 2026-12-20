@@ -51,7 +51,7 @@ def test_clear_all_deletes_previous_run_data_and_keeps_everything_else(tmp_path)
     b = make_run(manager, "20260101-110000-bbbb", "failed")
     orphan = manager.runs_dir / "20260101-090000-cccc"
     (orphan / "allure-results").mkdir(parents=True)
-    stranger = manager.runs_dir / "my-notes"  # not one of ours: never touched
+    stranger = manager.runs_dir / "my-notes"
     stranger.mkdir()
     (stranger / "n.txt").write_text("mine", encoding="utf-8")
 
@@ -59,7 +59,7 @@ def test_clear_all_deletes_previous_run_data_and_keeps_everything_else(tmp_path)
     assert (found.finished, found.orphans, found.active) == (2, 1, 0)
     assert {what for what, _p, _s in found.shared} == {"Suite log", "Test context log", "Recorded videos",
                                                       "Downloaded files", "Failure screenshots", "Failure traces"}
-    assert a.dir.exists()  # a preview deletes nothing
+    assert a.dir.exists()
 
     heard = []
     manager.bus.subscribe(heard.append, ["run"])
@@ -77,9 +77,9 @@ def test_clear_all_deletes_previous_run_data_and_keeps_everything_else(tmp_path)
     assert stranger.exists()
     for path in keep:
         assert path.exists(), path
-    assert manager.index.runs() == []  # the results index forgot them too
+    assert manager.index.runs() == []
     again = RunManager(repo_root=repo, workspace=workspace, runs_dir=manager.runs_dir, python_exe="python")
-    assert again.list() == []  # and a restart does not bring them back
+    assert again.list() == []
     assert cleanup.preview(manager, repo, workspace).empty
 
 
@@ -116,7 +116,7 @@ def test_what_cannot_be_deleted_is_reported_and_the_run_stays_listed(tmp_path, m
     monkeypatch.setattr("webapp.services.run_manager.remove_tree", locked)
     report = cleanup.clear_all(manager, repo, workspace)
     assert report.runs == 1 and not fine.dir.exists()
-    assert stuck.dir.exists() and manager.get(stuck.id) is stuck  # still on disk, so still in the history
+    assert stuck.dir.exists() and manager.get(stuck.id) is stuck
     assert report.failures == [(str(stuck.dir / "console.log"), "Permission denied")]
 
 
@@ -127,7 +127,7 @@ def test_a_folder_that_only_looks_like_a_run_is_not_deleted_and_links_are_not_fo
     (outside / "precious.txt").write_text("x", encoding="utf-8")
     shutil.rmtree(repo / "reports" / "videos")
     (repo / "reports" / "videos").symlink_to(outside, target_is_directory=True)
-    empty_lookalike = manager.runs_dir / "20260101-090000-ffff"  # right name, none of a run's files
+    empty_lookalike = manager.runs_dir / "20260101-090000-ffff"
     empty_lookalike.mkdir()
     cleanup.clear_all(manager, repo, workspace)
     assert empty_lookalike.exists()

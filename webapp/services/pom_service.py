@@ -22,7 +22,7 @@ FIELD_TYPES = [
 PAGE_KEYS = ["path", "fullpath", "titleLocator", "titleContains", "errorLocators", "errorContains"]
 # Common per-field keys shown as columns; anything else is kept and editable as JSON
 FIELD_KEYS = ["type", "locator", "role", "name", "index", "autoGen", "contains", "placeholder", "label",
-              "text", "tableId", "waitForNewTab", "focus"]
+              "text", "tableId", "waitForNewTab", "focus", "within"]
 
 _CUSTOM_RE = re.compile(r"['\"](CUSTOMFIELD_[A-Z_]+)['\"]")
 
@@ -51,7 +51,6 @@ class PomService:
         root = self.workspace / "Pages"
         return sorted(p.name for p in root.iterdir() if p.is_dir()) if root.is_dir() else []
 
-    # ───────────── listing ─────────────
 
     def screen_index(self, system: str) -> dict[str, str]:
         """screen name -> rel path, resolved in the same order as the suite's build_screen_cache."""
@@ -106,8 +105,7 @@ class PomService:
         return find
 
     def expanded_fields(self, system: str, data: dict, origins: dict | None = None) -> dict[str, dict]:
-        """A page's fields with the fields of the components it uses; a page whose components cannot be resolved
-        gives its own fields only (the editor and the runner report why)."""
+        """A page's fields plus its components' fields; only its own when the components can't be resolved."""
         try:
             fields = page_components.expand_fields(data, self.lookup(system), origins)
         except ComponentError:
@@ -116,8 +114,7 @@ class PomService:
         return {k: v for k, v in fields.items() if isinstance(v, dict)}
 
     def field_configs(self, system: str, screen: str) -> dict[str, dict]:
-        """Field name -> config of a page as the runner sees it (its components' fields included), in order;
-        {} when the page is missing or unreadable."""
+        """Field name -> config as the runner sees it (component fields included); {} when the page is missing."""
         data = self.raw(system, screen)
         return self.expanded_fields(system, data) if data is not None else {}
 
@@ -130,9 +127,7 @@ class PomService:
         return origins
 
     def field_home(self, system: str, screen: str, field: str, lookup=None) -> tuple[str, str] | None:
-        """(screen, field name) where a page's field is defined: the page itself, or the component it comes from
-        (a heal or a rename of a component's field belongs in the component). None when the page has no such
-        field."""
+        """(screen, field) where a page's field is defined: the page or its component; None when absent."""
         lookup = lookup or self.lookup(system)
 
         def home(name: str, fname: str, depth: int):
@@ -156,9 +151,8 @@ class PomService:
         return home(screen, field, 0)
 
     def aliases(self, system: str, component: str) -> dict[str, list[tuple[str, str]]]:
-        """A component's field -> every (screen, field name) it is on: the component itself and each page that
-        uses it (directly or through another component), under the name the page gives it. A page's own field
-        of the same name replaces the component's there, so that page is not listed."""
+        """A component field -> every (screen, field name) using it, skipping pages that define their own field of that
+        name."""
         lookup = self.lookup(system)
         out: dict[str, list[tuple[str, str]]] = {}
         for ref in self.list_pages(system):
@@ -185,7 +179,6 @@ class PomService:
     def field_names(self, system: str, screen: str) -> list[str]:
         return list(self.field_configs(system, screen))
 
-    # ───────────── read / write ─────────────
 
     def load(self, system: str, rel: str) -> tuple[dict, str]:
         data, sha, _ = read_json(safe_path(self.pages_dir(system), rel))
@@ -233,7 +226,6 @@ class PomService:
         except ComponentError as e:
             raise ValueError(str(e)) from None
 
-    # ───────────── reference lists ─────────────
 
     def autogen_rules(self) -> list[str]:
         path = self.workspace / "Data" / "rand_gen_rules.json"

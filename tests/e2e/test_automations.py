@@ -1,5 +1,4 @@
-"""Automations end to end: a rule made in the tab fires on a deploy announced to the webhook, and a "run finished"
-rule never sets itself off through the run it starts."""
+"""Automations end to end: a rule fires on an announced deploy; a "run finished" rule never triggers itself."""
 from __future__ import annotations
 
 import json

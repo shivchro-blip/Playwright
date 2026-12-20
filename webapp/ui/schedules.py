@@ -1,4 +1,3 @@
-"""Schedules tab: runs that start on their own (cron), and who hears about the result."""
 from __future__ import annotations
 
 import re
@@ -170,7 +169,6 @@ class SchedulesPanel:
             ui.notify(f"Run {run.id} started", type="positive")
         self.on_watch(run.id)
 
-    # ───── editor ─────
 
     def edit(self, sid: str | None) -> None:
         svc = self.svc
@@ -183,7 +181,7 @@ class SchedulesPanel:
         opts0 = existing.options if existing else {"headlessMode": True}
         channels0 = {c["type"]: c for c in (existing.channels if existing else [])}
 
-        # at the page's top level: the view that opened it refreshes on live updates, which would remove it
+        # top level: the opening view refreshes on live updates and would remove it
         with ui.context.client.layout, ui.dialog() as dialog, \
                 ui.card().classes("any-app any-dialog any-details any-schedule").props(
                 f'role="dialog" aria-label="{"Edit schedule" if existing else "New schedule"}"'):

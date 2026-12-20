@@ -1,5 +1,4 @@
-"""Saves that happen at the same moment (the UI, the API's worker threads, finished runs): no lost update, no
-half-written or foreign temporary file ending up as the saved file."""
+"""Concurrent saves: no lost update, no half-written or foreign temp file left as the saved file."""
 import json
 import threading
 from pathlib import Path

@@ -38,9 +38,7 @@ class Catalog:
         return picker_tags(self.all_tags(), ((t.test_id, t.tags) for t in self.tests))
 
     def tags_for(self, current: list[str], system: str | None = None) -> list[str]:
-        """Tags to preselect when this system is chosen: those of `current` it has (spelled as its tests spell
-        them), else a tag named like the system, else "all", else none. Tags matching no test of the system
-        (e.g. GOOGLE left over from another system) are dropped."""
+        """Tags to preselect for this system: matching tags of `current`, else the system's name, else "all"."""
         by_fold = {t.casefold(): t for t in self.all_tags()}
         kept = [by_fold[c.strip().casefold()] for c in current if c and c.strip().casefold() in by_fold]
         if kept:
@@ -61,9 +59,7 @@ class TestCatalogService:
         self.workspace = Path(workspace)
 
     def steps_of(self, system: str, rel_file: str, test_id: str) -> list[dict]:
-        """The steps of one test case as its file has them now, for a person to read: number, kind (page, common
-        action, reused test, API request), what it is called, and for a page the names of the fields it fills
-        (never their values). Raises ValueError when the file or the test case cannot be read."""
+        """The steps of one test case for display (field names, never values); ValueError when unreadable."""
         if not system or not NAME_RE.match(system) or system in (".", ".."):
             raise ValueError("Unknown system.")
         suite_dir = (self.workspace / "Tests" / system / "MasterRegressionSuite").resolve()

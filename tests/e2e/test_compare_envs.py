@@ -38,8 +38,7 @@ def finished_pair(workspace: Path, tmp_path: Path, monkeypatch) -> list:
     deadline = time.monotonic() + 20
     while any(r.active for r in runs) and time.monotonic() < deadline:
         time.sleep(0.05)
-    # The run threads save run.json after setting the status: wait for them, or a read can meet a file being
-    # replaced (Windows refuses to open it then).
+    # run threads save run.json after setting the status: wait, or a read can hit the file mid-replace (Windows refuses)
     for thread in threading.enumerate():
         if thread.name in {f"run-{r.id}" for r in runs}:
             thread.join(timeout=20)
@@ -48,7 +47,7 @@ def finished_pair(workspace: Path, tmp_path: Path, monkeypatch) -> list:
 
 def test_runs_are_paired_and_saved(workspace, tmp_path, monkeypatch):
     dev, test = finished_pair(workspace, tmp_path, monkeypatch)
-    assert (dev.config.env, test.config.env) == ("dev", "test")  # the repeated and own environments are skipped
+    assert (dev.config.env, test.config.env) == ("dev", "test")
     assert dev.compare_with == test.id and test.compare_with == dev.id
     assert test.config.tags == dev.config.tags and test.config.options is not dev.config.options
     runs = [dev, test]

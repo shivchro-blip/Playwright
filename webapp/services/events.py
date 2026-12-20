@@ -1,15 +1,7 @@
-"""The event bus: one place where the app says what changed, so pages and tools hear it instead of polling.
+"""Event bus: the app publishes what changed so pages and API clients (GET /api/events) need not poll.
 
-A run that starts, reports a result, moves to its next step, finishes or is deleted, and a workspace file that is
-written (a page, a test case, a journey, a schedule, a monitor's history), each publish an event here. Pages
-subscribe to the topics they show and refresh when one arrives (webapp/ui/live.py), rather than recomputing a
-signature of everything every few seconds; the API streams the same events (GET /api/events) so external tools
-can follow along.
-
-Events are small dicts {seq, topic, at, ...data}. `seq` only grows, so "anything new since N?" is one comparison
-(`since`, `wait`), and a subscriber that misses one (a slow page) still sees the latest state on the next. The last
-EVENTS_KEPT events are kept for catching up; nothing is written to disk. Subscribers are called on the publishing
-thread and must return quickly; one that raises is logged and kept.
+Events are {seq, topic, at, ...data} and `seq` only grows. The last EVENTS_KEPT events stay in memory. Subscribers
+run on the publishing thread and must return quickly; one that raises is logged and kept.
 """
 from __future__ import annotations
 
@@ -44,7 +36,6 @@ class EventBus:
         self._seq = 0
         self._versions: dict[str, int] = {}
 
-    # ───── publishing ─────
 
     def publish(self, topic: str, **data) -> dict:
         """Say that something changed; returns the event. Never raises because of a subscriber."""
@@ -62,7 +53,6 @@ class EventBus:
                 logger.exception("Event subscriber failed on %s", topic)
         return event
 
-    # ───── listening ─────
 
     def subscribe(self, listener: Listener, topics: Iterable[str] | None = None) -> Callable[[], None]:
         """Call `listener(event)` for each event of `topics` (all when None). Returns the unsubscribe function."""

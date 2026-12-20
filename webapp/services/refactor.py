@@ -1,9 +1,4 @@
-"""Changes that touch a page and every test that uses it: rename, merge duplicates, remove, tidy.
-
-Everything is computed in memory first (a Plan: the files that would change and the renames), shown to the
-user, and only then applied: every file's hash is re-checked, every write is atomic, and if anything fails the
-files already written are put back, so a refactor either happens completely or not at all.
-"""
+"""Page refactors (rename, merge, remove, tidy) that update every test using the page, all-or-nothing."""
 from __future__ import annotations
 
 import os
@@ -27,8 +22,7 @@ PAGE_NAME_OK = re.compile(r"^[A-Za-z0-9_\-]+$")
 
 @contextmanager
 def classic(step: dict):
-    """Let code that edits a classic step's formData edit a v2 step too: the step is turned into its classic form
-    for the block and back into v2 after it (steps v2 is lossless both ways). Other steps are left as they are."""
+    """Edit a v2 step in its classic form inside the block, then convert it back (lossless)."""
     if not is_v2(step):
         yield step
         return
@@ -63,7 +57,7 @@ class Doc:
 
 @dataclass
 class Plan:
-    docs: list[Doc] = field(default_factory=list)  # files to rewrite
+    docs: list[Doc] = field(default_factory=list)
     renames: list[tuple[Path, Path]] = field(default_factory=list)  # (old, new) page files
 
     @property
@@ -89,8 +83,6 @@ class Refactor:
         self._docs: dict[Path, Doc] = {}
         self._renames: list[tuple[Path, Path]] = []
         self._sources: list[Source] | None = None
-
-    # ───────────── loading ─────────────
 
     def _doc(self, path: Path, label: str) -> Doc:
         if path not in self._docs:
@@ -130,8 +122,6 @@ class Refactor:
             return False
         step["override"] = f"{new_page or p}|{new_field or f}|{rest}"
         return True
-
-    # ───────────── operations ─────────────
 
     def rename_page(self, system: str, old: str, new: str) -> None:
         new = new.strip().removesuffix(".json")
@@ -212,8 +202,7 @@ class Refactor:
                     step_doc.changes += 1
 
     def merge_fields(self, system: str, page: str, canonical: str, duplicates: list[str]) -> None:
-        """Replace fields that are exactly the same as `canonical` by it. A step that uses several of them gets
-        the documented pipe repeat (name, name|, name||), in the order it already had."""
+        """Replace fields identical to `canonical` with it; a step using several gets pipe repeats (name|, ...)."""
         doc = self._page(system, page)
         if page_components.is_component(doc.data):
             raise RefactorError("Merge the fields of a shared component by hand: each page that uses it is affected.")
@@ -225,7 +214,7 @@ class Refactor:
             raise RefactorError("Only fields with exactly the same settings can be merged.")
         dups = set(duplicates)
         for step_doc, step in self._steps(system):
-            with classic(step):  # a v2 step is merged in its classic form, then written back as v2
+            with classic(step):
                 if step.get("screen") == page and isinstance(step.get("formData"), dict):
                     produced: set[str] = set()
                     form = {}
@@ -291,8 +280,7 @@ class Refactor:
 
     def extract_component(self, system: str, page: str, names: list[str], component: str,
                           folder: str = "components") -> None:
-        """Move fields of a page into a new shared component that the page then uses. The fields keep their names,
-        so no test changes; other pages can use the component from then on."""
+        """Move page fields into a new shared component the page uses; names stay, so no test changes."""
         component = component.strip().removesuffix(".json")
         if not PAGE_NAME_OK.match(component):
             raise RefactorError("Component name: letters, digits, '_' or '-' only.")
@@ -319,8 +307,6 @@ class Refactor:
         doc.data.update({**rest, "use": [*used, component],
                          "fields": {k: v for k, v in fields.items() if k not in moved}})
         doc.changes += len(moved)
-
-    # ───────────── plan and apply ─────────────
 
     def plan(self) -> Plan:
         return Plan([d for d in self._docs.values() if d.changes], list(self._renames))

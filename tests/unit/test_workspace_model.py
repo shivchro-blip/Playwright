@@ -1,5 +1,4 @@
-"""The workspace model answers exactly as the code it replaces (usage, impact, journey coverage), and only re-reads
-files that changed."""
+"""The workspace model answers exactly as the code it replaces, and only re-reads changed files."""
 from __future__ import annotations
 
 import json
@@ -28,8 +27,7 @@ def write(root: Path, rel: str, data) -> None:
 
 
 def rich_workspace(root: Path) -> Path:
-    """Common actions calling common actions, reused tests, overrides, repeated keys, a case with its own system,
-    data sets, journeys and a page in a sub-folder."""
+    """Nested common actions, reused tests, overrides, repeated keys, data sets, journeys, a page in a sub-folder."""
     write(root, "Pages/S/Form.json", {"fields": {"name": {}, "zip": {}, "submit": {}}})
     write(root, "Pages/S/sub/Login.json", {"fields": {"user": {}, "pass": {}}})
     write(root, "Pages/S/Other.json", {"fields": {"x": {}}})
@@ -75,11 +73,11 @@ def test_used_by_is_the_same_as_the_usage_scan(ws):
     _, tests = services(ws)
     snap = WorkspaceModel(ws, tests).snapshot()
     for system in snap.systems() + ["NOPE"]:
-        old = UsageIndex(tests).scan_files(system)  # the file-reading reference
+        old = UsageIndex(tests).scan_files(system)
         new = snap.usage(system)
         assert dict(new.pages) == dict(old.pages), system
         assert dict(new.fields) == dict(old.fields), system
-        via = UsageIndex(tests).scan(system)  # what Used by, rename and tidy now get
+        via = UsageIndex(tests).scan(system)
         assert dict(via.pages) == dict(old.pages) and dict(via.fields) == dict(old.fields)
 
 
@@ -93,7 +91,7 @@ def test_footprints_and_impact_are_the_same(ws):
         assert (fp_new.pages, fp_new.fields, fp_new.common, fp_new.tests) == \
             (fp_old.pages, fp_old.fields, fp_old.common, fp_old.tests), tid
     assert snap.common == old.common
-    assert impact.load_model(ws) == old  # impact now builds its model from the workspace model
+    assert impact.load_model(ws) == old
 
 
 def test_journey_indexes_are_the_same(ws):
@@ -103,18 +101,18 @@ def test_journey_indexes_are_the_same(ws):
     for system in snap.systems():
         assert service._steps_index_files(system) == snap.by_folder.get(system, {}), system
         assert service._fields_index_files(system) == {p: f for (s, p), f in snap.pages.items() if s == system}, system
-        assert service._steps_index(system) == service._steps_index_files(system)  # the service now uses the model
+        assert service._steps_index(system) == service._steps_index_files(system)
 
 
 def test_reach_search_and_lookups_on_the_rich_workspace(tmp_path):
     ws = rich_workspace(tmp_path)
     snap = WorkspaceModel(ws).snapshot()
-    assert snap.tests_reaching("S", page="Login") == ["TC-2", "TC-4"]  # TC-4 through wrapper -> login
-    assert snap.tests_reaching("S", page="Form", field_name="zip") == ["TC-1", "TC-3"]  # TC-3 reuses TC-1
+    assert snap.tests_reaching("S", page="Login") == ["TC-2", "TC-4"]
+    assert snap.tests_reaching("S", page="Form", field_name="zip") == ["TC-1", "TC-3"]
     assert snap.tests_reaching("S", common="login") == ["TC-2", "TC-4"]
     assert snap.tests_reaching("S", test="TC-1") == ["TC-1", "TC-3"]
     assert snap.tests_reaching("S", data_set="people") == ["TC-2"]
-    assert snap.tests_reaching("T", page="Elsewhere") == ["TC-T"]  # a case with its own system
+    assert snap.tests_reaching("T", page="Elsewhere") == ["TC-T"]
     assert snap.fields_of("S", "Login") == {"user", "pass"} and snap.page_files[("S", "Login")] == "sub/Login.json"
     assert snap.data_sets == ["people"] and snap.journeys[0]["id"] == "reg"
     assert [h["kind"] for h in snap.search("log")] == ["page", "common"]
@@ -127,14 +125,14 @@ def test_only_changed_files_are_read_again(tmp_path):
     model = WorkspaceModel(ws)
     first = model.snapshot()
     reads = model.files.reads
-    assert model.snapshot() is first and model.files.reads == reads  # nothing changed: same snapshot, no reads
+    assert model.snapshot() is first and model.files.reads == reads
     page = ws / "Pages/S/Other.json"
     time.sleep(0.01)
     write(ws, "Pages/S/Other.json", {"fields": {"x": {}, "x2": {}}})
     os.utime(page, ns=(time.time_ns(), time.time_ns()))
     second = model.snapshot()
     assert second is not first and second.fields_of("S", "Other") == {"x", "x2"}
-    assert model.files.reads == reads + 1  # just that one file
+    assert model.files.reads == reads + 1
     (ws / "Data/TestData/people.json").unlink()
     assert model.snapshot().data_sets == []
     assert model_for(ws) is model_for(ws) and model_for(ws) is not model

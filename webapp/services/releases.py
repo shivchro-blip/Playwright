@@ -1,18 +1,7 @@
-"""Release evidence: a go / no-go decision for a release, with the evidence behind it, that people sign off.
+"""Release evidence: a signed go / no-go pack for a system's journeys on one environment.
 
-A release check takes the journeys of a system (all of them, or the ones chosen) on one environment, looks at the
-latest result of every test case that proves them (optionally only results since the release was deployed), and
-applies a policy:
-
-- a journey whose criticality blocks (critical and high by default) must be passing: a failing journey, one whose
-  test cases have not all run, or one whose evidence is older than the allowed age, makes the release NO-GO;
-- anything else that is not right (a failing normal journey, a quarantined test, a test that passed only on a retry)
-  is listed as a warning, so nobody signs without seeing it.
-
-The result is saved as a pack (reports/releases/<id>/pack.json) with a SHA-256 fingerprint of its content and an
-HMAC signature made with this server's key, so a changed pack is detected. People then approve or reject it; each
-sign-off records who, when, why, and the fingerprint they signed. Approving a NO-GO needs a written reason (an
-accepted risk). The pack also renders as a self-contained HTML report to print or attach.
+Blocking journeys (critical and high by default) must be passing with fresh, complete evidence, else NO-GO; other
+issues are warnings. Packs carry a SHA-256 fingerprint and an HMAC signature; approving a NO-GO needs a reason.
 """
 from __future__ import annotations
 
@@ -61,8 +50,6 @@ class Policy:
         return {"block": list(self.block), "max_age_days": self.max_age_days, "since": self.since}
 
 
-# ───────────── deciding ─────────────
-
 def decide(journeys: list[dict], policy: Policy) -> tuple[str, list[str], list[str]]:
     """(decision "go" | "no-go", blocking reasons, warnings) for the journey entries of a pack."""
     reasons, warnings = [], []
@@ -94,8 +81,6 @@ def decide(journeys: list[dict], policy: Policy) -> tuple[str, list[str], list[s
                                 f"{'s' if t['healed'] != 1 else ''}: review them before trusting this result")
     return ("no-go" if reasons else "go"), reasons, warnings
 
-
-# ───────────── signing ─────────────
 
 def canonical(pack: dict) -> bytes:
     body = {k: v for k, v in pack.items() if k not in ("fingerprint", "signature")}
@@ -199,8 +184,6 @@ OUTCOME_LABELS = {"approved": "approved", "approved-with-risk": "approved with a
                   "rejected": "rejected", "awaiting": "awaiting sign-off"}
 
 
-# ───────────── the service ─────────────
-
 class ReleaseService:
     def __init__(self, store: ReleaseStore, journeys, runs, quarantine, public_url: str = ""):
         self.store, self.journeys, self.runs, self.quarantine = store, journeys, runs, quarantine
@@ -255,8 +238,6 @@ class ReleaseService:
     def report_html(self, pack: dict) -> str:
         return render_html(pack, self.store.signoffs(pack["id"]), self.store.verify(pack), self.public_url)
 
-
-# ───────────── the report ─────────────
 
 def _e(value) -> str:
     return html.escape("" if value is None else str(value), quote=True)

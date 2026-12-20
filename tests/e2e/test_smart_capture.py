@@ -45,7 +45,7 @@ def test_recorded_fields_have_real_names_and_stable_locators_and_the_test_replay
         "continueButton": 'internal:role=button[name="Continue"s]',
         "finishButton": 'internal:role=button[name="Finish"s]',
     }
-    assert not any("input-" in loc for loc in locators.values())  # the generated ids are never used
+    assert not any("input-" in loc for loc in locators.values())
     assert [fields[n]["type"] for n in ("firstName", "stateSelect", "iAgreeToTheTermsCheckbox",
                                         "contactMeByPhoneRadio", "saveButton")] == \
         ["text", "select", "checkbox", "radio", "button"]
@@ -64,7 +64,7 @@ def test_recorded_fields_have_real_names_and_stable_locators_and_the_test_replay
     page = json.loads((workspace / "Pages" / "SMOKE" / "ApplicationPage.json").read_text(encoding="utf-8"))
     assert page["path"] == "/recording.html"
     profiles = json.loads((workspace / "Data" / "locatorProfiles" / "SMOKE.json").read_text(encoding="utf-8"))
-    assert profiles["ApplicationPage"]["firstName"]["name"] == "firstName"  # self-healing knows it from day one
+    assert profiles["ApplicationPage"]["firstName"]["name"] == "firstName"
     assert profiles["ApplicationPage"]["lastName"]["label"] == "Last name"
 
     # the next run loads the page again: every id is new, and the recorded test still passes
@@ -107,7 +107,7 @@ def test_the_sites_id_attribute_and_prefix_are_found_while_recording(
     monkeypatch.setenv("AUTOPLAY_RECORDER_DRIVE", str(DRIVE.with_name("drive_wizard.py")))
     recorder = Recorder(sys.executable)
     session = recorder.start(f"{site_url}/wizard.html", options=RecordOptions(
-        break_on=("Save & Continue", "Submit Application")))  # no id attribute, no prefix: nothing typed in
+        break_on=("Save & Continue", "Submit Application")))
     deadline = time.monotonic() + 120
     while session.status in ("starting", "recording") and time.monotonic() < deadline:
         time.sleep(0.3)
@@ -119,7 +119,7 @@ def test_the_sites_id_attribute_and_prefix_are_found_while_recording(
     assert screens == [
         {"BusName": "[data-attribute-id='LSI_DEMO_BusName'] input",
          "HomeBasedNo": "[data-attribute-id='LSI_DEMO_HomeBased'] button:text-is('No')",
-         "saveContinueButton": 'internal:role=button[name="Save & Continue"s]'},  # the only one visible
+         "saveContinueButton": 'internal:role=button[name="Save & Continue"s]'},
         {"Zip": "[data-attribute-id='LSI_DEMO_Zip'] input",
          "TaxedYes": "[data-attribute-id='LSI_DEMO_Taxed'] button:text-is('Yes')",
          "saveContinueButton": 'internal:role=button[name="Save & Continue"s]'},

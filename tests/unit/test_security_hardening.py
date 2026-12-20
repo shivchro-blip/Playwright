@@ -35,7 +35,7 @@ def client() -> TestClient:
     return TestClient(app, base_url="http://127.0.0.1:8080")
 
 
-# ───────────── H1: run artifacts are sandboxed whatever the spelling of their path ─────────────
+# H1: run artifacts are sandboxed whatever the spelling of their path
 
 @pytest.mark.parametrize("path", [
     "/runs/r1/allure-report/data/attachments/x-attachment.html",
@@ -44,7 +44,7 @@ def client() -> TestClient:
     "/runs/r1/allure-results\\x-attachment.html",                 # a folder separator on Windows
     "/runs/r1/REPORT.HTML",
     "/runs/r1/debug/paused.png",
-    "/runs/r1/Allure-Report/index.html",                         # only the exact page may run scripts
+    "/runs/r1/Allure-Report/index.html",
 ])
 def test_every_run_artifact_is_sandboxed(path: str):
     r = client().get(path)
@@ -57,7 +57,7 @@ def test_the_allure_report_page_still_runs_its_scripts():
         assert "content-security-policy" not in c.get(path).headers
 
 
-# ───────────── L1: no framing by other sites (clickjacking) ─────────────
+# L1: no framing by other sites (clickjacking)
 
 def test_pages_cannot_be_framed_by_another_site():
     c = client()
@@ -66,7 +66,7 @@ def test_pages_cannot_be_framed_by_another_site():
     assert report.headers["x-frame-options"] == "SAMEORIGIN"  # the Allure report frames its own attachments
 
 
-# ───────────── M1: no open redirect after signing in ─────────────
+# M1: no open redirect after signing in
 
 @pytest.mark.parametrize("target", ["/\\evil.example", "/\t/evil.example", "/\n/evil.example", "//evil.example",
                                     "https://evil.example", "javascript:alert(1)", "/ok\\..\\x", "/\x00"])
@@ -79,7 +79,7 @@ def test_next_keeps_paths_of_the_app(target: str):
     assert _safe_next(target) == target
 
 
-# ───────────── M2: secret files stay private ─────────────
+# M2: secret files stay private
 
 @posix_only
 def test_a_private_env_file_stays_private_after_a_settings_save(tmp_path: Path):
@@ -105,7 +105,7 @@ def test_users_runner_tokens_and_the_session_key_are_this_accounts_only(tmp_path
         assert stat.S_IMODE((tmp_path / name).stat().st_mode) == 0o600, name  # before: 0o644 for the first two
 
 
-# ───────────── M3: single sign-on can't take over a password account without a vouched name ─────────────
+# M3: SSO can't take over a password account without a vouched name
 
 def test_sso_needs_a_vouched_name_to_use_a_password_account(tmp_path: Path):
     from webapp.services.users import UserStore
@@ -114,10 +114,10 @@ def test_sso_needs_a_vouched_name_to_use_a_password_account(tmp_path: Path):
     with pytest.raises(PermissionError, match="email_verified"):
         store.sso_user("lead@corp.example", None, None, "viewer", vouched=False)  # before: signed in as the admin
     assert store.sso_user("lead@corp.example", None, None, "viewer", vouched=True).role == "admin"
-    assert store.sso_user("new@corp.example", None, None, "viewer", vouched=False).role == "viewer"  # sso-only
+    assert store.sso_user("new@corp.example", None, None, "viewer", vouched=False).role == "viewer"
 
 
-# ───────────── H2: the app's own browsers don't show the cloud metadata service ─────────────
+# H2: the app's own browsers don't show the cloud metadata service
 
 def test_metadata_addresses_and_names_that_resolve_to_them(monkeypatch):
     assert outbound.blocked_page("http://169.254.169.254/latest/meta-data/")
@@ -145,8 +145,7 @@ class _Secret(http.server.BaseHTTPRequestHandler):
 
 @pytest.fixture
 def stand_in(monkeypatch):
-    """A page on 127.0.0.2 that plays the metadata service, marked so for the test only: no test here ever contacts
-    the real one (not even when run against a version without the fix)."""
+    """Fake metadata service on 127.0.0.2; the real one is never contacted."""
     secret = http.server.ThreadingHTTPServer(("127.0.0.2", 0), _Secret)
     threading.Thread(target=secret.serve_forever, daemon=True).start()
     monkeypatch.setattr(outbound, "METADATA_NETWORKS",

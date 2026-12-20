@@ -1,4 +1,3 @@
-"""Schedules: validation, the JSON store, the scheduler's firing rules, notifications on finish."""
 from __future__ import annotations
 
 import json
@@ -101,7 +100,7 @@ def test_fires_once_per_matching_minute_even_while_another_run_is_busy(tmp_path)
     started = scheduler.tick()
     assert len(started) == 1 and runs.started == [(["smoke"], 4, f"schedule:{s.id}")]
     clock.now = datetime(2026, 10, 30, 6, 30, 40)
-    assert scheduler.tick() == []  # same minute: not again
+    assert scheduler.tick() == []
     fresh = Scheduler(store, runs, FakeCatalog(), scheduler.notifier, clock=clock)
     assert fresh.tick() == []  # an app restart in the same minute sees the run in the history
     # next weekday: started although run r0 is still running (the RunManager queues it)

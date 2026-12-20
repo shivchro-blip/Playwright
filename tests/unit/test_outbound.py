@@ -52,4 +52,4 @@ def test_webhooks_and_the_issue_tracker_use_it(monkeypatch):
     tracker = IssueTracker.__new__(IssueTracker)
     with pytest.raises(IssueError, match="not allowed"):
         tracker._post("http://169.254.169.254/rest/api/2/issue", {}, {})
-    assert calls == []  # nothing was sent
+    assert calls == []

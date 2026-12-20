@@ -1,4 +1,3 @@
-"""utils/run_timing.py: the token is read once it is there and settled, browsers start at once unless in parallel."""
 from __future__ import annotations
 
 import asyncio

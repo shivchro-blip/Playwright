@@ -28,15 +28,15 @@ def test_trend_states():
     assert state("passed", "passed", "failed") == "broke"
     assert state("failed", "failed", "passed") == "fixed"
     assert state("failed", "error") == "failing"
-    assert state("passed", "skipped", "passed") == "passing"  # skips are neither pass nor fail
+    assert state("passed", "skipped", "passed") == "passing"
     assert state("skipped") == "none"
 
 
 def test_trends_use_finished_runs_of_one_system_env_and_a_window():
     runs = [make_run(i, {"A": ("passed" if i % 2 else "failed", 1.0)}) for i in range(1, 15)]
-    runs.append(make_run(20, {"A": ("failed", 1.0)}, status="running"))  # not finished: ignored
+    runs.append(make_run(20, {"A": ("failed", 1.0)}, status="running"))
     runs.append(make_run(21, {"A": ("failed", 1.0)}, system="OTHER"))
-    runs.append(make_run(22, {"A": ("cancelled", 1.0)}, status="failed"))  # a cancelled result says nothing
+    runs.append(make_run(22, {"A": ("cancelled", 1.0)}, status="failed"))
     t = trends(runs, "S", "dev")[("A", "chromium")]
     assert len(t.outcomes) == 10 and t.run_ids[-1] == "run-14" and t.flaky
     assert trends(runs, "S", "dev", until="2026-10-03T10:00:00")[("A", "chromium")].outcomes == [

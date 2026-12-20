@@ -1,5 +1,4 @@
-"""What went wrong: the failed tests of a run with where each stopped, a run-level cause said once, and a way into
-the details, the test case and the console line. Used by Control and by the Generator's run panel."""
+"""What went wrong: a run's failed tests, where each stopped, and the run-level cause."""
 from __future__ import annotations
 
 from typing import Awaitable, Callable

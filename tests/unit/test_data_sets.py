@@ -1,4 +1,3 @@
-"""Test data sets: DATA.<key> values, one test case over many sets, the files and their validation."""
 from __future__ import annotations
 
 import json
@@ -40,7 +39,7 @@ def test_values_are_replaced_only_when_they_are_exactly_a_reference(workspace):
     assert cases[0]["steps"][1]["override"] == "Address|City|Austin"
     assert cases[1]["steps"][0]["formData"]["Zip"] == "75201"  # numbers become text
     assert cases[1]["baseTestCaseID"] == "TC-1" and cases[1]["dataSetName"] == "dallas"
-    assert CASE["steps"][0]["formData"]["City"] == "DATA.City"  # the loaded test case is not changed
+    assert CASE["steps"][0]["formData"]["City"] == "DATA.City"
 
 
 def test_cases_without_a_data_set_pass_through_and_one_set_can_be_chosen(workspace):

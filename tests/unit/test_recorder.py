@@ -82,7 +82,7 @@ def test_a_user_name_is_kept_as_typed():
 def test_credentials_are_not_saved_and_are_masked_in_the_code():
     rec = parse_codegen(codegen('page.get_by_label("Password").fill("hunter2")',
                                 'page.locator("#otp-code").fill("123456")'))
-    assert rec.steps == [{"password": "ENV.PASSWORD", "otpCode": "ENV.OTP_CODE"}]  # filled from .env instead
+    assert rec.steps == [{"password": "ENV.PASSWORD", "otpCode": "ENV.OTP_CODE"}]
     assert "hunter2" not in rec.source and "123456" not in rec.source
     assert sum("looks like a credential" in w for w in rec.warnings) == 2
 
@@ -181,7 +181,7 @@ def test_session_runs_codegen_and_parses_its_output():
     session = wait_done(recorder)
     assert session.status == "finished", session.error
     assert set(session.recording.fields) == {"q", "notes", "phone"}
-    assert not workdir.exists()  # the raw recording (which may hold passwords) is deleted
+    assert not workdir.exists()
 
 
 def test_session_reports_a_browser_closed_without_recording(tmp_path):
@@ -199,7 +199,7 @@ def test_cancel_ends_the_codegen_process_and_discards_the_recording(tmp_path):
     recorder = Recorder(command=[sys.executable, str(script)])
     session = recorder.start("http://127.0.0.1:1/", mode="codegen")
     assert recorder.active
-    with pytest.raises(RecorderError):  # one recording at a time
+    with pytest.raises(RecorderError):
         recorder.start("http://127.0.0.1:1/", mode="codegen")
     recorder.cancel()
     assert session.proc.wait(timeout=10) is not None
@@ -208,8 +208,6 @@ def test_cancel_ends_the_codegen_process_and_discards_the_recording(tmp_path):
         time.sleep(0.1)
     assert session.status == "cancelled" and session.recording is None and not session.workdir.exists()
 
-
-# ───────────── wizard mode ─────────────
 
 def services(root: Path):
     pom = PomService(root, root)
@@ -236,7 +234,7 @@ def test_wizard_splits_at_navigation_buttons():
     first, second, third = rec.screens
     assert first.steps == [{"BusAct": "describe it", "HomeBased": "click", "saveContinueButton": "click"}]
     assert second.steps == [{"TaxCrime": "click", "nextMonthButton": "click", "saveContinueButton": "click"}]
-    assert third.steps == [{"submitApplicationButton": "click"}]  # "Next month" did not end screen 2
+    assert third.steps == [{"submitApplicationButton": "click"}]
     assert rec.field_count == 7 and rec.fields == {} and rec.steps == []
 
 
@@ -263,7 +261,7 @@ def test_save_wizard_writes_a_page_per_screen_and_one_step_each(tmp_path: Path):
     assert [p[0] for p in saved.pages] == names
     page1, _ = pom.load("PORTAL", saved.pages[0][1])
     page2, _ = pom.load("PORTAL", saved.pages[1][1])
-    assert page1["path"] == "/login" and "path" not in page2  # only the first screen navigates
+    assert page1["path"] == "/login" and "path" not in page2
     case, _ = tests.get("PORTAL", "Rec.json", saved.test_index)
     assert [s["screen"] for s in case["steps"]] == names
     assert case["steps"][0]["formData"]["BusAct"] == "describe it"
@@ -313,7 +311,7 @@ def test_append_recording_inserts_the_steps_into_an_existing_test_case(tmp_path)
     assert steps[2]["formData"] == {"b": "2"} or list(steps[2]["formData"].values()) == ["2"]
     assert "Two.json" in saved.page_rel
 
-    with pytest.raises(RecorderError):  # a position that is not in the test case
+    with pytest.raises(RecorderError):
         append_recording(pom, tests, "SYS", more, page_name="Two", base_url="", test_file="Rec.json", test_index=0,
                          after_step=9)
     with pytest.raises(RecorderError):

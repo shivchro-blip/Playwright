@@ -1,5 +1,4 @@
-"""Generator > Steps > Plain words: write the test in your own words, review what each line became (only real
-fields; AI assist for what the rules could not match), check the fields on the live page, and add the steps."""
+"""Generator > Steps > Plain words: write the test in your own words, review what each line became, add the steps."""
 from __future__ import annotations
 
 from typing import TYPE_CHECKING

@@ -71,18 +71,18 @@ def test_heals_are_reviewed_in_history_accept_updates_the_page(workspace: Path, 
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
         page.goto(url, wait_until="networkidle")
-        expect(page.locator("tbody tr", has_text="Healed").first).to_be_visible()  # the result says so in Control
+        expect(page.locator("tbody tr", has_text="Healed").first).to_be_visible()
         page.get_by_role("tab", name="History").click()
         heal = page.get_by_test_id("heal-Redesigned-zip")
         expect(heal).to_contain_text("#zip-code")
         expect(heal).to_contain_text("#applicantZipCode")
         heal.get_by_test_id("heal-accept-zip").click()
         expect(page.get_by_text("Redesigned.zip now uses")).to_be_visible()
-        expect(page.get_by_test_id("heals")).to_have_count(0)  # nothing left to review
+        expect(page.get_by_test_id("heals")).to_have_count(0)
         browser.close()
     saved = json.loads((workspace / "Pages" / "SMOKE" / "Redesigned.json").read_text(encoding="utf-8"))
     assert saved["fields"]["zip"] == {"locator": "#applicantZipCode", "type": "text"}
-    again = run_and_wait(workspace, tmp_path, tags=["heal"], options={"headlessMode": True})  # no healing needed now
+    again = run_and_wait(workspace, tmp_path, tags=["heal"], options={"headlessMode": True})
     assert outcomes(again) == {"TC-HEAL-001": "passed"}
 
 
@@ -102,4 +102,4 @@ def test_a_rejected_heal_is_not_used_again(workspace: Path, tmp_path: Path):
     service.reject(pending[0].key, "tester")
     assert service.pending("SMOKE") == []
     rerun = run_and_wait(workspace, tmp_path, tags=["heal"], options={"headlessMode": True, "selfHeal": True})
-    assert outcomes(rerun) == {"TC-HEAL-001": "failed"} and heals(rerun) == []  # the rejected locator is not used
+    assert outcomes(rerun) == {"TC-HEAL-001": "failed"} and heals(rerun) == []

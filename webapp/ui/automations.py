@@ -1,5 +1,4 @@
-"""Automations tab: "when X, do Y" rules (webapp/services/automations.py), their recent firings, the deploy webhook,
-and the schedules and monitors that also run things on their own."""
+"""Automations tab: "when X, do Y" rules, their recent firings, the deploy webhook, schedules and monitors."""
 from __future__ import annotations
 
 from typing import Callable

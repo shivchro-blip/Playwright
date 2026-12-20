@@ -22,7 +22,7 @@ def test_someone_who_may_not_run_tests_there_cannot_cancel_and_nothing_stops(mon
     seen = stub(monkeypatch, allowed=False)
     assert run_actions.cancel_run("r1") is False
     assert seen["cancelled"] == [] and seen["audit"] == []
-    (args, kwargs), = seen["guard"]  # asked about this system and environment, for this action
+    (args, kwargs), = seen["guard"]
     assert args[0] == "run" and kwargs == {"system": "PORTAL", "env": "prod"}
 
 

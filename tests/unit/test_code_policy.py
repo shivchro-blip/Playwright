@@ -1,4 +1,3 @@
-"""autoGen code policy: what rand_gen_rules.json snippets may and may not do."""
 from __future__ import annotations
 
 import json

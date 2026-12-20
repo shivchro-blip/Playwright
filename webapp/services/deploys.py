@@ -1,17 +1,4 @@
-"""Deploy-aware releases: confidence that arrives with the deploy.
-
-Your CI/CD pipeline announces a deploy (POST /api/v1/deploys). AutoPlay then, on its own:
-1. runs the system's journeys (or the ones named) on that environment;
-2. when the run finishes, makes a release check from that run's evidence (webapp/services/releases.py, counting
-   only results since the deploy), so every deploy carries an evidence pack;
-3. reports GO or NO-GO: to the pipeline's callback URL, and as a commit status on GitHub (a "pending" status at
-   once, then success or failure with a link to the evidence) when the deploy names the repository and commit;
-4. on GO, starts a check of each monitor watching that system and environment.
-
-Each deploy and what became of it is kept in reports/deploys.json. Runs a deploy starts carry the trigger
-"deploy:<id>", so the flow picks up their end from the event bus (and an automation rule waiting for a deploy still
-fires on the same announcement).
-"""
+"""Deploy-aware releases: run journeys on a deploy, decide GO/NO-GO from the evidence, report it back."""
 from __future__ import annotations
 
 import json
@@ -54,7 +41,7 @@ class Deploy:
     release_id: str = ""
     reasons: list[str] = field(default_factory=list)
     reported: list[dict] = field(default_factory=list)  # {to, ok, detail}
-    monitors: list[str] = field(default_factory=list)  # monitor checks started on GO
+    monitors: list[str] = field(default_factory=list)
     error: str = ""
 
     def to_dict(self) -> dict:
@@ -117,7 +104,6 @@ class DeployFlow:
         self.publish = publish or (lambda *a, **k: None)
         self._worker_lock = threading.Lock()
 
-    # ───── 1: the deploy is announced ─────
 
     def start(self, system: str, env: str, *, build: str = "", by: str = "", journeys: list[str] | None = None,
               callback_url: str = "", repo: str = "", sha: str = "") -> Deploy:
@@ -139,7 +125,6 @@ class DeployFlow:
         self.publish("deploy", system=system, env=env, build=deploy.build, by=deploy.by, id=deploy.id)
         return deploy
 
-    # ───── 2-4: the run finished ─────
 
     def on_event(self, event: dict) -> None:
         """Event bus subscriber: a deploy's run finished (the work happens on its own thread)."""
@@ -179,7 +164,6 @@ class DeployFlow:
             self.store.save(deploy)
             return deploy
 
-    # ───── reporting ─────
 
     def _callback(self, deploy: Deploy, pack: dict | None) -> None:
         if not deploy.callback_url:

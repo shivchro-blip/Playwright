@@ -38,7 +38,7 @@ def test_a_broken_locator_is_rescued_by_the_fields_identity(workspace: Path, tmp
     assert rescue[0]["used"] == 1 and rescue[0]["score"] >= 60
     health = collect([run], system="SMOKE")[("SMOKE", "SmokeHome", "searchBox")]
     assert health.score == 50 and health.fallback_cfg == {"locator": "input[name='q']"}
-    assert json.loads(page_file.read_text(encoding="utf-8"))["fields"]["searchBox"]["locator"] == "#gone"  # unchanged
+    assert json.loads(page_file.read_text(encoding="utf-8"))["fields"]["searchBox"]["locator"] == "#gone"
 
 
 def test_learn_identities_then_promote_the_fallback_a_run_used(workspace: Path, tmp_path: Path):
@@ -81,7 +81,6 @@ def test_learn_identities_then_promote_the_fallback_a_run_used(workspace: Path, 
         assert saved["searchBox"]["identity"]["fingerprint"]["name"] == "q"
         assert "identity" not in saved["missing"]
 
-        # a redesign renames the id: the run still passes on the identity's first fallback
         saved["searchBox"]["locator"] = "#gone"
         data = json.loads(page_file.read_text(encoding="utf-8"))
         page_file.write_text(json.dumps({**data, "fields": saved}, indent=2), encoding="utf-8")

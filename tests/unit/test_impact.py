@@ -1,4 +1,3 @@
-"""Change impact: key-by-key diffs, who a change reaches (through common actions and reused tests), git."""
 from __future__ import annotations
 
 import json

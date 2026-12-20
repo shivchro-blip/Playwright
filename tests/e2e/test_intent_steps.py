@@ -1,5 +1,4 @@
-"""Plain-language steps end to end: lines become steps on real fields (AI assist only for what the rules leave, and
-never a field that does not exist), then go into the test case."""
+"""Plain-language steps become steps on real fields (AI assist only for leftovers, never an invented field)."""
 from __future__ import annotations
 
 import json
@@ -19,7 +18,7 @@ def test_plain_words_become_steps_on_real_fields(workspace: Path, tmp_path: Path
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
         page.on("pageerror", lambda e: problems.append(str(e)))
         page.goto(url, wait_until="networkidle")
-        page.get_by_test_id("ai-settings").click()  # AI assist on (it talks to the local fake API)
+        page.get_by_test_id("ai-settings").click()
         settings = page.get_by_role("dialog", name="AI assist settings")
         settings.get_by_test_id("ai-switch").click()
         settings.get_by_role("button", name="Close").click()
@@ -40,7 +39,7 @@ def test_plain_words_become_steps_on_real_fields(workspace: Path, tmp_path: Path
         rows = dialog.get_by_test_id("intent-rows")
         expect(rows.locator("tr[data-status=resolved]")).to_have_count(2)
         expect(rows).to_contain_text('SmokeHome.searchBox: type "dress"')
-        expect(rows).to_contain_text('SmokeHome.searchBox: type "shoes"')  # from AI assist, on a real field
+        expect(rows).to_contain_text('SmokeHome.searchBox: type "shoes"')
         expect(rows.locator("tr[data-status=unresolved]")).to_contain_text("does not exist: ignored")
         dialog.get_by_test_id("intent-check").click()
         expect(dialog.get_by_test_id("intent-live")).to_contain_text("SmokeHome.searchBox: found")

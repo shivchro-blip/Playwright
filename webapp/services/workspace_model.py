@@ -1,19 +1,5 @@
-"""The workspace model: one indexed picture of a workspace that every feature asks instead of reading files itself.
-
-Before this module, "which steps does this test run, through its common actions and reused tests?" was answered in
-five places (usage, journey coverage, change impact, refactor, common actions), each re-reading the JSON files on
-every request. The model reads each workspace file once, re-reads only the files whose size or modification time
-changed, and answers from indexes:
-
-- tests per system (with their steps, tags, data set and file), common actions, page fields, data sets, journeys;
-- where a page or field is used, directly (the step that names it) or transitively (every test that reaches it);
-- each test's footprint: the pages, fields, common actions and reused tests it touches.
-
-It does not change files and does not replace the services that edit them: it is the read side they share. The
-answers are the same as the code it replaces (tests/unit/test_workspace_model.py proves it on several workspaces);
-where the old code disagreed with itself, it follows the runner (page names resolve in the order the suite loads
-them).
-"""
+"""Workspace model: one indexed, mtime-cached view of tests, common actions, pages and journeys that features query
+instead of the files."""
 from __future__ import annotations
 
 import json
@@ -84,7 +70,7 @@ class Footprint:
     pages: set[str] = field(default_factory=set)
     fields: set[tuple[str, str]] = field(default_factory=set)
     common: set[str] = field(default_factory=set)
-    tests: set[str] = field(default_factory=set)  # reused test cases
+    tests: set[str] = field(default_factory=set)
 
 
 @dataclass
@@ -103,7 +89,6 @@ class Snapshot:
     _footprints: dict[tuple[str, str], Footprint] = field(default_factory=dict)
     _lock: threading.Lock = field(default_factory=threading.Lock)
 
-    # ───── direct uses (the Used by lists, rename, tidy) ─────
 
     def usage(self, system: str) -> Usage:
         """Where each page and field of a system is named, step by step (same as usage.UsageIndex.scan)."""
@@ -128,7 +113,6 @@ class Snapshot:
             self._usage[system] = usage
         return usage
 
-    # ───── transitive (impact, coverage, "which tests reach this") ─────
 
     def footprint(self, system: str, test_id: str) -> Footprint:
         key = (system, test_id)
@@ -171,8 +155,8 @@ class Snapshot:
 
     def tests_reaching(self, system: str, *, page: str = "", field_name: str = "", common: str = "",
                        test: str = "", data_set: str = "") -> list[str]:
-        """Test IDs of a system that reach a page, a field of a page, a common action, a reused test or a data
-        set, directly or through what they call."""
+        """Test IDs of a system that reach a page, field, common action, reused test or data set, directly or
+        transitively."""
         out = []
         for (sys_, tid), node in self.tests.items():
             if sys_ != system:
@@ -184,7 +168,6 @@ class Snapshot:
                 out.append(tid)
         return sorted(out, key=str.casefold)
 
-    # ───── lookups ─────
 
     def systems(self) -> list[str]:
         return sorted({s for s, _ in self.tests} | {s for s, _ in self.pages}, key=str.casefold)

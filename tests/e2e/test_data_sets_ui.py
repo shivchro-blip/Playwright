@@ -30,7 +30,7 @@ def test_create_fill_save_and_use_a_data_set(workspace: Path, tmp_path: Path):
         expect(page.get_by_text("unsaved")).to_be_visible()
         remove, grid = page.get_by_role("button", name="Remove set set2").bounding_box(), \
             page.get_by_test_id("data-grid").bounding_box()
-        assert remove["x"] + remove["width"] <= grid["x"] + grid["width"]  # the row's buttons are not cut off
+        assert remove["x"] + remove["width"] <= grid["x"] + grid["width"]
         page.get_by_test_id("data-save").click()
         expect(page.get_by_text("unsaved")).to_be_hidden()
 
@@ -82,7 +82,7 @@ def test_export_csv_and_import_csv_and_excel(workspace, tmp_path):
         expect(dialog.get_by_test_id("data-import-summary")).to_contain_text("2 sets, 2 keys")
         dialog.get_by_test_id("data-import-ok").click()
         expect(page.get_by_label("City of dallas")).to_have_value("Dallas, TX")
-        expect(page.get_by_text("unsaved")).to_be_visible()  # nothing is written until Save
+        expect(page.get_by_text("unsaved")).to_be_visible()
 
         with page.expect_download() as download:
             page.get_by_test_id("data-export").click()
@@ -115,10 +115,9 @@ def test_history_lists_versions_shows_the_diff_and_restores_one(workspace, tmp_p
         page.goto(url, wait_until="networkidle")
         page.get_by_role("tab", name="Generator").click()
 
-        # a page: change a locator, save, then bring the old one back from History
-        expect(page.get_by_test_id("page-history")).to_be_visible()  # the first page opens by itself
+        expect(page.get_by_test_id("page-history")).to_be_visible()
         page.get_by_test_id("page-history").click()
-        expect(page.get_by_test_id("history-empty")).to_be_visible()  # nothing saved yet
+        expect(page.get_by_test_id("history-empty")).to_be_visible()
         page.keyboard.press("Escape")
         page.get_by_label("Locator", exact=True).first.fill("#changed")
         page.get_by_role("button", name="Save").click()

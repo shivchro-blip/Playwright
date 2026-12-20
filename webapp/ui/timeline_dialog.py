@@ -1,5 +1,4 @@
-"""A test case's timeline (webapp/services/timeline.py): how it is doing on top, then everything that happened to
-it, newest first, with Quarantine/Release and Open in the editor at hand."""
+"""A test case's timeline (webapp/services/timeline.py): status on top, then its history, newest first."""
 from __future__ import annotations
 
 from typing import Callable

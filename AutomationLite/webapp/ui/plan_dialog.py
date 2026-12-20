@@ -1,5 +1,4 @@
-"""Control > Plan: the test cases worth running in a time budget (webapp/services/planner.py), why each one is in or
-left out, and a run of just those."""
+"""Control > Plan: the test cases worth running in a time budget (webapp/services/planner.py), and a run of them."""
 from __future__ import annotations
 
 from typing import Callable
@@ -16,8 +15,7 @@ from webapp.ui.theme import icon
 
 def open_plan(system: str | None, env: str | None, on_started: Callable[[str], None],
               run_settings: Callable[[], dict] | None = None) -> None:
-    """The Plan dialog of the Control tab. `run_settings` gives the browsers, options and typed login values the
-    Control tab shows when Run is pressed, so a planned run goes the way the tab's own Run would."""
+    """`run_settings` gives the Control tab's browsers, options and logins, so a planned run matches its own Run."""
     svc = services()
     if not system or not env:
         ui.notify("Pick a system and an environment first.", type="warning")

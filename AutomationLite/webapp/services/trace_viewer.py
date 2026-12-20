@@ -1,8 +1,5 @@
-"""Open a run's Playwright trace in Playwright's own trace viewer, on the machine that hosts the app.
-
-`playwright show-trace <zip>` opens a window on that machine, so this works only when the app listens on this
-machine alone (the same rule as the recorder). On a shared server people download the trace instead.
-"""
+"""Open a run's Playwright trace with `playwright show-trace` on the host; only when the app is local-only, like the
+recorder."""
 from __future__ import annotations
 
 import shutil

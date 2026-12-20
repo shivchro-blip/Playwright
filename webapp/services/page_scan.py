@@ -1,11 +1,7 @@
-"""Add fields from a live page: open it in headless Chromium, list what a person can interact with, and propose a
-name, type and locator for each element.
+"""Propose fields (name, type, locator) for what a person can interact with on a live page.
 
-Locators are built in the keys the framework's get_element understands and every one is checked against the page
-with the same resolution the run uses (locator_check.build_locator), so what is proposed is found at run time too.
-Order of preference: the site's own id attribute (found on the page, see site_ids.py), #id, data-testid, name,
-role + accessible name, placeholder, label, then a class. A locator that matches several elements gets the
-index of the element it was proposed for.
+Every locator is verified with locator_check.build_locator. Preference: the site's id attribute (site_ids.py), #id,
+data-testid, name, role + name, placeholder, label, class; `index` is added when several elements match.
 """
 from __future__ import annotations
 

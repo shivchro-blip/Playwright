@@ -24,7 +24,7 @@ def test_clear_all_empties_the_disk_and_every_tab_but_keeps_settings_and_tests(w
         expect(page.get_by_test_id("tc-run-status")).to_have_text("Passed", timeout=180_000)
         assert len(run_dirs(tmp_path)) == 2
 
-        page.get_by_test_id("clear-all").click()  # cancelling deletes nothing
+        page.get_by_test_id("clear-all").click()
         dialog = page.get_by_role("alertdialog", name="Clear all")
         expect(dialog.get_by_test_id("clear-all-list")).to_contain_text("2 runs")
         expect(dialog).to_contain_text("It cannot be undone")
@@ -39,8 +39,8 @@ def test_clear_all_empties_the_disk_and_every_tab_but_keeps_settings_and_tests(w
         page.get_by_test_id("clear-all-close").click()
 
         assert run_dirs(tmp_path) == []  # gone from disk, not just hidden
-        expect(page.get_by_test_id("tc-run")).to_have_count(0)  # the Generator's run and console
-        expect(page.locator("#tc-id")).to_have_value("TC-SMOKE-002-NotesAutoGen")  # the open test is untouched
+        expect(page.get_by_test_id("tc-run")).to_have_count(0)
+        expect(page.locator("#tc-id")).to_have_value("TC-SMOKE-002-NotesAutoGen")
         page.get_by_role("tab", name="Control").click()
         expect(page.locator(".any-headline")).to_have_text("Idle")
         expect(page.locator(".any-console-body .any-cl")).to_have_count(0)
@@ -48,7 +48,7 @@ def test_clear_all_empties_the_disk_and_every_tab_but_keeps_settings_and_tests(w
         page.get_by_role("tab", name="History").click()
         expect(page.get_by_text("No runs").first).to_be_visible()
 
-        page.get_by_test_id("clear-all").click()  # nothing left: says so instead of a confirmation
+        page.get_by_test_id("clear-all").click()
         expect(page.get_by_text("Nothing to clear")).to_be_visible()
         browser.close()
     assert (workspace / "Data" / "systemData.json").exists()

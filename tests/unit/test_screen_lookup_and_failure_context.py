@@ -1,9 +1,4 @@
-"""Screen lookup (one fixed order, duplicates reported) and failure text (names the screen and the action).
-
-A screen is found by file name alone. Two files with one name used to shadow each other, and which one won depended
-on the order the OS lists folders, so a test passed on one machine and failed on another with an unrelated message
-("No Field Config for: IAgree"). These tests pin the fixed behaviour.
-"""
+"""Screen lookup and failure text. Before: two screens with one name shadowed each other in OS listing order."""
 import asyncio
 import json
 from pathlib import Path
@@ -19,8 +14,6 @@ def write(path: Path, data=None):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data if data is not None else {"fields": {}}), encoding="utf-8")
 
-
-# ───────────── scan_screens ─────────────
 
 def test_scan_finds_every_page_by_file_name_in_any_folder(tmp_path):
     write(tmp_path / "A" / "Home.json")
@@ -83,8 +76,6 @@ def test_the_app_lists_screens_in_the_same_order_as_the_runner(tmp_path):
     assert index == {"Attestation": "AREA_B/Attestation.json", "Home": "AREA_B/Home.json"}
 
 
-# ───────────── failure context ─────────────
-
 @pytest.fixture(autouse=True)
 def clean_context():
     dfh.set_failure_context(screen="")
@@ -137,8 +128,6 @@ def test_get_fail_info_returns_what_was_set():
     assert asyncio.run(dfh.getFailInfo()) == ("Home https://example.test/app/interview", "click go", ["click go"])
 
 
-# ───────────── "No Field Config" ─────────────
-
 POM = {"AttestingPerson": {"locator": "#a"}, "AttestCheck": {"locator": "#b"}, "AttestText": {"locator": "#c"}}
 
 
@@ -181,7 +170,7 @@ def test_required_false_in_a_page_file_is_no_longer_forced_to_true():
     assert action["required"] is False
     plain_field = {"locator": "#o", "type": "text"}
     plain = asyncio.run(dfh.generate_action(None, "Opt2", "x", plain_field, {"Opt2": plain_field}))
-    assert plain["required"] is True  # the default is unchanged
+    assert plain["required"] is True
 
 
 def test_duplicate_message_falls_back_to_full_paths_when_a_path_cannot_be_made_relative(monkeypatch):

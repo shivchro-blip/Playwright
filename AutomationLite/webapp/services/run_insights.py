@@ -1,7 +1,4 @@
-"""Run history analysis: per-test trends and flaky tests, run-to-run comparison, and the built-in HTML report.
-
-Works on the RunManager's runs only (run.json of every run), so it needs no database and no Allure CLI.
-"""
+"""Run history analysis: trends, flaky tests, run comparison and the built-in HTML report, from run.json only."""
 from __future__ import annotations
 
 import html
@@ -50,10 +47,7 @@ class TestTrend:
 
     @property
     def flaky(self) -> bool:
-        """Passed and failed in the window and changed its mind at least twice (P F P, F P F, ...).
-
-        A single change is a regression or a fix, not flakiness. A test that passed only after a retry is flaky
-        by definition."""
+        """Passed and failed in the window and flipped at least twice, or passed only after a retry."""
         v = self.verdicts
         return (self.flips >= 2 and any(v) and not all(v)) or any(self.retried)
 
@@ -77,10 +71,7 @@ class TestTrend:
 
 def finished(runs: Iterable[Run], system: str | None = None, env: str | None = None,
              until: str | None = None, include_debugged: bool = False) -> list[Run]:
-    """Finished runs, oldest first, optionally for one system/env and created no later than `until`.
-
-    A run that waited for a person after a failure (pause on failure) is not a clean result, whatever it ended as: it is
-    left out of trends, flaky detection and "what changed since the last run", unless `include_debugged`."""
+    """Finished runs, oldest first, optionally filtered; paused-on-failure runs excluded unless `include_debugged`."""
     out = [r for r in runs if r.status in FINISHED_RUNS
            and (include_debugged or not getattr(r, "debug_pauses", 0))
            and (system is None or r.config.system == system) and (env is None or r.config.env == env)
@@ -110,8 +101,6 @@ def flaky_tests(runs: Iterable[Run], system: str | None = None, env: str | None 
     found = [t for t in trends(runs, system, env).values() if t.flaky]
     return sorted(found, key=lambda t: (-t.flips, -t.failures, t.test_id))
 
-
-# ───────────── comparison ─────────────
 
 CHANGES = ["new failure", "fixed", "still failing", "slower", "faster", "status changed", "added", "removed",
            "unchanged"]
@@ -187,8 +176,6 @@ def previous_run(runs: Iterable[Run], target: Run) -> Run | None:
                if r.created_at < target.created_at and r.id != target.id]
     return earlier[-1] if earlier else None
 
-
-# ───────────── built-in report ─────────────
 
 TREND_RUNS = 20
 REPORT_CSS_FILE = Path(__file__).resolve().parents[1] / "static" / "report.css"
@@ -268,9 +255,7 @@ def _trend_chart(runs: list[Run], current_id: str) -> str:
 
 
 def build_report(run: Run, runs: Iterable[Run], details: dict[Key, TestDetails] | None = None) -> str:
-    """Self-contained HTML summary of one run, with each test's recent results and the system's trend.
-
-    Every value is escaped; links to attachments are relative to the run folder."""
+    """Self-contained HTML summary of one run with recent results and trend; every value is escaped."""
     runs = list(runs)
     details = details or {}
     cfg = run.config
@@ -404,8 +389,7 @@ def build_markdown(run: Run, details: dict[Key, TestDetails] | None = None, max_
 
 
 def failures_by_screen(run: Run, details: dict[Key, TestDetails]) -> list[tuple[str, list[str]]]:
-    """Failed tests grouped by the screen they failed on, biggest group first; tests with no known screen are
-    left out."""
+    """Failed tests grouped by failing screen, biggest group first; tests with no known screen are left out."""
     groups: dict[str, list[str]] = {}
     for r in run.results.values():
         item = details.get((r.test_id, r.browser))

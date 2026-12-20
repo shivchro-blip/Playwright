@@ -8,7 +8,6 @@ import faker
 
 from utils import code_policy
 
-# Set up logging configuration
 logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(levelname)s - %(message)s')
 logger = logging.getLogger(__name__)
 
@@ -17,7 +16,6 @@ class RandGenError(Exception):
     """An autoGen rule could not produce a value (unknown rule, bad config, failing function)."""
 
 
-# Custom RandGen class for dynamically generating random test data using customization rules for automating testing
 class RandGen:
     def __init__(self, config_file, cwd):
         self.config_file = config_file
@@ -45,7 +43,6 @@ class RandGen:
         self.selected_custom = self.select_random_custom()
 
 
-    # Inject cwd into the function namespace
     def prepare_namespace(self):
         self.namespace = code_policy.namespace(cwd=self.cwd)
 
@@ -65,32 +62,27 @@ class RandGen:
         return False
 
 
-
-    # Pick one address randomly (use for all address fields)
+    # one random address shared by all address fields
     def select_random_address(self):
         address_list = self.config.get("address_list", [])
         selected_addresses = [addr for addr in address_list if isinstance(addr, dict) and addr.get("use", False)]
         return random.choice(selected_addresses) if selected_addresses else {}
 
 
-
-    # Pick one custom randomly (use for all custom fields)
+    # one random custom entry shared by all custom fields
     def select_random_custom(self):
         custom_list = self.config.get("custom_list", [])
         selected_customs = [custom for custom in custom_list if isinstance(custom, dict) and custom.get("use", False)]
         return random.choice(selected_customs) if selected_customs else {}
 
 
-
-    # Dynamically create and register objects. One broken entry no longer stops the others from loading.
+    # each entry on its own: a broken one doesn't stop the others loading
     def build_dynamic_objects(self):
         for key, code in self.dynamic_objects.items():
             if self._run_snippet("dynamic_objects", key, code):
                 self.namespace[key] = self.namespace.get(key)
 
 
-
-    # Compile and register all functions from code into namespace (each entry on its own)
     def build_custom_functions(self):
         for key, code in self.custom_functions.items():
             self._run_snippet("custom_functions", key, code)
@@ -116,7 +108,6 @@ class RandGen:
         return call.func.id, args, kwargs
 
 
-    # Generate dynamic values ( function call or constant ) based on field mappings in JSON.
     # Raises RandGenError with the reason instead of returning None, so a test can't silently run with no data.
     def generate_field_value(self, field_name):
         if self.error:
@@ -128,10 +119,10 @@ class RandGen:
                                f"(rules are defined in {self.config_file})")
         field_value = self.rand_gen_rules[rand_gen_rules_name]
         if field_value and isinstance(field_value, str):
-            if field_value.startswith("random_address."):  # address fields
+            if field_value.startswith("random_address."):
                 _, key = field_value.split(".", 1)
                 return self.selected_address.get(key, f"generate_field_value() - error: {key} not found in address")
-            if field_value.startswith("random_custom."):  # custom fields
+            if field_value.startswith("random_custom."):
                 _, key = field_value.split(".", 1)
                 return self.selected_custom.get(key, f"generate_field_value() - error: {key} not found in custom")
             # Case 1: functionName(...) must resolve to a loaded function

@@ -1,4 +1,3 @@
-"""Five-field cron: parsing, matching, next run, plain-English description."""
 from __future__ import annotations
 
 from datetime import datetime

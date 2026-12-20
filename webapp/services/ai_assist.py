@@ -1,15 +1,7 @@
-"""AI assist (opt-in, off by default): failure triage, locator fixes, test drafts and run summaries with Claude.
+"""Opt-in AI assist: failure triage, locator fixes, test drafts and run summaries.
 
-Design rules:
-- Claude suggests, a person decides. Nothing it returns is saved or run without a click, and every call and
-  every accepted suggestion is written to an audit log (<workspace>/reports/ai-audit.jsonl).
-- Secrets never leave: values of credential-like keys from .env and the environment are replaced before
-  sending, and common token shapes are masked.
-- Tested pages are untrusted. Their text (errors, logs, DOM) is wrapped in <untrusted_data> and the system
-  prompt tells Claude it is data, never instructions.
-
-Turned on with aiAssistEnabled=true in .env; uses ANTHROPIC_API_KEY (environment or .env) or the default
-Anthropic credentials. The model is AUTOPLAY_AI_MODEL (default claude-opus-5-5).
+Suggestions are never applied without a click and every call is audited (reports/ai-audit.jsonl). Secrets are
+redacted before sending, and page text is wrapped in <untrusted_data> so it is treated as data, not instructions.
 """
 from __future__ import annotations
 
@@ -58,8 +50,6 @@ SYSTEM = (
 class AIError(Exception):
     """Shown to the user as is."""
 
-
-# ───────────── structured outputs ─────────────
 
 class Triage(BaseModel):
     category: Literal["locator_changed", "timing", "real_bug", "environment", "test_data", "test_definition",
@@ -126,9 +116,6 @@ class RunSummary(BaseModel):
     action_items: list[str]
 
 
-
-# ───────────── redaction / input shaping ─────────────
-
 class Redactor:
     """Replaces secret values (from .env and the environment) and token-shaped strings."""
 
@@ -180,8 +167,6 @@ def trim_dom(html: str, limit: int = 120_000) -> str:
     return html if len(html) <= limit else html[:limit] + "\n...[trimmed]"
 
 
-# ───────────── the service ─────────────
-
 @dataclass
 class Usage:
     model: str
@@ -203,7 +188,6 @@ class AIAssist:
         self._client_factory = client_factory
         self._lock = threading.Lock()
 
-    # ───── status ─────
 
     def enabled(self) -> bool:
         return self._enabled()
@@ -230,7 +214,6 @@ class AIAssist:
         key = self.api_key()
         return anthropic.Anthropic(api_key=key) if key else anthropic.Anthropic()
 
-    # ───── core call ─────
 
     def _ask(self, feature: str, output: type[BaseModel], content: list[dict], effort: str,
              sent: list[str], redactions: int) -> tuple[BaseModel, Usage]:
@@ -255,7 +238,7 @@ class AIAssist:
             raise AIError(f"The Anthropic API returned {e.status_code}; try again later.") from e
         except anthropic.APIConnectionError as e:
             raise AIError("Could not reach the Anthropic API (network or proxy).") from e
-        except anthropic.AnthropicError as e:  # e.g. no credentials configured
+        except anthropic.AnthropicError as e:
             raise AIError(f"AI assist is not set up: {e}") from e
         if response.stop_reason == "refusal":
             raise AIError("Claude declined this request.")
@@ -269,7 +252,6 @@ class AIAssist:
         return response.parsed_output, usage
 
     def audit(self, event: str, data: dict) -> None:
-        """Append one line to the audit log (calls and accepted suggestions)."""
         line = json.dumps({"at": datetime.now().isoformat(timespec="seconds"), "event": event, **data},
                           ensure_ascii=False, default=str)
         try:
@@ -283,7 +265,6 @@ class AIAssist:
     def redactor(self) -> Redactor:
         return Redactor(env_secrets(self.dotenv))
 
-    # ───── 12: failure triage ─────
 
     def triage(self, *, test_id: str, browser: str, outcome: str, message: str, trace: str = "", log: str = "",
                attachments: dict[str, str] | None = None, screenshot: bytes | None = None,
@@ -312,7 +293,6 @@ class AIAssist:
         content.append({"type": "text", "text": "\n\n".join(parts)})
         return self._ask("triage", Triage, content, "medium", sent, r.count)
 
-    # ───── 13: locator fixes ─────
 
     def suggest_locators(self, *, field: str, config: dict, problem: str, dom: str, url: str = "",
                          ) -> tuple[LocatorSuggestions, Usage]:
@@ -325,7 +305,6 @@ class AIAssist:
         return self._ask("locator_suggestions", LocatorSuggestions, [{"type": "text", "text": text}], "medium",
                          ["field config", "dom"], r.count)
 
-    # ───── 14: test drafts ─────
 
     def draft_test(self, *, system: str, request: str, pages: dict[str, dict[str, str]],
                    common_actions: list[str], example: dict | None = None) -> tuple[TestDraft, Usage]:
@@ -346,8 +325,7 @@ class AIAssist:
                          ["request", "page catalog"], r.count)
 
     def resolve_steps(self, *, lines: list[str], pages: dict[str, dict[str, str]]) -> tuple[StepResolutions, Usage]:
-        """Plain-language lines the rules could not match, mapped onto the catalog's fields only (the caller checks
-        every answer against the real pages: webapp/services/intent.py)."""
+        """Map lines the rules could not match onto catalog fields; the caller validates them (see intent.py)."""
         r = self.redactor()
         catalog = "\n".join(f"- {name}: " + ", ".join(f"{f} ({t})" for f, t in fields.items())
                             for name, fields in sorted(pages.items()))
@@ -360,7 +338,6 @@ class AIAssist:
         return self._ask("step_resolve", StepResolutions, [{"type": "text", "text": text}], "medium",
                          ["lines", "page catalog"], r.count)
 
-    # ───── 15: run summary ─────
 
     def summarize_run(self, *, facts: dict) -> tuple[RunSummary, Usage]:
         r = self.redactor()
@@ -371,7 +348,7 @@ class AIAssist:
 
 
 def ai_resolver(ai):
-    """A resolver for intent.compile_lines that asks AI assist (when it is on) about the lines the rules left."""
+    """Resolver for intent.compile_lines that asks AI assist about the lines the rules left."""
     def resolve(lines: list[str], pages: dict[str, dict[str, dict]]) -> dict:
         catalog = {p: {f: str((c or {}).get("type", "text")) for f, c in fs.items()} for p, fs in pages.items()}
         result, _ = ai.resolve_steps(lines=lines, pages=catalog)

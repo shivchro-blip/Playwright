@@ -1,5 +1,4 @@
-"""AI assist through the real Anthropic SDK against a local fake Messages API: request shape, redaction,
-untrusted-data wrapping, errors, audit log, and turning results into framework JSON."""
+"""AI assist through the real Anthropic SDK against a local fake Messages API."""
 from __future__ import annotations
 
 import json
@@ -104,7 +103,7 @@ def test_locator_suggestions_and_drafts_become_framework_json(ai, fake_api):
     draft, _ = ai.draft_test(system="SMOKE", request="search for shoes", pages={"SmokeHome": {"searchBox": "text"}},
                              common_actions=["login"])
     assert sent(fake_api)["body"]["output_config"]["effort"] == "high"
-    draft.steps[0].form_data.append(draft.steps[0].form_data[0])  # a field used twice
+    draft.steps[0].form_data.append(draft.steps[0].form_data[0])
     tc = draft_to_test_case(draft, "SMOKE", "dev")
     assert tc["tags"] == ["smoke", "SMOKE"] and tc["system"] == "SMOKE"
     assert tc["steps"] == [{"screen": "SmokeHome", "formData": {"searchBox": "shoes", "notes": None,
@@ -129,7 +128,7 @@ def test_redactor_and_dom_trimming():
     text = r("db s3cr3tvalue jwt eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.abcdefghijklmnop "
              'key sk-ant-xyz0123456789 api_key="abc12345" ab')
     assert "s3cr3tvalue" not in text and "eyJhbGci" not in text and "sk-ant-xyz" not in text
-    assert 'api_key="[REDACTED]' in text and text.endswith(" ab")  # short values are left alone
+    assert 'api_key="[REDACTED]' in text and text.endswith(" ab")
     dom = trim_dom('<!-- hi --><style>x{}</style><div style="a" onclick="x()" data-testid="keep" data-x="drop">'
                    '<input type="password" value="pw123" name="p"></div>' + "x" * 200, limit=120)
     assert "style" not in dom and "onclick" not in dom and 'data-testid="keep"' in dom and "data-x" not in dom

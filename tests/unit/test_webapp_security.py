@@ -1,7 +1,4 @@
-"""Security regression tests for the web app (no browser, no network).
-
-Run:  python -m pytest tests/unit
-"""
+"""Security regression tests for the web app (no browser, no network)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -18,8 +15,6 @@ from webapp.services.run_manager import RunConfig, RunManager
 from webapp.services.test_catalog import TestCatalogService as CatalogService
 from webapp.settings import Settings
 
-
-# ───────────── run options (subprocess environment) ─────────────
 
 @pytest.fixture
 def manager(tmp_path: Path, monkeypatch) -> RunManager:
@@ -65,8 +60,6 @@ def test_catalog_ignores_path_like_system(tmp_path: Path):
     catalog = CatalogService(tmp_path / "ws").load("../..")
     assert catalog.tests == [] and catalog.errors == []
 
-
-# ───────────── .env writing ─────────────
 
 @pytest.mark.parametrize("sep", ["\r", "\n", "\r\n", "\x0b", "\x0c", "\x1c", "\x85", " ", " "])
 def test_env_save_cannot_inject_keys(tmp_path: Path, sep: str):

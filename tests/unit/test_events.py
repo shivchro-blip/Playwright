@@ -28,7 +28,7 @@ def test_unsubscribe_and_a_broken_subscriber():
     bus.subscribe(broken)
     stop = bus.subscribe(heard.append)
     assert bus.subscribers == 2
-    bus.publish("run", id="a")  # the broken one is logged, the other still hears
+    bus.publish("run", id="a")
     stop()
     bus.publish("run", id="b")
     assert [e["id"] for e in heard] == ["a"] and bus.subscribers == 1
@@ -40,7 +40,7 @@ def test_versions_since_and_kept():
     for n in range(5):
         bus.publish("run" if n % 2 == 0 else "workspace", n=n)
     assert bus.version("run") == 5 and bus.version("workspace") == 4 and bus.version() == 5
-    assert [e["seq"] for e in bus.since(0)] == [3, 4, 5]  # only the last 3 are kept
+    assert [e["seq"] for e in bus.since(0)] == [3, 4, 5]
     assert [e["seq"] for e in bus.since(3, ["run"])] == [5]
     assert bus.since(5) == []
 
@@ -56,7 +56,7 @@ def test_wait_wakes_on_publish_and_times_out():
 def test_publish_on_owners_without_a_bus():
     class Fake:
         pass
-    publish_on(Fake(), "monitor", id="m")  # nothing to publish on: no error
+    publish_on(Fake(), "monitor", id="m")
     owner = Fake()
     owner.bus = EventBus()
     publish_on(owner, "monitor", id="m")
@@ -69,7 +69,7 @@ def test_workspace_writes_are_published_by_path(tmp_path):
     json_files.WRITE_LISTENERS.append(listener)
     try:
         json_files.write_json(tmp_path / "Pages" / "SYS" / "Home.json", {"a": 1}, None)
-        json_files.write_json(tmp_path.parent / "event-outside.json", {"b": 2}, None)  # outside scope
+        json_files.write_json(tmp_path.parent / "event-outside.json", {"b": 2}, None)
     finally:
         json_files.WRITE_LISTENERS.remove(listener)
     [event] = bus.since(0)
@@ -92,7 +92,7 @@ def test_run_manager_publishes_saves_steps_results_and_deletes(tmp_path):
         {"event": "step", "phase": "start", "nodeid": "t.py::test[chrome-TC-1]", "n": 1, "of": 2,
          "kind": "page", "label": "Home"}) + "\n", encoding="utf-8")
     manager.read_steps(run)
-    manager.read_steps(run)  # nothing new: nothing told
+    manager.read_steps(run)
     for line in ("one", "two", "three"):
         manager._append(run, line)  # console text is told at most every LOG_PUBLISH_SECONDS
     run.status = "passed"

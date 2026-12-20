@@ -1,9 +1,4 @@
-"""Generator Studio: author a test on the live page (webapp/services/studio.py).
-
-Open the system's page, click what to use on its picture, name it, say what to do, and Run step: the step runs on
-the live page at once and is added only when it worked. Save writes the fields to a page and the steps as a test
-case, then opens it in the editor.
-"""
+"""Generator Studio: author a test on the live page (webapp/services/studio.py)."""
 from __future__ import annotations
 
 import logging
@@ -65,8 +60,6 @@ class StudioEditor:
                 self.steps_view()
                 self.save_view()
 
-    # ───── the live page ─────
-
     def _start_url(self, env: str | None) -> str:
         if not self.gen.system or not env:
             return ""
@@ -97,8 +90,7 @@ class StudioEditor:
             self.open_button.props(remove="loading")
 
     async def continue_from_run(self, run) -> bool:
-        """Work on the page a paused test is on, in its own browser, so the next pages are captured from here without
-        running the test from its first step again. New steps are saved into that test case after the paused step."""
+        """Work on the page a paused test is on, in its own browser; new steps go after the paused step."""
         if self.busy or not guard("record", "open the Studio", system=self.gen.system or None):
             return False
         paused = run.paused or {}
@@ -161,8 +153,6 @@ class StudioEditor:
         if self.session.open:
             from nicegui import background_tasks
             background_tasks.create(self.session.close(), name="studio-close")
-
-    # ───── the step being made ─────
 
     @ui.refreshable_method
     def picked_view(self) -> None:
@@ -244,8 +234,6 @@ class StudioEditor:
             self.draft.fields.pop(step.field, None)
         self.steps_view.refresh()
         self.save_view.refresh()
-
-    # ───── saving ─────
 
     def _page_name(self) -> str:
         return getattr(self, "page_input", None) and str(self.page_input.value or "").strip() or ""
@@ -332,8 +320,7 @@ class StudioEditor:
         await self.gen.open_test(saved.test_file, saved.test_index)
 
     async def _save_into_test(self, login) -> None:
-        """Save the page and put the steps into the chosen test case after the chosen step; stay here, so the next
-        page can be captured (the position moves past what was just added)."""
+        """Save the page and insert the steps after the chosen step; stay here so the next page can be captured."""
         svc, system = self.svc, self.gen.system
         try:
             rel, _, index = str(self.add_input.value or "").rpartition("|")

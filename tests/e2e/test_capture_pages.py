@@ -32,7 +32,7 @@ def page(site_url: str):
 
 
 def test_a_page_becomes_a_page_object_and_generic_steps(page, settings):
-    page.get_by_label("Yes").check(force=True)  # answered the way the test should
+    page.get_by_label("Yes").check(force=True)
     page.get_by_text("I attest").click()
     result = capture_pages.capture(page, settings)
     assert result.name == "Forms_CompanyProfile"
@@ -45,16 +45,16 @@ def test_a_page_becomes_a_page_object_and_generic_steps(page, settings):
     pom = settings.workspace / "Pages/ACME/Forms/Forms_CompanyProfile.json"
     fields = json.loads(pom.read_text(encoding="utf-8"))["fields"]
     assert fields["Staff"]["autoGen"] == "getIntBetween(1, 6)"  # no rule fits "Number of staff": a guess, reported
-    assert fields["ContactID"]["locator"].endswith("tbody tr:first-child label.radio_label")  # first row, no data
+    assert fields["ContactID"]["locator"].endswith("tbody tr:first-child label.radio_label")
     assert fields["UsePhysicalAddress"] == {"locator": "button:text-is('Use Physical Address')", "type": "click"}
-    assert "Locked" not in fields and "LockedValue" not in fields and "ParentName" not in fields  # disabled / hidden
+    assert "Locked" not in fields and "LockedValue" not in fields and "ParentName" not in fields
     assert any("Staff" in n and "getIntBetween(1, 6)" in n for n in result.notes)
 
 
 def test_an_unticked_box_and_an_unanswered_question_default_sensibly(page, settings):
     result = capture_pages.capture(page, settings)
     form = result.steps[0]["formData"]
-    assert form["HasParent_No"] == "click" and "Attest" not in form  # no answer given: No; the box stays untouched
+    assert form["HasParent_No"] == "click" and "Attest" not in form
 
 
 def test_the_steps_go_into_the_test_case_and_can_be_undone(page, settings):
@@ -63,7 +63,7 @@ def test_the_steps_go_into_the_test_case_and_can_be_undone(page, settings):
     assert first["testCaseID"] == "TC_ACME_ACM100_001"
     assert first["tags"] == ["ACME", "ACM100", "smoke", "TC_ACME_ACM100_001"]
     assert len(first["steps"]) == 3
-    capture_pages.capture(page, settings)  # a second capture appends after the first
+    capture_pages.capture(page, settings)
     assert len(json.loads(settings.test_path.read_text(encoding="utf-8"))["testCases"][0]["steps"]) == 6
     capture_pages.drop_steps(settings, 3)
     assert len(json.loads(settings.test_path.read_text(encoding="utf-8"))["testCases"][0]["steps"]) == 3
@@ -75,7 +75,7 @@ def test_an_existing_page_object_is_never_overwritten(page, settings):
     pom.write_text(json.dumps({"fields": {"FirstName": {"locator": "#mine", "type": "text"}}}), encoding="utf-8")
     result = capture_pages.capture(page, settings)
     fields = json.loads(pom.read_text(encoding="utf-8"))["fields"]
-    assert fields["FirstName"]["locator"] == "#mine" and "Region" in fields  # kept, and the new ones added
+    assert fields["FirstName"]["locator"] == "#mine" and "Region" in fields
     assert result.pom_path == pom and not (settings.workspace / "Pages/ACME/Forms/Forms_CompanyProfile.json").exists()
     assert any("FirstName" in n and "kept the existing" in n for n in result.notes)
 
@@ -88,7 +88,7 @@ def test_fill_puts_generated_values_on_the_page_but_never_moves_on(page, setting
     assert page.locator("#fn").input_value() and page.locator("#sf").input_value().isdigit()
     assert page.locator("#rg").input_value() == "N" and page.locator("#ba").input_value() == "0"
     assert page.locator("#boolRadioN_hp").is_checked() and page.locator("#radio_label_input_select_1_a").is_checked()
-    assert page.url.endswith("capture_form.html") and result.steps  # still on the page: no Save & Continue clicked
+    assert page.url.endswith("capture_form.html") and result.steps
 
 
 def test_a_page_with_no_heading_needs_a_name(page, settings):
@@ -101,12 +101,12 @@ def test_a_page_with_no_heading_needs_a_name(page, settings):
 
 def test_more_shown_on_the_same_page_joins_its_step(page, settings):
     first = capture_pages.capture(page, settings)
-    assert "ParentName" not in first.steps[0]["formData"]  # hidden until the answer reveals it
-    page.evaluate("document.querySelector('[data-opaid=g9]').style.display = 'block'")  # the person answered Yes
+    assert "ParentName" not in first.steps[0]["formData"]
+    page.evaluate("document.querySelector('[data-opaid=g9]').style.display = 'block'")
     more = capture_pages.capture(page, settings, merge=(first.name, len(first.steps)))
     assert more.steps[0]["formData"]["ParentName"] is None and list(more.steps[0]["formData"])[-1] == "ParentName"
     steps = json.loads(settings.test_path.read_text(encoding="utf-8"))["testCases"][0]["steps"]
-    assert len(steps) == 3  # still one screen step, the address validation and the common action
+    assert len(steps) == 3
     pom = settings.workspace / "Pages/ACME/Forms/Forms_CompanyProfile.json"
     assert "ParentName" in json.loads(pom.read_text(encoding="utf-8"))["fields"]
 
@@ -125,6 +125,6 @@ def test_the_prompt_loop_captures_undoes_and_quits(site_url, settings, monkeypat
 
 def test_page_names_start_with_the_folder_unless_told_not_to(page, settings):
     assert capture_pages.screen_name(settings, "Heading") == "Forms_Heading"
-    assert capture_pages.screen_name(settings, "Forms_Heading") == "Forms_Heading"  # never twice
+    assert capture_pages.screen_name(settings, "Forms_Heading") == "Forms_Heading"
     settings.prefix = False
     assert capture_pages.capture(page, settings).name == "CompanyProfile"

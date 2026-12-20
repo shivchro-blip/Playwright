@@ -37,7 +37,7 @@ def test_message_lists_failures_changes_and_the_report(tmp_path):
     card = teams["attachments"][0]["content"]
     assert card["type"] == "AdaptiveCard" and card["actions"][0]["url"] == msg.url
     many = run_with(tmp_path, *["failed"] * 13, n=3)
-    assert len(build_message(many, [many], "").failed) == 11  # 10 + "... and 3 more"
+    assert len(build_message(many, [many], "").failed) == 11
 
 
 def test_channel_validation_and_readiness():

@@ -14,14 +14,18 @@ logging.basicConfig(
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
 
-# Main logger
 logger = logging.getLogger(__name__)
 logger.setLevel(_log_level())
 
-# Suppress third-party noisy loggers
 logging.getLogger('playwright').setLevel(logging.INFO)
 logging.getLogger('asyncio').setLevel(logging.INFO)
 dictionary = Dictionary()
+
+def inside(fieldConfig):
+    """The field's locator, held to its container when it has one ("within": a grid, a component)."""
+    locator = fieldConfig.get("locator") or ""
+    within = fieldConfig.get("within")
+    return f"{within} >> {locator}" if within and locator else locator
 
 def strip_pipe(s):
     return s.split('|')[0]
@@ -309,9 +313,9 @@ async def customField_SearchRefresh_CreateAction(pomFields,field_value):
     action = {
         "type": "searchRefresh",
         "value": searchValue,
-        "searchFieldLocator": searchBoxFieldConfig.get("locator"),
-        "confirmFieldLocator": confirmFieldConfig.get("locator"),
-        "searchButtonFieldLocator": searchButtonFieldConfig.get("locator") or "",
+        "searchFieldLocator": inside(searchBoxFieldConfig),
+        "confirmFieldLocator": inside(confirmFieldConfig),
+        "searchButtonFieldLocator": inside(searchButtonFieldConfig),
 
         "searchFieldIndex": searchBoxFieldConfig.get("index") or 0,
         "confirmFieldIndex": confirmFieldConfig.get("index") or 0,

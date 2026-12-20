@@ -22,15 +22,15 @@ def test_clear_this_run_in_control_and_all_runs_in_history(workspace: Path, tmp_
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
         page.goto(url, wait_until="networkidle")
-        expect(page.locator(".any-headline")).to_have_text("Passed")  # the latest run is on show
+        expect(page.locator(".any-headline")).to_have_text("Passed")
 
         page.get_by_test_id("clear-runs").click()
         dialog = page.get_by_role("dialog")
         expect(dialog.get_by_test_id("clear-scope")).to_contain_text(f"Only this run ({second.id})")
         expect(dialog.get_by_test_id("clear-scope")).to_contain_text("All 2 finished runs")
         dialog.get_by_test_id("clear-confirm").click()
-        expect(page.locator(".any-headline")).to_have_text("Idle")  # the card is empty, ready for the next run
-        assert run_dirs(tmp_path) == [first.id]  # only the shown run went; its logs and reports are gone
+        expect(page.locator(".any-headline")).to_have_text("Idle")
+        assert run_dirs(tmp_path) == [first.id]
 
         page.get_by_role("tab", name="History").click()
         expect(page.locator("tbody tr")).to_have_count(1)

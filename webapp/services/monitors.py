@@ -1,15 +1,5 @@
-"""Monitoring: run journeys on a short interval against an environment (production included) and say when they
-break and when they recover.
-
-A monitor watches some journeys of a system on one environment every N minutes. Only journeys marked "safe to
-monitor" can be watched: their tests must not create real records, because they will run against the live system
-many times a day. Each check is one run (trigger monitor:<id>); a new check never starts while the previous one is
-still running. After each check the monitor records every journey as up, down or unknown (its tests did not all
-run), opens an incident when a journey goes down and closes it when it recovers, and alerts the monitor's channels
-on those changes only, not on every failed check.
-
-Definitions: <workspace>/Data/monitors.json. History (checks and incidents): <reports>/monitors/<id>.json.
-"""
+"""Monitors: check safe-to-monitor journeys on an environment every N minutes; open/close incidents and alert on
+changes only."""
 from __future__ import annotations
 
 import json
@@ -142,8 +132,6 @@ class MonitorStore:
         return True
 
 
-# ───────────── history: checks, incidents, uptime ─────────────
-
 def _iso(dt: datetime) -> str:
     return dt.isoformat(timespec="seconds")
 
@@ -236,8 +224,6 @@ def health(data: dict, journey_id: str, name: str, now: datetime) -> JourneyHeal
     return out
 
 
-# ───────────── the service ─────────────
-
 class MonitorService:
     def __init__(self, store: MonitorStore, history_dir: Path, journeys, runs, notifier,
                  start_run: Callable[[Monitor], object], clock: Callable[[], datetime] = datetime.now):
@@ -252,7 +238,6 @@ class MonitorService:
     def history(self, mid: str) -> History:
         return History(self.history_dir, mid)
 
-    # ───── firing ─────
 
     def start(self) -> None:
         if self._thread and self._thread.is_alive():
@@ -311,7 +296,6 @@ class MonitorService:
         publish_on(self.runs, "monitor", id=mid, change="started")
         return run
 
-    # ───── results ─────
 
     def on_run_finished(self, run) -> None:
         if not run.trigger.startswith(TRIGGER):
@@ -356,7 +340,6 @@ class MonitorService:
                        [("Monitor", monitor.name), ("Environment", f"{monitor.system}/{monitor.env}"),
                         ("Run", run.id)], [], url, data)
 
-    # ───── reading ─────
 
     def summary(self, monitor: Monitor) -> dict:
         data = self.history(monitor.id).load()

@@ -37,9 +37,9 @@ def test_impact_of_page_edits_in_the_tab_api_and_cli(workspace: Path, tmp_path: 
     git(workspace, "commit", "-qm", "base")
     page_file = workspace / "Pages" / "SMOKE" / "SmokeHome.json"
     page = json.loads(page_file.read_text(encoding="utf-8"))
-    page["fields"]["searchBox"]["description"] = "The search box"  # changed, still works
+    page["fields"]["searchBox"]["description"] = "The search box"
     del page["fields"]["missing"]  # removed: the test that uses it will break
-    page["fields"]["email"] = {"locator": "#email"}  # new, nothing uses it yet
+    page["fields"]["email"] = {"locator": "#email"}
     page_file.write_text(json.dumps(page, indent=2), encoding="utf-8")
 
     with running_app(tmp_path) as url:
@@ -63,7 +63,6 @@ def test_impact_of_page_edits_in_the_tab_api_and_cli(workspace: Path, tmp_path: 
             expect(page_.get_by_test_id("impact-changes").locator("tr", has_text="email")) \
                 .to_contain_text("not tested")
 
-            # the screens the developers changed, without git
             page_.get_by_test_id("impact-base").fill("")
             page_.get_by_test_id("impact-screens").click()
             page_.get_by_role("option", name="SmokeHome").click()
@@ -77,7 +76,7 @@ def test_impact_of_page_edits_in_the_tab_api_and_cli(workspace: Path, tmp_path: 
 
             page_.get_by_test_id("impact-base").fill("HEAD")
             page_.get_by_test_id("impact-screens").click()
-            page_.get_by_role("option", name="SmokeHome").click()  # unpick it
+            page_.get_by_role("option", name="SmokeHome").click()
             page_.keyboard.press("Escape")
             page_.get_by_test_id("impact-analyze").click()
             page_.get_by_test_id("impact-run").click()
@@ -92,7 +91,7 @@ def test_impact_of_page_edits_in_the_tab_api_and_cli(workspace: Path, tmp_path: 
         assert [c["field"] for c in report["not_covered"]] == ["email"]
         assert post(url, "api/impact", {"base": "nope"})[0] == 400
         assert post(url, "api/impact", {})[0] == 400
-        assert post(url, "api/impact/run", {"base": "HEAD"})[0] == 400  # no environment
+        assert post(url, "api/impact/run", {"base": "HEAD"})[0] == 400
         status, started = post(url, "api/impact/run", {"base": "HEAD", "env": "dev"})
         assert status == 201 and started["runs"][0]["trigger"] == "impact"
         assert started["runs"][0]["config"]["test_ids"] == ["TC-SMOKE-004-MissingElement", "TC-SMOKE-001-Search"]

@@ -31,8 +31,7 @@ class ControlPlane:
 
     def create(self, name: str, admin: str, *, owner: str = "", description: str = "", password: str = "",
                template: str = "", workspace: str = "", port: int = 0) -> tuple[Tenant, str]:
-        """A managed tenant: its own workspace, admin and service account, on its own port. Returns the tenant
-        and the admin's password (shown once)."""
+        """A managed tenant with its own workspace, admin, service account and port; the password is shown once."""
         tid = slug(name)
         if self.tenants.get(tid):
             raise TenantError(f"There already is a tenant {tid!r}; choose another name.")

@@ -1,10 +1,6 @@
-"""After a run: count its healed locators per test, remember element profiles, and keep heals for review.
+"""After a run: count healed locators per test, save element profiles, and queue heals for review.
 
-The runner (utils/self_heal.py) writes autoplay-heals-*.jsonl and autoplay-profiles-*.jsonl into the run's results.
-Profiles go to <workspace>/Data/locatorProfiles/<SYSTEM>.json (what each field's element looked like when it last
-worked), which later runs use to heal better. Heals wait in the History tab for a person: accepting one changes the
-page (kept in the edit history); rejecting one stops the runner from using that replacement again
-(Data/heals.json).
+Profiles go to Data/locatorProfiles/<SYSTEM>.json; rejected heals go to Data/heals.json so the runner stops using them.
 """
 from __future__ import annotations
 
@@ -143,8 +139,7 @@ class HealService:
         return next((r.rel for r in self.pom.list_pages(system) if Path(r.rel).stem == screen), None)
 
     def _home(self, system: str, screen: str, field: str) -> tuple[str, str]:
-        """Where the healed field is defined: the page, or the shared component it comes from (fixing the
-        component fixes every page that uses it)."""
+        """Where the healed field is defined: the page, or the shared component it comes from."""
         return self.pom.field_home(system, screen, field) or (screen, field)
 
     def _already_applied(self, h: dict) -> bool:
@@ -173,7 +168,7 @@ class HealService:
             raise ValueError(f"{screen} has no field {field} any more.")
         kept = {k: v for k, v in fields[field].items() if k not in LOCATOR_KEYS}
         fields[field] = {**kept, **{k: v for k, v in item.new.items() if k in LOCATOR_KEYS}}
-        self.pom.save(item.system, rel, data, sha)  # the edit history keeps the page as it was
+        self.pom.save(item.system, rel, data, sha)
         self._decide(key, "accepted", user)
         return item
 

@@ -1,4 +1,3 @@
-"""Generator tab: edit test cases and page objects (POM JSON) for a system."""
 from __future__ import annotations
 
 from webapp.ui import workbench, authoring, draft_review
@@ -69,16 +68,12 @@ TC_META = ("testCaseID", "system", "env", "module", "tags", "description", "data
 SAVE_ERRORS = (ValueError, ConflictError, PathError, OSError)
 
 
-# ───────────── what the person had open (kept in memory per browser, so a reload comes back to it) ─────────────
-
 _REMEMBERED: dict[str, dict] = {}  # browser id -> section, system, test case and page last open in the Generator
 _REMEMBERED_MAX = 500
 
 
 STEP_REF = re.compile(r"^Step (\d+)\b")
 
-
-# ───────────── value helpers ─────────────
 
 def value_kind(value) -> str:
     if value is None:
@@ -121,8 +116,6 @@ async def confirm(message: str, ok: str = "OK", color: str = "primary") -> bool:
     dialog.delete()
     return bool(result)
 
-
-# ───────────── test case editor ─────────────
 
 @dataclass
 class FormRow:
@@ -191,7 +184,7 @@ class TestEditor:
         self._screens: list[str] = []
         self._common: list[str] = []
         self._test_ids: list[str] = []
-        self.folder = ALL_FOLDERS  # the folder filter of the test list
+        self.folder = ALL_FOLDERS
         self.run_id: str = ""  # the run started from this editor, followed here (not on the Control tab)
         self._run_sig: tuple = ()
         live(self.svc.bus, ["run"], self._follow_run, when=lambda e: e.get("id") == self.run_id, fallback=5.0)
@@ -218,7 +211,6 @@ class TestEditor:
         self._common = list(self.svc.tests.common_actions())
         self._test_ids = self.svc.tests.all_test_ids()
 
-    # ───── list ─────
 
     @ui.refreshable_method
     def list_view(self) -> None:
@@ -280,7 +272,6 @@ class TestEditor:
         self.load_refs()
         self.list_view.refresh()
 
-    # ───── load / build ─────
 
     async def open(self, file: str, index: int) -> None:
         if self.dirty and not await confirm("Discard unsaved changes to this test case?", "Discard", "negative"):
@@ -323,7 +314,6 @@ class TestEditor:
             self.dirty = True
             self.dirty_badge.set_visibility(True)
 
-    # ───── editor ─────
 
     @ui.refreshable_method
     def editor(self) -> None:
@@ -397,8 +387,7 @@ class TestEditor:
 
     @ui.refreshable_method
     def validation_view(self) -> None:
-        """Errors (they block saving) first and open; warnings (saving is allowed) folded. A message that names a
-        step has a button that takes you to it."""
+        """Errors (block saving) first and open, warnings folded; a message naming a step links to it."""
         if not (self.errors or self.warnings):
             return
 
@@ -531,7 +520,7 @@ class TestEditor:
             step.target = e.value or ""
             self.touch()
             if step.kind == "screen":
-                self.steps_view.refresh()  # field picker depends on the page
+                self.steps_view.refresh()
 
         with ui.element("div").classes("any-step").props(f'id="tc-step-{i + 1}" tabindex="-1"'):
             with ui.element("div").classes("any-step-head"):
@@ -640,8 +629,7 @@ class TestEditor:
                     .tooltip("One answer for each Yes/No question (No); change it with the toggle")
 
     def choice_row(self, step: StepModel, row: FormRow, base: str, option: str, pair: dict[str, str]) -> None:
-        """A Yes/No question: one row, the answer picked with a toggle. The step keeps the same entry as before
-        ("Question_No": "click"); the toggle only changes which of the two fields it names."""
+        """Yes/No pair as one row with a toggle; the step entry is unchanged, the toggle picks which field it names."""
         def pick(e, r=row):
             if not e.value or e.value == option:
                 return
@@ -657,7 +645,6 @@ class TestEditor:
             icon_button("x", "Remove field", lambda r=row: self.remove_row(step, r), "is-32")
 
     def value_control(self, row: FormRow, action: str, cfg: dict | None, set_raw) -> None:
-        """The part of a row that depends on the action: a value, a key, seconds, JSON, or just a hint."""
         if action in ("fill", "select", "choose"):
             hint = {"choose": "option to choose, e.g. No", "select": "option to select"}.get(action, "value")
             ui.input(value=row.raw, on_change=set_raw, placeholder=hint) \
@@ -742,7 +729,6 @@ class TestEditor:
         self.code = ui.codemirror(source, language="JSON", line_wrapping=True).classes("any-code h-[60vh]")
         self.code.on_value_change(lambda: self.touch())
 
-    # ───── step / row actions ─────
 
     def set_format(self, explicit: bool) -> None:
         """Write the screen steps as explicit "do" lists or as classic formData (on the next Save)."""
@@ -797,7 +783,6 @@ class TestEditor:
         self.touch()
         self.steps_view.refresh()
 
-    # ───── commands ─────
 
     def _current(self) -> dict | None:
         """Test case from whichever view is active; notifies and returns None on errors."""
@@ -878,8 +863,7 @@ class TestEditor:
     def _start_run(self, test_id: str, tags: list[str], extra: dict | None = None) -> None:
         system = self.gen.system or ""
         env = self.meta.get("env") or next(iter(self.svc.systems.environments(system)), "")
-        # The same browsers and options the Control tab shows now, so a run from here matches a run from there; the
-        # saved defaults (.env) fill in what the Control tab does not set. `extra` (Debug, From step) comes last.
+        # same browsers/options as the Control tab, .env defaults for the rest; `extra` (Debug, From step) last
         current = self.gen.run_settings() if self.gen.run_settings else None
         try:
             run, vault_errors = self.svc.launch(system, env, tags, [test_id],
@@ -898,7 +882,6 @@ class TestEditor:
         self.run_id, self._run_sig = run.id, ()
         self.run_panel.refresh()
 
-    # ───── the run started here: followed on this page ─────
 
     def _follow_run(self) -> None:
         run = self.svc.runs.get(self.run_id) if self.run_id else None
@@ -976,15 +959,13 @@ class TestEditor:
                     text("pre", "\n".join(lines), "any-pre")
 
     async def run_this(self) -> None:
-        """Run just this test case with the browsers and options now on the Control tab (the saved defaults fill in
-        the rest)."""
+        """Run this test case with the Control tab's browsers and options (.env defaults fill the rest)."""
         ready = await self._ready_to_run()
         if ready:
             self._start_run(*ready)
 
     async def debug_this(self, step_through: bool = False) -> None:
-        """Run just this test case, and keep the browser open if a step fails (utils/debug_pause.py). With
-        step_through, wait before every step as well, to walk the test one step at a time."""
+        """Run this test case, pausing on a failed step (utils/debug_pause.py); step_through pauses on every step."""
         ready = await self._ready_to_run()
         if ready:
             self._start_run(*ready, extra={"debugOnFailure": True, **({"debugPauseBefore": "all"}
@@ -1238,8 +1219,6 @@ class TestEditor:
         ui.notify(f"Created {tc['testCaseID']} in {rel}", type="positive")
 
 
-# ───────────── page (POM) editor ─────────────
-
 @dataclass
 class FieldRow:
     name: str
@@ -1257,7 +1236,7 @@ class PageEditor:
         self.dirty = False
         self.json_mode = False
         self.field_filter = ""
-        self.folder = ALL_FOLDERS  # the folder filter of the page list
+        self.folder = ALL_FOLDERS
         self.usage: Usage | None = None  # who uses this page's fields (tests, common actions)
         self.orig_names: list[str] = []
 
@@ -1610,7 +1589,6 @@ class PageEditor:
                     else:
                         text("div", f"{owner}  -  {file}", "any-muted text-sm")
 
-    # ───── maintenance: rename, tidy (all-or-nothing, previewed) ─────
 
     def _ready_for_refactor(self) -> bool:
         if not guard("edit", "change pages and tests", system=self.gen.system or None):
@@ -1676,7 +1654,6 @@ class PageEditor:
         dialog.open()
 
     async def after_refactor(self, new_rel: str | None) -> None:
-        """Reload what the change touched: this page, the page list, the tests and the open test."""
         rel = new_rel or self.rel
         self.dirty = False
         if rel:
@@ -1914,8 +1891,6 @@ class PageEditor:
         dialog.open()
 
 
-# ───────────── tab ─────────────
-
 class GeneratorPanel:
     def __init__(self, on_run: Callable[[str], None] | None = None, jump=None, go_control=None, run_settings=None):
         self.svc = services()
@@ -2015,7 +1990,6 @@ class GeneratorPanel:
         self.remember(section=value)
 
     async def open_page(self, name: str) -> None:
-        """Jump to a page in the Pages tab (from a step)."""
         rel = self.svc.pom.screen_index(self.system).get(name) if self.system else None
         if not rel:
             ui.notify(f"Page {name!r} not found in Pages/{self.system}.", type="warning")
@@ -2037,7 +2011,6 @@ class GeneratorPanel:
         return True
 
     async def open_test(self, rel: str, index: int) -> None:
-        """Jump to a test case in the Test cases tab (from a page's used-by list)."""
         self.sections.set_value(self.tests_tab)
         await self.tests.open(rel, index)
 
@@ -2058,15 +2031,12 @@ class GeneratorPanel:
             pass
 
     async def show_default(self) -> None:
-        """Default view when the Generator tab is opened: Pages, with the first page open in Form view.
-        A page that is already open (possibly with unsaved edits) stays open."""
+        """Pages, first page in Form view; a page already open (maybe unsaved) stays."""
         self.choose_default_section()
         await self.open_default_page()
 
     def choose_default_section(self) -> None:
-        """The first time the Generator is shown: the section this browser had open last (Pages the first time ever),
-        chosen at once (not in a background task), so a section the user clicks right after opening the Generator is
-        applied after it and wins. Later visits leave the section, and what is open in it, exactly as it was."""
+        """First visit only: restore this browser's last section synchronously, so a click right after wins."""
         if self._visited:
             return
         self._visited = True
@@ -2104,8 +2074,7 @@ class GeneratorPanel:
         return opened
 
     async def open_default_page(self) -> None:
-        """What this browser had open last; failing that, the first page in Form view (unless a page is already
-        open). Safe to run as a background task: it works inside the Generator's own element."""
+        """Restore what this browser had open, else the first page in Form view. Safe as a background task."""
         if not self._restored and self.system and self.pages.rel is None and self.tests.file is None:
             self._restored = True
             if await self._restore():
@@ -2123,8 +2092,7 @@ class GeneratorPanel:
         self.tests.runs_cleared()
 
     def refresh_after_fix(self, system: str, page_name: str, test_id: str) -> None:
-        """A page or a test case was changed from a paused run: reload what the editors show of it (unless it has
-        unsaved edits, which stay)."""
+        """Reload what the editors show after a fix from a paused run (unsaved edits stay)."""
         if system == self.system:
             background_tasks.create(self._reload_after_fix(page_name, test_id), name="generator-reload-after-fix")
 
@@ -2139,7 +2107,6 @@ class GeneratorPanel:
                 await self.tests.open(self.tests.file, self.tests.index or 0)
 
     def has_unsaved(self) -> bool:
-        """Edits in the test case or page editor that are not on disk yet."""
         return bool(self.tests.dirty or self.pages.dirty or getattr(self.data, "dirty", False)
                     or getattr(self.common, "dirty", False))
 

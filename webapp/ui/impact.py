@@ -1,4 +1,3 @@
-"""Impact tab: what a change reaches (test cases, journeys), what nothing tests, and running just that."""
 from __future__ import annotations
 
 from typing import Callable

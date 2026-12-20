@@ -20,7 +20,7 @@ def test_generated_ids_are_recognised():
 def test_the_most_stable_unique_locator_wins():
     el = {"candidates": [cand("id", '[id="input-8231"]', stable=False), cand("name", 'input[name="zip"]'),
                          cand("testid", '[data-testid="zip"]', count=2), cand("label", 'internal:label="Zip"s')]}
-    assert choose_locator(el).config == {"locator": 'input[name="zip"]'}  # test id is not unique, the id generated
+    assert choose_locator(el).config == {"locator": 'input[name="zip"]'}
     assert choose_locator({"candidates": [cand("label", "L"), cand("site_id", "S")]}).config == {"locator": "S"}
 
 
@@ -30,7 +30,7 @@ def test_position_and_index_are_the_last_resort():
     assert anchored.config == {"locator": "#billing > button"} and anchored.stable
     loose = choose_locator({"candidates": [cand("id", '[id="x-123"]', stable=False)],
                             "css": {"sel": "div > span:nth-of-type(2)", "count": 1, "index": 0}})
-    assert loose.config == {"locator": "div > span:nth-of-type(2)"} and not loose.stable  # beats a generated id
+    assert loose.config == {"locator": "div > span:nth-of-type(2)"} and not loose.stable
     several = choose_locator({"candidates": [cand("text", "T", count=3)], "css": {"sel": "p", "count": 3, "index": 2}})
     assert several.config == {"locator": "T", "index": 2} and "3 elements" in several.note
 
@@ -39,7 +39,7 @@ def test_names_come_from_what_a_person_sees():
     opts = RecordOptions()
     assert name_for({"label": "First name", "id": "input-8231"}, "text", set(), opts) == "firstName"
     assert name_for({"placeholder": "Email address"}, "text", set(), opts) == "emailAddress"
-    assert name_for({"id": "input-8231", "name": "zip"}, "text", set(), opts) == "zip"  # generated id skipped
+    assert name_for({"id": "input-8231", "name": "zip"}, "text", set(), opts) == "zip"
     assert name_for({"text": "Save", "role": "button"}, "button", {"saveButton"}, opts) == "saveButton2"
     site = RecordOptions(id_attribute="data-attribute-id", id_prefix="LSI_")
     assert name_for({"site_id": "LSI_TaxNotPaid", "role": "button", "text": "No"}, "button", set(), site) == \
@@ -59,7 +59,7 @@ def button(text):
 
 def test_events_become_fields_and_one_step():
     events = [{"action": "fill", "el": el("city"), "value": "Albany"},
-              {"action": "fill", "el": el("city"), "value": "Albany NY"},  # sent twice: the last value is kept
+              {"action": "fill", "el": el("city"), "value": "Albany NY"},
               {"action": "fill", "el": el("pass", type="password"), "value": "", "secret": True},
               {"action": "click", "el": button("Next")}, {"action": "click", "el": button("Next")},
               {"action": "press", "el": el("city"), "value": "Enter"},
@@ -108,15 +108,15 @@ def run(page):
     cfgs = list(rec.fields.values())
     assert cfgs[0]["locator"] == 'internal:role=textbox[name="Name"s]'
     assert cfgs[1]["locator"] == 'internal:label="Last name"s'
-    assert cfgs[2] == {"role": "button", "name": "Save", "type": "button"}  # not exact in the recording: unchanged
+    assert cfgs[2] == {"role": "button", "name": "Save", "type": "button"}
 
 
 def test_common_prefix_of_site_ids():
     from webapp.services.site_ids import common_prefix
     assert common_prefix(["LSI_APP_Zip", "LSI_APP_Name", "LSI_APP_TaxNotPaid"]) == "LSI_APP_"
     assert common_prefix(["app-checkout-pay", "app-checkout-cancel", "app-cart"]) == "app-"
-    assert common_prefix(["Zip", "Name", "Tax"]) == ""  # nothing shared
-    assert common_prefix(["LSI_Zip", "LSI_Name"]) == ""  # too few to tell
+    assert common_prefix(["Zip", "Name", "Tax"]) == ""
+    assert common_prefix(["LSI_Zip", "LSI_Name"]) == ""
     assert common_prefix(["ZipCode", "ZipPlus", "ZipArea"]) == ""  # shared letters, no separator: not a prefix
     assert common_prefix(["12_a", "12_b", "12_c"]) == ""  # numbers only: not a prefix
 
@@ -133,7 +133,7 @@ def test_the_attribute_most_elements_were_found_by_is_used_and_its_prefix_droppe
     assert "data-automation-id" in rec.notes[0] and "app_form_" in rec.notes[0]
     given = events_to_recording(events, "http://x", RecordOptions(id_attribute="data-automation-id",
                                                                   id_prefix="app_"))
-    assert list(given.fields) == ["FormZip", "FormCity", "FormStreet"]  # what the user says wins
+    assert list(given.fields) == ["FormZip", "FormCity", "FormStreet"]
     assert events_to_recording([{"action": "fill", "el": el("zip"), "value": "1"}], "http://x").notes == []
 
 

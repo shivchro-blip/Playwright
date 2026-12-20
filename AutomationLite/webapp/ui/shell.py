@@ -42,7 +42,6 @@ def register() -> None:
         ui.page_title(NAME)
         add_head()
         apply_brand()
-        # Panels own their padding (the Control tab is full-bleed)
         ui.query(".nicegui-content").classes("any-content")
         ui.add_head_html(SHORTCUT_JS)
         tab_defs = [(name, ico) for name, ico, _ in TABS]
@@ -97,7 +96,7 @@ def register() -> None:
                     text("span", user.username, "any-user-name")
                     role = text("span", user.role + (f" +{len(user.grants)}" if user.grants else ""), "any-tag") \
                         .props('data-testid="signed-in-role"')
-                    role.tooltip(role_summary(user))  # the roles per system and environment, when there are any
+                    role.tooltip(role_summary(user))
                     with ui.element("a").classes("any-signout").props('href="/logout"'):
                         ui.label("Sign out")
             if not LITE:
@@ -127,7 +126,7 @@ def register() -> None:
                     opening[0] = False  # a jump opens its own target; this tab change was that jump's
                 else:
                     gen = panels["generator"]
-                    gen.refresh_run_settings()  # the settings line shows what the Control tab has now
+                    gen.refresh_run_settings()
                     gen.choose_default_section()
                     background_tasks.create(gen.open_default_page(), name="generator-default-page")
 

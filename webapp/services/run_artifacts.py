@@ -1,9 +1,4 @@
-"""Per-test failure details from a run's raw Allure results (no Allure CLI needed).
-
-allure-pytest writes one <uuid>-result.json per test, named "<testCaseID> [<browser>]", with the error
-(statusDetails) and its attachments (screenshot, DOM snapshot, action JSON, trace, video, captured log),
-possibly nested inside steps. The files are served by the web app under /runs/<run id>/allure-results/.
-"""
+"""Per-test failure details from a run's raw Allure results (no Allure CLI needed)."""
 from __future__ import annotations
 
 import json

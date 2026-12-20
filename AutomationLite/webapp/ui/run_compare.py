@@ -55,7 +55,7 @@ def open_compare(run_id: str) -> None:
             before = svc.runs.get(select.value) if select.value else None
             if not before:
                 return
-            # Always earlier -> later, whichever way round they were picked
+            # earlier -> later, whichever order they were picked in
             first, second = sorted((before, target), key=lambda r: r.created_at)
             rows = compare(first, second)
             counts = summarize(rows)

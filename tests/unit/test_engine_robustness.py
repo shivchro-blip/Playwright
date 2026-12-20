@@ -1,5 +1,4 @@
-"""Engine defects found in the audit, each pinned by a test: test files the runner can't read, DICT values in API
-requests, the context log, and CUSTOMFIELD_SAVEFIELD regexes."""
+"""Engine defects found in the audit, each pinned by a test."""
 from __future__ import annotations
 
 import asyncio
@@ -13,8 +12,6 @@ from utils import api_helper, test_data_loader
 from utils.context_manager import MASK, ContextManager
 from utils.custom_field_helper import customField_SaveField_CreateAction
 
-
-# ───────────── test files: one bad file must not stop the others ─────────────
 
 def write(path: Path, text: str, encoding: str = "utf-8") -> Path:
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -62,7 +59,6 @@ def test_the_folder_loader_keeps_going_past_a_broken_file(tmp_path: Path):
     problems = dict(test_data_loader.LOAD_ERRORS)
     assert set(problems) == {"sub/broken.json", "noid.json"}
     assert "not valid JSON" in problems["sub/broken.json"] and "no testCaseID" in problems["noid.json"]
-    # a second load reports its own problems, not the first one's again
     os.remove(suite / "sub" / "broken.json")
     test_data_loader.load_test_cases_from_folder(str(tmp_path / "S"), ["smoke"])
     assert [name for name, _ in test_data_loader.LOAD_ERRORS] == ["noid.json"]
@@ -74,8 +70,6 @@ def test_the_reusable_loader_skips_a_case_without_an_id(tmp_path: Path, monkeypa
     monkeypatch.setattr(test_data_loader, "workspaceDir", str(tmp_path))
     assert [c["testCaseID"] for c in test_data_loader.load_all_test_cases(None)] == ["TC-1"]
 
-
-# ───────────── API_REQUEST: DICT values ─────────────
 
 class FakeDict:
     def __init__(self, **values):
@@ -149,11 +143,9 @@ def test_requests_have_a_timeout(monkeypatch, sent):
     assert [kwargs["timeout"] for _, _, kwargs in sent] == [api_helper.DEFAULT_TIMEOUT, 5]
 
 
-# ───────────── the context log ─────────────
-
 @pytest.fixture
 def context(tmp_path: Path, monkeypatch) -> ContextManager:
-    monkeypatch.chdir(tmp_path)  # the log is written under ./logs
+    monkeypatch.chdir(tmp_path)
     cm = ContextManager()
     cm.start_root("TC-LOG")
     return cm
@@ -167,7 +159,7 @@ def test_tokens_and_passwords_are_not_written_to_the_log(context: ContextManager
     context.set("authToken", "eyJhbGciOi.secret")
     context.set("userPassword", "hunter2")
     context.set("applicationId", "A-1")
-    assert context.get("authToken") == "eyJhbGciOi.secret"  # the test still gets the real value
+    assert context.get("authToken") == "eyJhbGciOi.secret"
     text = Path(context.log_file_path).read_text(encoding="utf-8")
     assert "eyJhbGciOi" not in text and "hunter2" not in text and "A-1" in text
     assert [e["value"] for e in log_of(context)][:2] == [MASK, MASK]
@@ -190,8 +182,6 @@ def test_the_log_names_the_code_that_used_the_value(context: ContextManager):
                                "line": entry["caller"]["line"]} and entry["caller"]["line"] > 0
 
 
-# ───────────── CUSTOMFIELD_SAVEFIELD ─────────────
-
 POM = {"appId": {"locator": "#app-id", "type": "text"}}
 
 
@@ -204,8 +194,6 @@ def test_savefield_without_a_regex_saves_the_text():
     action = asyncio.run(customField_SaveField_CreateAction(POM, "appId|appId"))
     assert (action["value"], action["field"], action["regex"]) == ("appId", "appId", "")
 
-
-# ───────────── failure screenshots: in the run's own folder ─────────────
 
 class ShotPage:
     async def screenshot(self, path: str, full_page: bool = False) -> None:
@@ -220,7 +208,7 @@ class ShotPage:
 @pytest.mark.parametrize("run_dir", [True, False])
 def test_failure_screenshots_go_to_the_run_folder_when_there_is_one(tmp_path: Path, monkeypatch, run_dir: bool):
     from utils.errors import attach_allure_failure_details
-    monkeypatch.chdir(tmp_path)  # a command-line run: ./reports
+    monkeypatch.chdir(tmp_path)
     if run_dir:
         monkeypatch.setenv("runDir", str(tmp_path / "runs" / "r1"))
     else:
@@ -230,8 +218,6 @@ def test_failure_screenshots_go_to_the_run_folder_when_there_is_one(tmp_path: Pa
     expected = tmp_path / "runs" / "r1" / "screenshots" if run_dir else tmp_path / "reports" / "screenshots"
     assert [p.parent for p in shots] == [expected]  # before: always ./reports, shared by every run
 
-
-# ───────────── async code never blocks the event loop with time.sleep ─────────────
 
 def test_no_blocking_sleep_inside_async_functions():
     import ast

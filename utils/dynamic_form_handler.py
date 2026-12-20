@@ -26,19 +26,16 @@ loggerLevelString = os.getenv("FormHandlerLoggerLevel", "INFO").upper()
 loggerLevel = getattr(logging, loggerLevelString, logging.INFO)
 
 logging.basicConfig(
-    level=loggerLevel,  # Ignore INFO logs
+    level=loggerLevel,
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
 
-# Main logger
 logger = logging.getLogger(__name__)
 logger.setLevel(loggerLevel)
 
-# Suppress third-party noisy loggers
 logging.getLogger('playwright').setLevel(logging.INFO)
 logging.getLogger('asyncio').setLevel(logging.INFO)
 
-# Initialize the processor with the JSON configuration file
 randgen_config_path = os.path.join(workspaceDir, "Data", "rand_gen_rules.json")
 # rand_gen_rules functions build paths like os.path.join(cwd, 'Data', 'Documents', ...), so cwd = workspace
 processor = RandGen(randgen_config_path, workspaceDir)
@@ -54,17 +51,14 @@ FIELD_TYPE_DEFAULT_ACTION = {
     "radio":             "click",
     "table":             "click",
 
-    # text inputs
     "text":              "fill",
     "input":             "fill",
     "textarea":          "fill",
 
-    # selects & numbers
     "select":            "select",
     "dropdown":          "dropdown",   # a role="combobox" component: click it, then the option by its text
     "number":            "type_number",
 
-    # documents
     "document":          "document",
     "sladocument":       "sladocument",
     "correctionDocument":"correctionDocument",
@@ -74,8 +68,7 @@ FIELD_TYPE_DEFAULT_ACTION = {
     "datepicker":        "muidate",
 }
 
-# For Error Logging: where the test was when it failed. Written only through set_failure_context() (assigning these
-# names inside a function would make them local, and the failure text would always be empty).
+# where the test was when it failed; set only via set_failure_context() (assigning in a function would make them local)
 current_page = ""       # the screen and the URL of the page it is on
 current_action = ""     # the action running now, as "<type> <field>"
 current_actions = []    # every action of the screen, as "<type> <field>"
@@ -107,7 +100,6 @@ def set_failure_context(screen=None, page=None, action=None, actions=None):
         current_action = _describe_action(action)
 
 
-# Will return string before pipe (ignores everything after it)
 def strip_pipe(s):
     return s.split('|')[0]
 
@@ -133,7 +125,6 @@ async def parse_field_override(dictionaryContext, field_name: str, pomFields):
 
     logger.info(f"PARSE FIELD OVERRIDE → name: {field_name}, type: {loop_type}, count: {loop_count}")
     field_config = await actionHelper.getFieldConfig(pomFields, field_name)
-    #await asyncio.sleep(5)
 
     return field_config, field_name.strip(), loop_type, loop_count
 
@@ -176,35 +167,26 @@ async def get_table(row, col_name, table_id, page, button=None, Action=None, ind
 
 async def addFail(msg):
     logger.error(f"Adding Failure - {msg}")
-    #await page.screenshot(path=f"{cwd}/screenshots/fail.png")
     pytest.fail(f"Failure - [Current Page = {current_page}] - [Current Action = {current_action}] - [Action List = {current_actions}] - \n Failure Message: {msg}")
 
 async def getFailInfo():
     return current_page, current_action, current_actions
 
 def _exact_visible_regex(text: str):
-    # Exact match on visible text, but tolerant to leading/trailing spaces/newlines.
     return re.compile(rf"^\s*{re.escape(str(text))}\s*$")
 
 def _split_dirty_selector(selector: str):
-    """
-    Very lightweight split: take the last descendant combinator as parent/child boundary.
-    Returns (parent_css, parent_text_or_None, child_css, child_text_or_None).
-    If no child segment, child parts are None.
-    """
-    # Extract all :has-text('...') in order
+    """Split on the last descendant combinator: (parent_css, parent_text, child_css, child_text), child parts None if
+    absent."""
     texts = re.findall(r":has-text\('([^']+)'\)", selector)
 
-    # Drop :has-text(...) from CSS pieces
     clean = re.sub(r":has-text\('([^']+)'\)", "", selector).strip()
 
-    # Split into parent and child on the last space (descendant)
     if " " in clean:
         parent_css, child_css = clean.rsplit(" ", 1)
     else:
         parent_css, child_css = clean, None
 
-    # Assign texts to parent/child in order of appearance
     parent_text = texts[0] if len(texts) >= 1 else None
     child_text  = texts[1] if len(texts) >= 2 else None
 
@@ -252,7 +234,6 @@ async def get_element(
     elif locator and not role:
         logger.info(f"[EA] Original locator: {locator}")
 
-        # DICT tokens
         d_matches = re.findall(r"DICT\.([\w]+)", locator)
         for m in d_matches:
             v = await loadFromDictionary(dictionaryContext, m)
@@ -263,7 +244,6 @@ async def get_element(
                 return None
             locator = locator.replace(f"DICT.{m}", str(v))
 
-        # ENV tokens
         e_matches = re.findall(r"ENV\.([\w]+)", locator)
         for m in e_matches:
             v = os.getenv(m)
@@ -273,25 +253,20 @@ async def get_element(
                 return None
             locator = locator.replace(f"ENV.{m}", str(v))
 
-        # If not dirty, keep the original single-string behavior
         if not hasTextDirty:
             logger.info(f"[EA] Final resolved locator: {locator}")
             element = page.locator(locator)
 
         else:
-            # hasTextDirty=True → interpret the selector and apply text filters via API
             try:
                 parent_css, parent_text, child_css, child_text = _split_dirty_selector(locator)
                 logger.info(f"[EA] Dirty-split → parent_css={parent_css!r}, parent_text={parent_text!r}, child_css={child_css!r}, child_text={child_text!r}")
 
-                # Start from parent (or page if parent_css is empty)
                 current = page.locator(parent_css) if parent_css else page
 
-                # If parent had :has-text(), apply exact/whitespace-tolerant filter
                 if parent_text:
                     current = current.filter(has=page.get_by_text(_exact_visible_regex(parent_text)))
 
-                # If there is a child segment, descend to it and apply its :has-text()
                 if child_css:
                     current = current.locator(child_css)
                     if child_text:
@@ -354,7 +329,6 @@ async def get_element(
 async def checkForErrorMessages(page, pageErrorLocators=None, pageErrorContains=None):
     try:
         logger.info("Checking for error messages")
-        #await asyncio.sleep(2)
         logger.info(f"pageErrorLocations: {pageErrorLocators}")
         logger.info(f"pageErrorContains: {pageErrorContains}")
         for errorLocator in pageErrorLocators:
@@ -366,13 +340,10 @@ async def checkForErrorMessages(page, pageErrorLocators=None, pageErrorContains=
                     logger.info(f"Error: {error}")
                     for errorContains in pageErrorContains:
                         logger.info(f"text: {text} - - errorContains: {errorContains}")
-                        #await asyncio.sleep(.2)
                         if errorContains in text:
                             logger.info("Found error message")
                             found_errors.append(text)
-            #await asyncio.sleep(2)
             logger.info(f"found_errors: {found_errors}")
-            #await asyncio.sleep(3)
             return found_errors
     except:
         logger.info("No error messages found")
@@ -415,10 +386,6 @@ async def get_field_value_for_table(field_value):
     return field_value
 
 
-    
-###########################################################################################################################
-###########################################################################################################################
-
 async def auto_generate_actions(dictionaryContext, pomFields, testData=None):
     logger.info("Auto-generating actions")
     logger.info(f"Test Data: {testData}")
@@ -437,8 +404,8 @@ async def auto_generate_actions(dictionaryContext, pomFields, testData=None):
     return actions
 
 
-###########################################################################################################################
-###########################################################################################################################
+ROW_BY_CELL = ":has(:text-is('{value}'))"  # a grid row held by a cell whose text is exactly the value
+
 
 async def resolve_value_locator(dictionaryContext, field_name, locator, raw_value, auto=False):
     """A locator with {value} takes its answer from the test, so the page object stays free of test data:
@@ -447,16 +414,23 @@ async def resolve_value_locator(dictionaryContext, field_name, locator, raw_valu
     if auto:  # no test data (the page is being auto-run): there is no answer to put in
         logger.warning(f"Skipping '{field_name}': its locator contains {{value}} and no test data names the option")
         return None
-    value = raw_value
-    if isinstance(value, str) and value.startswith("ENV."):
-        value = os.getenv(value[4:].strip(), "")
-    elif isinstance(value, str) and value.startswith("DICT."):
-        value = await loadFromDictionary(dictionaryContext, value[5:].strip())
-    if isinstance(value, bool) or not isinstance(value, (str, int, float)) or not str(value).strip():
-        await addFail(f"Field '{field_name}' needs a value: its locator contains {{value}}, so the test must say "
-                      f"which option to choose, e.g. \"{field_name}\": \"No\".")
-    text = str(value).strip().replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"')
-    return locator.replace("{value}", text)
+    row_by_cell = ROW_BY_CELL in locator
+    # a grid row found by a cell's exact text can be found by several cells: "Broome && High"
+    parts = [v.strip() for v in raw_value.split("&&")] if row_by_cell and isinstance(raw_value, str) \
+        and "&&" in raw_value else [raw_value]
+    texts = []
+    for value in parts:
+        if isinstance(value, str) and value.startswith("ENV."):
+            value = os.getenv(value[4:].strip(), "")
+        elif isinstance(value, str) and value.startswith("DICT."):
+            value = await loadFromDictionary(dictionaryContext, value[5:].strip())
+        if isinstance(value, bool) or not isinstance(value, (str, int, float)) or not str(value).strip():
+            await addFail(f"Field '{field_name}' needs a value: its locator contains {{value}}, so the test must say "
+                          f"which option to choose, e.g. \"{field_name}\": \"No\".")
+        texts.append(str(value).strip().replace("\\", "\\\\").replace("'", "\\'").replace('"', '\\"'))
+    if len(texts) > 1:
+        return locator.replace(ROW_BY_CELL, "".join(ROW_BY_CELL.replace("{value}", t) for t in texts))
+    return locator.replace("{value}", texts[0])
 
 
 def _field_hint(field_name, pomFields, limit=40):
@@ -473,10 +447,9 @@ def _field_hint(field_name, pomFields, limit=40):
 
 
 async def generate_action(dictionaryContext, field_name, raw_value, field_config, pomFields, auto=False):
-    # 1) strip off any |ELoop(x) or |LLoop(x)
-    field_config, clean_name, loop_type, loop_count = await parse_field_override(dictionaryContext, field_name, pomFields)    ## GET FIELD CONFIG AGAIN AFTER PARSE NAME!!!!
+    # strips any |ELoop(x) / |LLoop(x)
+    field_config, clean_name, loop_type, loop_count = await parse_field_override(dictionaryContext, field_name, pomFields)
     if field_config:
-        # 2) pull _all_ locator-config options
         locator     = field_config.get("locator")
         role        = field_config.get("role")
         placeholder = field_config.get("placeholder")
@@ -505,10 +478,6 @@ async def generate_action(dictionaryContext, field_name, raw_value, field_config
             return None
         raw_value = "click"  # the answer is in the locator now; choosing it is a click
 
-    #if "DICT." in raw_value:
-    #    strippedValue = raw_value.replace("DICT.", "").strip()
-    #    finalValue = dictionary.load(strippedValue)
-    #raw_value = finalValue.lstrip()
 
     if field_type == "table":
         field_value = await get_field_value_for_table(raw_value)
@@ -519,7 +488,6 @@ async def generate_action(dictionaryContext, field_name, raw_value, field_config
 
         return action
 
-    # 3) decide on action_type & value
     # Only strings are shorthand actions; dict values are explicit actions (handled below)
     lv = raw_value.lower() if isinstance(raw_value, str) else ""
     if lv in {"click","kendodate","setchecked","check","dblclick","hover"}:
@@ -529,7 +497,6 @@ async def generate_action(dictionaryContext, field_name, raw_value, field_config
         action_type, value = field_type, raw_value
 
     elif isinstance(raw_value, dict):
-        # Hardcoded Actionv in test Data + inject locator+loops
         return {
             **raw_value,
             "field": clean_name,
@@ -541,7 +508,6 @@ async def generate_action(dictionaryContext, field_name, raw_value, field_config
         }
 
     else:
-        # fallback to autoGen when missing/null
         if not raw_value and auto_gen:
             logger.info(f"auto_gen: {auto_gen}")
             gen = processor.generate_field_value(auto_gen)
@@ -551,7 +517,6 @@ async def generate_action(dictionaryContext, field_name, raw_value, field_config
         action_type = FIELD_TYPE_DEFAULT_ACTION.get(field_type, "fill")
         value = raw_value if action_type in {"fill","select","dropdown","type_number","document","sladocument","correctionDocument", "fileChooserDocument", "muidate"} else None
 
-    # 4) assemble the action dict
     action = {
         "type":             action_type,
         "field":            clean_name,
@@ -574,7 +539,6 @@ async def generate_action(dictionaryContext, field_name, raw_value, field_config
         **({"value": value} if value is not None else {}),
     }
 
-    # 5) attach loops if present
     if loop_type:
         action["loopType"] = loop_type
         action["loop"]     = loop_count
@@ -588,12 +552,18 @@ async def createActionsFromTestData(dictionaryContext, pomFields, testData):
         for field_name, field_value in testData.items():
             logger.info(f"Processing field '{field_name}' with value: {field_value}")
             field_config = await actionHelper.getFieldConfig(pomFields, field_name)
-            ### {'locator': 'select[name="Forms"]', 'type': 'select', 'autoGen': 'appType'}
 
             if "CUSTOMFIELD" in field_name:
                 logger.info("Found CUSTOM FIELD")
                 action = await customFieldHelper.customFieldHandler(dictionaryContext, pomFields, field_name, field_value)
                 logger.info(f"Custom action generated: {action}")
+            elif isinstance(field_value, list) and field_config and "{value}" in str(field_config.get("locator", "")):
+                # several answers to a {value} field (tick several grid rows): one click each, in order
+                for one in field_value:
+                    one_action = await generate_action(dictionaryContext, field_name, one, field_config, pomFields)
+                    if one_action:
+                        actions.append(one_action)
+                action = None
             else:
                 logger.info(f"generate_action : field_name: {field_name} - field_value: {field_value} - field_config - {field_config}")
                 action = await generate_action(dictionaryContext, field_name, field_value, field_config, pomFields)
@@ -680,6 +650,8 @@ async def execute_actions(page, actions, pomFields, test_data, pageErrorLocators
                     # a shared component's field is looked for inside its container (utils/page_components.py)
                     within = pomFields.get(target, {}).get("within")
                     scope = page.locator(within).first if within else page
+                    if within:  # actions that look the field up again themselves keep to the same container
+                        action.setdefault("within", within)
                     _set_locator_problem(None)
                     element = await get_element(dictionaryContext, target, scope, locator, role, index, placeholder, contains, name, text,
                                                 label, nested, hasTextDirty)
@@ -738,7 +710,6 @@ async def execute_actions(page, actions, pomFields, test_data, pageErrorLocators
                         logger.error(f"Action Handler failed : {e}")
                         await attach_allure_failure_details(page, action=action, name="Action Failure")
    
-        #await asyncio.sleep(2)
         debug_pause.note_actions_done(actionCount)
         found_errors = await checkForErrorMessages(page, pageErrorLocators, pageErrorContains) or []
 

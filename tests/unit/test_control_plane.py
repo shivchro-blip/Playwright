@@ -50,11 +50,11 @@ def test_store_tokens_and_validation(tmp_path):
     store.set_token(t, "any_abcdefgh123")
     assert store.token(t) == "any_abcdefgh123"
     if os.name != "nt":
-        assert (tmp_path / "secrets.env").stat().st_mode & 0o077 == 0  # only its owner can read it
+        assert (tmp_path / "secrets.env").stat().st_mode & 0o077 == 0
     with pytest.raises(TenantError):
         store.set_token(t, "bad token\nINJECTED=1")
     assert store.update("team-a", running=False, url="http://evil").running is False
-    assert store.get("team-a").url == "http://127.0.0.1:8101"  # only name, owner, description, running change
+    assert store.get("team-a").url == "http://127.0.0.1:8101"
     assert store.remove("team-a").id == "team-a" and store.list() == [] and store.token(t) == ""
 
 
@@ -82,7 +82,7 @@ def test_a_new_tenant_never_inherits_runs_users_or_secrets(tmp_path):
     assert users.authenticate("lead", password).role == "admin"
     assert users.by_token(token).username == SERVICE_USER and users.get(SERVICE_USER).role == "viewer"
     with pytest.raises(TenantError):
-        create_accounts(blank, "lead")  # already there
+        create_accounts(blank, "lead")
 
 
 def test_health_levels():
@@ -143,7 +143,7 @@ def test_fetch_and_rollup(tmp_path, fake_server):
     portfolio = Portfolio(store)
     views = portfolio.collect()
     assert [(v.tenant.id, v.health) for v in views] == [("a", "red"), ("down", "unknown")]
-    assert portfolio.collect() is views  # cached for a few seconds
+    assert portfolio.collect() is views
     total = rollup(views)
     assert total["health"] == {"red": 1, "unknown": 1} and total["monitors_down"] == 1
     assert total["runs_active"] == 1 and total["runners_online"] == 1
@@ -165,7 +165,7 @@ def test_child_env_isolates_tenants(tmp_path, monkeypatch):
 def test_supervisor_starts_restarts_and_stops(tmp_path):
     store = TenantStore(tmp_path)
     store.add(Tenant("a", "A", "http://127.0.0.1:8101", managed=True, workspace=str(tmp_path), port=8101))
-    store.add(Tenant("ext", "External", "http://127.0.0.1:8200"))  # not managed: never started
+    store.add(Tenant("ext", "External", "http://127.0.0.1:8200"))
     sup = Supervisor(store, sys.executable, tmp_path / "logs")
     started = []
 
@@ -180,7 +180,7 @@ def test_supervisor_starts_restarts_and_stops(tmp_path):
     sup.check()
     assert started == ["a"] and sup.state("a")["process"] == "running"
     sup.states["a"].process.wait()
-    sup.check()  # it exited by itself: back-off before the restart
+    sup.check()
     assert sup.state("a")["restarts"] == 1 and started == ["a"]
     sup.states["a"].next_try = 0
     sup.check()

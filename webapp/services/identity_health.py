@@ -1,11 +1,5 @@
-"""How healthy each field's element identity is, from what recent runs saw (utils/element_identity.py).
-
-Every run writes, per test and field with an identity, one of: ok (its locator found the element and it still looks
-like the fingerprint), fallback (its locator found nothing and a ranked fallback was used), drift (its locator found an
-element that no longer looks like it), missing (nothing found it). Over the latest RECENT_RUNS finished runs, a field
-scores 100 when every look was ok, half a point for each fallback or drift, nothing for a miss. A field that keeps
-using the same fallback is worth promoting: that fallback becomes its locator and the old locator a fallback.
-"""
+"""Element identity health per field over recent runs: 100 if every look was ok, half a point per fallback/drift, 0 per
+miss."""
 from __future__ import annotations
 
 from collections import Counter
@@ -86,9 +80,8 @@ class Learned:
 
 
 def learn(fields: dict[str, dict], candidates) -> list[Learned]:
-    """Identities for existing fields from a page scan (webapp/services/page_scan.py): a field gets the identity of
-    the scanned element whose chosen locator is exactly the field's own. No guessing: a field whose locator the
-    scan did not choose for any element is reported, not matched."""
+    """Identities for existing fields from a page scan, only where the scan chose exactly the field's locator; others
+    are reported."""
     from utils.element_identity import identity_of
     by_locator = {repr(sorted(primary_of(c.cfg).items())): c for c in candidates}
     out = []

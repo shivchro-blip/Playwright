@@ -1,13 +1,6 @@
-"""A test's whole story in one place: every result, and everything that happened to it, newest first.
+"""A test's whole story: every result, heal, fallback, quarantine and edit, newest first, with a summary on top.
 
-History, trends, compare, flaky tests, heals and quarantine each show a slice of a test's life on their own screen.
-The timeline puts them in one list: each run's result (environment, browser, outcome, time, the step it failed on
-and why, retries), the heals and identity fallbacks it needed in that run, when it was quarantined or released and
-why, and when the test case was saved. A summary on top says how it is doing: pass rate, changes of result, flaky
-or not, how long it takes and whether that is creeping up, and its quarantine. That is what deciding "fix it or
-quarantine it" needs, without five screens.
-
-Pure: it takes the runs (newest first, from the results index), the audit log entries and the quarantine list.
+Pure: takes runs (newest first), audit log entries and the quarantine list.
 """
 from __future__ import annotations
 

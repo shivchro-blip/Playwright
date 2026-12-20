@@ -1,4 +1,3 @@
-"""Element identity: fingerprints, similarity, the identity block, the runner's choice, and field health."""
 import asyncio
 import json
 from types import SimpleNamespace

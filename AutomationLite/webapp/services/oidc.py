@@ -1,19 +1,11 @@
-"""Single sign-on with OpenID Connect (Entra ID, Okta, Google Workspace, Keycloak, Auth0, ...).
+"""Single sign-on with OpenID Connect (authorization code flow with PKCE).
 
-The authorization code flow with PKCE: /login/sso sends the browser to the identity provider with a fresh state,
-nonce and code challenge kept in the session; the provider sends it back to /login/sso/callback with a code, which
-the app exchanges for tokens directly with the provider's token endpoint over TLS. The ID token comes straight from
-the provider on that back channel, so (as OpenID Connect Core 3.1.3.7 allows) its issuer, audience, expiry and
-nonce are checked, and TLS vouches for its origin instead of a signature check.
-
-Who the person is comes from a claim (email by default, which must not be marked unverified). Their role can come
-from the provider's groups:
+The ID token comes straight from the token endpoint over TLS, so (OIDC Core 3.1.3.7) issuer, audience, expiry and
+nonce are checked and TLS vouches for its origin instead of a signature check.
 
     AUTOPLAY_OIDC_ROLE_MAP="qa-leads=admin, qa=editor, portal-team=PORTAL/*:editor, ops=*/prod:runner"
 
-"group=role" sets the role everywhere; "group=SYSTEM/env:role" grants a role in one system, one environment
-("*/prod") or one environment of one system. The highest role of the matched groups wins; a person in no mapped
-group keeps the role an admin gave them here, or gets AUTOPLAY_OIDC_DEFAULT_ROLE, or is refused.
+The highest matched role wins; others keep their local role, get AUTOPLAY_OIDC_DEFAULT_ROLE, or are refused.
 """
 from __future__ import annotations
 

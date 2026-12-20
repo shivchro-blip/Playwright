@@ -1,4 +1,3 @@
-"""Pause on failure in the run manager: the run's pause state, the command it sends, and who may use it."""
 from __future__ import annotations
 
 import json
@@ -54,11 +53,11 @@ def test_end_the_test_right_after_a_resume_is_kept_for_its_next_pause(tmp_path):
     m._handle_event(run, json.dumps(PAUSED))
     m._handle_event(run, json.dumps({"event": "debug", "phase": "resumed", "seq": 4, "do": "retry"}))
     assert run.paused is None
-    assert not m.debug_command("r1", "retry")  # nothing to retry while it runs
+    assert not m.debug_command("r1", "retry")
     assert m.debug_command("r1", "abort")  # before: refused, and the test then waited at its next pause until timeout
     assert json.loads((run.dir / "debug" / "command.json").read_text()) == {"do": "abort", "seq": 4, "test": "TC-1"}
     run.status = "passed"
-    assert not m.debug_command("r1", "abort")  # an ended run is not told anything
+    assert not m.debug_command("r1", "abort")
 
 
 def test_only_known_commands_and_only_skip_when_there_is_a_field(tmp_path):
@@ -68,7 +67,7 @@ def test_only_known_commands_and_only_skip_when_there_is_a_field(tmp_path):
     assert not m.debug_command("r1", "skip") and not m.debug_command("r1", "format-disk")
     assert m.debug_command("r1", "abort") and m.debug_command("r1", "restep")
     run.status = "passed"
-    assert not m.debug_command("r1", "retry")  # an ended run cannot be answered
+    assert not m.debug_command("r1", "retry")
     assert not m.debug_command("nope", "retry")
 
 
@@ -91,7 +90,7 @@ def test_debug_runs_are_for_a_person_on_this_machine_one_test_at_a_time(tmp_path
 
 def test_only_a_run_that_asked_gets_a_debug_folder_whatever_env_says(tmp_path, monkeypatch):
     m = manager(tmp_path)
-    monkeypatch.setenv("debugOnFailure", "true")  # as if .env said so
+    monkeypatch.setenv("debugOnFailure", "true")
     monkeypatch.setenv("debugDir", "/elsewhere")
     asked = pytest_environment(running(m, "r1", debugOnFailure=True), tmp_path)
     assert asked["debugOnFailure"] == "True" or asked["debugOnFailure"].lower() == "true"
@@ -108,7 +107,7 @@ def test_the_number_of_pauses_is_kept_with_the_run(tmp_path):
     run.debug_pauses = 3
     again = run_from_dict(run.to_dict(), run.dir)
     assert again.debug_pauses == 3 and again.paused is None
-    assert PREFIX  # the events travel on the same prefix as the other run events
+    assert PREFIX
 
 
 def test_a_pause_before_a_step_and_its_notes_are_kept_on_the_run(tmp_path):
@@ -125,7 +124,7 @@ def test_a_pause_before_a_step_and_its_notes_are_kept_on_the_run(tmp_path):
                                      "deadline_in": 1800}))
     assert run.paused["info"] == "State saved." and run.paused["deadline_at"] - time.time() > 1700
     assert m.debug_command("r1", "go") and m.debug_command("r1", "savestate") and m.debug_command("r1", "extend")
-    assert m.debug_command("r1", "skip")  # a step can be skipped
+    assert m.debug_command("r1", "skip")
     run.paused["reason"] = "failure"
     assert not m.debug_command("r1", "go")  # "run to the end" is for stopping before steps
 
@@ -161,7 +160,7 @@ def test_a_field_the_page_lacks_is_named_so_it_can_be_added_from_the_pause(tmp_p
         "kind": "page", "label": "Directors", "screen": "Directors", "field": "", "can_skip": False,
         "error": "Failed to generate Actions - No Field Config for: addDirectorship"}))
     assert run.paused["field"] == "addDirectorship" and run.paused["missing_field"] is True
-    assert run.paused["can_skip"] is False and not m.debug_command("r1", "skip")  # nothing to leave out
+    assert run.paused["can_skip"] is False and not m.debug_command("r1", "skip")
     assert m.debug_command("r1", "retry")  # run again once the page has the field
     other = running(m, "r2", debugOnFailure=True)
     m._handle_event(other, json.dumps({"event": "debug", "phase": "paused", "seq": 1, "field": "zip",
@@ -199,7 +198,7 @@ def test_jump_goes_on_from_a_step_in_the_test_and_is_not_for_signing_in(tmp_path
     (run.dir / "debug" / "command.json").unlink()  # the app reads it and removes it; start clean
     for bad in (None, 0, 13, "10", True, 4.5):
         assert not m.debug_command("r1", "jump", bad), bad  # outside the test, or not a step number
-        assert not (run.dir / "debug" / "command.json").exists()  # and nothing is sent
+        assert not (run.dir / "debug" / "command.json").exists()
     assert m.debug_command("r1", "jump", 1) and m.debug_command("r1", "jump", 12)
 
     signing_in = running(m, "r2", debugOnFailure=True)

@@ -19,11 +19,9 @@ logging.basicConfig(
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
 
-# Main logger
 logger = logging.getLogger(__name__)
 logger.setLevel(_log_level())
 
-# Suppress third-party noisy loggers
 logging.getLogger('playwright').setLevel(logging.INFO)
 logging.getLogger('asyncio').setLevel(logging.INFO)
 
@@ -146,7 +144,7 @@ async def action_handler(page, dictionaryContext, action_type, locator=None, ele
             logger.info("gather")
             await Executables.gathersnap(action,  page)
 
-        await check_for_toaster(page)#Checks for toaster notification after an action is completed
+        await check_for_toaster(page)
     return page
 
 async def runCommonAction(browser, page, commonAction):
@@ -168,7 +166,7 @@ async def runCommonAction(browser, page, commonAction):
         with open(screen_config_path, "r", encoding="utf-8-sig") as file:
             screen_config = json.load(file)
         logger.info(f"DEBUG: Loaded JSON for {screen_name} -> {json.dumps(screen_config, indent=2)}")
-        # Local import to prevent circular import issues
+        # avoid a circular import
         from pages.dynamic_page import DynamicPage
         dynamic_page = DynamicPage(page, screen_name, screen_config, browser)
         await dynamic_page.navigate(base_url)
@@ -200,7 +198,7 @@ async def getElementFromListByText(page, locator, text, value):
         logger.info(f"getElement - element text .strip: {elementValue}")
         if (elementValue and value == elementValue):
             logger.info(f"Found element w/ Matching value: {element}")
-            return element  # Return Element if match
+            return element
         else:
             logger.info(f"Failed to find element w/ Matching value: {value} - element: {element}")
     return None
@@ -273,7 +271,7 @@ async def performElementAction(element, action):
     await actionElement.first.click()
 
 async def dump_visible(page, max_text=120):
-    visible = page.locator(":scope *:visible")      # all descendants that are visible
+    visible = page.locator(":scope *:visible")
     count   = await visible.count()
 
     for i in range(count):
@@ -293,13 +291,13 @@ async def dump_visible(page, max_text=120):
 
 
 async def check_element_ready(page, element, target, locator, action_type, formData=None, actionCount=1, action=None):
-    # Returns True if visible and enabled, False if optional field not visible.
+    # True if visible and enabled, False when an optional field is not visible
 
     with allure.step(f"Checking visibility of element: '{target}'"):
         try:
-            timeout = debug_pause.fast_ms(30000) if formData or actionCount == 1 else 100    # Might update this to come dynmically from config?
+            timeout = debug_pause.fast_ms(30000) if formData or actionCount == 1 else 100
 
-            await check_for_toaster(page)#Checks if toaster notification is present before an action
+            await check_for_toaster(page)
 
             await expect(element).to_be_visible(timeout=timeout)
             logger.info(f"Element '{target}' is visible")
@@ -311,11 +309,6 @@ async def check_element_ready(page, element, target, locator, action_type, formD
                 await expect(element).to_be_enabled(timeout=3000)
                 logger.info(f"Element '{target}' is enabled")
 
-            #if is_disabled and action_type != 'save':
-            #    msg = f"Element '{target}' is DISABLED"
-            #    logger.warning(msg)
-            #    allure.attach(msg, name="Disabled Element", attachment_type=allure.attachment_type.TEXT)
-            #    return False
 
             logger.info(f"Element '{target}' is visible and enabled")
             return True
@@ -325,7 +318,6 @@ async def check_element_ready(page, element, target, locator, action_type, formD
             logger.warning(msg)
 
             extra_label = "required-field" if formData or actionCount == 1 else "optional-skip"
-            #if formData or actionCount == 1:
             if formData:
                 await attach_allure_failure_details(
                     page=page,

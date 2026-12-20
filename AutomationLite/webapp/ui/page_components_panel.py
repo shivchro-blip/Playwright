@@ -1,5 +1,4 @@
-"""The page editor's Components section: the shared components a page uses (utils/page_components.py), whether the
-page is itself shared as a component, and moving fields into a new component."""
+"""Page editor's Components section: shared components a page uses, and moving fields into a new one."""
 from __future__ import annotations
 
 from typing import TYPE_CHECKING
@@ -99,7 +98,6 @@ class ComponentsSection:
                             text("div", str(e), "any-err-line")
                     icon_button("x", "Stop using this component", lambda i=i: self.remove(i), "is-32")
 
-    # ───── changes (saved with the page) ─────
 
     def set_component(self, on: bool) -> None:
         if on:

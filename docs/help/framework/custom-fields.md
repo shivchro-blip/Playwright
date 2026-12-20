@@ -423,6 +423,8 @@ Supports `DICT.*` for the `contains` value at execution time.
 
 ### DICT support
 - If `searchValue` contains `DICT.`, it is resolved at execution time.
+- A field with `"within"` (a grid's filter or cell on a page with several grids, a component's field) is looked for inside that container: its locator here is `<within> >> <locator>`.
+- A confirm field whose locator has `{value}` (a grid row field such as `IDLink`) is filled with the searched value, so `"IDFilter|DICT.AppID|IDLink|3"` waits until the row with that id is shown.
 - `confirmFieldLocator` supports embedded tokens like `DICT.SomeKey` and the executor replaces them before locating.
 
 ---

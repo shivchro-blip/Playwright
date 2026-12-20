@@ -51,7 +51,7 @@ def test_after_run_marks_results_and_keeps_profiles(ws):
     assert after_run(run, ws) == 1 and run.results["n"].healed == 1
     saved = json.loads((ws / "Data" / "locatorProfiles" / "S.json").read_text())
     assert saved["Applicant"]["phone"] == {"id": "phone", "label": "Phone", "seen": "t", "run": "r1"}
-    assert len(read_records(run.results_dir, "heals")) == 1  # the broken file is skipped
+    assert len(read_records(run.results_dir, "heals")) == 1
 
 
 def test_pending_groups_accept_keeps_other_keys_and_reject_hides(ws):
@@ -65,7 +65,7 @@ def test_pending_groups_accept_keeps_other_keys_and_reject_hides(ws):
     page = json.loads((ws / "Pages" / "S" / "Applicant.json").read_text())
     assert page["fields"]["zip"] == {"type": "text", "autoGen": "zip", "locator": "#applicantZipCode"}
     with pytest.raises(ValueError, match="no field city"):
-        service.accept(items["city"].key, "ana")  # the page has no city field
+        service.accept(items["city"].key, "ana")
     service.reject(items["city"].key, "ana")
     assert service.pending() == []
     decisions = service.decisions()

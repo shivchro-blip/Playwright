@@ -34,7 +34,7 @@ def test_results_are_told_newest_first_with_the_failing_step_and_reason(tmp_path
     assert tl.entries[0].detail == "step 2 of 2: Payment · Timeout 30000ms"
     assert tl.entries[1].detail == "flaky · passed after 1 retry"
     assert tl.outcomes == ["passed", "passed", "failed"] and tl.pass_rate == 67
-    assert tl.flaky and tl.state == "flaky"  # passed only after a retry
+    assert tl.flaky and tl.state == "flaky"
 
 
 def test_heals_fallbacks_quarantine_and_edits_join_the_story(tmp_path):

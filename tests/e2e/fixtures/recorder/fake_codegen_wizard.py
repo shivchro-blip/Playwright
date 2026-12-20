@@ -1,5 +1,4 @@
-"""Stands in for `playwright codegen` on the wizard fixture page: a three-screen flow written the way codegen
-writes it when started with --test-id-attribute data-attribute-id."""
+"""Stands in for `playwright codegen` on the wizard page, as written with --test-id-attribute data-attribute-id."""
 import sys
 from pathlib import Path
 

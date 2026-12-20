@@ -50,7 +50,7 @@ The page now has every field of `Header` under its own name, plus `mailing.stree
 |---|---|
 | `component` | The component's name (its file name without `.json`). A plain string is the same as `{"component": "..."}`. |
 | `prefix` | Optional. The fields are named `prefix.field` on this page. Needed when a page uses one component twice. |
-| `within` | Optional. A CSS or XPath locator of the container: the component's fields are looked for only inside it, so the same component can sit on one page twice. |
+| `within` | Optional. A CSS or XPath locator of the container: the component's fields are looked for only inside it, so the same component can sit on one page twice. A page's own field can carry `within` too (the page builder sets it on each field of a grid when a page has several). |
 
 A field of the page's own with the same name as a component's field replaces it on that page (for a page where
 one locator differs).

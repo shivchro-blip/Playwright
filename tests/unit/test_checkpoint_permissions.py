@@ -1,5 +1,4 @@
-"""Saved browser states hold the tested site's session cookies: the file must be created private, not made private
-after it was written."""
+"""Saved browser states hold session cookies: created private, not chmod-ed after writing."""
 import asyncio
 import os
 import stat
@@ -35,7 +34,7 @@ def test_the_state_file_is_created_readable_by_this_account_only(tmp_path: Path,
         return real_open(path, flags, mode, *a, **k)
 
     monkeypatch.setattr(checkpoints.os, "open", recording_open)
-    old_umask = os.umask(0)  # the worst case: nothing taken away at creation
+    old_umask = os.umask(0)
     try:
         path = asyncio.run(checkpoints.save_checkpoint(tmp_path, "TC-1", 2, FakePage()))
     finally:

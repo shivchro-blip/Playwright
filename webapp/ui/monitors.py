@@ -1,4 +1,3 @@
-"""Monitors tab: journeys checked every few minutes on an environment, with uptime, incidents and alerts."""
 from __future__ import annotations
 
 from typing import Callable
@@ -135,7 +134,6 @@ class MonitorsPanel:
                                                   on_click=lambda rid=inc["run"]: self.on_watch(rid)) \
                                             .props("flat dense no-caps").classes("any-btn mono")
 
-    # ───── actions ─────
 
     def check(self, mid: str) -> None:
         monitor = self.svc.monitors.store.get(mid)
@@ -166,7 +164,7 @@ class MonitorsPanel:
             return
         channels0 = {c["type"]: c for c in (existing.channels if existing else [])}
         lookup = svc.monitors.notifier.lookup
-        # at the page's top level: the view that opened it refreshes on live updates, which would remove it
+        # top level: the opening view refreshes on live updates and would remove it
         with ui.context.client.layout, ui.dialog() as dialog, ui.card().classes("any-app any-dialog w-[40rem]").props(
                 'role="dialog" aria-label="Monitor"'):
             text("h2", f"Edit {existing.name}" if existing else "New monitor", "any-title")
@@ -234,8 +232,7 @@ class MonitorsPanel:
                     .props('data-testid="mon-save"').classes("any-primary")
         choice = await dialog
         dialog.delete()
-        # go on in the page's layout: the button that opened the dialog may have been redrawn meanwhile (a check
-        # finished), and a notice or a confirm made in its place would fail
+        # page layout: the opening button may have been redrawn meanwhile (a check finished)
         with client.layout:
             if choice == "delete" and existing:
                 from webapp.ui.generator import confirm

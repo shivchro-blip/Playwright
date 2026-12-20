@@ -1,5 +1,4 @@
-"""Map tab: the system's screens and how the tests move between them, colored by how well each screen is tested
-(webapp/services/app_map.py), with the screens that need attention listed first."""
+"""Map tab: the system's screens and how tests move between them, colored by how well each is tested."""
 from __future__ import annotations
 
 from typing import Callable

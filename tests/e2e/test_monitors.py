@@ -56,7 +56,7 @@ def test_a_monitor_checks_journeys_and_shows_uptime_and_incidents(workspace: Pat
         assert status == 201 and run["trigger"] == "monitor:dev-watch"
         assert sorted(run["config"]["test_ids"]) == ["TC-SMOKE-001-Search", "TC-SMOKE-004-MissingElement"]
         assert run["config"]["browsers"] == ["chromium"]
-        assert call(url, "api/monitors/dev-watch/check", "POST")[0] == 409  # never two checks at once
+        assert call(url, "api/monitors/dev-watch/check", "POST")[0] == 409
         summary = wait_for_check(url, "dev-watch", 1)
         states = {j["id"]: j for j in summary["journeys"]}
         assert states["search"]["state"] == "up" and states["search"]["uptime"]["24h"] == 100
@@ -77,18 +77,16 @@ def test_a_monitor_checks_journeys_and_shows_uptime_and_incidents(workspace: Pat
             expect(page.get_by_test_id("monitor-uptime-dev-watch-broken-24h")).to_have_text("0%")
             expect(page.get_by_test_id("monitor-incidents-dev-watch")).to_contain_text("ongoing")
 
-            # a second check from the tab: the page follows it without a reload
             page.get_by_test_id("monitor-check-dev-watch").click()
             expect(page.get_by_text("Checking now")).to_be_visible()
             expect(page.get_by_test_id("monitor-uptime-dev-watch-search-24h")).to_have_text("100%")
             wait_for_check(url, "dev-watch", 2)
             expect(page.get_by_test_id("monitor-busy-dev-watch")).to_have_count(0, timeout=15000)
 
-            # edit: turn it on every 10 minutes, from the dialog. The check's history lands just after the run ends
-            # and redraws the monitor (live updates): a click on the old Edit button in that moment is lost, so
-            # click again until the dialog is open
+            # the check's history redraws the monitor just after the run: a click on the old Edit button is lost, so
+            # retry
             for _ in range(5):
-                if page.get_by_test_id("mon-every").count():  # a slow first click opened it after all
+                if page.get_by_test_id("mon-every").count():
                     break
                 page.get_by_test_id("monitor-edit-dev-watch").click()
                 try:
@@ -103,7 +101,6 @@ def test_a_monitor_checks_journeys_and_shows_uptime_and_incidents(workspace: Pat
             expect(page.get_by_text("Saved Dev watch")).to_be_visible()
             expect(page.get_by_test_id("monitor-every-dev-watch")).to_have_text("every 10 min")
 
-            # the journey dialog has the safe-to-monitor switch
             page.get_by_role("tab", name="Journeys").click()
             page.get_by_test_id("journey-edit-writes").click()
             expect(page.get_by_test_id("jr-monitor-safe")).to_have_attribute("aria-checked", "false")
@@ -113,6 +110,6 @@ def test_a_monitor_checks_journeys_and_shows_uptime_and_incidents(workspace: Pat
         saved = json.loads((workspace / "Data" / "monitors.json").read_text(encoding="utf-8"))["monitors"][0]
         assert (saved["every"], saved["enabled"], saved["journeys"]) == (10, True, ["search", "broken"])
         history = json.loads((tmp_path / "monitors" / "dev-watch.json").read_text(encoding="utf-8"))
-        assert len(history["checks"]) >= 2 and len(history["incidents"]) == 1  # still down: one incident, not two
+        assert len(history["checks"]) >= 2 and len(history["incidents"]) == 1
         assert call(url, "api/monitors/dev-watch", "DELETE")[0] == 200
         assert call(url, "api/monitors/dev-watch")[0] == 404

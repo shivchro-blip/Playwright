@@ -1,15 +1,6 @@
-"""The results index: runs and their test results in SQLite, so questions about history are queries, not loops.
+"""Results index: runs and test results in SQLite, so history questions are indexed queries.
 
-Every analytic (journey status, trends, flaky tests, a test's recent results, the instance summary) used to walk
-every run the app holds in memory and keep the few it needed. The index keeps one row per run (its system,
-environment, status, trigger, times, and its run.json as saved) and one row per test result (test, browser, outcome,
-duration), so "the finished runs of system S on env E since Monday" or "TC-12's last 10 results" read a handful of
-rows through an index whatever the history holds.
-
-Run folders stay the source of truth: the index is rebuilt from them when it is missing, brought up to date at
-start-up for folders that changed, written on every save, and a deleted run is removed from both. A run read back
-from the index is the run as saved in run.json (webapp.services.run_manager.run_from_dict). Python's own sqlite3,
-no server; the schema carries a version and migrations run in order on open.
+Run folders stay the source of truth: the index is rebuilt or synced from them and updated on every save.
 """
 from __future__ import annotations
 
@@ -69,8 +60,6 @@ class ResultsIndex:
         with self._lock:
             self._db.close()
 
-    # ───── writing ─────
-
     def put(self, run, source_mtime: int = 0) -> None:
         """Insert or replace a run and its results (call after its run.json is written)."""
         data = run.to_dict()
@@ -121,8 +110,6 @@ class ResultsIndex:
             self.remove(gone)
             counts["removed"] += 1
         return counts
-
-    # ───── reading ─────
 
     def runs(self, system: str | None = None, env: str | None = None, *, runs_dir: Path | None = None,
              **filters) -> list:

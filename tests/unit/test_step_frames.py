@@ -1,4 +1,3 @@
-"""Step time travel: the frames a run saved, the last passing run, and where two runs part."""
 from __future__ import annotations
 
 import json

@@ -1,7 +1,4 @@
-"""The panel shown while a run waits (pause on failure, or stepping through: utils/debug_pause.py): what failed and
-where, or which step is next, the page as it was, a way to the test case and the page to fix, a way to fix on the live
-page, how long it will wait, what was saved since, and what to do next. Used by Control and by the Generator's run
-panel."""
+"""Panel shown while a run waits (pause on failure or stepping). Used by Control and the Generator's run panel."""
 from __future__ import annotations
 
 import time
