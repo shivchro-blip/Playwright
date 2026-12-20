@@ -56,7 +56,7 @@ def test_both_names_answer_with_the_version_header(tmp_path, monkeypatch):
         assert v1.headers["X-API-Version"] == legacy.headers["X-API-Version"] == "1"
         assert client.get("/api/v1/runs").json() == client.get("/api/runs").json() == []
         schema_paths = client.get("/openapi.json").json()["paths"]
-        assert "/api/v1/runs" in schema_paths and "/api/runs" not in schema_paths  # the docs show v1
+        assert "/api/v1/runs" in schema_paths and "/api/runs" not in schema_paths
     finally:
         settings_module.get_settings.cache_clear()
         state_module.services.cache_clear()

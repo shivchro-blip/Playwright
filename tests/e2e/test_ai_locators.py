@@ -14,4 +14,4 @@ def test_counts_on_saved_html_and_live_capture(site_url):
                                 {"locator": "input", "index": 1}, {"locator": "##bad["}, {}])[:4] == [1, 1, 3, 1]
     live = check_locator(f"{site_url}/index.html", {"locator": "#gone"}, capture_html=True)
     assert live.ok and live.count == 0 and 'id="q"' in live.html
-    assert check_locator(f"{site_url}/index.html", {"locator": "#q"}).html == ""  # only when asked
+    assert check_locator(f"{site_url}/index.html", {"locator": "#q"}).html == ""

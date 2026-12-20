@@ -1,8 +1,4 @@
-"""The calls a remote runner makes to this app (see webapp/services/runners.py and webapp/runner_agent.py).
-
-Each call carries the runner's token (Authorization: Bearer apr_...). A runner can only touch the run it claimed.
-Secrets typed into the app for a run (login values) go to the runner in the claim response, so use HTTPS.
-"""
+"""Calls a remote runner makes to this app; each carries the runner's token and may only touch the run it claimed."""
 from __future__ import annotations
 
 import logging
@@ -42,13 +38,13 @@ def runner_name(request: Request) -> str:
     while recent and now - recent[0] > WINDOW:
         recent.popleft()
     if recent is not None and not recent:
-        del _failures[client]  # nothing recent: forget the client
+        del _failures[client]
     elif recent and len(recent) >= MAX_FAILURES:
         raise HTTPException(429, "Too many refused tokens; wait a few minutes.")
     auth = request.headers.get("authorization", "")
     name = services().runners.by_token(auth[7:].strip()) if auth.lower().startswith("bearer ") else None
     if not name:
-        if len(_failures) >= MAX_TRACKED:  # drop everything older than the window before tracking more
+        if len(_failures) >= MAX_TRACKED:
             for key in [k for k, q in _failures.items() if not q or now - q[-1] > WINDOW]:
                 del _failures[key]
         _failures[client].append(now)

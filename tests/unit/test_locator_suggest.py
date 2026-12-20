@@ -39,7 +39,7 @@ def test_the_label_text_still_matches_when_the_locator_is_gone():
     found = best("Submit", {"role": "button", "name": "Submit"})
     assert found.cfg["name"] == "Submit application"
     unrelated = rank("birthDate", {"locator": "#dob"}, CANDIDATES)
-    assert unrelated == []  # nothing on the page looks like it
+    assert unrelated == []
 
 
 def test_elements_a_working_field_already_uses_are_not_offered():

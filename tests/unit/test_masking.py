@@ -27,10 +27,10 @@ def test_default_masks_ssns_and_valid_cards_only(tmp_path):
 
 
 @pytest.mark.parametrize("text", [
-    "run 20261105-130055-8e12 finished",          # run id with dashes
+    "run 20261105-130055-8e12 finished",
     "stamp 20261105130055 taken",                  # 14 digits that are not a card prefix
     "card 4111111111111112",                       # fails the Luhn check
-    "id 1234-56-78901",                            # not the SSN shape
+    "id 1234-56-78901",
     "port 8080, 12 tests, 1500.5s",
     "zip 78701 and 123456789",                     # 9 digits are only masked when routing is on
 ])
@@ -43,7 +43,7 @@ def test_routing_numbers_are_opt_in_and_checked(tmp_path):
     m = masker(tmp_path, {"builtin": ["routing"]})
     assert m.mask("routing 021000021 x") == "routing [routing *****0021] x"
     assert m.mask("not 123456789") == "not 123456789"  # fails the checksum
-    assert m.mask("ssn 123-45-6789") == "ssn 123-45-6789"  # only the listed rules run
+    assert m.mask("ssn 123-45-6789") == "ssn 123-45-6789"
 
 
 def test_custom_patterns_and_an_empty_builtin_list(tmp_path):

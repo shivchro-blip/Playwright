@@ -18,8 +18,6 @@ def by_name(draft: hp.PageDraft) -> dict[str, hp.FieldDraft]:
     return {f.name: f for f in draft.fields}
 
 
-# ───────────── the locators and settings a person wrote by hand ─────────────
-
 def test_yes_no_questions_are_two_label_clicks_named_from_the_sites_id():
     fields = by_name(page("consent_statements"))
     assert fields["HasBalance_Yes"].cfg == {
@@ -107,8 +105,6 @@ def test_selects_keep_their_options_and_skip_the_placeholder_ones():
     assert dob.options == [("2026", "2026")]  # "YYYY" is a prompt, not a choice
 
 
-# ───────────── the page name, the button, the notes ─────────────
-
 def test_the_page_name_comes_from_the_heading_and_the_button_from_the_button_container():
     d = page("membership")
     assert d.page_name == "Membership" and d.common_action == "Save and continue"
@@ -143,7 +139,7 @@ def test_required_fields_no_rule_fits_are_listed_not_guessed():
     html = ('<div data-attributeid="LSI_AB_Widget" class="rn_OpaControl required"><label for="w">Widget colour</label>'
             '<input id="w" type="text" name="w" aria-required="true"></div>')
     d = hp.build(html)
-    assert d.form_data() == {}  # nothing to fill it with
+    assert d.form_data() == {}
     assert any("Widget" in n and "no autoGen" in n for n in d.notes)
 
 
@@ -153,8 +149,6 @@ def test_a_list_with_add_new_links_is_reported_not_read():
             '<div data-attributeid="LSI_AB_Name" class="rn_OpaControl"><input type="text" name="n"></div>')
     assert any("Add New" in n for n in hp.build(html).notes)
 
-
-# ───────────── the steps ─────────────
 
 def test_the_main_step_answers_no_and_fills_what_the_page_requires_and_shows():
     d = page("company_details")
@@ -201,8 +195,6 @@ def test_the_page_json_has_only_what_the_framework_reads():
     assert list(only["fields"]) == ["PersonLastName"]
 
 
-# ───────────── pages that are not like that ─────────────
-
 def test_nothing_in_the_html_says_so():
     d = hp.build("<p>nothing to fill in here</p>")
     assert d.fields == [] and any("No fields" in n for n in d.notes)
@@ -227,8 +219,6 @@ def test_untidy_html_is_read_without_failing():
             '<input id=a type=text name=a aria-required=true><div><span>unclosed')
     assert hp.build(html).fields[0].cfg["locator"] == "[data-attributeid='LSI_AB_A'] input"
 
-
-# ───────────── conventions ─────────────
 
 def test_the_opa_profile_is_chosen_when_the_html_looks_like_the_site():
     assert pc.detect('<div class="rn_OpaControl">')["name"] == "OPA"
@@ -288,8 +278,6 @@ def test_the_dialog_renames_fields_in_a_step_without_touching_the_values():
     assert renamed({"A_No": "click", "B": None, "C": "NY"}, {"A_No": "Taxed_No", "B": "Email"}) == \
         {"Taxed_No": "click", "Email": None, "C": "NY"}
 
-
-# ───────────── Angular sites: field names, generated ids, grids ─────────────
 
 ANGULAR_FORM = (
     '<app-root ng-version="21.0.0"><div class="col-4"><kendo-datepicker formcontrolname="birthDate" '
@@ -353,9 +341,14 @@ def test_a_grid_gives_filters_cells_a_row_picker_and_its_action_icons():
     assert fields["SubmitDateFilter"].cfg["typeKeys"] is True  # a date picker component around the input
     assert fields["ID"].cfg == {"locator": ".k-grid [aria-rowindex='4'] [aria-colindex='2']", "type": "text",
                                 "index": "0"}
-    assert fields["SelectRow"].cfg == {"locator": ".k-grid tr:has-text('{value}') label.mdc-label", "type": "click"}
+    assert fields["SelectRow"].cfg == {"locator": ".k-grid tr:has(:text-is('{value}')) label.mdc-label",
+                                       "type": "click", "index": "0"}
     assert fields["SelectRow"].kind == "row"
-    assert fields["Edit"].cfg == {"locator": ".k-grid [title='Edit']", "type": "button", "index": "0"}
+    # what is done to a row is found by a cell's exact text, as the hand-written pages do: "Edit": "DICT.InitAppID"
+    assert fields["Edit"].cfg == {"locator": ".k-grid tr:has(:text-is('{value}')) [title='Edit']", "type": "button",
+                                  "index": "0"}
+    assert fields["IDLink"].cfg == {"locator": ".k-grid tr:has(:text-is('{value}')) [aria-colindex='2'] a",
+                                    "type": "link", "index": "0"}
 
 
 def test_grid_controls_are_not_read_a_second_time_as_form_fields():
@@ -408,8 +401,6 @@ def test_a_loading_indicator_is_reported():
     assert any("loading indicator" in n for n in hp.build(WIDGETS).notes)
     assert not any("loading indicator" in n for n in hp.build(GRID).notes)
 
-
-# ───────────── Angular screens with sections, read-only values, tabs, buttons and several grids ─────────────
 
 PREVIEW = (
     '<app-root ng-version="21.0.0"><h1 class="page-header">Application Details: Grocery Store: NA-0081-24-311444</h1>'
@@ -480,14 +471,40 @@ def test_buttons_are_fields_and_the_step_ends_with_the_forward_one():
     assert d.steps() == [{"screen": "ApplicationDetails", "formData": {"Next": "click"}}]
 
 
-def test_several_grids_are_held_by_a_column_only_they_have_else_by_position_and_named_by_section():
+def test_several_grids_each_give_fields_inside_the_grid_they_belong_to_named_by_its_section_title():
     fields = by_name(hp.build(PREVIEW))
-    assert fields["FeesInformationLicenseName"].cfg["locator"] == \
-        ".k-grid:has([role='columnheader'][aria-label='License Name']) [aria-rowindex='2'] [aria-colindex='2']"
-    # every column of the Feedback grid is also in the Fees grid: it is held by its position among the grids
-    assert fields["FeedbackCommentsFilter"].cfg["locator"] == \
-        ":nth-match(.k-grid, 2) [aria-rowindex='2'] [aria-colindex='2'] [aria-label='Comments Filter']"
+    fees = fields["FeesInformationLicenseName"].cfg
+    assert fees["locator"] == "[aria-rowindex='2'] [aria-colindex='2']"
+    assert fees["within"] == "xpath=//*[normalize-space()='Fees Information']/following::kendo-grid[1]"
+    feedback = fields["FeedbackCommentsFilter"].cfg
+    assert feedback["locator"] == "[aria-rowindex='2'] [aria-colindex='2'] [aria-label='Comments Filter']"
+    assert feedback["within"] == "xpath=//*[normalize-space()='Feedback']/following::kendo-grid[1]"
     assert "FeesInformation" not in fields and "Feedback" not in fields  # "#" is not a column to read
+
+
+def _grid(columns, rows=()):
+    head = "".join(f'<th role="columnheader" aria-colindex="{i}" aria-label="{c}">{c}</th>'
+                   for i, c in enumerate(columns, 1))
+    body = "".join(f'<tr role="row" aria-rowindex="{n}">'
+                   + "".join(f'<td role="gridcell" aria-colindex="{i}">{v}</td>' for i, v in enumerate(r, 1))
+                   + "</tr>" for n, r in enumerate(rows, 2))
+    return (f'<kendo-grid class="k-grid"><div role="grid"><table><thead><tr role="row" aria-rowindex="1">{head}'
+            f'</tr></thead><tbody>{body}</tbody></table></div></kendo-grid>')
+
+
+def test_a_grid_in_a_component_of_its_own_is_held_by_that_component():
+    html = ('<app-root ng-version="21"><app-fee-grid>' + _grid(["Fee"], [["10"]]) + '</app-fee-grid>'
+            '<app-document-grid>' + _grid(["File"], [["a.pdf"]]) + '</app-document-grid></app-root>')
+    fields = by_name(hp.build(html))
+    assert fields["FeeGridFee"].cfg["within"] == "app-fee-grid .k-grid"
+    assert fields["DocumentGridFile"].cfg["within"] == "app-document-grid .k-grid"
+
+
+def test_grids_with_no_title_are_held_by_a_column_only_they_have_else_by_position():
+    html = ('<app-root ng-version="21">' + _grid(["Name", "Fee"], [["x", "1"]]) + _grid(["Name"], [["y"]])
+            + '</app-root>')
+    within = sorted({f.cfg["within"] for f in hp.build(html).fields})
+    assert within == [".k-grid:has([role='columnheader'][aria-label='Fee'])", ":nth-match(.k-grid, 2)"]
 
 
 def test_a_grid_with_no_records_gives_its_filters_and_says_so_and_a_footer_is_not_a_data_row():
@@ -502,3 +519,147 @@ def test_a_field_name_starts_with_a_letter():
             'aria-rowindex="2" class="k-filter-row"><td aria-colindex="8" aria-label="500\' Filter">'
             '<input aria-label="500\' Filter"></td></tr></table></div></kendo-grid></app-root>')
     assert [f.name for f in hp.build(html).fields] == ["Field500Filter"]
+
+
+DASHBOARD = (
+    '<app-root ng-version="21.0.0"><app-header><nav class="navbar"><a class="nav-link" id="menu46">LICENSING</a>'
+    '<a class="dropdown-item">Examiner Workload</a></nav></app-header>'
+    '<h1>My Dashboard / Examiner\'s Supervisor</h1>'
+    '<div class="list-group"><a class="list-group-item">New Application</a></div>'
+    '<kendo-grid class="k-grid"><div role="grid"><table><thead><tr role="row" aria-rowindex="1">'
+    '<th role="columnheader" aria-colindex="1" aria-label="Select"></th>'
+    '<th role="columnheader" aria-colindex="2" aria-label="ID"></th>'
+    '<th role="columnheader" aria-colindex="3" aria-label="Actions"></th></tr>'
+    '<tr class="k-filter-row" role="row" aria-rowindex="2">'
+    '<td aria-colindex="1" aria-label="Select Filter"><input type="checkbox" id="mat-mdc-checkbox-0-input">'
+    '<label class="mdc-label" for="mat-mdc-checkbox-0-input"></label></td>'
+    '<td aria-colindex="2" aria-label="ID Filter"><input aria-label="ID Filter">'
+    '<kendo-dropdownlist role="combobox" aria-label="Filter cell operators for ID"></kendo-dropdownlist></td></tr>'
+    '</thead><tbody>'
+    '<tr class="k-master-row" role="row" aria-rowindex="3"><td role="gridcell" aria-colindex="1"></td>'
+    '<td role="gridcell" aria-colindex="2"><a class="lnk">NA-1</a><span title="offPremises" class="fas"></span></td>'
+    '<td role="gridcell" aria-colindex="3"><span title="Edit" class="grid-action-icons"></span></td></tr>'
+    '<tr class="k-master-row" role="row" aria-rowindex="4"><td role="gridcell" aria-colindex="1"></td>'
+    '<td role="gridcell" aria-colindex="2"><a class="lnk">NA-2</a><span title="Hearing Completed"></span></td>'
+    '<td role="gridcell" aria-colindex="3"><span title="Edit" class="grid-action-icons"></span>'
+    '<span title="Claim" class="grid-action-icons"></span></td></tr>'
+    '</tbody></table></div><kendo-pager><button title="Go to the next page" class="k-pager-nav"></button>'
+    '<button title="Page 2">2</button><kendo-dropdownlist role="combobox" aria-label="items per page">'
+    '</kendo-dropdownlist></kendo-pager></kendo-grid>'
+    '<div class="form-title"><span>Business</span></div><i title="Edit" class="fas"></i>'
+    '<div class="form-title"><span>Landlord</span></div><i title="Edit" class="fas"></i>'
+    '<div role="dialog"><button>Yes</button></div>'
+    '<input type="date" name="eventDate"><kendo-maskedtextbox><input name="phone"></kendo-maskedtextbox>'
+    '<app-unsaved-pop-up-page></app-unsaved-pop-up-page></app-root>')
+
+
+def test_what_is_done_to_a_row_is_found_by_the_rows_text_from_every_row():
+    fields = by_name(hp.build(DASHBOARD))
+    assert fields["Edit"].cfg == {"locator": ".k-grid tr:has(:text-is('{value}')) [title='Edit']", "type": "button",
+                                  "index": "0"}
+    assert fields["Claim"].cfg["locator"] == ".k-grid tr:has(:text-is('{value}')) [title='Claim']"  # only on row 2
+    assert fields["HearingCompletedIcon"].kind == "row"
+    assert fields["IDLink"].cfg == {"locator": ".k-grid tr:has(:text-is('{value}')) [aria-colindex='2'] a",
+                                    "type": "link", "index": "0"}
+
+
+def test_the_filter_row_gives_select_all_and_each_filters_operator():
+    fields = by_name(hp.build(DASHBOARD))
+    assert fields["SelectAll"].cfg == {
+        "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] label.mdc-label", "type": "click"}
+    assert fields["IDFilterOperator"].cfg == {
+        "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] kendo-dropdownlist[role='combobox']",
+        "type": "dropdown"}
+
+
+def test_the_pager_is_read_with_its_grid():
+    fields = by_name(hp.build(DASHBOARD))
+    assert fields["NextPage"].cfg == {"locator": ".k-grid [title='Go to the next page']", "type": "button"}
+    assert fields["GoToPage"].cfg["locator"] == ".k-grid [title='Page {value}']"
+    assert fields["ItemsPerPage"].cfg == {"locator": ".k-grid [aria-label='items per page']", "type": "dropdown"}
+
+
+def test_links_and_titled_icons_are_fields_named_by_their_section_when_repeated():
+    fields = by_name(hp.build(DASHBOARD))
+    assert fields["NewApplication"].cfg["type"] == "link"
+    assert fields["BusinessEditIcon"].cfg == {"locator": "i[title='Edit']", "type": "button", "index": "0"}
+    assert fields["LandlordEditIcon"].cfg["index"] == "1"
+
+
+def test_the_navigation_menu_is_left_out_and_said_so():
+    d = hp.build(DASHBOARD)
+    assert "LICENSING" not in by_name(d) and "ExaminerWorkload" not in by_name(d)
+    assert any("navigation menu (2 links" in n for n in d.notes)
+
+
+def test_a_dialogs_buttons_are_held_by_the_dialog_and_an_empty_dialog_is_reported():
+    d = hp.build(DASHBOARD)
+    assert by_name(d)["DialogYes"].cfg["locator"].startswith("[role='dialog'] button:text-is('Yes')")
+    assert any("app-unsaved-pop-up-page" in n for n in d.notes)
+
+
+def test_the_page_title_is_checked_by_the_run():
+    assert hp.build(DASHBOARD).page_json()["titleContains"] == "My Dashboard / Examiner's Supervisor"
+    assert hp.build(PREVIEW).title == {"titleLocator": "h1.page-header", "titleContains": "Application Details"}
+
+
+def test_a_native_date_takes_an_iso_date_and_a_masked_box_is_typed():
+    fields = by_name(hp.build(DASHBOARD))
+    assert fields["EventDate"].cfg == {"locator": "input[name='eventDate']", "type": "text",
+                                       "autoGen": "getDateBetween(-30, 0, '%Y-%m-%d')"}
+    assert fields["Phone"].cfg["typeKeys"] is True
+
+
+KENDO_FORM = (
+    '<app-root ng-version="21.0.0">'
+    '<kendo-combobox formcontrolname="county"><input class="k-input-inner" role="combobox" id="k-11aa22bb-1">'
+    '</kendo-combobox>'
+    '<kendo-autocomplete formcontrolname="city"><input aria-autocomplete="list"></kendo-autocomplete>'
+    '<kendo-multiselect formcontrolname="counties"><input class="k-input-inner" role="combobox"></kendo-multiselect>'
+    '<mat-select formcontrolname="roles" role="combobox" aria-multiselectable="true"></mat-select>'
+    '<select name="languages" multiple><option value="en">English</option></select>'
+    '<kendo-datepicker formcontrolname="eventDate"><kendo-dateinput><input role="combobox"></kendo-dateinput>'
+    '</kendo-datepicker>'
+    '<kendo-timepicker formcontrolname="startTime"><kendo-dateinput><input role="combobox"></kendo-dateinput>'
+    '</kendo-timepicker>'
+    '<kendo-datetimepicker formcontrolname="hearingAt"><kendo-dateinput><input role="combobox"></kendo-dateinput>'
+    '</kendo-datetimepicker>'
+    '<div class="form-title"><span>Documents</span></div>'
+    '<kendo-upload><div class="k-upload"><input type="file" id="k-33cc44dd-1" tabindex="-1" aria-hidden="true">'
+    '</div></kendo-upload>'
+    '<kendo-upload><div class="k-upload"><input type="file" id="k-33cc44dd-2" tabindex="-1" aria-hidden="true">'
+    '</div></kendo-upload>'
+    '<input type="file" formcontrolname="file"></app-root>')
+
+
+def test_a_box_you_type_in_to_pick_from_a_list_is_a_dropdown_not_a_text_box():
+    fields = by_name(hp.build(KENDO_FORM))
+    assert fields["CountyDropdown"].cfg == {"locator": "[formcontrolname='county'] [role='combobox']",
+                                            "type": "dropdown"}
+    assert fields["CityDropdown"].cfg == {"locator": "[formcontrolname='city'] input", "type": "dropdown"}
+    assert "County" not in fields and "City" not in fields  # not read a second time as text
+
+
+def test_a_multiselect_is_a_dropdown_that_takes_several_options():
+    d = hp.build(KENDO_FORM)
+    fields = by_name(d)
+    assert fields["CountiesDropdown"].cfg["type"] == "dropdown" and "several" in fields["CountiesDropdown"].label
+    assert "several" in fields["RolesDropdown"].label
+    assert any("CountiesDropdown" in n and "A|B" in n for n in d.notes)
+    assert "several" in fields["Languages"].label and fields["Languages"].cfg["type"] == "select"
+
+
+def test_dates_times_and_date_times_are_typed_with_a_value_of_their_kind():
+    fields = by_name(hp.build(KENDO_FORM))
+    assert fields["EventDate"].cfg == {"locator": "[formcontrolname='eventDate'] input", "type": "text",
+                                       "typeKeys": True, "autoGen": "getDateBetween(-30, 0, '%m/%d/%Y')"}
+    assert fields["StartTime"].cfg["autoGen"] == "getDateBetween(0, 0, '%I:%M %p')"
+    assert fields["HearingAt"].cfg["autoGen"] == "getDateBetween(-30, 0, '%m/%d/%Y %I:%M %p')"
+
+
+def test_a_kendo_uploads_hidden_input_is_held_by_its_component_and_position():
+    fields = by_name(hp.build(KENDO_FORM))
+    assert fields["DocumentsUpload"].cfg == {"locator": "kendo-upload input[type='file']", "type": "document",
+                                             "autoGen": "document", "index": "0"}
+    assert fields["DocumentsUpload2"].cfg["index"] == "1"
+    assert fields["File"].cfg == {"locator": "[formcontrolname='file']", "type": "document", "autoGen": "document"}

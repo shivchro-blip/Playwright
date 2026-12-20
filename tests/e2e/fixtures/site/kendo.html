@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kendo</title>
+<style>
+  .popup { position: absolute; background: #fff; border: 1px solid #999; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<app-root ng-version="21.0.0">
+<h1 class="page-header">Application Review</h1>
+
+<div class="form-title"><span>License</span></div>
+<label for="licType">License Type</label>
+<kendo-dropdownlist id="licType" role="combobox" aria-label="License Type" aria-expanded="false" tabindex="0"
+                    data-options="Retail|Wholesale|Retail Plus"><span class="k-input-value-text">Select</span></kendo-dropdownlist>
+<label for="county">County</label>
+<kendo-combobox><input id="county" role="combobox" aria-label="County" aria-expanded="false" autocomplete="off"
+                       data-options="Albany|Allegany|Bronx"></kendo-combobox>
+<label for="endorse">Endorsements</label>
+<kendo-multiselect><input id="endorse" role="combobox" aria-label="Endorsements" aria-expanded="false"
+                          data-options="Beer|Wine|Cider" data-multiple="true"></kendo-multiselect>
+
+<div class="form-title"><span>Documents</span></div>
+<app-document-grid>
+<kendo-grid class="k-grid">
+  <div role="grid"><table>
+    <thead>
+      <tr role="row" aria-rowindex="1">
+        <th role="columnheader" aria-colindex="1" aria-label="Select"></th>
+        <th role="columnheader" aria-colindex="2" aria-label="Name">Name</th>
+        <th role="columnheader" aria-colindex="3" aria-label="Type">Type</th>
+        <th role="columnheader" aria-colindex="4" aria-label="Actions">Actions</th>
+      </tr>
+      <tr class="k-filter-row" role="row" aria-rowindex="2">
+        <td aria-colindex="2" aria-label="Name Filter"><input aria-label="Name Filter" class="filter"></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr role="row" aria-rowindex="3"><td role="gridcell" aria-colindex="1"><input type="checkbox" aria-label="Select row"></td>
+        <td role="gridcell" aria-colindex="2">Alpha</td><td role="gridcell" aria-colindex="3">License</td>
+        <td role="gridcell" aria-colindex="4"><button title="View" class="grid-action-icons">v</button></td></tr>
+      <tr role="row" aria-rowindex="4"><td role="gridcell" aria-colindex="1"><input type="checkbox" aria-label="Select row"></td>
+        <td role="gridcell" aria-colindex="2">Alpha</td><td role="gridcell" aria-colindex="3">Bond</td>
+        <td role="gridcell" aria-colindex="4"><button title="View" class="grid-action-icons">v</button></td></tr>
+      <tr role="row" aria-rowindex="5"><td role="gridcell" aria-colindex="1"><input type="checkbox" aria-label="Select row"></td>
+        <td role="gridcell" aria-colindex="2">Delta</td><td role="gridcell" aria-colindex="3">Bond</td>
+        <td role="gridcell" aria-colindex="4"><button title="View" class="grid-action-icons">v</button></td></tr>
+    </tbody>
+  </table></div>
+</kendo-grid>
+</app-document-grid>
+
+<div class="form-title"><span>Fees Information</span></div>
+<kendo-grid class="k-grid" id="fees-grid">
+  <div role="grid"><table>
+    <thead>
+      <tr role="row" aria-rowindex="1">
+        <th role="columnheader" aria-colindex="1" aria-label="#">#</th>
+        <th role="columnheader" aria-colindex="2" aria-label="Name">Name</th>
+        <th role="columnheader" aria-colindex="3" aria-label="Fee">Fee</th>
+        <th role="columnheader" aria-colindex="4" aria-label="Actions">Actions</th>
+      </tr>
+      <tr class="k-filter-row" role="row" aria-rowindex="2">
+        <td aria-colindex="2" aria-label="Name Filter"><input aria-label="Name Filter" class="filter"></td>
+      </tr>
+    </thead>
+    <tbody>
+      <tr role="row" aria-rowindex="3"><td role="gridcell" aria-colindex="1">1</td>
+        <td role="gridcell" aria-colindex="2"><a href="#">Alpha</a></td>
+        <td role="gridcell" aria-colindex="3">10</td>
+        <td role="gridcell" aria-colindex="4"><button title="View" class="grid-action-icons">v</button></td></tr>
+      <tr role="row" aria-rowindex="4"><td role="gridcell" aria-colindex="1">2</td>
+        <td role="gridcell" aria-colindex="2"><a href="#">Beta</a></td>
+        <td role="gridcell" aria-colindex="3">20</td>
+        <td role="gridcell" aria-colindex="4"><button title="View" class="grid-action-icons">v</button></td></tr>
+      <tr role="row" aria-rowindex="5"><td role="gridcell" aria-colindex="1">3</td>
+        <td role="gridcell" aria-colindex="2"><a href="#">Gamma</a></td>
+        <td role="gridcell" aria-colindex="3">30</td>
+        <td role="gridcell" aria-colindex="4"><button title="View" class="grid-action-icons">v</button></td></tr>
+    </tbody>
+  </table></div>
+</kendo-grid>
+
+<div id="log"></div>
+</app-root>
+<script>
+  const log = (text) => { document.getElementById("log").textContent += text + "; "; };
+  let popup = null;
+  const close = () => { if (popup) { popup.box.setAttribute("aria-expanded", "false"); popup.el.remove(); popup = null; } };
+  const open = (box, filter) => {
+    close();
+    const el = document.createElement("div");
+    el.className = "popup";
+    const ul = document.createElement("ul");
+    ul.setAttribute("role", "listbox");
+    if (box.dataset.multiple) ul.setAttribute("aria-multiselectable", "true");
+    for (const text of box.dataset.options.split("|")) {
+      if (filter && !text.toLowerCase().startsWith(filter.toLowerCase())) continue;
+      const li = document.createElement("li");
+      li.setAttribute("role", "option");
+      li.textContent = text;
+      li.addEventListener("click", () => {
+        log(`${box.getAttribute("aria-label")}=${text}`);
+        if (box.dataset.multiple) { box.value = ""; open(box); return; }  // a MultiSelect list stays open
+        if (box.tagName === "INPUT") box.value = text; else box.querySelector("span").textContent = text;
+        close();
+      });
+      ul.appendChild(li);
+    }
+    el.appendChild(ul);
+    const r = box.getBoundingClientRect();
+    el.style.left = r.left + "px"; el.style.top = (r.bottom + window.scrollY) + "px";
+    document.body.appendChild(el);
+    box.setAttribute("aria-expanded", "true");
+    popup = { el, box };
+  };
+  for (const box of document.querySelectorAll("[role='combobox']")) {
+    if (box.tagName === "INPUT") {
+      box.addEventListener("input", () => setTimeout(() => open(box, box.value), 150));
+    } else {
+      box.addEventListener("click", () => (popup && popup.box === box ? close() : open(box)));
+    }
+    box.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+  }
+  // the Fees filter narrows the rows a moment after typing, as a server-side grid does
+  for (const box of document.querySelectorAll(".filter")) {
+    const name = box.closest("#fees-grid") ? "Fees" : "Documents";
+    box.addEventListener("input", () => box.value && log(`${name} filter=${box.value}`));
+  }
+  const filter = document.querySelector("#fees-grid .filter");
+  filter.addEventListener("input", () => setTimeout(() => {
+    for (const tr of document.querySelectorAll("#fees-grid tbody tr")) {
+      tr.hidden = !!filter.value && !tr.textContent.includes(filter.value);
+    }
+  }, 300));
+  for (const grid of document.querySelectorAll("kendo-grid")) {
+    const name = grid.id === "fees-grid" ? "Fees" : "Documents";
+    grid.addEventListener("click", (e) => {
+      const tr = e.target.closest("tbody tr");
+      if (!tr) return;
+      const cells = [...tr.querySelectorAll("td")].map((td) => td.textContent.trim()).filter(Boolean).join("/");
+      if (e.target.matches("button[title]")) log(`${name} ${e.target.title} ${cells}`);
+      if (e.target.matches("input[type=checkbox]")) log(`${name} tick ${cells}`);
+      if (e.target.matches("a")) { e.preventDefault(); log(`${name} open ${cells}`); }
+    });
+  }
+</script>
+</body>
+</html>

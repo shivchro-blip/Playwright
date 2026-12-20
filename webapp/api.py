@@ -16,9 +16,7 @@ from webapp.services.timeline import timeline_for
 from webapp.state import services
 
 API_VERSION = 1
-# Every endpoint is defined once on `routes`, then served as /api/v1/... (the versioned API, in the docs) and as
-# /api/... (the same thing under its first name, kept so existing scripts and CI jobs keep working). A breaking
-# change gets /api/v2; tests/unit/test_api_contract.py fails when a v1 path, method or parameter goes away.
+# served as /api/v1 (documented) and /api (legacy alias for existing scripts); breaking changes go to /api/v2
 routes = APIRouter(dependencies=[require("view")])
 
 
@@ -82,8 +80,6 @@ def credentials(system: str, env: str) -> list[dict]:
         raise HTTPException(404, f"No systemData entry for {system}/{env}")
     return status
 
-
-# ───────────── generator: pages & test cases ─────────────
 
 class SaveRequest(BaseModel):
     data: dict
@@ -516,7 +512,7 @@ def rerun(run_id: str, user=require("run", scoped=True)) -> dict:
         raise HTTPException(404, "Run not found")
     authorize(user, "run", run.config.system, run.config.env, f"/runs/{run_id}/rerun")
     try:
-        # a script or pipeline is not watching: a re-run of a run that paused on failure must not wait for nobody
+        # nobody is watching: a re-run of a run that paused on failure must not wait
         return runs.rerun(run_id, without_pause=True).to_dict()
     except ValueError as e:  # stored config no longer valid (e.g. a removed run option)
         raise HTTPException(400, str(e)) from e
@@ -833,7 +829,7 @@ def meta() -> dict:
 
 router_v1 = APIRouter(prefix=f"/api/v{API_VERSION}", tags=[f"autoplay v{API_VERSION}"])
 router_v1.include_router(routes)
-router = APIRouter(prefix="/api", tags=["autoplay"])  # the same endpoints under their first name
+router = APIRouter(prefix="/api", tags=["autoplay"])
 router.include_router(routes)
 
 

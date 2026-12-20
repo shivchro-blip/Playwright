@@ -1,4 +1,4 @@
-"""Audit trail: who did what, when. One JSON line per event in <workspace>/reports/audit.jsonl."""
+"""Audit trail: one JSON line per event in <workspace>/reports/audit.jsonl."""
 from __future__ import annotations
 
 import json

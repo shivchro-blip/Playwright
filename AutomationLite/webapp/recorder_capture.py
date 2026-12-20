@@ -1,12 +1,4 @@
-"""The smart-capture recording browser: `python -m webapp.recorder_capture --url URL --out events.jsonl`.
-
-Started by the app's recorder (one at a time, on the machine running the app). It opens Chromium on the URL with
-the capture script in every page and writes each action, with the full description of its element, as a line of
-JSON to --out. It ends when the last window is closed. Values typed into password fields are never written.
-
-For automated tests only: AUTOPLAY_RECORDER_HEADLESS=true runs it headless and AUTOPLAY_RECORDER_DRIVE=<file.py>
-calls that file's drive(page) instead of waiting for a person, then closes the browser.
-"""
+"""Recording browser: writes each action as a JSON line to --out; password values are never written."""
 from __future__ import annotations
 
 import argparse
@@ -27,8 +19,7 @@ def _drive(path: str, page, received: list[dict], record) -> None:
 
 
 def _catch_up(page, received: list[dict], record, seconds: float = 5) -> None:
-    """Before the browser closes: wait for the events still on their way, then take any that never arrived from
-    the page's own log of what it sent (sessionStorage, which survives the tab's page loads)."""
+    """Before close: wait for in-flight events, then recover unsent ones from the page's sessionStorage log."""
     deadline = time.monotonic() + seconds
     logged: list = []
     while True:

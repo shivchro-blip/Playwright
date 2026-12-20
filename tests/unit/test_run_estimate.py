@@ -18,8 +18,8 @@ def test_format_duration():
 def test_a_test_takes_the_median_of_its_finished_results_here():
     runs = [run("S", "dev", ("a", "passed", 100), ("b", "failed", 60)),
             run("S", "dev", ("a", "passed", 300), ("a", "running", 9999)),
-            run("S", "qa", ("a", "passed", 9000)),      # another environment
-            run("T", "dev", ("a", "passed", 9000))]     # another system
+            run("S", "qa", ("a", "passed", 9000)),
+            run("T", "dev", ("a", "passed", 9000))]
     seconds, known, count = estimate(runs, "S", "dev", ["a", "b"])
     assert (seconds, known, count) == (200 + 60, 2, 2)
 

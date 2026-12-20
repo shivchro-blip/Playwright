@@ -1,10 +1,6 @@
-"""Where the app may send its own requests: notification webhooks and the issue tracker.
+"""Guards for the app's own outbound requests (webhooks, issue tracker): never cloud metadata or link-local.
 
-Those addresses are typed into the app by people with the schedule or settings role, so they must not reach what
-only the server can reach. Always refused: cloud metadata and link-local addresses (169.254.0.0/16, fe80::/10, the
-Alibaba and AWS IPv6 metadata addresses), checked on what the name resolves to. With AUTOPLAY_OUTBOUND_HOSTS set
-(comma-separated host names; a name also allows its subdomains) only those hosts are allowed at all.
-No UI imports: plain functions, unit-tested.
+With AUTOPLAY_OUTBOUND_HOSTS set (comma-separated; a name also allows its subdomains) only those hosts are allowed.
 """
 from __future__ import annotations
 
@@ -50,9 +46,7 @@ def blocked_page(url: str) -> bool:
     return is_metadata_host(urlsplit(str(url or "")).hostname or "")
 
 
-# The app's own browsers (the Studio, the page scan, the locator check) open addresses people type. A page, a frame
-# or a redirect that leads to the cloud metadata service is refused, so a picture or a page title of it can't come
-# back to whoever typed the address. Pages of the sites under test are untouched.
+# app browsers open user-typed addresses, so a page, frame or redirect to cloud metadata must not come back
 
 def guard_context(context) -> None:
     """Refuse metadata pages in a sync Playwright browser context (navigations, frames, redirects)."""

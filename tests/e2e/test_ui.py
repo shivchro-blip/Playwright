@@ -24,8 +24,7 @@ PORT_TAKEN = ("address already in use", "10048")  # Linux/macOS, Windows (WSAEAD
 
 
 def wait_until_serving(proc: subprocess.Popen, url: str, log_path: Path, last_try: bool) -> bool:
-    """True once the app answers; False when it stopped because its port was taken (start it again on another);
-    any other exit, or no answer in a minute, fails the test with the app's log."""
+    """True once the app answers, False if its port was taken; any other exit or a minute's silence fails the test."""
     for _ in range(120):
         try:
             urllib.request.urlopen(url + "login", timeout=2)  # public, with or without sign-in
@@ -49,7 +48,7 @@ def running_app(tmp_path: Path, cwd: Path | None = None, **extra_env: str):
     base_env = {k: v for k, v in os.environ.items() if not k.startswith("PYTEST_")}
     fake_codegen = Path(__file__).resolve().parent / "fixtures" / "recorder" / "fake_codegen.py"
     base_env = {k: v for k, v in base_env.items() if k not in ("ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE")}
-    ai_server, ai_url = fake_anthropic.serve()  # AI assist talks to a local fake Messages API
+    ai_server, ai_url = fake_anthropic.serve()
     log = proc = None
     try:
         for attempt in range(1, 4):  # a port something outside the tests took meanwhile: start again on another
@@ -112,20 +111,20 @@ def test_every_tab_loads_and_a_run_passes(app_url: str):
         page.get_by_test_id("run-button").click()
         expect(page.locator(".any-headline")).to_have_text("Passed", timeout=180_000)
         run_card = page.locator("[aria-labelledby='current-run-title']")
-        expect(run_card.locator("tbody .pill-passed")).to_have_count(2)  # both smoke tests, in the results table
+        expect(run_card.locator("tbody .pill-passed")).to_have_count(2)
         expect(run_card.get_by_test_id("duration-bar")).to_be_visible()
 
-        run_card.locator("tbody tr").first.click()  # failure details dialog (a passed test still has its log)
+        run_card.locator("tbody tr").first.click()
         details = page.get_by_role("dialog", name="Test details")
         expect(details.get_by_text("Test log")).to_be_visible()
         details.get_by_role("button", name="Close").click()
 
-        with page.context.expect_page() as report_page:  # built-in report, no Allure CLI needed
+        with page.context.expect_page() as report_page:
             run_card.get_by_test_id("run-report").click()
         expect(report_page.value.get_by_text("AutoPlay run report")).to_be_visible()
         report_page.value.close()
 
-        page.get_by_role("tab", name="Generator").click()  # live locator check on the open page's first field
+        page.get_by_role("tab", name="Generator").click()
         page.get_by_role("button", name="Check locator on the live page").first.click()
         check = page.get_by_role("dialog", name="Check locator")
         check.get_by_role("button", name="Check").click()
@@ -155,7 +154,7 @@ def test_recorder_is_off_by_default_and_records_a_test(app_url: str, tmp_path: P
         dialog = page.get_by_role("dialog", name="Record a test")
         dialog.get_by_test_id("rec-mode").click()
         page.get_by_role("option", name=re.compile("Playwright codegen")).click()
-        dialog.get_by_test_id("rec-start").click()  # the fake codegen records three fields and exits
+        dialog.get_by_test_id("rec-start").click()
         expect(dialog.get_by_text("3 fields")).to_be_visible(timeout=30_000)
         dialog.get_by_label("Test case ID").fill("TC-SMOKE-REC-UI")
         dialog.get_by_test_id("rec-save").click()
@@ -163,7 +162,7 @@ def test_recorder_is_off_by_default_and_records_a_test(app_url: str, tmp_path: P
         expect(page.get_by_role("tab", name="Test cases")).to_have_attribute("aria-selected", "true")
         expect(page.get_by_text("TC-SMOKE-REC-UI").first).to_be_visible()
 
-        switch.click()  # and off again
+        switch.click()
         expect(page.get_by_test_id("record-button")).to_be_hidden()
         browser.close()
     assert "recorderEnabled=false" in (tmp_path / "ui.env").read_text(encoding="utf-8")
@@ -183,7 +182,7 @@ def test_wizard_recording_saves_a_page_per_screen(workspace: Path, tmp_path: Pat
         dialog = page.get_by_role("dialog", name="Record a test")
         dialog.get_by_text("Multi-screen flows").click()
         dialog.get_by_test_id("rec-wizard").click()
-        dialog.get_by_text("Advanced: override what is detected").click()  # codegen cannot detect it itself
+        dialog.get_by_text("Advanced: override what is detected").click()
         dialog.get_by_label("Element id attribute").fill("data-attribute-id")
         dialog.get_by_label("Leave this prefix out of field names").fill("LSI_DEMO_")
         dialog.get_by_test_id("rec-mode").click()
@@ -237,7 +236,7 @@ def test_schedule_is_created_and_runs_now(app_url: str):
 
 def test_ai_assist_is_opt_in_and_only_suggests(app_url: str, tmp_path: Path):
     problems: list[str] = []
-    urllib.request.urlopen(urllib.request.Request(  # a failing run (unknown autoGen rule) to triage
+    urllib.request.urlopen(urllib.request.Request(
         app_url + "api/runs", method="POST", headers={"Content-Type": "application/json"},
         data=json.dumps({"system": "SMOKE", "env": "dev", "tags": ["fail"], "browsers": ["chromium"],
                          "options": {"headlessMode": True}}).encode()), timeout=10)
@@ -247,7 +246,7 @@ def test_ai_assist_is_opt_in_and_only_suggests(app_url: str, tmp_path: Path):
         page.on("pageerror", lambda e: problems.append(str(e)))
         page.goto(app_url, wait_until="networkidle")
         page.get_by_role("tab", name="Generator").click()
-        expect(page.get_by_test_id("ai-draft-open")).to_be_hidden()  # off by default
+        expect(page.get_by_test_id("ai-draft-open")).to_be_hidden()
 
         page.get_by_test_id("ai-settings").click()
         settings = page.get_by_role("dialog", name="AI assist settings")
@@ -287,7 +286,7 @@ def test_ai_assist_is_opt_in_and_only_suggests(app_url: str, tmp_path: Path):
         draft.get_by_test_id("ai-draft").click()
         expect(draft.get_by_test_id("ai-draft-json")).to_contain_text("TC-SMOKE-AI-Search")
         draft.get_by_test_id("ai-draft-create").click()
-        page.get_by_role("button", name="Create", exact=True).click()  # the usual file dialog: nothing saved before
+        page.get_by_role("button", name="Create", exact=True).click()
         expect(page.get_by_role("region", name="Test cases").get_by_text("TC-SMOKE-AI-Search").first).to_be_visible()
         browser.close()
     assert problems == []
@@ -316,8 +315,8 @@ def test_sign_in_roles_and_activity(workspace: Path, tmp_path: Path):
             page.get_by_role("button", name="Sign in").click()
             page.goto(url)
             expect(page.get_by_test_id("signed-in")).to_contain_text("vic")
-            expect(page.get_by_test_id("activity")).to_have_count(0)  # admins only
-            page.get_by_test_id("run-button").click()  # viewers can look, not run
+            expect(page.get_by_test_id("activity")).to_have_count(0)
+            page.get_by_test_id("run-button").click()
             expect(page.get_by_text("Your role (viewer) can't start or cancel runs.")).to_be_visible()
             page.get_by_text("Sign out").click()
             expect(page).to_have_url(url + "login")
@@ -349,7 +348,7 @@ def test_tags_follow_the_selected_system(workspace: Path, tmp_path: Path):
             page = browser.new_page(viewport={"width": 1440, "height": 900})
             page.goto(url, wait_until="networkidle")
             tags = page.locator(".q-field", has=page.locator("#sel-tags"))
-            expect(tags).to_contain_text("smoke")  # from .env: runTags=smoke
+            expect(tags).to_contain_text("smoke")
 
             def pick(system: str) -> None:
                 page.locator("#sel-system").click()
@@ -374,7 +373,7 @@ def test_login_credentials_can_be_typed_when_not_in_env(workspace: Path, tmp_pat
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1440, "height": 900})
         page.goto(url, wait_until="networkidle")
-        expect(page.get_by_test_id("cred-E2E_CRED_USER")).to_have_count(0)  # already set: nothing to type
+        expect(page.get_by_test_id("cred-E2E_CRED_USER")).to_have_count(0)
         box = page.get_by_test_id("cred-E2E_CRED_PASS")
         expect(box).to_be_visible()
         expect(box).to_have_attribute("type", "password")
@@ -383,7 +382,7 @@ def test_login_credentials_can_be_typed_when_not_in_env(workspace: Path, tmp_pat
         expect(page.get_by_text("Missing credentials")).to_have_count(0)
         expect(page.locator(".any-headline")).to_have_text(re.compile("Passed|Failed|Running|Queued"),
                                                          timeout=180_000)
-        expect(page.get_by_text("typed-secret-1")).to_have_count(0)  # never echoed back
+        expect(page.get_by_text("typed-secret-1")).to_have_count(0)
         browser.close()
 
 

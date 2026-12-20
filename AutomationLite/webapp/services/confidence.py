@@ -1,16 +1,9 @@
-"""The confidence hub: for each environment of a system, one answer to "is it safe to release?" and "is it working?".
+"""Confidence hub: one release-readiness verdict per environment of a system, with reasons.
 
-Journeys are the unit: a business transaction and the test cases that prove it (webapp/services/journeys.py). Their
-status on each environment, the latest release decision for it (webapp/services/releases.py) and what its monitors
-see (webapp/services/monitors.py) are read together into one verdict per environment, with the reasons:
-
-  blocked  a critical or high journey is failing, a monitored journey is down, or the latest release was rejected
-  at risk  another journey is failing or only partly run, a critical journey has not run recently, an incident is
-           open, or the latest release decision is NO-GO and not yet signed off
-  ready    every journey that has run is passing, and nothing above applies
+  blocked  a critical/high journey fails, a monitored journey is down, or the latest release was rejected
+  at risk  another journey fails or partly ran, a critical journey is stale, an incident is open, or NO-GO unsigned
+  ready    every journey that ran passes
   unknown  nothing has run there yet
-
-Pure: it takes what the services already compute.
 """
 from __future__ import annotations
 
@@ -30,7 +23,7 @@ class EnvConfidence:
     journeys: dict = field(default_factory=dict)  # state -> count
     release: dict | None = None  # the latest release pack for this env: id, name, decision, outcome, created_at
     monitor: dict | None = None  # name, up, down, unknown, incidents (open), last_check
-    last_at: str = ""  # the latest journey result here
+    last_at: str = ""
 
     @property
     def label(self) -> str:
@@ -150,7 +143,6 @@ def build(system: str, envs: list[str], overviews, releases: list[dict] = (),
 
 
 def build_for(svc, system: str) -> Hub:
-    """The hub of one system from the app's services."""
     envs = svc.systems.environments(system)
     releases = [svc.releases.summary(p) for p in svc.releases.store.list() if p.get("system") == system]
     monitors = [(m, svc.monitors.summary(m)) for m in svc.monitors.store.list() if m.system == system]

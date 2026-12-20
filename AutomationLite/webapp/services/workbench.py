@@ -1,4 +1,4 @@
-"""Optional productivity tools. Keep the existing run config and selection semantics."""
+"""Optional productivity tools."""
 from __future__ import annotations
 
 import hashlib

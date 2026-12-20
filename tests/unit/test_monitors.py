@@ -109,13 +109,12 @@ def test_record_check_opens_and_closes_incidents():
     assert record_check(data, "2026-11-06T09:00:00", "r1", {"a": "up", "b": "up"}, {}) == []
     assert record_check(data, "2026-11-06T09:05:00", "r2", {"a": "down", "b": "up"}, {"a": "Login: Submit"}) \
         == [("a", "down", "Login: Submit")]
-    assert record_check(data, "2026-11-06T09:10:00", "r3", {"a": "down", "b": "unknown"}, {}) == []  # still down
-    assert record_check(data, "2026-11-06T09:15:00", "r4", {"a": "unknown", "b": "up"}, {}) == []  # says nothing
+    assert record_check(data, "2026-11-06T09:10:00", "r3", {"a": "down", "b": "unknown"}, {}) == []
+    assert record_check(data, "2026-11-06T09:15:00", "r4", {"a": "unknown", "b": "up"}, {}) == []
     assert record_check(data, "2026-11-06T09:20:00", "r5", {"a": "up", "b": "up"}, {}) \
         == [("a", "recovered", "after 15 min")]
     assert data["incidents"] == [{"journey": "a", "started": "2026-11-06T09:05:00", "ended": "2026-11-06T09:20:00",
                                   "run": "r2", "where": "Login: Submit", "minutes": 15}]
-    # first ever check already down: an incident, and an alert
     assert record_check({"checks": [], "incidents": []}, "x", "r", {"a": "down"}, {}) == [("a", "down", "")]
 
 
@@ -123,7 +122,7 @@ def test_health_uptime_by_window():
     now = datetime(2026, 11, 30, 12, 0, 0)
     data = {"checks": [], "incidents": []}
     old = now - timedelta(days=10)
-    for i in range(4):  # 10 days ago: 4 down
+    for i in range(4):
         record_check(data, (old + timedelta(minutes=i)).isoformat(), f"o{i}", {"a": "down"}, {})
     for i in range(4):  # today: 3 up, 1 unknown (not counted)
         record_check(data, (now - timedelta(hours=1, minutes=-i)).isoformat(), f"n{i}",
@@ -140,12 +139,12 @@ def test_due_checks_do_not_pile_up_and_alert_on_change_only(workspace, tmp_path)
                              "every": 5, "channels": [{"type": "webhook", "url_env": "NOTIFY_HOOK"}]}, js))
     svc.store.save(validate({"name": "Off", "system": "S", "env": "uat", "journeys": ["login"],
                              "enabled": False}, js))
-    assert len(svc.tick()) == 1  # the disabled one never runs
+    assert len(svc.tick()) == 1
     clock.now += timedelta(minutes=10)
     assert svc.tick() == []  # the first check is still running: no second one
     finish(svc, started[0], clock, {"TC-1": "passed", "TC-2": "passed"})
-    assert notifier.sent == []  # all up from the start: nothing to say
-    assert svc.tick() and len(started) == 2  # overdue, so it runs at once
+    assert notifier.sent == []
+    assert svc.tick() and len(started) == 2
     clock.now += timedelta(minutes=1)
     assert svc.tick() == []
     finish(svc, started[1], clock, {"TC-1": "passed", "TC-2": "failed"})
@@ -155,7 +154,7 @@ def test_due_checks_do_not_pile_up_and_alert_on_change_only(workspace, tmp_path)
     clock.now += timedelta(minutes=5)
     svc.tick()
     finish(svc, started[2], clock, {"TC-1": "passed", "TC-2": "failed"})
-    assert len(notifier.sent) == 1  # still down: no repeat alert
+    assert len(notifier.sent) == 1
     clock.now += timedelta(minutes=5)
     svc.tick()
     finish(svc, started[3], clock, {"TC-1": "passed", "TC-2": "passed"})
@@ -181,7 +180,7 @@ def test_runs_that_say_nothing_are_unknown(workspace, tmp_path):
     other = Run(id="x", config=RunConfig(system="S", env="prod", tags=["t"]), dir=tmp_path, status="failed",
                 trigger="manual")
     for listener in runs.listeners:
-        listener(other)  # not a monitor run: ignored
+        listener(other)
     assert len(History(svc.history_dir, "prod").load()["checks"]) == 1
 
 

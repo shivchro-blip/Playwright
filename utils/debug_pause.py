@@ -82,8 +82,6 @@ class Decision:
     offset: int  # how many steps of the test's list come before them
 
 
-# ───────────── small helpers the suite uses ─────────────
-
 def set_window(first: int) -> None:
     _window["first"] = max(int(first or 1), 1)
 
@@ -143,8 +141,6 @@ def stop_before(step_no: int) -> bool:
     return hit
 
 
-# ───────────── where the run is (cheap bookkeeping; does nothing unless a failure asks) ─────────────
-
 def begin_step() -> None:
     progress.update(completed=0, field="", type="", screen="", sub=None)
 
@@ -187,8 +183,6 @@ def skip_sub(loop_no: int, index: int) -> bool:
 def clear_resume() -> None:
     _resume.update(sub=None, actions=0)
 
-
-# ───────────── the pause ─────────────
 
 def pausable(error: BaseException) -> bool:
     """A failure of the test (a failed check or a Playwright error), not a cancel, an exit or a skip."""

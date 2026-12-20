@@ -26,8 +26,7 @@ def _normalize_selected_tags(selected_tags):
 
 workspaceDir = resolve_workspace_dir()
 
-# (file, why) for each test file or test case of the selected system that could not be used. The suite reports each
-# as a failing test (tests/dynamic_test_suite.py), so one broken file no longer stops every other test from running.
+# (file, why) per unusable test file/case of the selected system; the suite reports each as a failing test
 LOAD_ERRORS: list[tuple[str, str]] = []
 
 
@@ -53,24 +52,21 @@ def read_test_cases(file_path):
             good.append(case)
     return good, problems
 
-# Set up logging configuration
 logging.basicConfig(
-    level=logging.WARNING,  # Ignore INFO logs
+    level=logging.WARNING,
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
 
-# Main logger
 logger = logging.getLogger(__name__)
 logger.setLevel(logging.WARNING)
 
-# Suppress third-party noisy loggers
 logging.getLogger('playwright').setLevel(logging.WARNING)
 logging.getLogger('asyncio').setLevel(logging.WARNING)
 
 
 def load_test_cases_from_folder(folder_path, selected_tags=[], selected_modules=[], selected_env=[]):
     logger.warning("~~~ Loading Test Cases From Folder ~~~")
-    LOAD_ERRORS.clear()  # the problems of this load
+    LOAD_ERRORS.clear()
     test_cases = []
     skipped_no_tags = []
     skipped_no_steps = []
@@ -85,7 +81,7 @@ def load_test_cases_from_folder(folder_path, selected_tags=[], selected_modules=
         for dirpath, dirnames, filenames in os.walk(os.path.join(folder_path, "MasterRegressionSuite")):
             for file_name in filenames:
                 if not file_name.endswith(".json"):
-                    continue  # Skip non-JSON files
+                    continue
                 logger.info("-> Reading Test File: %s", file_name)
                 file_path = os.path.join(dirpath, file_name)
                 cases, problems = read_test_cases(file_path)
@@ -117,7 +113,7 @@ def load_test_cases_from_folder(folder_path, selected_tags=[], selected_modules=
                         logger.debug("No matching tag found for Test Case: %s", test_case_id)
                         skipped_no_tags.append((test_case_id, test_tags))
                         
-        # Print a high-level summary using WARNING level so it's always visible
+        # WARNING level so the summary is always visible
         summary = [
             "\n" + "="*60,
             " TEST EXECUTION SUMMARY",
@@ -166,7 +162,7 @@ def load_all_test_cases(root_folder_OLD, selected_tags=[], selected_modules=[], 
     for sys_folder in os.listdir(root_folder):
         sys_path = os.path.join(root_folder, sys_folder, "MasterRegressionSuite")
         if not os.path.isdir(sys_path):
-            continue  # Skip non-system folders
+            continue
 
         for dirpath, _, filenames in os.walk(sys_path):
             for file_name in filenames:
@@ -191,11 +187,6 @@ def load_all_test_cases(root_folder_OLD, selected_tags=[], selected_modules=[], 
                             logger.error("[ERROR] Test Case '%s' has NO STEPS!", test_id)
                             continue
 
-                        # Tag filtering
-                        #if selected_tags:
-                        #    if not any(tag in selected_tags for tag in test_tags):
-                        #        logger.debug("No matching tag found for Test Case: %s", test_id)
-                        #        continue
 
                         # TODO: Add module/env filtering if needed
                         test_cases.append(test_case)

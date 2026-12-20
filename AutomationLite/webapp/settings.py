@@ -17,7 +17,7 @@ class Settings(BaseSettings):
     workspace: Path = Field(default_factory=lambda: Path(resolve_workspace_dir()))
     runs_dir: Path | None = None  # default: <workspace>/reports/runs
     host: str = "127.0.0.1"
-    # Extra host names the app may be reached by (comma-separated), e.g. a DNS name when host is not loopback
+    # extra host names the app may be reached by (comma-separated)
     allowed_hosts: str = ""
     port: int = 8080
     python_exe: str = sys.executable
@@ -25,8 +25,7 @@ class Settings(BaseSettings):
     max_concurrent_runs: int = 1  # local runs drive real browsers; keep to one by default
     # A run of at least this many test runs (tests x browsers) asks "are you sure?" first; 0 never asks
     run_confirm_threshold: int = 10
-    # Login with users and roles (python -m webapp.users). Always on when host is not loopback, unless
-    # insecure_no_auth=true is set on purpose (e.g. behind a reverse proxy that does its own login).
+    # on whenever host is not loopback, unless insecure_no_auth=true (e.g. a reverse proxy does the login)
     auth_enabled: bool = False
     insecure_no_auth: bool = False
     users_file: Path | None = None  # default: <workspace>/reports/users.json

@@ -1,4 +1,3 @@
-"""The command palette: what it offers and how a query ranks it."""
 from types import SimpleNamespace
 
 from webapp.services.commands import Command, build, rank, score

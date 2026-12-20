@@ -1,4 +1,3 @@
-"""Locator check helpers that need no browser: page URLs, locator precedence, input validation."""
 from __future__ import annotations
 
 import pytest
@@ -37,6 +36,11 @@ def test_page_url_prefers_path_then_fullpath():
 def test_build_locator_follows_get_element_precedence(cfg, expected):
     el, desc = build_locator(FakePage(), cfg)
     assert desc == expected and el.chain == expected
+
+
+def test_a_grid_row_field_is_checked_against_every_row():
+    el, desc = build_locator(FakePage(), {"locator": "tr:has(:text-is('{value}')) [title='Edit']"})
+    assert desc == el.chain == "page.locator(\"tr [title='Edit']\")"
 
 
 @pytest.mark.parametrize("cfg", [{}, {"type": "text"}, {"nested": [{"locator": "#a"}]}])

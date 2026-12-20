@@ -31,7 +31,7 @@ def test_a_tag_equal_to_the_tests_own_id_is_not_shown():
 
 
 def test_the_picker_drops_only_tags_that_are_just_one_tests_id():
-    tests = [("TC_1", ["SYS", "TC_1"]), ("TC_2", ["SYS", "TC_2", "TC_1"])]  # TC_1 also tags TC_2: a real group
+    tests = [("TC_1", ["SYS", "TC_1"]), ("TC_2", ["SYS", "TC_2", "TC_1"])]
     assert picker_tags(["SYS", "TC_1", "TC_2"], tests) == ["SYS", "TC_1"]
     assert picker_tags([], tests) == []
 
@@ -49,8 +49,8 @@ def _suite(tmp_path):
 def test_the_catalog_carries_the_description_and_offers_a_tidy_tag_list(tmp_path):
     catalog = TestCatalogService(_suite(tmp_path)).load("SYS")
     assert catalog.tests[0].description == "Does A 0"
-    assert catalog.picker_tags() == ["A", "B", "SYS"]  # the three IDs are not offered
-    assert "TC_A_0" in catalog.all_tags()  # but selecting by it still works
+    assert catalog.picker_tags() == ["A", "B", "SYS"]
+    assert "TC_A_0" in catalog.all_tags()
     assert len(catalog.select(["TC_A_0"])) == 1
 
 

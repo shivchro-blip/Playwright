@@ -1,14 +1,6 @@
-"""Application map: the screens of a system and how tests move between them, with how well each one is tested.
+"""Application map: the screens of a system, how tests move between them, and how well each is tested.
 
-The map is built from what the workspace and the runs already hold:
-- screens: the system's pages (shared components are parts of pages, not screens);
-- moves: two screens one after the other in a test case's steps, with common actions and reused test cases
-  followed into, counted over all test cases (how the tests travel through the application);
-- coverage: per screen, the test cases and journeys that go through it, and how those test cases did in the latest
-  run of each environment.
-
-Each screen gets a state for the heat map: untested (no test case reaches it), failing (a test case through it
-failed in its environment's latest run), new (its page file is recent and few tests use it), or tested.
+Screen states: untested, failing (in its env's latest run), new (recent page file, few tests) or tested.
 """
 from __future__ import annotations
 
@@ -85,12 +77,9 @@ def sequence(steps: list[dict], common: dict[str, list[dict]], tests: dict[str, 
 def build(system: str, pages: dict[str, str], tests: dict[str, list[dict]], common: dict[str, list[dict]],
           journeys: list[dict], latest: dict[str, dict[str, str]], *, components: set[str] | None = None,
           page_age_days: dict[str, float] | None = None) -> AppMap:
-    """`pages`: screen -> page file; `tests`: test id -> steps; `latest`: env -> {test id: outcome} of the
-    environment's latest finished run, an outcome being "passed"/"failed" or ("failed", screen it failed on);
-    `page_age_days`: screen -> days since its file was created or changed.
+    """`latest`: env -> {test id: "passed" | "failed" | ("failed", screen)}; `page_age_days`: screen -> days.
 
-    A failed test case counts against the screen it failed on when that is known, and against every screen it
-    goes through when it is not."""
+    A failure counts against the screen it failed on when known, else against every screen the test goes through."""
     components = components or set()
     page_age_days = page_age_days or {}
     screens = {name: Screen(name, rel) for name, rel in pages.items() if name not in components}
@@ -154,8 +143,7 @@ _ID = re.compile(r"[^A-Za-z0-9_]")
 
 
 def mermaid(m: AppMap, limit: int = MAX_NODES) -> str:
-    """The map as a Mermaid flowchart (left to right), colored by state; the busiest `limit` screens and every
-    untested or failing one when there are more."""
+    """Mermaid flowchart colored by state: the busiest `limit` screens plus every untested or failing one."""
     keep = [s for s in m.screens if s.state in ("failing", "untested")]
     keep += [s for s in m.screens if s not in keep]
     keep = keep[:limit]

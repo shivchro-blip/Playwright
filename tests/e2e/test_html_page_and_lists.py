@@ -1,5 +1,4 @@
-"""The Generator's "From HTML" dialog, Yes/No rows in the step editor, the folder filters, and Control's big-run
-confirmation, driven in a real browser."""
+"""The "From HTML" dialog, Yes/No rows in the step editor, folder filters and the big-run confirmation."""
 from __future__ import annotations
 
 import json
@@ -42,7 +41,7 @@ def test_from_html_builds_the_fields_and_steps_and_adds_them_to_the_page(workspa
         dialog = page.get_by_role("dialog", name="Add fields from pasted HTML")
         # the page editor is redrawn once the page has loaded: a click in that moment is dropped
         click_until(page.get_by_test_id("html-open"), lambda ms: expect(dialog).to_be_visible(timeout=ms), 60)
-        dialog.get_by_test_id("html-build").click()  # nothing pasted yet
+        dialog.get_by_test_id("html-build").click()
         expect(page.get_by_text("Paste the page's HTML first.")).to_be_visible()
         dialog.get_by_test_id("html-input").fill(html)
         dialog.get_by_test_id("html-build").click()
@@ -50,13 +49,13 @@ def test_from_html_builds_the_fields_and_steps_and_adds_them_to_the_page(workspa
         notes = dialog.get_by_test_id("html-notes")
         expect(notes).to_contain_text("probably revealed by HasParent")
         expect(notes).to_contain_text("probably revealed by HasAgent")
-        expect(dialog.get_by_test_id("html-screen")).to_have_value("OpaPage")  # the page the fields are added to
+        expect(dialog.get_by_test_id("html-screen")).to_have_value("OpaPage")
         steps = dialog.get_by_test_id("html-steps")
         expect(steps.first).to_contain_text('"HasParent_No": "click"')
         expect(steps.first).not_to_contain_text("HasParent_Yes")
         expect(steps.nth(1)).to_contain_text('"HasParent_Yes": "click"')
         expect(steps.nth(1)).to_contain_text('"AgentDate": null')
-        dialog.get_by_label("HasParent_Yes in the step").click()  # the ticks change the first step
+        dialog.get_by_label("HasParent_Yes in the step").click()
         expect(dialog.get_by_label("HasParent_Yes in the step")).to_have_attribute("aria-checked", "true")
         expect(steps.first).to_contain_text('"HasParent_Yes": "click"')  # one answer per question: first one wins
         dialog.get_by_test_id("html-add").click()
@@ -134,7 +133,6 @@ def test_a_yes_no_question_is_one_row_with_a_choice(workspace: Path, tmp_path: P
         row.get_by_role("button", name="Yes").click()
         editor = page.get_by_role("region", name="Test case editor")
         expect(editor.get_by_text("unsaved")).to_be_visible()
-        # "all page fields": one answer for Home (Taxed is answered), plus the text box
         page.get_by_role("button", name="All 2 page fields").click()
         expect(page.get_by_test_id("choice-row-Home")).to_be_visible()
         expect(page.get_by_test_id("choice-row-Home").get_by_role("button", name="No")).to_have_attribute(
@@ -144,7 +142,7 @@ def test_a_yes_no_question_is_one_row_with_a_choice(workspace: Path, tmp_path: P
         browser.close()
     saved = json.loads((workspace / "Tests" / "SMOKE" / "MasterRegressionSuite" / "Questions.json").read_text(
         encoding="utf-8"))["testCases"][0]["steps"][0]["formData"]
-    assert saved == {"Taxed_Yes": "click", "Home_No": "click", "searchBox": None}  # the same entries as ever
+    assert saved == {"Taxed_Yes": "click", "Home_No": "click", "searchBox": None}
 
 
 def test_the_lists_filter_by_folder_and_show_the_description(workspace: Path, tmp_path: Path):
@@ -158,10 +156,10 @@ def test_the_lists_filter_by_folder_and_show_the_description(workspace: Path, tm
         page = browser.new_page(viewport={"width": 1440, "height": 1100})
         page.goto(url, wait_until="networkidle")
         open_generator(page, "Test cases")
-        expect(page.get_by_text("Fills the search box in AAA")).to_have_count(0)  # the description is the hover text
+        expect(page.get_by_text("Fills the search box in AAA")).to_have_count(0)
         expect(page.locator("[title*='Fills the search box in AAA']")).to_have_count(1)
         expect(page.locator("[title*='Fills the search box in BBB']")).to_have_count(1)
-        expect(page.get_by_text("TC_AAA_1", exact=True)).to_have_count(1)  # the tag that repeats the ID is not shown
+        expect(page.get_by_text("TC_AAA_1", exact=True)).to_have_count(1)
         page.get_by_test_id("test-folder-filter").click()
         page.get_by_role("option", name="BBB (1)").click()
         expect(page.locator("[title*='Fills the search box in AAA']")).to_have_count(0)
@@ -183,13 +181,11 @@ def test_control_filters_by_folder_runs_only_that_folder_and_asks_before_a_big_r
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1440, "height": 1100})
         page.goto(url, wait_until="networkidle")
-        expect(page.locator("[title*='First of AAA']")).to_have_count(1)  # the description is the hover text
-        # the tag picker offers the tags, not every test ID
+        expect(page.locator("[title*='First of AAA']")).to_have_count(1)
         page.locator("#sel-tags").click()
         options = [o.inner_text() for o in page.locator(".q-menu .q-item").all()]
         assert "smoke" in options and "TC_AAA_1" not in options
         page.keyboard.press("Escape")
-        # everything the tag matches is more than the threshold: Run asks first
         expect(page.get_by_test_id("run-formula")).to_contain_text("5")  # 2 smoke tests + the 3 of the folders
         page.get_by_test_id("run-button").click()
         confirm = page.get_by_test_id("run-confirm")
@@ -198,8 +194,7 @@ def test_control_filters_by_folder_runs_only_that_folder_and_asks_before_a_big_r
         expect(confirm.get_by_test_id("run-confirm-what")).to_contain_text("AAA, BBB")
         confirm.get_by_test_id("run-confirm-cancel").click()
         expect(confirm).to_be_hidden()
-        expect(page.get_by_text("Idle")).to_be_visible()  # nothing started
-        # one folder: 2 tests, under the threshold, no question, and only those two run
+        expect(page.get_by_text("Idle")).to_be_visible()
         page.get_by_test_id("folder-filter").click()
         page.get_by_role("option", name="AAA (2)").click()
         expect(page.get_by_test_id("run-formula")).to_contain_text("2")

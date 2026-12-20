@@ -93,8 +93,7 @@ def agent_info() -> dict:
 
 
 def fetch_missing_credentials(run: Run, workspace: Path, env_file: Path | None) -> None:
-    """Login values this machine does not have (environment, its .env, typed in the app) come from its own secret
-    store when one is set up (SECRET_* in its environment or .env, see webapp/services/vault.py)."""
+    """Fill login values this machine lacks from its own secret store (SECRET_*, see webapp/services/vault.py)."""
     from dotenv import dotenv_values
 
     from webapp.services.system_data import SystemDataService

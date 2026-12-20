@@ -1,5 +1,4 @@
-"""A screen is found by file name alone, so a name two page files share must fail the step that uses it, clearly,
-instead of silently running against whichever file the OS listed last. A failing step also names its screen."""
+"""A screen name shared by two page files fails the step clearly instead of using whichever the OS listed last."""
 from __future__ import annotations
 
 import json
@@ -57,4 +56,4 @@ def test_an_unknown_field_names_the_screen_and_suggests_the_field_that_was_meant
     assert run.status == "failed", log
     assert "No Field Config for: searchBx" in log
     assert "Did you mean: searchBox" in log
-    assert "[Current Page = SmokeHome http://127.0.0.1" in log  # the screen and the page, no longer blank
+    assert "[Current Page = SmokeHome http://127.0.0.1" in log

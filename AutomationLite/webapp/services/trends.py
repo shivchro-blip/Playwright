@@ -1,8 +1,4 @@
-"""Longer-term view of the run history: pass rate by day, the slowest tests, and where failures happen.
-
-Works on the runs the RunManager already has (run.json of each run); the failing screen and field come from the
-Allure results through RunArtifacts, for the most recent runs only so the dialog opens fast.
-"""
+"""Longer-term run history: pass rate by day, slowest tests, and where failures happen."""
 from __future__ import annotations
 
 import statistics

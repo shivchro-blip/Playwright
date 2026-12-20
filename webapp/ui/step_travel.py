@@ -1,5 +1,4 @@
-"""Test details > Step by step: scrub through the page after each step (webapp/services/step_frames.py), beside the
-same step of the test's last passing run, with the places where the two runs part listed first."""
+"""Test details > Step by step: the page after each step, beside the same step of the last passing run."""
 from __future__ import annotations
 
 from nicegui import ui

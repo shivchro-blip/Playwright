@@ -131,8 +131,6 @@ def edit_form(step: dict, change) -> dict:
     return step
 
 
-# ───── common action parameters ─────
-
 def apply_params(value, params: dict):
     """A deep copy of value with "{{name}}" replaced by params[name] (a whole-string "{{name}}" keeps the param's
     type). Unknown names are left as they are, so a mistake shows in the run instead of disappearing."""

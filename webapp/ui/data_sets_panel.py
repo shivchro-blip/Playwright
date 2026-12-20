@@ -1,5 +1,4 @@
-"""Generator: Data sets tab. A data file holds the values a test types (addresses, names, numbers), one set per
-row and one key per column; a test case with that data set runs once per set (see utils/data_sets.py)."""
+"""Generator: Data sets tab. One set per row, one key per column; a test case runs once per set (utils/data_sets.py)."""
 from __future__ import annotations
 
 import json
@@ -59,8 +58,6 @@ class DataSetEditor:
             with ui.element("section").classes("any-card any-split-main").props('aria-label="Data set editor"'):
                 self.editor()
 
-    # ───── list ─────
-
     @ui.refreshable_method
     def list_view(self) -> None:
         rows = [{"name": r.name, "sets": r.sets, "keys": r.keys, "used": r.used_by}
@@ -83,8 +80,6 @@ class DataSetEditor:
                                       'They live in Data/TestData.</div>')
             self.search.bind_value(table, "filter")
             table.on("rowClick", lambda e: self.open(e.args[1]["name"]))
-
-    # ───── load / build ─────
 
     async def open(self, name: str) -> None:
         from webapp.ui.generator import confirm
@@ -139,8 +134,6 @@ class DataSetEditor:
         if not self.dirty:
             self.dirty = True
             self.dirty_badge.set_visibility(True)
-
-    # ───── editor ─────
 
     @ui.refreshable_method
     def editor(self) -> None:
@@ -284,8 +277,6 @@ class DataSetEditor:
             del row.values[i]
         self.touch()
         self.grid.refresh()
-
-    # ───── commands ─────
 
     def _current(self) -> dict | None:
         try:

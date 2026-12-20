@@ -1,11 +1,5 @@
-"""Step time travel in the app: the pictures a run saved after each step (utils/step_capture.py), and how they
-compare with the test's last passing run.
-
-A frame is one step: its number and label, how it ended, how long it took, the page's address and title, and the
-picture and HTML of the page after it. Comparing a run with the last run where the same test passed (same system,
-environment and browser) lines the steps up by number and says where they part: a step that failed or was never
-reached, ended on another page, or took much longer.
-"""
+"""Step time travel: the per-step pictures a run saved (utils/step_capture.py), compared with the test's last passing
+run."""
 from __future__ import annotations
 
 import json
@@ -69,8 +63,8 @@ def frames(run, nodeid: str, runs_url: str = "/runs") -> list[Frame]:
 
 
 def last_pass(runs, run, test_id: str, browser: str):
-    """(run, nodeid) of the latest earlier finished run of the same system and environment where this test passed in
-    this browser and saved its steps; None when there is none."""
+    """(run, nodeid) of the latest earlier passing run of this test (same system, env, browser) with saved steps, or
+    None."""
     for other in runs:
         if other.id == run.id or not other.finished_at or other.created_at >= run.created_at:
             continue

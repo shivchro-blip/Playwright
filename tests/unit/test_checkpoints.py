@@ -1,4 +1,3 @@
-"""Checkpoints: file names, the step window from the environment, resume matching, and the run options."""
 import json
 from pathlib import Path
 

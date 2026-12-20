@@ -1,4 +1,3 @@
-"""Automations: rules, what sets them off (and what never does), and what the engine does when one fires."""
 import pytest
 
 from webapp.services.automations import AutomationEngine, AutomationStore, Rule, matches, validate

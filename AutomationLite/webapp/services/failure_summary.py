@@ -1,6 +1,4 @@
-"""What went wrong in a run, in a few lines: the failed tests with where each stopped, and, when the failures are one
-cause that belongs to the run rather than to any test (the browser would not start, the site is down, the login
-fails), that cause said once, with what to do. Works on the rows of a results table (webapp/ui/test_details.py)."""
+"""A run's failures in a few lines, naming a shared run-level cause (browser, site down, login) once."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -35,7 +33,7 @@ class Item:
 class Summary:
     failed: list[Item] = field(default_factory=list)
     shared: Shared | None = None
-    more: int = 0  # failed tests not listed
+    more: int = 0
 
 
 def _first_line(message: str, limit: int = 220) -> str:

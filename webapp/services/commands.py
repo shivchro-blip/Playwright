@@ -1,13 +1,4 @@
-"""The command palette's commands, and how a typed query ranks them (webapp/ui/palette.py shows them).
-
-One box finds everything: the app's sections, its actions, every test case, page, field and journey in the
-workspace (from the workspace model, so it stays current), and the latest runs. Typing ranks by how well the words
-match: the whole title, its start, the start of a word in it, anywhere in it, then the letters in order ("tcsm"
-finds TC-SMOKE). Every word typed has to match somewhere (the title, the details line or the extra keywords).
-
-A command carries what to do as data (`action`, `args`); the page decides how to do it, so this module has no UI
-and is tested on its own.
-"""
+"""Command palette commands and how a typed query ranks them; no UI here (see webapp/ui/palette.py)."""
 from __future__ import annotations
 
 from dataclasses import dataclass, field
@@ -104,8 +95,6 @@ def build(snapshot=None, runs=()) -> list[Command]:
     return [*tab_commands(), *action_commands(), *(model_commands(snapshot) if snapshot is not None else []),
             *run_commands(runs)]
 
-
-# ───── ranking ─────
 
 def _subsequence(needle: str, hay: str) -> bool:
     it = iter(hay)

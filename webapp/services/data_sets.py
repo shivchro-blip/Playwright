@@ -89,8 +89,6 @@ class DataSetService:
             raise ConflictError(f"{name}.json was changed on disk since you opened it. Reload it first.")
         path.unlink()
 
-    # ───────────── who uses a file ─────────────
-
     def used_by_all(self) -> dict[str, list[str]]:
         """data file name -> test case IDs that name it."""
         out: dict[str, list[str]] = {}

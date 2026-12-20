@@ -1,9 +1,4 @@
-"""What a formData value means, in plain words: the action menu of the test case editor.
-
-formData stores an action as a value ("click", null, {"type": "confirmtext"}, ...). The editor shows it as a
-verb (Click, Generate a value, Verify text, ...) and writes the same JSON back, so files round-trip unchanged.
-No UI imports here: the mapping is plain data and unit-tested.
-"""
+"""formData action values <-> the editor's plain-word verbs. No UI imports, so it stays unit-testable."""
 from __future__ import annotations
 
 import json
@@ -95,7 +90,6 @@ def row_action(row: Row, cfg: dict | None = None) -> str:
 
 
 def default_action(cfg: dict | None) -> str:
-    """The action to start with for a field, from what it is."""
     if not cfg:
         return "fill"
     if has_value_slot(cfg):

@@ -12,17 +12,14 @@ load_dotenv()
 loggerLevelString = os.getenv("PageLoggerLevel", "INFO").upper()
 loggerLevel = getattr(logging, loggerLevelString, logging.INFO)
 
-# Configure module-level logger
 logging.basicConfig(
-    level=loggerLevel,  # Ignore INFO logs
+    level=loggerLevel,
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
 
-# Main logger
 logger = logging.getLogger(__name__)
 logger.setLevel(loggerLevel)
 
-# Suppress third-party noisy loggers
 logging.getLogger('playwright').setLevel(logging.WARNING)
 logging.getLogger('asyncio').setLevel(logging.WARNING)
 
@@ -74,12 +71,9 @@ class DynamicPage:
 
     async def execute_actions(self, test_data, dictionaryContext):
         logger.info("--- IN EXECUTE ACTIONS --- ")
-        set_failure_context(screen=self.screen_name, page=self.page)  # a failure now names this screen
+        set_failure_context(screen=self.screen_name, page=self.page)
         fields = fields_for_step(self.screen_config.get("fields", {}), test_data)
         logger.info("")
-        #logger.info("fields :")
-        #logger.info(fields)
-        # FIX: Pass `fields` FIRST to `auto_generate_actions()`
         actions = test_data.get("actions") or await auto_generate_actions(dictionaryContext, fields, test_data.get("formData", None))
         logger.info("------------------")
         logger.info(f"-> Executing Actions for {self.screen_name}")
@@ -111,7 +105,7 @@ class DynamicPage:
                 await addFail(f"Assertion Error for Title: {pageTitleContains}: {ae}")
             except RequiredFieldError as e:
                 logger.error(f"[FAIL] : {e} \n Couldn't find page title on {self.screen_name}")
-                pytest.fail(str(e))  # this FAILS the test and STOPS it
+                pytest.fail(str(e))
 
         def get_bool_env(envVariable, default=False):
             envValue = os.getenv(envVariable)
@@ -135,5 +129,5 @@ class DynamicPage:
         except Exception as e:
             logger.error(f"[FAIL] : {e} \n Exception detected on screen {self.screen_name}")
             await attach_allure_failure_details(self.page, name="Page Execute Actions Failure")
-            pytest.fail(str(e))  # this FAILS the test and STOPS it
+            pytest.fail(str(e))
         return page

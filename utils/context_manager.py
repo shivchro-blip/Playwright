@@ -15,7 +15,7 @@ class ContextManager:
        self.root_id = None
        self.context_dict = {}
        self.log_file_path = None
-       self.lock = threading.Lock()  # Safe for concurrent writes in same process
+       self.lock = threading.Lock()
        self._log = []  # the entries of the log file, so a write needs no read
 
    def start_root(self, testCaseId):
@@ -65,8 +65,7 @@ class ContextManager:
                    print(f"[ContextManager] Logging error: {e}")
 
    def _get_caller(self):
-       # who called set() or get(): _get_caller <- _log_operation <- set/get <- the caller. (inspect.stack() started
-       # one frame short, so every entry named set/get itself, and it read the source of every frame on the stack.)
+       # who called set() or get(): _get_caller <- _log_operation <- set/get <- the caller
        try:
            frame = sys._getframe(3)
        except ValueError:
@@ -87,4 +86,3 @@ class ContextManager:
 
        print(f"self.dump:\n {self.dump()}")
    
-

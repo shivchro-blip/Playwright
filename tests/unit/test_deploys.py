@@ -1,4 +1,3 @@
-"""Deploy-aware releases: run on deploy, a release check from that run, GO / NO-GO reported, monitors on GO."""
 from __future__ import annotations
 
 from types import SimpleNamespace

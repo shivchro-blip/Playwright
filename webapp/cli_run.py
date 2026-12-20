@@ -112,8 +112,7 @@ def main(argv: list[str] | None = None) -> int:
         print("Interrupted: run cancelled.", file=sys.stderr)
         return 130
 
-    # The suite reports "no test matched the system, environment and tags" as a failing placeholder test: in CI
-    # that is a setup error, not a test failure.
+    # the suite's "no test matched" placeholder failure is a setup error in CI, not a test failure
     unmatched = [k for k, r in run.results.items() if "selection_error" in r.nodeid]
     if unmatched:
         run.error = run.error or (run.results[unmatched[0]].message or "No tests matched.").splitlines()[0]

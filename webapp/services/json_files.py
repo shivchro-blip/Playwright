@@ -1,10 +1,4 @@
-"""Safe JSON file IO for the workspace editors.
-
-- Paths are always relative to a base folder; '..', absolute paths and odd names are rejected.
-- Writes are atomic and keep the file's existing indentation.
-- Every read returns a content hash; writes pass it back so a file changed by someone
-  else (another tab, git pull, a teammate on the shared server) is not silently overwritten.
-"""
+"""Safe JSON file IO for the workspace editors: relative paths only, atomic writes, hash-checked writes."""
 from __future__ import annotations
 
 import hashlib
@@ -62,7 +56,7 @@ def read_json(path: Path) -> tuple[Any, str, str]:
     text = Path(path).read_text(encoding="utf-8-sig")
     try:
         return json.loads(text), content_hash(text), detect_indent(text)
-    except json.JSONDecodeError as e:  # say WHICH file, so a hand-edited one is easy to find and fix
+    except json.JSONDecodeError as e:
         raise ValueError(f"{Path(path).name} is not valid JSON ({e.msg}: line {e.lineno} column {e.colno}). "
                          "Fix that file, then save again.") from None
 
@@ -75,8 +69,8 @@ def current_hash(path: Path) -> str | None:
 
 
 def atomic_write_text(path: Path, text: str) -> None:
-    """Replace `path` with `text` in one step. The temporary file has a name of its own, so two writers never write
-    into, or move, each other's half-written file (a shared `<name>.tmp` could end up as the saved file)."""
+    """Atomic replace through a uniquely named temp file, so concurrent writers never move each other's half-written
+    file."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     tmp = path.with_name(f"{path.name}.{uuid.uuid4().hex[:12]}.tmp")
@@ -89,9 +83,8 @@ def atomic_write_text(path: Path, text: str) -> None:
 
 
 def write_json(path: Path, data: Any, expected_hash: str | None, indent: str | None = None) -> str:
-    """Write atomically. expected_hash: hash from the last read, or None for a new file.
-    Returns the new hash. The hash check and the write happen under one lock per file, so of two saves made from
-    the same version only the first succeeds; the other gets a ConflictError instead of overwriting it."""
+    """Atomic, hash-checked write (expected_hash None for a new file); returns the new hash. Check and write share a
+    per-file lock."""
     path = Path(path)
     with path_lock(path):
         on_disk = current_hash(path)
@@ -110,14 +103,13 @@ def write_json(path: Path, data: Any, expected_hash: str | None, indent: str | N
     return content_hash(text)
 
 
-# Every write through write_json is counted per file, so readers that cache by size and modification time (the
-# workspace model) never miss an edit that keeps both, as a same-length change can on a coarse file-system clock.
+# counted per file so size+mtime caches (workspace model) don't miss a same-length edit on a coarse clock
 _writes: dict[str, int] = {}
 _writes_lock = threading.Lock()
-WRITES = [0]  # total writes in this process
+WRITES = [0]
 
 
-# Called with each file written through write_json (the app publishes them on its event bus: webapp/state.py)
+# called with each file written (published on the event bus, webapp/state.py)
 WRITE_LISTENERS: list = []
 
 

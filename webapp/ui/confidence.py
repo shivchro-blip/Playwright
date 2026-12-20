@@ -1,5 +1,4 @@
-"""Confidence tab: per environment, is it safe to release and is it working (webapp/services/confidence.py), and
-every journey's status on every environment. The Journeys, Releases, Monitors and Impact tabs are a click away."""
+"""Confidence tab: per environment, is it safe to release, and every journey's status on every environment."""
 from __future__ import annotations
 
 from typing import Callable

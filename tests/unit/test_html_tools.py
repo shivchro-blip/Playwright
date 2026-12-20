@@ -30,7 +30,7 @@ def test_compact_keeps_controls_and_drops_noise():
     out = mod.compact(SAMPLE % options, max_options=5)
     assert 'data-attributeid="LSI_A"' in out and 'data-hidden="1"' in out
     assert "531f3cbc" not in out and "…" in out            # the long id suffix is shortened
-    assert "<script" not in out and "menu" not in out      # scripts and the site menu are gone
+    assert "<script" not in out and "menu" not in out
     assert "requestId" not in out and "Long tip" not in out
     assert 'value="x" selected' in out and "more options" in out  # the selected option always survives
     assert 'value="Save & Continue"' in out

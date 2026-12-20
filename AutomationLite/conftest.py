@@ -12,8 +12,7 @@ def _is_true(value):
 
 @pytest.hookimpl(tryfirst=True)
 def pytest_configure(config):
-    # Clear old Allure results once per session when del_allure=true.
-    # Skip on xdist workers so parallel workers don't delete each other's results.
+    # once per session when del_allure=true; xdist workers skip so they don't delete each other's results
     if hasattr(config, "workerinput"):
         return
 
@@ -38,18 +37,16 @@ def pytest_configure(config):
 
 
 def pytest_collection_modifyitems(config, items):
-    # Quarantined test cases still run, but their failures do not fail the run (utils/quarantine.py)
+    # quarantined cases still run but their failures don't fail the run
     from utils import quarantine
     quarantine.mark(items, resolve_workspace_dir())
 
 
 @pytest.hookimpl(tryfirst=True, hookwrapper=True)
 def pytest_runtest_makereport(item, call):
-   # Hook to access test result
    outcome = yield
    rep = outcome.get_result()
    if rep.when == "call" and rep.failed:
-       # Only take screenshot on test failure
        page = item.funcargs.get("page", None)
        if page:
            screenshot_dir = os.path.join("screenshots", item.nodeid.replace("::", "_"))

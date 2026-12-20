@@ -5,7 +5,7 @@ from utils import dynamic_form_handler as dfh
 
 
 class _Page:
-    def locator(self, selector):  # never reached when a key is missing
+    def locator(self, selector):
         raise AssertionError("no element should be built")
 
 

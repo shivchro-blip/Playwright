@@ -1,4 +1,3 @@
-"""Journeys: the file, the status on an environment from runs, and coverage from steps and pages."""
 from __future__ import annotations
 
 import json
@@ -24,8 +23,6 @@ def run(tmp_path, rid, when, results, env="dev", system="S", state="passed"):
         r.results[f"n{i}-{test_id}-{browser}"] = TestResult(f"n{i}", test_id, browser, outcome, 1.0)
     return r
 
-
-# ───── file ─────
 
 def test_validate_cleans_and_refuses():
     j = validate({"name": "  Annual report  ", "system": "S", "tests": ["TC-1", " TC-1", "", "TC-2"],
@@ -59,7 +56,7 @@ def test_store_adds_replaces_orders_and_deletes(tmp_path):
     data = json.loads((tmp_path / "Data" / "journeys.json").read_text(encoding="utf-8"))
     assert {j["id"] for j in data["journeys"]} == {"registration", "renewal-online", "other-system"}
     from webapp.services import history
-    assert history.versions(tmp_path / "Data" / "journeys.json")  # every change can be undone
+    assert history.versions(tmp_path / "Data" / "journeys.json")
 
 
 def test_a_broken_entry_is_skipped_not_fatal(tmp_path):
@@ -68,8 +65,6 @@ def test_a_broken_entry_is_skipped_not_fatal(tmp_path):
         {"name": "Good", "system": "S"}, {"name": "", "system": "S"}, "junk"]}), encoding="utf-8")
     assert [j.name for j in JourneyStore(tmp_path).list()] == ["Good"]
 
-
-# ───── status ─────
 
 def test_never_run_then_passing_then_failing(tmp_path):
     assert status(JOURNEY, [], "dev", now=NOW).state == "not_run"
@@ -115,8 +110,6 @@ def test_unfinished_runs_and_unrelated_results_are_ignored(tmp_path):
 def test_an_empty_journey_is_never_run():
     assert status(Journey("e", "Empty", "S"), [], "dev", now=NOW).state == "not_run"
 
-
-# ───── coverage ─────
 
 def test_coverage_counts_fields_through_common_actions_reused_tests_and_overrides():
     tests = {"TC-1": [{"commonAction": "login"},

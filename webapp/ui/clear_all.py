@@ -1,5 +1,4 @@
-"""Clear all: delete everything previous runs left behind (logs, reports, recordings, downloads), after a confirmation
-that says what goes and what stays, and a completion message that lists what could not be deleted."""
+"""Clear all: delete what previous runs left behind (logs, reports, recordings, downloads)."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -28,7 +27,7 @@ def size_text(n: int) -> str:
 
 
 def _grouped(shared: list[tuple[str, str, int]]) -> list[tuple[str, str, int, int]]:
-    """One line per kind of file (a long-used machine has hundreds of context logs): (what, folder, items, bytes)."""
+    """One line per kind of file: (what, folder, items, bytes)."""
     groups: dict[str, list] = {}
     for what, path, size in shared:
         target = Path(path)
@@ -81,7 +80,7 @@ async def clear_all(on_done: Callable[[], None] | None = None) -> None:
     dialog.delete()
     if not confirmed:
         return
-    # People may have started a run while the dialog was open: clear_all re-checks and keeps it
+    # a run may have started while the dialog was open: clear_all re-checks and keeps it
     with ui.dialog().props("persistent") as busy, ui.card().classes("any-app any-dialog"):
         with ui.row().classes("items-center gap-3"):
             ui.spinner(size="md")

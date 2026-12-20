@@ -37,7 +37,6 @@ LOG_LEVEL_LABELS = {"ERROR": "Errors only", "WARNING": "Warnings and errors", "I
                     "DEBUG": "Debug (everything)"}
 DENSE_BAR_RUNS = 12  # above this, duration-bar segments drop their labels (tooltips stay)
 
-# Run status -> (tile tone, tile icon, headline)
 RUN_LOOK = {
     "passed": ("tone-pass", "circle-check", "Passed"),
     "failed": ("tone-fail", "circle-x", "Failed"),
@@ -135,8 +134,6 @@ class ControlPanel:
         # no event says (a remote runner going quiet)
         live(self.svc.bus, ["run"], self.tick, fallback=2.0, always=True)
 
-    # ───────────── layout ─────────────
-
     def _build(self, cfg: dict[str, str], system: str | None) -> None:
         with ui.element("div").classes("any-shell") as self.layout:
             with ui.element("aside").classes("any-sidebar").props('aria-label="Run setup"'):
@@ -191,7 +188,7 @@ class ControlPanel:
                         self.env_select = self._select(envs, env, "sel-env",
                                                        on_change=lambda: (self.credentials.refresh(),
                                                                           self._sync_compare()))
-                tags = self.catalog.tags_for(_split(cfg["runTags"]), system)  # only tags this system has
+                tags = self.catalog.tags_for(_split(cfg["runTags"]), system)
                 with field("Tags", "sel-tags"):
                     self.tags_select = self._select(
                         sorted(set(self.catalog.picker_tags()) | set(tags), key=str.casefold), tags, "sel-tags",
@@ -453,7 +450,7 @@ class ControlPanel:
                           @click.stop="() => $parent.$emit('show_steps', props.row)"
                   >{svg("list-checks")}{{{{ props.value }}}}</button>
                 </q-td>''')
-            table.classes("is-clickable")  # a click on a test case shows its steps
+            table.classes("is-clickable")
             table.on("rowClick", lambda e: self._show_steps(e.args[1]))
             table.on("show_steps", lambda e: self._show_steps(e.args))
         self._update_counts()
@@ -667,8 +664,6 @@ class ControlPanel:
                 ui.label("Click a run to view its results and log.").classes("any-muted")
             self.history()
 
-    # ───────────── presentation helpers ─────────────
-
     def _tag_matched(self) -> list:
         return self.catalog.select(self.tags_select.value or [])
 
@@ -773,8 +768,6 @@ class ControlPanel:
         self.headline.text = headline
         self.meta.set_visibility(False)
 
-    # ───────────── actions ─────────────
-
     def on_system_change(self) -> None:
         self.excluded.clear()
         self.folder = ALL_FOLDERS
@@ -819,9 +812,7 @@ class ControlPanel:
         }
 
     def run_settings(self) -> dict[str, object]:
-        """The browsers and options as they are on this tab now, for a run started from the Generator, so that run
-        goes the way a run started here would. The pause options are left out: they belong to the Generator's
-        Debug button and to this tab's own Run."""
+        """Browsers and options as on this tab now, for a run started from the Generator (pause options left out)."""
         options = {k: v for k, v in self._options().items() if k not in ("debugOnFailure", "debugPauseBefore")}
         typed = {k: v for k, v in self.entered.items() if v}  # login values typed on this tab: memory only
         return {"browsers": list(self.browsers_select.value or []), "options": options, "credentials": typed}
@@ -993,8 +984,6 @@ class ControlPanel:
         if self.run_id:
             ui.navigate.to(f"/runs/{self.run_id}/console.log", new_tab=True)
 
-    # ───────────── live view ─────────────
-
     def _run(self) -> Run | None:
         return self.svc.runs.get(self.run_id) if self.run_id else None
 
@@ -1007,8 +996,7 @@ class ControlPanel:
         self.tick()
 
     def _follow_new_run(self) -> None:
-        """A run someone started (here or from the Generator) takes over the card when the run on it is over: no
-        opening Control by hand to see what the run is doing."""
+        """A run started elsewhere takes over the card once the run on it is over."""
         current = self._run()
         if current is not None and (current.active or self.pinned.value):
             return
@@ -1051,7 +1039,6 @@ class ControlPanel:
         self.meta_tags.text = ", ".join(run.config.tags)
         self.log_view.set_active(run.active)
         self.progress_view.refresh(run)
-        # A missing Allure CLI is no longer a problem: the built-in report covers it
         report_problem = run.report_message if run.report_status == "failed" else ""
         self.message_view.refresh(run.error or report_problem)
         self.debug_view.refresh(run)
@@ -1078,7 +1065,6 @@ class ControlPanel:
             self._busy = busy
             self.run_icon.name = icon("list-plus" if busy else "play-solid")
             self.run_label.text = "Queue" if busy else "Run"
-        # Cancel only does something while the viewed run is active
         self.cancel_button.set_visibility(bool(run and run.active))
         self.pause_button.set_visibility(bool(run and run.status == "running" and not run.paused))
         self.live_badge.set_visibility(bool(run and run.active))

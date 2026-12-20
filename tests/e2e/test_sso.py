@@ -1,5 +1,4 @@
-"""Single sign-on end to end: the real app, a browser and a small fake OpenID Connect provider. The provider's groups
-give the person a role everywhere and a grant for one system and environment, and no local admin is needed."""
+"""Single sign-on end to end against a fake OpenID Connect provider whose groups map to roles and grants."""
 from __future__ import annotations
 
 import base64
@@ -26,7 +25,7 @@ def fake_idp(groups: list[str]):
     state: dict = {}
 
     class Handler(BaseHTTPRequestHandler):
-        def log_message(self, *args):  # quiet
+        def log_message(self, *args):
             pass
 
         def _json(self, body: dict, status: int = 200) -> None:
@@ -82,7 +81,7 @@ def test_sign_in_with_the_identity_provider_and_roles_from_its_groups(workspace:
             page.on("pageerror", lambda e: problems.append(str(e)))
             page.goto(url, wait_until="networkidle")
             expect(page).to_have_url(url + "login?next=/")
-            page.get_by_test_id("sso").click()  # off to the provider and straight back
+            page.get_by_test_id("sso").click()
             expect(page.get_by_test_id("signed-in")).to_contain_text("sam@x.test")
             expect(page).to_have_url(url)
             expect(page.get_by_test_id("signed-in-role")).to_have_text("viewer +1")

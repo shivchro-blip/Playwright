@@ -1,4 +1,3 @@
-"""Filing a bug: the write-up, the GitHub and Jira calls, the refusals, and remembering what was filed."""
 from __future__ import annotations
 
 import base64

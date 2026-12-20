@@ -31,7 +31,6 @@ def test_search_reach_and_an_outside_edit(workspace: Path, tmp_path: Path):
                                    "source": "test"}]
         assert get(f"{url}api/model/reach?system=SMOKE&field=searchBox")[0] == 400
 
-        # an edit made outside the app (a git pull, an editor) shows on the next question
         tests_file = workspace / "Tests" / "SMOKE" / "MasterRegressionSuite" / "SmokeTests.json"
         data = json.loads(tests_file.read_text(encoding="utf-8"))
         data["testCases"][1]["steps"][0]["formData"]["searchBox"] = "also here"

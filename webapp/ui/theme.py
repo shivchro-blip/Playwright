@@ -1,8 +1,4 @@
-"""Design tokens and static assets (fonts, Lucide icon sprite, stylesheet) for the redesigned UI.
-
-Tokens live as CSS custom properties in webapp/static/autoplay.css. Icons are Lucide SVG symbols in
-webapp/static/icons.svg, used through Quasar's `svguse:` icon names so every q-icon/q-btn accepts them.
-"""
+"""Design tokens and static assets; icons are Lucide symbols used through Quasar's `svguse:` names."""
 from __future__ import annotations
 
 import hashlib
@@ -60,7 +56,6 @@ def register_assets() -> None:
 
 
 def apply_brand() -> None:
-    """Per page: Quasar colour palette from the tokens."""
     ui.colors(**BRAND)
 
 
@@ -71,8 +66,7 @@ def add_head() -> None:
         for f in ("ibm-plex-sans-latin-500-normal", "ibm-plex-sans-latin-600-normal", "ibm-plex-mono-latin-400-normal")
     )
     ui.add_head_html(f'{preload}<link rel="stylesheet" href="{CSS_URL}">')
-    # Light / dark: the choice made with the header toggle (kept in this browser), else the system setting.
-    # It runs in <head>, before the page is painted, so a dark page never flashes light.
+    # light/dark from the header toggle (kept in this browser), else the system; in <head> so dark never flashes light
     ui.add_head_html(THEME_JS)
     # Quasar creates its progress bar outside the NiceGUI layout on the first request.
     ui.add_head_html("""<script>

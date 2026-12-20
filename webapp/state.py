@@ -39,17 +39,14 @@ from webapp.services.users import UserStore
 from webapp.settings import Settings, get_settings
 
 
-# The saved defaults (.env) a run started without the Control tab takes: what Control's Run setup and Browser &
-# artifacts set and "Save as defaults" writes. Retries and the log level are options of the pytest command, not
-# variables the suite reads from .env itself, so they must be passed here or a saved choice is silently ignored.
+# .env defaults for runs started outside Control; retries and LOG_LEVEL are pytest options, so pass them
 SAVED_RUN_OPTIONS = ("headlessMode", "slowmo", "browserConfigMaximized", "browserConfigWidth", "browserConfigHeight",
                      "pageWaitUntil", "recording", "tracing", "snapshots", "selfHeal", "a11yScan", "stepCapture",
                      "retryFailed", "LOG_LEVEL")
 
 
 def saved_run_options(defaults: dict[str, str]) -> dict[str, object]:
-    """The SAVED_RUN_OPTIONS of a loaded .env. A hand-edited value the run would refuse (LOG_LEVEL=info, retries
-    that are not a number) is corrected or left out, so it can never stop a journey, monitor or plan from starting."""
+    """SAVED_RUN_OPTIONS from a loaded .env; invalid edited values are fixed or dropped so they never block runs."""
     from webapp.services.env_config import LEVELS
     out: dict[str, object] = {}
     for key in SAVED_RUN_OPTIONS:
@@ -163,8 +160,7 @@ class Services:
     def start_tests(self, system: str, test_ids: list[str], env: str, trigger: str = "",
                     browsers: list[str] | None = None, options: dict | None = None,
                     typed_credentials: dict[str, str] | None = None):
-        """One run with exactly these test cases of a system (the ones a change reaches, for example). `options` and
-        `typed_credentials` are for a run a person starts from the Control tab (its Plan): what that tab shows."""
+        """One run with exactly these test cases; `options` and `typed_credentials` come from the Control tab's Plan."""
         from webapp.services.journeys import JourneyError
 
         if env not in self.systems.environments(system):
@@ -181,10 +177,7 @@ class Services:
     def launch(self, system: str, env: str, tags: list[str], test_ids: list[str], *,
                browsers: list[str] | None = None, extra_options: dict | None = None, trigger: str = "",
                typed_credentials: dict[str, str] | None = None):
-        """The one way the app starts a run of chosen test cases (Generator Run and Run from a step, journeys,
-        monitors, change impact): browser and artifact options from .env and the saved browsers, unless the caller
-        passes `browsers` or `extra_options` (the Generator passes what the Control tab shows), logins typed or
-        from the secret store. Returns (run, secret store errors by key)."""
+        """The single entry point for runs of chosen test cases. Returns (run, secret store errors by key)."""
         from webapp.services.run_manager import RunConfig
 
         defaults = self.env.load()
@@ -204,9 +197,7 @@ class Services:
 
     def prepare_credentials(self, system: str | None, envs: list[str | None], typed: dict[str, str] | None = None,
                             use_vault: bool = True) -> tuple[dict[str, str], list[str], dict[str, str]]:
-        """Login values for a run on these environments, beyond what the environment and .env already have:
-        (values, still missing, vault errors). Values typed in the app come first, then the secret store (when one
-        is set up). Nothing is saved; the values belong to one run."""
+        """Login values beyond env/.env: (values, still missing, vault errors). Typed values win; nothing is saved."""
         typed = typed or {}
         status: list[dict] = []
         for env in envs:

@@ -36,10 +36,10 @@ def available_mb():
 
 
 def capacity(path, config, worker_mb=1536, reserve_mb=2048, *, executions=None, concurrent=1):
-    """Default to the existing launch cap. Only the advisory preview may suggest a higher count."""
+    """Default to the existing launch cap; only the advisory preview may suggest more."""
     free = available_mb()
     disk = shutil.disk_usage(path).free // MIB
-    # Conservative allowances for artifact capture until a measured per-worker budget is supplied.
+    # rough allowance for artifact capture until a measured per-worker budget exists
     budget = max(256, int(worker_mb)) + sum(
         256 for key in ("recording", "tracing", "stepCapture") if config.options.get(key))
     jobs = max(1, concurrent)

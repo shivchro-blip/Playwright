@@ -1,4 +1,3 @@
-"""Quarantine file, retry command line and flaky detection (no browser)."""
 from __future__ import annotations
 
 import json

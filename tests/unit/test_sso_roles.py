@@ -1,4 +1,3 @@
-"""Roles per system and environment, and single sign-on with OpenID Connect (against a fake provider)."""
 from __future__ import annotations
 
 import base64
@@ -19,8 +18,6 @@ FIXTURES = Path(__file__).resolve().parents[1] / "e2e" / "fixtures" / "workspace
 PASSWORD = "correct horse battery"
 ISSUER = "http://127.0.0.1:9/idp"
 
-
-# ───── roles per system and environment ─────
 
 def test_the_most_specific_grant_wins():
     user = User("bob", "editor", grants=[{"system": "*", "env": "prod", "role": "viewer"},
@@ -72,7 +69,7 @@ def test_sso_users_are_created_updated_or_refused(tmp_path):
         store.sso_user("new@x.test", None, None)  # no mapped group, no default role
     user = store.sso_user("new@x.test", None, None, default_role="viewer")
     assert user.role == "viewer" and user.sso and user.password_hash == ""
-    assert store.authenticate("new@x.test", "") is None  # no password sign-in for them
+    assert store.authenticate("new@x.test", "") is None
     user = store.sso_user("new@x.test", "editor", [{"system": "PORTAL", "env": "prod", "role": "viewer"}])
     assert user.role == "editor" and user.grants == [{"system": "PORTAL", "env": "prod", "role": "viewer"}]
     user = store.sso_user("new@x.test", None, None)  # in no mapped group now: keeps what it has here
@@ -86,8 +83,6 @@ def test_sso_users_are_created_updated_or_refused(tmp_path):
     with pytest.raises(ValueError, match="not usable"):
         store.sso_user("has space", "viewer", None)
 
-
-# ───── the role map ─────
 
 def test_role_map_gives_the_highest_role_and_the_grants_of_the_groups():
     m = RoleMap.parse("qa=editor, leads=admin; portal=PORTAL/*:editor, ops=*/prod:runner, ops2=*/prod:viewer")
@@ -104,8 +99,6 @@ def test_role_map_mistakes_are_reported(text):
     with pytest.raises(ValueError, match="Role map entry"):
         RoleMap.parse(text)
 
-
-# ───── the OIDC client against a fake provider ─────
 
 def jwt(claims: dict) -> str:
     def enc(d):
@@ -211,8 +204,6 @@ def test_a_stale_flow_and_a_wrong_discovery_issuer_are_refused():
     with pytest.raises(SSOError, match="another issuer"):
         other.metadata()
 
-
-# ───── the API and the sign-in routes ─────
 
 @pytest.fixture
 def app_client(tmp_path, monkeypatch):

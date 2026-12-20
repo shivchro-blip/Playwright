@@ -1,4 +1,3 @@
-"""Small presentational building blocks for the Control page. Markup only: no business logic."""
 from __future__ import annotations
 
 import re
@@ -127,7 +126,6 @@ def pager_template(total: int) -> str:
 
 
 def styled_table(table: ui.table, total: int, wide: bool = False) -> ui.table:
-    """Apply the shared table look and pagination row to a q-table."""
     table.props("flat square").classes("any-table" + (" is-wide" if wide else ""))
     table.add_slot("bottom", pager_template(total))
     return table
@@ -218,5 +216,5 @@ def placeholder(select: ui.select, hint: str) -> ui.select:
 
 
 def _describe(cfg: dict) -> str:
-    keys = ("locator", "role", "name", "label", "placeholder", "text", "index")
+    keys = ("within", "locator", "role", "name", "label", "placeholder", "text", "index")
     return "  ".join(f"{k}={cfg[k]!r}" for k in keys if cfg.get(k) not in (None, ""))

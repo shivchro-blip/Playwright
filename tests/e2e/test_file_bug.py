@@ -49,7 +49,7 @@ def test_file_a_bug_on_github_with_a_preview_and_no_duplicates(workspace: Path, 
             bug.get_by_test_id("bug-file").click()
             expect(page.get_by_text("Filed #")).to_be_visible()
 
-            dialog = open_failure(page, url)  # a fresh page: the same failure again
+            dialog = open_failure(page, url)
             dialog.get_by_test_id("file-bug").click()
             again = page.get_by_role("dialog", name="File a bug")
             expect(again.get_by_test_id("bug-existing")).to_contain_text("#")

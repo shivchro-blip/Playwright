@@ -8,8 +8,7 @@ from webapp.state import services
 
 
 def cancel_run(run_id: str) -> bool:
-    """Cancel a run (stops its browsers too) if this person may run tests there; refusals are shown and audited,
-    a cancel is audited. Used by Control and by the Generator's run panel."""
+    """Cancel a run (and its browsers) if permitted. Refusals are shown and audited; a cancel is audited."""
     svc = services()
     run = svc.runs.get(run_id) if run_id else None
     if run is None:
@@ -41,8 +40,7 @@ def pause_run(run_id: str) -> bool:
 
 
 def rerun_test(run_id: str, test_id: str, browser: str = ""):
-    """Run just one test case of a finished run again, as a new run. Refusals and errors are shown; the new run is
-    returned (or None). Used by the failed tests in What went wrong."""
+    """Re-run one test case of a finished run as a new run; returns it, or None."""
     svc = services()
     run = svc.runs.get(run_id) if run_id else None
     if run is None:

@@ -1,4 +1,3 @@
-"""Secret store: the commands it builds, what it returns, and what it refuses."""
 from __future__ import annotations
 
 import json

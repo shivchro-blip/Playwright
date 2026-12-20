@@ -88,7 +88,7 @@ def test_api_lists_status_and_runs_a_journey(workspace: Path, tmp_path: Path):
             except urllib.error.HTTPError as e:
                 return e.code, e.read().decode()
 
-        assert post("api/journeys/empty/run?env=dev")[0] == 400  # no test cases to run
+        assert post("api/journeys/empty/run?env=dev")[0] == 400
         assert post("api/journeys/broken/run?env=nowhere")[0] == 400
         status, run = post("api/journeys/broken/run?env=dev")
         assert status == 201 and run["config"]["test_ids"] == ["TC-SMOKE-004-MissingElement"]

@@ -1,8 +1,6 @@
-"""Edit history: every save of a page, test file, data set or common-actions file keeps the previous version.
+"""Edit history: each save keeps the previous version in <workspace>/.history/<rel path>/<timestamp>.json.
 
-Versions live in <workspace>/.history/<path relative to the workspace>/<timestamp>.json (git-ignored, never sent to
-runners). The newest KEEP versions of a file are kept. Restoring writes an old version back through the normal save
-(which keeps the version it replaces), so a restore can be undone too.
+The newest KEEP versions are kept. A restore goes through the normal save, so it can be undone too.
 """
 from __future__ import annotations
 
@@ -71,7 +69,6 @@ def snapshot(path: Path, previous_text: str) -> None:
 
 
 def versions(path: Path) -> list[Version]:
-    """Kept versions of the file, newest first."""
     folder = folder_for(path)
     if folder is None or not folder.is_dir():
         return []

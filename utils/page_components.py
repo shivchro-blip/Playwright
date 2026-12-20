@@ -139,15 +139,10 @@ def file_lookup(paths: dict[str, str]) -> Lookup:
 
 
 def scan_screens(pages_dir: str) -> tuple[dict[str, str], dict[str, list[str]]]:
-    """Every page file under a system's Pages folder, found in one fixed order.
+    """(paths, duplicates): screen name -> file used, and name -> every file sharing it.
 
-    Returns (paths, duplicates). paths maps screen name (the file name without .json) to the file that is used.
-    duplicates maps a name that two or more files share to all of those files, in the order found.
-
-    A screen is found by file name alone, wherever it sits in the folder tree, so two files with the same name are
-    ambiguous. Folders and files are visited in sorted order so the result is the same on every OS (os.walk lists
-    them in disk order, which differs between Windows and Linux); of several files with one name the last visited
-    is the one in paths, exactly as before. Callers report duplicates instead of silently using one of them."""
+    Walked in sorted order so the result is the same on every OS (os.walk order differs between Windows and Linux);
+    of several files with one name the last visited wins."""
     paths: dict[str, str] = {}
     found: dict[str, list[str]] = {}
     for dirpath, dirnames, filenames in os.walk(pages_dir):

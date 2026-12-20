@@ -1,6 +1,4 @@
-"""The steps of a test case, in a popup: opened from the Tests table of the Control tab, so the steps can be read
-without going to the Generator. Same look as the test details of a result; what is shown comes from the test case's
-own file as it is now (step number, what it is, and for a page the fields it fills, never their values)."""
+"""The steps of a test case, in a popup from the Control tab's Tests table (never the values it fills)."""
 from __future__ import annotations
 
 from nicegui import ui

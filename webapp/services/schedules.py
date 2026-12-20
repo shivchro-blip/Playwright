@@ -1,8 +1,6 @@
-"""Scheduled runs: definitions in <workspace>/Data/schedules.json, fired by a background thread.
+"""Scheduled runs from <workspace>/Data/schedules.json, fired by a background thread.
 
-Schedules only fire while the web app is running; a time missed while it was stopped is not caught up.
-When a run is already in progress, a due schedule's run waits in the RunManager's queue.
-A schedule's last runs are its runs in the history (trigger "schedule:<id>"), so no extra state is stored.
+Only fires while the app runs; missed times are not caught up.
 """
 from __future__ import annotations
 
@@ -167,8 +165,6 @@ class Scheduler:
         self._thread: threading.Thread | None = None
         runs.listeners.append(self.on_run_finished)
 
-    # ───── loop ─────
-
     def start(self) -> None:
         if self._thread and self._thread.is_alive():
             return
@@ -246,8 +242,6 @@ class Scheduler:
         logger.info("Schedule %s started run %s", schedule.name, run.id)
         return run
 
-    # ───── queries ─────
-
     def next_run(self, schedule: Schedule) -> datetime | None:
         return Cron.parse(schedule.cron).next_after(self.clock()) if schedule.enabled else None
 
@@ -256,8 +250,6 @@ class Scheduler:
 
     def queued(self, schedule: Schedule) -> bool:
         return any(r.status == "queued" for r in self.last_runs(schedule, 3))
-
-    # ───── notifications ─────
 
     def on_run_finished(self, run: Run) -> None:
         if not run.trigger.startswith(TRIGGER):

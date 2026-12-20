@@ -28,7 +28,7 @@ def test_passing_run_exits_0_and_writes_the_summary(workspace: Path, tmp_path: P
     assert len(runs) == 1 and (runs[0] / "report.html").is_file()
     summary = (runs[0] / "summary.md").read_text(encoding="utf-8")
     assert "## AutoPlay run" in summary and ": passed" in summary and "| 2 | 2 |" in summary
-    assert step_summary.read_text(encoding="utf-8").strip() == summary.strip()  # also in the job summary
+    assert step_summary.read_text(encoding="utf-8").strip() == summary.strip()
 
 
 def test_failing_run_exits_1_and_annotates_where_it_failed(workspace: Path, tmp_path: Path):

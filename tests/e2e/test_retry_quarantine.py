@@ -43,7 +43,7 @@ def test_without_retries_the_same_test_fails(workspace: Path, tmp_path: Path):
 
 def test_a_retry_is_traced_even_when_traces_are_off(workspace: Path, tmp_path: Path):
     run = run_and_wait(workspace, tmp_path, tags=["missing"], options={"headlessMode": True, "retryFailed": 1})
-    assert run.status == "failed"  # still broken after the retry
+    assert run.status == "failed"
     result = next(iter(run.results.values()))
     assert result.retries == 1
     details = RunArtifacts("/runs").details(run.id, run.results_dir)[("TC-SMOKE-004-MissingElement", "chromium")]
@@ -58,4 +58,4 @@ def test_a_quarantined_test_runs_but_does_not_fail_the_run(workspace: Path, tmp_
     assert result.outcome == "xfailed" and "quarantined: needs a fix on the portal" in result.message
     assert quarantine.remove(workspace, "TC-SMOKE-004-MissingElement")
     again = run_and_wait(workspace, tmp_path, tags=["missing"], options={"headlessMode": True})
-    assert again.status == "failed"  # released: it fails the run again
+    assert again.status == "failed"

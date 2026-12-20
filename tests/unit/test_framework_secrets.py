@@ -35,7 +35,7 @@ def test_api_request_does_not_log_secrets(monkeypatch, caplog):
                 "headers": {"Authorization": "Bearer DICT.authToken"},
                 "body": {"password": "DICT.pw"},
                 "save": {"token": "access_token", "raw": "$raw"}}
-    monkeypatch.setenv("envConfig", "dev")  # always set by the suite
+    monkeypatch.setenv("envConfig", "dev")
     monkeypatch.setattr(api_helper, "load_api_endpoints", lambda: {"login": endpoint})
     monkeypatch.setattr(api_helper.requests, "post", lambda *a, **k: _Response())
     ctx = ContextManager()
@@ -45,10 +45,10 @@ def test_api_request_does_not_log_secrets(monkeypatch, caplog):
     with caplog.at_level(logging.DEBUG - 1):
         result = asyncio.run(api_helper.run_api_request("login", ctx))
 
-    assert result == {"access_token": SECRET} and ctx.get("token") == SECRET  # behavior unchanged
+    assert result == {"access_token": SECRET} and ctx.get("token") == SECRET
     logged = "\n".join(r.getMessage() for r in caplog.records if r.levelno >= logging.INFO)
     assert SECRET not in logged
-    assert "Authorization" in logged  # header names are still logged for debugging
+    assert "Authorization" in logged
 
 
 def test_get_token_does_not_log_value(caplog):

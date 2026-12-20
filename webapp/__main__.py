@@ -17,7 +17,7 @@ if not LITE:  # the REST API and the remote-runner API are not part of AutoPlay 
 
 
 def _exit_with_parent() -> None:
-    """Run by the control plane: stdin is a pipe from it, so end of input means it is gone; stop as well."""
+    """stdin is a pipe from the control plane: EOF means it is gone, so stop too."""
     import os
     import sys
     import threading
@@ -53,13 +53,12 @@ def main() -> None:
                          f"in {s.resolved_users_file}. Create one with:\n"
                          "  python -m webapp.users add <name> --role admin\n"
                          "or map an identity provider group to admin in AUTOPLAY_OIDC_ROLE_MAP.")
-    # Order matters: install_auth's middleware must run after (inside) install_security's host/origin checks
+    # install_auth's middleware must run inside install_security's host/origin checks
     storage_secret = install_auth(app, s)
     install_security(app, s)
     if not LITE:
         install_api(app)
         app.include_router(runner_router)
-    # Per-run folders: allure-report/index.html, console.log, raw allure-results
     app.add_static_files("/runs", s.resolved_runs_dir, max_cache_age=0)
     shell.register()
     if s.scheduler_enabled and not LITE:  # Lite has no schedules or monitors

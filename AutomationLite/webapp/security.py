@@ -1,13 +1,4 @@
-"""Request checks for the web app (sign-in and roles are in webapp/auth.py).
-
-- Host allowlist: blocks DNS rebinding, where a web page on another domain resolves to 127.0.0.1
-  and calls the API as if it were same-origin.
-- Origin check: a browser request from another site (or a sandboxed frame, Origin "null") is refused,
-  for the REST API and the NiceGUI websocket alike. Scripts and curl send no Origin and are unaffected.
-- Run artifacts (/runs): served with nosniff; Allure attachments and raw results (DOM snapshots of the
-  tested sites) are sandboxed so their scripts can't run with this app's origin. So is the built-in
-  report.html, which has no scripts and needs none.
-"""
+"""Host allowlist (DNS rebinding), Origin check and sandboxed /runs artifacts; sign-in is in auth.py."""
 from __future__ import annotations
 
 import logging
@@ -26,10 +17,8 @@ logger = logging.getLogger(__name__)
 
 LOOPBACK_HOSTS = ("127.0.0.1", "localhost")
 WILDCARD_HOSTS = ("0.0.0.0", "::", "")
-SANDBOXED_RUN_PATHS = ("/allure-report/data/attachments/", "/allure-results/", "/report.html")  # (all are now)
-# The one document under /runs that may run scripts: the Allure report's own page (its scripts and data load from
-# it). Everything else - attachments, DOM snapshots, the built-in report, logs - is served sandboxed. Matched exactly,
-# so no other spelling of a path (another case, a backslash: one file on Windows and macOS) escapes the sandbox.
+SANDBOXED_RUN_PATHS = ("/allure-report/data/attachments/", "/allure-results/", "/report.html")
+# the only /runs page allowed to run scripts; matched exactly so other spellings (case, backslash) stay sandboxed
 ALLURE_APP_PAGE = re.compile(r"/runs/[^/\\]+/allure-report/(index\.html)?")
 CHECKPOINT_DIR = "checkpoints"
 
@@ -50,8 +39,7 @@ def allowed_hosts(settings: Settings) -> list[str]:
 
 
 class OriginCheckMiddleware:
-    """Refuse HTTP and websocket requests whose Origin is not this app (same host:port as the request)
-    or one of the extra AUTOPLAY_ALLOWED_HOSTS (e.g. a reverse proxy that rewrites Host)."""
+    """Refuse HTTP/websocket requests whose Origin is neither this app nor an extra AUTOPLAY_ALLOWED_HOSTS entry."""
 
     def __init__(self, app: ASGIApp, hosts: list[str]):
         self.app = app
@@ -78,9 +66,7 @@ class OriginCheckMiddleware:
 
 
 def is_checkpoint_path(rel: str, root: Path | None = None) -> bool:
-    """Is this path under /runs a saved browser state (runs/<run>/checkpoints/...)? Those hold session cookies.
-    Whatever way the path is written: any case, either slash, and (as Windows reads names) trailing dots and spaces
-    or a ":stream" suffix; with `root`, also by the real path (a Windows short name like CHECKP~1)."""
+    """Is this /runs path a saved browser state (session cookies), however it is spelled (case, slashes, Windows)?"""
     for segment in re.split(r"[\\/]+", rel):
         if segment.split(":", 1)[0].rstrip(". ").lower() == CHECKPOINT_DIR:
             return True
@@ -110,7 +96,7 @@ class RunArtifactHeadersMiddleware:
         if is_checkpoint_path(path[len(self.prefix):], self.root):  # saved browser states: never served
             await PlainTextResponse("Not found", status_code=404)(scope, receive, send)
             return
-        sandbox = not ALLURE_APP_PAGE.fullmatch(path)  # before: a list of folders, by exact case and slash
+        sandbox = not ALLURE_APP_PAGE.fullmatch(path)
 
         async def send_with_headers(message: Message) -> None:
             if message["type"] == "http.response.start":
@@ -125,9 +111,7 @@ class RunArtifactHeadersMiddleware:
 
 
 class FrameOptionsMiddleware:
-    """No page of this app may be shown inside another site's frame (clickjacking: a hidden frame over a lure, and the
-    click lands on Run or Delete). Run artifacts may be framed by the app itself: the Allure report shows its
-    attachments that way."""
+    """Clickjacking guard; run artifacts may still be framed by the app itself (Allure attachments)."""
 
     def __init__(self, app: ASGIApp):
         self.app = app

@@ -1,8 +1,4 @@
-"""Saved browser states ("checkpoints") of earlier runs, for running a test case from a step.
-
-The files are written by the suite (utils/checkpoints.py) under <run folder>/checkpoints/<test>/<step>.json.
-This reads their headers, newest run first, so the Generator can offer "start from the state after step N".
-"""
+"""Saved browser states of earlier runs (written by utils/checkpoints.py), for running a test from a step."""
 from __future__ import annotations
 
 import json

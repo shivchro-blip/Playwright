@@ -1,19 +1,7 @@
-"""Smart capture: record a test with the full picture of every element touched, so the recorded locator still
-finds it on the next run.
+"""Smart capture: record each touched element's full description and keep its most stable unique locator.
 
-Playwright codegen writes one locator per action and nothing else, and the recorder could only turn that text into
-a field: it never knew the element's id, name or label, kept auto-generated ids such as #input-8231 that change on
-every page load, and lost codegen's exact matching. Smart capture runs the recording browser itself with a script
-in the page that, at the moment of each click or entry, describes the element (tag, type, id, name, test ids, the
-site's id attribute, aria-label, label text, placeholder, role, text) and lists the locators that could find it,
-each with how many elements it matches right then. The most stable one that matches exactly one element is kept:
-
-    site id attribute > data-testid (and data-test, data-cy, data-qa) > a fixed id > name > aria-label
-    > label text (exact) > placeholder > button or link text (exact) > link address > a short CSS path
-
-Ids that look generated (digits, hashes, framework prefixes, React's :r1:) are never used. Field names come from
-what a person sees (label, aria-label, placeholder, name). The description is saved as the field's locator profile,
-so self-healing can find the element from the first run if the page changes later.
+Priority: site id attribute > data-testid (data-test, data-cy, data-qa) > fixed id > name > aria-label > label text
+> placeholder > button/link text > href > short CSS path. Ids that look generated are never used.
 """
 from __future__ import annotations
 
@@ -30,8 +18,7 @@ DYNAMIC_ID = re.compile(
     r"headlessui|radix|downshift|rc_|tabs-|__)|[-_]\d+$|^\d", re.IGNORECASE)
 TEST_ATTRS = ("data-testid", "data-test", "data-test-id", "data-cy", "data-qa")
 
-# Runs in every page of the recording browser. Describes the element an action targets and the locators that could
-# find it, each with its match count now. `window.__autoplayRecord(event)` is the binding to the recorder.
+# Injected into every recording page: describes an action's target and candidate locators with match counts.
 CAPTURE_JS = r"""
 (() => {
   if (window.__autoplayCapture) return;
@@ -240,8 +227,6 @@ def capture_script(id_attribute: str = "") -> str:
             .replace("%DYNAMIC%", json.dumps(DYNAMIC_ID.pattern)))
 
 
-# ───────────── events -> fields and steps ─────────────
-
 PRIORITY = ("site_id", "testid", "id", "name", "aria", "label", "placeholder", "text", "href")
 KIND_FROM_ROLE = {"button": "button", "link": "link", "checkbox": "checkbox", "radio": "radio", "combobox": "select",
                   "tab": "button", "menuitem": "button", "option": "button", "switch": "checkbox"}
@@ -249,7 +234,7 @@ KIND_FROM_ROLE = {"button": "button", "link": "link", "checkbox": "checkbox", "r
 
 @dataclass
 class Choice:
-    config: dict  # the field's locator keys (locator, index)
+    config: dict
     kind: str  # site_id | testid | id | ... | css
     stable: bool
     note: str = ""
@@ -273,7 +258,7 @@ def choose_locator(el: dict) -> Choice:
         if c.get("count") == 1:
             return Choice({"locator": c["sel"]}, c["kind"], False,
                           f"the only locator matching just this element is its {c['kind']}, which looks generated")
-    if ranked:  # several matches everywhere: the stable one, plus which match it is
+    if ranked:
         best = ranked[0]
         index = css.get("index", 0) if best.get("count", 0) > 1 else 0
         return Choice({"locator": best["sel"], "index": int(index)}, best["kind"], False,
@@ -285,8 +270,7 @@ def choose_locator(el: dict) -> Choice:
 
 
 def identity_from_capture(el: dict, choice: Choice) -> dict:
-    """The element's identity (utils/element_identity.py): what it looked like, and every other candidate that
-    matched only it when it was recorded, most stable first."""
+    """The element's identity (utils/element_identity.py): its description and every other unique candidate."""
     from utils.element_identity import make_identity
     candidates = [c for c in el.get("candidates") or [] if isinstance(c, dict) and c.get("sel")
                   and c.get("count") == 1]
@@ -312,8 +296,7 @@ def field_kind(el: dict, action: str) -> str:
 
 
 def name_for(el: dict, kind: str, taken: set[str], options: RecordOptions) -> str:
-    """From what a person sees: the site id (prefix removed), label, aria-label, placeholder, name, fixed id, test
-    id, text; camelCase with the type's suffix (firstName, saveButton), like the rest of the workspace."""
+    """Field name from what a person sees, camelCase with the type's suffix (firstName, saveButton)."""
     site = el.get("site_id") or ""
     if site and options.id_attribute:
         raw = site[len(options.id_prefix):] if options.id_prefix and site.startswith(options.id_prefix) else site
@@ -360,8 +343,7 @@ class _Page:
 
 
 def in_order(events: list[dict]) -> list[dict]:
-    """The actions in the order they happened (each has its number from the page), each once: an event the page's
-    own log filled in may also have arrived on its own."""
+    """Actions in page order, each once (a logged event may also arrive on its own)."""
     seen: set = set()
     out = []
     for position, ev in enumerate(events):
@@ -377,8 +359,7 @@ def in_order(events: list[dict]) -> list[dict]:
 
 
 def detected_options(events: list[dict], options: RecordOptions) -> RecordOptions:
-    """The site's id attribute and value prefix, from what the page said (unless given): the attribute most of the
-    recorded elements were found by, and the prefix its values share."""
+    """The site's id attribute and value prefix most recorded elements share, unless given."""
     from collections import Counter
 
     from webapp.services.site_ids import common_prefix
@@ -392,8 +373,7 @@ def detected_options(events: list[dict], options: RecordOptions) -> RecordOption
 
 
 def events_to_recording(events: list[dict], start_url: str, options: RecordOptions | None = None) -> Recording:
-    """Captured events (in order) -> the same Recording the codegen path builds: fields, one formData step per
-    page (a screen per wizard page), warnings; plus `profiles` (field -> element description)."""
+    """Captured events -> the same Recording the codegen path builds, plus `profiles`."""
     events = in_order(events)
     options = detected_options(events, options or RecordOptions())
     rec = Recording(start_url=start_url)
@@ -476,7 +456,7 @@ def events_to_recording(events: list[dict], start_url: str, options: RecordOptio
         rec.fields, rec.steps = current.fields, [current.step]
         pages = [current]
     rec.profiles = [p.profiles for p in pages]  # type: ignore[attr-defined]
-    rec.warnings = list(dict.fromkeys(rec.warnings))  # one line per field, however often it was typed into
+    rec.warnings = list(dict.fromkeys(rec.warnings))
     if fragile:
         rec.warnings.append("Check these locators, which may not find the element next time: " + "; ".join(fragile))
     if not rec.actions:

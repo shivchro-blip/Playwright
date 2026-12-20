@@ -1,5 +1,4 @@
-"""Generator: Common actions tab. A common action is a list of steps that many test cases call by name
-(Tests/com/*.json); this edits them, shows who calls each one, and renames or deletes them safely."""
+"""Generator: Common actions tab (Tests/com/*.json): edit, show callers, rename or delete safely."""
 from __future__ import annotations
 
 import json
@@ -41,8 +40,6 @@ class CommonActionEditor:
             with ui.element("section").classes("any-card any-split-main").props('aria-label="Common action editor"'):
                 self.editor()
 
-    # ───── list ─────
-
     @ui.refreshable_method
     def list_view(self) -> None:
         rows = [{"name": a.name, "file": a.file, "steps": a.steps, "used": a.used_by} for a in self.svc.common.list()]
@@ -64,8 +61,6 @@ class CommonActionEditor:
             self.search.bind_value(table, "filter")
             table.on("rowClick", lambda e: self.open(e.args[1]["name"]))
 
-    # ───── load ─────
-
     async def open(self, name: str) -> None:
         from webapp.ui.generator import confirm
         if self.dirty and not await confirm("Discard unsaved changes to this common action?", "Discard", "negative"):
@@ -84,8 +79,6 @@ class CommonActionEditor:
         if not self.dirty:
             self.dirty = True
             self.dirty_badge.set_visibility(True)
-
-    # ───── editor ─────
 
     @ui.refreshable_method
     def editor(self) -> None:

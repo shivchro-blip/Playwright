@@ -1,4 +1,3 @@
-"""Usage, rename, merge and tidy: they change a page and every test that uses it, all or nothing."""
 from __future__ import annotations
 
 import json
@@ -70,7 +69,7 @@ def test_rename_page_updates_steps_overrides_and_the_file(ws):
     cases = load(root, "Tests", "SYS", "MasterRegressionSuite", "T.json")["testCases"]
     assert cases[0]["steps"][0]["screen"] == "Application" and cases[0]["steps"][1]["screen"] == "Other"
     assert cases[0]["steps"][2]["override"] == "Application|Name|Zed"
-    assert cases[2]["steps"][0]["screen"] == "Form"  # another system's test, untouched
+    assert cases[2]["steps"][0]["screen"] == "Form"
     assert load(root, "Tests", "com", "c.json")["commonActions"]["Fill"]["steps"][0]["screen"] == "Application"
 
 
@@ -155,7 +154,7 @@ def test_apply_refuses_when_a_file_changed_since_the_preview(ws):
     (root / "Tests" / "com" / "c.json").write_text('{"commonActions": {}}', encoding="utf-8")
     with pytest.raises(ConflictError):
         apply_plan(plan)
-    assert "Name" in load(root, "Pages", "SYS", "Form.json")["fields"]  # nothing was written
+    assert "Name" in load(root, "Pages", "SYS", "Form.json")["fields"]
 
 
 def test_tidy_finds_what_to_clean_and_the_plan_applies_it(ws):

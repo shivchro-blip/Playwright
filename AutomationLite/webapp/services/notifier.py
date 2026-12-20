@@ -1,11 +1,5 @@
-"""Run notifications: Slack, Microsoft Teams, a generic JSON webhook, and email.
-
-Webhook URLs and SMTP passwords are credentials, so they live only in .env (or the environment) under
-NOTIFY_* keys; schedules name the key, never the value, and this app never shows or writes them.
-
-Email settings: NOTIFY_SMTP_HOST, NOTIFY_SMTP_PORT (587), NOTIFY_SMTP_USER, NOTIFY_SMTP_PASSWORD,
-NOTIFY_SMTP_FROM, NOTIFY_SMTP_TLS (starttls | ssl | none; default starttls).
-"""
+"""Run notifications: Slack, Teams, a generic JSON webhook, email. Webhook URLs and SMTP passwords live only in .env
+(NOTIFY_*)."""
 from __future__ import annotations
 
 import json
@@ -43,7 +37,6 @@ class NotifyError(Exception):
 
 
 def validate_channel(channel: dict) -> dict:
-    """A normalized channel config, or ValueError."""
     kind = str(channel.get("type") or "")
     if kind not in CHANNEL_TYPES:
         raise ValueError(f"Unknown notification channel {kind!r}; use one of {', '.join(CHANNEL_TYPES)}.")
@@ -72,8 +65,6 @@ def channel_ready(channel: dict, lookup: Lookup) -> bool:
         return bool(lookup("NOTIFY_SMTP_HOST"))
     return bool(lookup(channel["url_env"]))
 
-
-# ───────────── message ─────────────
 
 @dataclass
 class Message:
@@ -163,8 +154,6 @@ def _teams(msg: Message) -> dict:
     return {"type": "message", "attachments": [
         {"contentType": "application/vnd.microsoft.card.adaptive", "contentUrl": None, "content": card}]}
 
-
-# ───────────── delivery ─────────────
 
 def _post(url: str, payload: dict) -> None:
     parts = urlsplit(url)

@@ -1,21 +1,8 @@
-"""Fetch missing login credentials from a secret store when a run starts, instead of keeping them in .env.
+"""Fetch missing login credentials from a secret store at run start; values stay in memory for that run only.
 
-For each login value a system needs (the username_env / password_env names in systemData.json) that is not in the
-environment, the .env or typed into the app, this asks the store for a secret with that name. The value is held in
-memory for that run only (it is hidden from the console like a typed value) and never written anywhere.
-
-Set it up in the workspace .env (or the environment):
-
-    SECRET_PROVIDER=azure-keyvault      # needs the Azure CLI, signed in (az login)
-    SECRET_AZURE_VAULT=my-vault         # the secret for APP_PASSWORD is read as APP-PASSWORD (Key Vault names
-    SECRET_NAME_PREFIX=                 #   cannot have underscores); the prefix is put in front of that
-
-    SECRET_PROVIDER=command             # any program that prints the secret: Windows Credential Manager through
-    SECRET_COMMAND=["pwsh","-NoProfile","-Command","Get-Secret -Name '{name}' -AsPlainText"]   # SecretManagement,
-                                        # 1Password / Bitwarden CLI, HashiCorp Vault ... {name} = the env var name
-
-The program is run directly (no shell) with a 20 second limit; its standard output, without the final newline, is the
-secret. An empty answer or a non-zero exit means "not found".
+SECRET_PROVIDER=azure-keyvault (SECRET_AZURE_VAULT, optional SECRET_NAME_PREFIX; APP_PASSWORD is read as APP-PASSWORD)
+or SECRET_PROVIDER=command (SECRET_COMMAND: JSON argv, {name} = the env var name; no shell, 20 s limit, stdout is the
+secret, empty output or non-zero exit = not found).
 """
 from __future__ import annotations
 

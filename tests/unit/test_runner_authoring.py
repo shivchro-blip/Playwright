@@ -18,7 +18,7 @@ def test_step_index_replaces_the_index_of_indexed_fields_only():
     out = fields_for_step(FIELDS, {"screen": "P", "index": 1, "formData": {}})
     assert out["member"]["index"] == 1 and out["memberAt2"]["index"] == 1
     assert out["save"] == FIELDS["save"] and out["raw"] == "not a dict"
-    assert "index" not in FIELDS["member"]  # the page itself is not modified
+    assert "index" not in FIELDS["member"]
 
 
 @pytest.mark.parametrize("step", [{"screen": "P"}, {"screen": "P", "formData": {"a": 1}}])

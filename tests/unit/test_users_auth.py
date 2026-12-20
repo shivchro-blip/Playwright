@@ -1,4 +1,3 @@
-"""Accounts, roles, API tokens, sign-in, the audit trail and the run queue."""
 from __future__ import annotations
 
 import json
@@ -184,7 +183,7 @@ def test_a_link_on_another_site_cannot_sign_anyone_out(app_client):
     client.post("/login", data={"username": "ann", "password": PASSWORD}, follow_redirects=False)
     assert client.get("/api/systems").status_code == 200
     client.get("/logout", headers={"Sec-Fetch-Site": "cross-site"}, follow_redirects=False)
-    assert client.get("/api/systems").status_code == 200  # still signed in
+    assert client.get("/api/systems").status_code == 200
     client.get("/logout", headers={"Sec-Fetch-Site": "same-origin"}, follow_redirects=False)
     assert client.get("/api/systems").status_code == 401  # the app's own Sign out link still works
 

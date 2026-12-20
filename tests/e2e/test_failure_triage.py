@@ -12,7 +12,7 @@ from webapp.services.run_insights import build_report, failures_by_screen
 
 
 def test_failed_at_in_details_table_and_report(workspace: Path, tmp_path: Path):
-    run = run_and_wait(workspace, tmp_path, tags=["missing"])  # the missing-element test fails on purpose
+    run = run_and_wait(workspace, tmp_path, tags=["missing"])
     assert outcomes(run) == {"TC-SMOKE-004-MissingElement": "failed"}, "\n".join(run.log[-40:])
 
     details = RunArtifacts("/runs").details(run.id, run.results_dir)
@@ -24,7 +24,7 @@ def test_failed_at_in_details_table_and_report(workspace: Path, tmp_path: Path):
     report = build_report(run, [run], details)
     assert "Failures by screen" in report and "Failed at" in report and "FILL missing" in report
 
-    with running_app(tmp_path) as url, sync_playwright() as p:  # the app shows the latest run on load
+    with running_app(tmp_path) as url, sync_playwright() as p:
         browser = p.chromium.launch()
         page = browser.new_page(viewport={"width": 1440, "height": 1000})
         page.goto(url, wait_until="networkidle")

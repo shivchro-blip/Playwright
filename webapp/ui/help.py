@@ -1,4 +1,3 @@
-"""Help tab: topic list grouped by category, full-text search, Markdown viewer."""
 from __future__ import annotations
 
 from itertools import groupby

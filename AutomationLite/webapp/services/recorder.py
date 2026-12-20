@@ -1,20 +1,8 @@
-"""Test recorder: Playwright codegen in a real browser, turned into a page (fields) and a test case (steps).
+"""Test recorder: Playwright codegen output, parsed (never executed), turned into page fields and a test case.
 
-The user clicks through the site in a headed browser opened by `playwright codegen`; when they close it,
-the generated Python is parsed (never executed) with `ast` and mapped onto this framework's JSON:
-
-- every element the recording touched becomes a page field, with the locator keys get_element understands
-  (locator, role + name, label, placeholder, text, index);
-- the actions become one `screen` step whose formData uses the engine's shorthands ("click", "check", ...).
-  formData is a dict, so a field used again gets a pipe suffix ("q|", "q||"), which the engine reads as the same
-  field; a second step would navigate to the page's path again and lose the page state.
-
-Values typed into fields that look like credentials are dropped, so passwords never land in test JSON.
-Wizard mode splits a long, multi-screen flow into one page per screen (a click on a button such as
-"Save & Continue" ends the screen) and records one `screen` step per page, so the report names the screen that
-failed and each page object stays small.
-The feature is off unless `recorderEnabled=true` in .env, and it only runs when the app listens on
-loopback: codegen opens its browser on the machine running the app.
+A repeated field gets the engine's pipe suffix ("q|", "q||") in one formData step. Credential-like values are
+dropped. Wizard mode makes one page and `screen` step per screen. Off unless recorderEnabled=true, and only when
+the app listens on loopback (codegen opens its browser on the app's machine).
 """
 from __future__ import annotations
 
@@ -55,9 +43,7 @@ class RecorderError(Exception):
 
 @dataclass
 class RecordOptions:
-    """How a recording is turned into pages. break_on: button names that end a screen (wizard mode, empty = one
-    page). id_attribute: an attribute that identifies elements on the site (e.g. data-qa; smart capture finds it when
-    empty); locators use it and field names come from its values with id_prefix removed."""
+    """break_on: button names that end a screen (wizard mode). id_attribute: the site's element id attribute."""
     break_on: tuple[str, ...] = ()
     id_attribute: str = ""
     id_prefix: str = ""
@@ -98,8 +84,6 @@ class Recording:
         page["fields"] = dict(self.fields)
         return page
 
-
-# ───────────── parsing ─────────────
 
 def _literal(node: ast.AST, warnings: list[str]):
     """Constant value of an argument; re.compile("x") -> "x" (with a warning)."""
@@ -278,8 +262,7 @@ def field_name(cfg: dict, kind: str, taken: set[str], attr: str = "", prefix: st
 
 
 def _looks_secret(name: str, cfg: dict) -> bool:
-    """A password, PIN, one-time code or token: never saved. A user name is not a secret and is kept as typed
-    (the .env rule hides USERNAME keys from view; that is not a reason to drop what a test types)."""
+    """A password, PIN, one-time code or token: never saved. User names are kept."""
     if str(cfg.get("type") or "").lower() == "password":
         return True
     text = " ".join([name] + [str(v) for v in cfg.values()])
@@ -287,8 +270,7 @@ def _looks_secret(name: str, cfg: dict) -> bool:
 
 
 def secret_ref(name: str) -> str:
-    """Where a credential the recording did not save comes from instead: ENV.<FIELD> (password -> ENV.PASSWORD,
-    otpCode -> ENV.OTP_CODE), so the test fills the field as soon as that key is in .env."""
+    """ENV.<FIELD> for a credential the recording did not save (password -> ENV.PASSWORD, otpCode -> ENV.OTP_CODE)."""
     key = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", "_", name).replace("|", "")
     return "ENV." + (re.sub(r"[^A-Za-z0-9_]+", "_", key).strip("_").upper() or "SECRET")
 
@@ -487,11 +469,8 @@ def parse_codegen(source: str, options: RecordOptions | None = None) -> Recordin
     return rec
 
 
-# ───────────── merging into a page ─────────────
-
 def merge_fields(existing: dict[str, dict], recorded: dict[str, dict]) -> tuple[dict[str, dict], dict[str, str]]:
-    """Add recorded fields to an existing page. A recorded field whose locator keys match an existing field
-    reuses it; name clashes get a numeric suffix. Returns (fields, recorded name -> final name)."""
+    """Add recorded fields to a page, reusing fields with the same locator keys. Returns (fields, renames)."""
     locator_keys = ("locator", "role", "name", "label", "placeholder", "text", "contains", "index")
 
     def signature(cfg: dict) -> str:
@@ -509,7 +488,7 @@ def merge_fields(existing: dict[str, dict], recorded: dict[str, dict]) -> tuple[
             renames[name] = known[sig]
             mine = fields[known[sig]]
             if isinstance(mine, dict) and cfg.get("identity") and not mine.get("identity"):
-                fields[known[sig]] = {**mine, "identity": cfg["identity"]}  # the field learns its identity
+                fields[known[sig]] = {**mine, "identity": cfg["identity"]}
             continue
         final, n = name, 2
         while final in fields:
@@ -524,8 +503,6 @@ def build_steps(screen: str, steps: list[dict], renames: dict[str, str] | None =
     renames = renames or {}
     return [{"screen": screen, "formData": {renames.get(k, k): v for k, v in s.items()}} for s in steps]
 
-
-# ───────────── the codegen session ─────────────
 
 @dataclass
 class Session:
@@ -636,8 +613,6 @@ class Recorder:
             RunManager._kill_tree(session.proc)  # taskkill /T on Windows, killpg elsewhere
 
 
-# ───────────── saving ─────────────
-
 def suggest_page_name(url: str) -> str:
     """https://x/app/login.html -> LoginPage"""
     segment = [p for p in urlsplit(url or "").path.split("/") if p]
@@ -650,8 +625,7 @@ def suggest_page_name(url: str) -> str:
 
 def save_profiles(workspace: Path, system: str, screen: str, profiles: dict[str, dict],
                   renames: dict[str, str]) -> None:
-    """What each recorded element looked like, where self-healing reads it (Data/locatorProfiles/<SYSTEM>.json),
-    so a locator that stops matching later can be healed from the first run on."""
+    """Save element descriptions to Data/locatorProfiles/<SYSTEM>.json for self-healing."""
     from datetime import datetime
     from webapp.services.json_files import atomic_write_text, path_lock
     path = Path(workspace) / "Data" / "locatorProfiles" / f"{system}.json"
@@ -695,8 +669,7 @@ def _write_page(pom, system: str, page_name: str, fields: dict[str, dict], page_
 def save_recording(pom, tests, system: str, recording: Recording, *, page_name: str, base_url: str,
                    test_id: str, test_file: str, env: str = "", tags: list[str] | None = None,
                    description: str = "") -> SavedRecording:
-    """Write the recorded fields to a page (new, or merged into the existing page of that name) and append
-    a test case whose steps use them. pom/tests: PomService/TestCaseService."""
+    """Write recorded fields to a page (new or merged) and append a test case that uses them."""
     if not recording.fields:
         raise RecorderError("Nothing to save: the recording has no fields.")
     if not test_id.strip():
@@ -716,9 +689,7 @@ def save_recording(pom, tests, system: str, recording: Recording, *, page_name: 
 
 def append_recording(pom, tests, system: str, recording: Recording, *, page_name: str, base_url: str,
                      test_file: str, test_index: int, after_step: int) -> SavedRecording:
-    """Write the recorded fields to a page (new, or merged into the existing page of that name) and insert the
-    recorded steps into an EXISTING test case after its step `after_step` (0 = before the first). This is how a test
-    case grows page by page without being recorded again from the start."""
+    """Like save_recording, but insert the steps into an existing test case after `after_step` (0 = first)."""
     if not recording.fields:
         raise RecorderError("Nothing to save: the recording has no fields.")
     page_name = page_name.strip().removesuffix(".json")
@@ -750,8 +721,7 @@ class SavedWizard:
 def save_wizard(pom, tests, system: str, recording: Recording, *, page_names: list[str], base_url: str,
                 test_id: str, test_file: str, env: str = "", tags: list[str] | None = None,
                 description: str = "") -> SavedWizard:
-    """One page per recorded screen (an existing page of that name gets the fields merged in) and one test case
-    with a `screen` step per page. Names and the test ID are checked before anything is written."""
+    """One page per recorded screen and one test case with a `screen` step each; names are checked first."""
     screens = [s for s in recording.screens if s.fields]
     if not screens:
         raise RecorderError("Nothing to save: the recording has no fields.")

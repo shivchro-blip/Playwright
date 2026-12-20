@@ -36,6 +36,6 @@ def test_summary_lists_counts_and_each_failure_with_where(tmp_path):
 def test_summary_without_details_still_names_the_failures_and_caps_the_list(tmp_path):
     run = _run(tmp_path)
     md = build_markdown(run)
-    assert "- `TC-B` (chromium): `boom`" in md and "- `TC-C` (chromium): `Locator 'x' gone`" in md  # no backticks leak
+    assert "- `TC-B` (chromium): `boom`" in md and "- `TC-C` (chromium): `Locator 'x' gone`" in md
     capped = build_markdown(run, max_failures=1)
     assert "... and 1 more" in capped

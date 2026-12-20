@@ -1,7 +1,4 @@
-"""AI assist in the UI: settings, failure triage, locator suggestions, test drafts and run summaries.
-
-Every result is a suggestion. Applying a locator or creating a drafted test takes a click, and is logged.
-"""
+"""AI assist in the UI: settings, failure triage, locator suggestions, test drafts and run summaries."""
 from __future__ import annotations
 
 import json
@@ -49,8 +46,6 @@ def describe(cfg: dict) -> str:
     return "  ".join(f"{k}={cfg[k]!r}" for k in LOCATOR_KEYS if cfg.get(k) not in (None, ""))
 
 
-# ───────────── settings ─────────────
-
 def open_ai_settings(on_change: Callable[[bool], None]) -> None:
     svc = services()
     ai = svc.ai
@@ -94,8 +89,6 @@ def open_ai_settings(on_change: Callable[[bool], None]) -> None:
         switch.on_value_change(toggle)
     dialog.open()
 
-
-# ───────────── 12 + 13: failure triage and locator fix (test details) ─────────────
 
 def _pages_with_field(system: str, field: str) -> list[tuple[str, str, dict]]:
     """(rel, page name, field config) for every page of the system that defines `field`."""
@@ -272,8 +265,6 @@ def render_suggestions(container, suggestions: list[LocatorSuggestion], counts: 
         _usage_note(usage)
 
 
-# ───────────── 13: in the live locator checker ─────────────
-
 def live_suggestions(container, *, field: str, cfg: dict, problem: str, url: str, html: str, storage,
                      on_use: Callable[[dict], None]) -> None:
     with container:
@@ -290,7 +281,7 @@ def live_suggestions(container, *, field: str, cfg: dict, problem: str, url: str
             suggestions, usage = await run.io_bound(services().ai.suggest_locators, field=field, config=cfg,
                                                     problem=problem, dom=html, url=url)
             counts = []
-            for s in suggestions.suggestions:  # checked on the live page, like the user's own check
+            for s in suggestions.suggestions:
                 res = await run.io_bound(check_locator, url, s.config(), storage_state=storage)
                 counts.append(res.count if res.ok else res.error[:120])
         except AIError as e:
@@ -308,8 +299,6 @@ def live_suggestions(container, *, field: str, cfg: dict, problem: str, url: str
 
     btn.on_click(suggest)
 
-
-# ───────────── 14: test drafts ─────────────
 
 def open_draft_dialog(editor) -> None:
     """editor: generator.TestEditor (uses its system, file dialog and create)."""
@@ -401,8 +390,6 @@ def open_draft_dialog(editor) -> None:
         go.on_click(draft)
     dialog.open()
 
-
-# ───────────── 15: run summary ─────────────
 
 def open_run_summary(run_obj) -> None:
     svc = services()

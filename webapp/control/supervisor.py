@@ -1,5 +1,4 @@
-"""Starts the tenants the control plane manages, each as its own `python -m webapp` process, and restarts them
-when they stop (waiting longer after each crash, up to a minute)."""
+"""Runs managed tenants as `python -m webapp` processes and restarts them with back-off (up to a minute)."""
 from __future__ import annotations
 
 import logging
@@ -71,8 +70,7 @@ class Supervisor:
                 return
             self.logs.mkdir(parents=True, exist_ok=True)
             log = (self.logs / f"{tenant.id}.log").open("a", encoding="utf-8")
-            # its stdin is a pipe from this process: when the control plane goes away, however it ends, the
-            # pipe closes and the tenant stops too (AUTOPLAY_EXIT_WITH_PARENT)
+            # stdin is a pipe from here: if the control plane dies the tenant stops too (AUTOPLAY_EXIT_WITH_PARENT)
             s.process = subprocess.Popen([self.python_exe, "-m", "webapp"], cwd=REPO_ROOT, env=child_env(tenant),
                                          stdin=subprocess.PIPE, stdout=log, stderr=subprocess.STDOUT)
             log.close()

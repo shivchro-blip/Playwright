@@ -1,15 +1,6 @@
-"""Journeys: the business transactions a system exists to serve, and whether each one works right now.
+"""Journeys: named groups of test cases proving a business transaction, kept in <workspace>/Data/journeys.json.
 
-A journey ("Business registration", "Annual report filing") is a named group of the test cases that prove it, with a
-criticality and an owner. It lives in <workspace>/Data/journeys.json:
-
-    { "journeys": [ { "id": "business-registration", "name": "Business registration", "system": "PORTAL",
-                      "criticality": "critical", "owner": "Licensing team", "description": "...",
-                      "tests": ["TC-REG-001", "TC-REG-002"] } ] }
-
-Its status on an environment comes from the runs the app already has: the latest result of each of its test cases.
-Its coverage comes from the steps of those test cases (and the common actions they call) against the pages they use.
-Test cases, pages and runs are not changed by any of this.
+Status and coverage are derived from existing runs, test steps and pages; nothing here changes them.
 """
 from __future__ import annotations
 
@@ -142,8 +133,6 @@ class JourneyStore:
         return True
 
 
-# ───────────── status ─────────────
-
 @dataclass
 class TestState:
     test_id: str
@@ -237,8 +226,6 @@ def _age_days(stamp: str, now: datetime) -> float:
         return float("inf")
 
 
-# ───────────── coverage ─────────────
-
 @dataclass
 class ScreenCoverage:
     screen: str
@@ -303,8 +290,6 @@ def coverage(journey: Journey, steps_of: Callable[[str], list[dict] | None],
         result.screens.append(ScreenCoverage(screen, known, len(names) if names is not None else 0))
     return result
 
-
-# ───────────── for the app ─────────────
 
 @dataclass
 class Overview:

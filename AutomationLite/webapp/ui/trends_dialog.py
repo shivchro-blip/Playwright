@@ -1,4 +1,3 @@
-"""Trends: pass rate by day, the slowest tests, and where failures happen."""
 from __future__ import annotations
 
 from nicegui import ui

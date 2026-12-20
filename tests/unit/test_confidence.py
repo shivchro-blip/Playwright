@@ -35,7 +35,7 @@ def test_each_environment_gets_one_verdict_with_its_reasons():
     assert got["dev"] == ("at_risk", ["Search is failing (Payment > pay)"])
     assert got["prod"] == ("at_risk", ["Help page has not run recently (high)"])
     assert got["perf"] == ("unknown", ["no journey has run here yet"])
-    assert [j.name for j in hub.journeys] == ["Renew a licence", "Help page", "Search"]  # most critical first
+    assert [j.name for j in hub.journeys] == ["Renew a licence", "Help page", "Search"]
     assert hub.envs[1].journeys == {"failing": 1, "passing": 2}
 
 

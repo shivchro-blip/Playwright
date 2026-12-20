@@ -44,7 +44,7 @@ def test_check_a_release_in_the_ui_sign_it_and_open_the_report(workspace: Path, 
         page.get_by_test_id("rc-check").click()
 
         detail = page.get_by_test_id("release-detail")
-        expect(detail.get_by_test_id("release-decision")).to_contain_text("GO")  # the critical journey passes
+        expect(detail.get_by_test_id("release-decision")).to_contain_text("GO")
         expect(detail.get_by_test_id("release-decision")).not_to_contain_text("NO-GO")
         expect(detail.get_by_test_id("release-warnings")).to_contain_text("Contact details (normal) is failing")
         expect(detail.get_by_test_id("release-outcome")).to_contain_text("awaiting sign-off")

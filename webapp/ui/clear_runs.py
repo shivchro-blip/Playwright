@@ -11,8 +11,7 @@ from webapp.ui.theme import icon
 
 
 async def clear_runs(run: Run | None) -> list[str]:
-    """Ask what to clear (the shown run, or every finished run) and do it. Returns the IDs that were deleted;
-    nothing happens if the person cancels or may not delete. Runs in progress or waiting are never touched."""
+    """Clear the shown run or every finished run; returns the deleted IDs. Active runs are never touched."""
     svc = services()
     if not guard("delete", "clear runs", run.id if run else ""):
         return []

@@ -1,4 +1,3 @@
-"""Edit history: versions kept on every save, listed newest first, diffed and restored."""
 from __future__ import annotations
 
 import json
@@ -24,7 +23,7 @@ def save(path, data, expected=None):
 def test_each_save_keeps_the_version_it_replaces(ws):
     page = ws / "Pages" / "S" / "Home.json"
     save(page, {"fields": {"a": 1}})
-    assert history.versions(page) == []  # a new file has no past
+    assert history.versions(page) == []
     save(page, {"fields": {"a": 2}})
     time.sleep(0.01)
     save(page, {"fields": {"a": 3}})

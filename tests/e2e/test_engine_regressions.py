@@ -1,5 +1,4 @@
-"""Engine defects found in the audit, on real runs against the local page: a loop count saved by an earlier step,
-an override whose value has a "|", a test case with no "module", and a test file the runner can't read."""
+"""Engine defects found in the audit, reproduced on real runs against the local page."""
 from __future__ import annotations
 
 import json
@@ -24,20 +23,19 @@ def test_loop_from_a_saved_value_an_override_with_a_pipe_and_no_module(workspace
              # the count is saved from the page, so it is text: "loop": "DICT.times" was range("2"), a TypeError
              {"screen": "SmokeHome", "formData": {"searchBox": "2", "CUSTOMFIELD_SAVEFIELD": "times|searchBox|"}},
              {"commonAction": "Type note", "loop": "DICT.times"},
-             # everything after the second "|" is the value, as if written in formData ("a|DICT.b" fills "a b"):
-             # was "too many values to unpack"
+             # everything after the second "|" is the value ("a|DICT.b" fills "a b"); was "too many values to unpack"
              {"commonAction": "Type note", "override": "SmokeHome|notes|left|DICT.times"}]},
         {"testCaseID": "TC-ENGINE-NOMODULE", "system": "SMOKE", "env": "dev", "tags": ["engine"],  # was KeyError
          "steps": [{"screen": "SmokeHome", "formData": {"searchBox": "no module"}}]}]})
     run = run_and_wait(workspace, tmp_path, tags=["engine"])
     log = "\n".join(run.log)
     assert outcomes(run) == {"TC-ENGINE-LOOP": "passed", "TC-ENGINE-NOMODULE": "passed"}, log[-4000:]
-    assert log.count("Filled 'notes' with 'looped'") == 2  # the saved "2"
+    assert log.count("Filled 'notes' with 'looped'") == 2
     assert "Filled 'notes' with 'left 2'" in log
 
 
 def test_a_broken_test_file_fails_on_its_own_and_the_other_tests_still_run(workspace: Path, tmp_path: Path):
-    write(workspace / SUITE / "Broken.json", '{"testCases": [')  # a file saved half-way
+    write(workspace / SUITE / "Broken.json", '{"testCases": [')
     write(workspace / SUITE / "NoId.json", {"testCases": [{"tags": ["smoke"], "steps": [{"screen": "SmokeHome"}]}]})
     run = run_and_wait(workspace, tmp_path, tags=["smoke"])
     log = "\n".join(run.log)
@@ -78,7 +76,7 @@ def test_a_reusable_test_signs_in_to_its_own_environment(workspace: Path, tmp_pa
     data["systems"]["OTHER"] = {"qa": {"base_url": dev["base_url"] + "/forms.html",
                                        "logged_in_check": "h1:has-text('Authoring page')"}}
     write(system_file, data)
-    write(workspace / "Pages" / "OTHER" / "QaForms.json", {"fields": {  # no "path": the page sign-in opened
+    write(workspace / "Pages" / "OTHER" / "QaForms.json", {"fields": {
         "member": {"locator": "input.member", "index": 0, "type": "text"}}})
     write(workspace / SUITE / "Nested.json", {"testCases": [
         {"testCaseID": "TC-QA-PART", "system": "OTHER", "env": "qa", "module": "m", "tags": ["qa-only"],

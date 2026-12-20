@@ -1,8 +1,4 @@
-"""What the test and page lists show, without the clutter: folders to filter by, tags that say something.
-
-Plain functions, no UI imports, unit-tested. Used by the Control tab's test table, the Generator's test and page
-lists and the Control tag picker.
-"""
+"""Folder filters and meaningful tags for the test and page lists. No UI imports."""
 from __future__ import annotations
 
 from collections import Counter
@@ -18,8 +14,7 @@ def folder_of(rel: str) -> str:
 
 
 def folder_choices(folders: Iterable[str]) -> dict[str, str]:
-    """The folder filter's options: value -> label with the count, All first; {} when there is nothing to filter
-    (fewer than two folders)."""
+    """Folder filter options (value -> label with count, All first); {} for fewer than two folders."""
     counts = Counter(f or NO_FOLDER for f in folders)
     if len(counts) < 2:
         return {}
@@ -44,8 +39,7 @@ def visible_tags(test_id: str, tags: Iterable[str]) -> list[str]:
 
 
 def picker_tags(all_tags: Iterable[str], tests: Iterable[tuple[str, Iterable[str]]]) -> list[str]:
-    """The tags to offer in the tag picker: all of them except one that is only the ID of the single test that
-    carries it (selecting a test is done in the table). `tests` is (test ID, tags) per test."""
+    """Tags for the picker, minus one that is only the ID of the single test carrying it. `tests`: (ID, tags)."""
     tests = [(tid, list(tags)) for tid, tags in tests]
     ids = {tid.strip().casefold() for tid, _ in tests}
     uses = Counter(t.strip().casefold() for _, tags in tests for t in tags)

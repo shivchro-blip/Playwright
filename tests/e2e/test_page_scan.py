@@ -23,7 +23,7 @@ def test_the_sites_id_attribute_and_prefix_are_found_without_being_told(site_url
     found = scan_page(f"{site_url}/wizard.html")
     assert (found.id_attribute, found.id_prefix) == ("data-attribute-id", "LSI_DEMO_")
     assert [(c.name, c.cfg) for c in found.candidates] == [(c.name, c.cfg) for c in told.candidates]
-    plain = scan_page(f"{site_url}/index.html")  # a site without one: nothing invented
+    plain = scan_page(f"{site_url}/index.html")
     assert plain.ok and plain.id_attribute == "" and plain.id_prefix == ""
 
 
@@ -36,7 +36,7 @@ def test_every_proposed_locator_finds_exactly_its_element(site_url: str):
     assert any(c.cfg.get("locator") == "#begin" and c.type == "text" for c in scan.candidates)
     members = [c for c in scan.candidates if c.cfg.get("locator") == "input.member"]
     assert [c.cfg.get("index") for c in members] == [0, 1] and all(c.matches == 2 for c in members)
-    for candidate in scan.candidates:  # the checker resolves it the way a run does
+    for candidate in scan.candidates:
         result = check_locator(url, candidate.cfg)
         assert result.ok and result.error == "", (candidate.name, result.error)
         assert result.count == candidate.matches, candidate.name
@@ -69,12 +69,12 @@ def test_scan_dialog_adds_selected_fields_to_the_page(workspace, tmp_path, site_
         page.get_by_test_id("scan-open").click()
         dialog = page.get_by_role("dialog", name="Add fields from the live page")
         expect(dialog.get_by_test_id("scan-url")).to_have_value(f"{site_url}/wizard.html")
-        dialog.get_by_test_id("scan-start").click()  # nothing to type: the site's id attribute is found
+        dialog.get_by_test_id("scan-start").click()
         results = dialog.get_by_test_id("scan-results")
         expect(results).to_contain_text("BusName", timeout=60_000)
         expect(dialog.get_by_test_id("scan-detected")).to_have_text(
             "Located by the site's id attribute data-attribute-id; names leave out the prefix LSI_DEMO_.")
-        expect(results).to_contain_text("already on the page")  # BusName is on the page: not added twice
+        expect(results).to_contain_text("already on the page")
         dialog.get_by_test_id("scan-add").click()
         expect(dialog).to_be_hidden()
         expect(page.get_by_text("unsaved")).to_be_visible()
@@ -83,9 +83,9 @@ def test_scan_dialog_adds_selected_fields_to_the_page(workspace, tmp_path, site_
         browser.close()
     fields = json.loads((pages / "ScanMe.json").read_text(encoding="utf-8"))["fields"]
     assert list(fields) == ["BusName", "HomeBasedYes", "HomeBasedNo", "saveContinueButton"]
-    assert "identity" not in fields["BusName"]  # already on the page: left as it was (Learn identities adds it)
+    assert "identity" not in fields["BusName"]
     identities = {name: fields[name].pop("identity") for name in ("HomeBasedYes", "HomeBasedNo",
-                                                                  "saveContinueButton")}  # each added field has one
+                                                                  "saveContinueButton")}
     assert identities["HomeBasedNo"]["fingerprint"]["text"] == "No"
     assert identities["saveContinueButton"]["fingerprint"]["tag"] == "button"
     assert fields["HomeBasedNo"] == {"locator": "[data-attribute-id='LSI_DEMO_HomeBased'] button:text-is('No')",

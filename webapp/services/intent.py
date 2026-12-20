@@ -1,20 +1,7 @@
-"""Plain-language steps: write what the test does in your own words, get explicit steps on real fields.
+"""Plain-language steps (Type "Ann" into first name) compiled to explicit steps on real fields.
 
-    Open the apply page
-    Type "Ann" into first name
-    Choose "Texas" from state
-    Tick I agree
-    Click Submit
-
-Each line is read as an intent (do what, on which thing, with what value), and the thing is matched against the
-fields of the system's pages (their names and what their locators say: label, placeholder, text, role name), so a
-compiled step only ever names a field that exists. The page a line acts on is the page the previous line was on,
-unless a line opens another one ("Open the apply page", "On Payment"); a field found only on another page moves the
-test there. Lines the rules cannot read or match are left for AI assist, which is given only the real fields of the
-pages and whose answer is checked the same way: a field it names that does not exist is dropped, never guessed.
-
-The result is a list of explicit steps (utils/steps_v2.py) and, for each line, what it became and how sure the match
-is, so a person reviews it before it goes into a test.
+Lines are matched against the system's page fields; unmatched lines go to AI assist, whose answers are checked the
+same way, so a step never names a field that does not exist.
 """
 from __future__ import annotations
 

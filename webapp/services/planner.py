@@ -1,14 +1,7 @@
-"""Run what matters: pick the test cases worth running in a time budget, and say why each one is in or out.
+"""Plan a run within a time budget: score test cases by risk and say why each is in or out.
 
-Every test case of the system that can run is scored by its risk, from what the app already knows:
-- the change: test cases a change reaches (webapp/services/impact.py), above all those it breaks;
-- the business: test cases of critical and high journeys;
-- the history on this environment: failing in its last run, flaky, never run here, or not run for days.
-
-Test cases of critical journeys are always in, even past the budget: a plan never drops them silently (it says when
-they alone go over). The rest are taken by risk per second of run time until the budget is spent; each one's time
-is its median duration in recent runs (or the system's typical test time when it has none). What is left out is
-listed with the reason, so a person can see what the plan did not run.
+Critical-journey test cases are always in, even past the budget. The rest are taken by risk per second of median
+run time until the budget is spent.
 """
 from __future__ import annotations
 

@@ -1,8 +1,4 @@
-"""One instance's health in one call, for the control plane: journeys, releases, monitors, runs, runners.
-
-Kept small and cheap: counts and the few items someone looking across many teams needs to act on (failing
-critical journeys, the latest release decision, monitors that are down).
-"""
+"""One instance's health in one call for the control plane: journeys, releases, monitors, runs, runners."""
 from __future__ import annotations
 
 from collections import Counter
@@ -91,5 +87,4 @@ def health(summary: dict | None) -> tuple[str, list[str]]:
     if amber:
         return "amber", amber
     return "green", []
-
 

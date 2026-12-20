@@ -24,7 +24,7 @@ def test_shipped_rules_still_generate_values():
     assert re.fullmatch(r"\d{3}-\d{3}-\d{4}", gen.generate_field_value("phone"))
     assert 1 <= int(gen.generate_field_value("getIntBetween(1, 5)")) < 5
     assert gen.generate_field_value("getStrBetween('AB', 6, case='upper')").startswith("AB")
-    assert gen.generate_field_value("amt_Rec") == "900"  # constant
+    assert gen.generate_field_value("amt_Rec") == "900"
     assert gen.generate_field_value("city")  # random_address.*
 
 

@@ -1,9 +1,4 @@
-"""Where pages and fields are used: the steps of test cases and of common actions.
-
-A page belongs to a system (Pages/<SYSTEM>); a test case uses the pages of its own "system" key, or of the
-folder it lives in. Common actions (Tests/com) are shared by every system, so a step there counts as a use of
-the page with that name in whichever system runs it.
-"""
+"""Where pages and fields are used in test case and common action steps (common actions span all systems)."""
 from __future__ import annotations
 
 from collections import defaultdict

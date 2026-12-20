@@ -87,7 +87,7 @@ def test_it_never_pauses_unless_the_run_asked_and_the_app_gave_a_folder(monkeypa
     try:
         _pytest.fail("x")
     except BaseException as failed:  # noqa: BLE001
-        assert dp.pausable(failed)  # a failed check is what pause is for
+        assert dp.pausable(failed)
 
 
 def test_the_resume_bookkeeping_is_one_shot(pause_env):
@@ -96,8 +96,8 @@ def test_the_resume_bookkeeping_is_one_shot(pause_env):
     assert dp.take_action_resume() == 0
     dp._resume.update(actions=3, sub=(0, 2))
     assert dp.take_action_resume() == 3 and dp.take_action_resume() == 0
-    assert [dp.skip_sub(0, i) for i in range(4)] == [True, True, False, False]  # up to the failed screen, then on
-    assert dp.skip_sub(0, 0) is False  # used up
+    assert [dp.skip_sub(0, i) for i in range(4)] == [True, True, False, False]
+    assert dp.skip_sub(0, 0) is False
 
 
 def test_retry_goes_on_from_the_failed_field_with_the_steps_as_they_are_now(pause_env):
@@ -148,7 +148,7 @@ def test_abort_lets_the_failure_stand_and_marks_it_so_outer_steps_do_not_pause_a
 
 def test_a_failure_with_no_field_cannot_be_skipped(pause_env):
     folder, events = pause_env
-    dp.begin_screen("S2")  # nothing ran: the page was not found
+    dp.begin_screen("S2")
     asyncio.run(pause_once(folder, events, "retry"))
     assert events[0]["can_skip"] is False and events[0]["field"] == ""
 
@@ -186,7 +186,7 @@ def test_a_stale_command_is_ignored(pause_env):
             await asyncio.sleep(0.01)
         (folder / "command.json").write_text(json.dumps({"do": "retry", "seq": events[0]["seq"] - 5}))
         await asyncio.sleep(0.1)
-        assert not task.done()  # a command for an earlier pause does nothing
+        assert not task.done()
         (folder / "command.json").write_text(json.dumps({"do": "abort", "seq": events[0]["seq"]}))
         return await task
 
@@ -202,7 +202,7 @@ def test_end_the_test_sent_while_the_test_went_on_still_ends_its_next_pause(paus
         while not events:
             await asyncio.sleep(0.01)
         (folder / "command.json").write_text(json.dumps({"do": "abort", "seq": events[0]["seq"] - 1, "test": "T"}))
-        return await asyncio.wait_for(task, 10)  # the pause itself would wait 30 minutes
+        return await asyncio.wait_for(task, 10)
 
     assert asyncio.run(run()) is None  # before: ignored as stale, and the run waited until the pause timed out
 
@@ -230,7 +230,7 @@ def test_an_abort_for_another_test_does_not_end_this_pause(pause_env):
         (folder / "command.json").write_text(json.dumps({"do": "abort", "seq": events[0]["seq"] - 1,
                                                          "test": "OTHER"}))
         await asyncio.sleep(0.1)
-        assert not task.done()  # another test's "end the test" is not this one's
+        assert not task.done()
         (folder / "command.json").write_text(json.dumps({"do": "abort", "seq": events[0]["seq"], "test": "T"}))
         return await asyncio.wait_for(task, 10)
 
@@ -240,7 +240,7 @@ def test_an_abort_for_another_test_does_not_end_this_pause(pause_env):
 def test_a_pause_ends_when_nobody_answers_or_the_page_is_closed(pause_env, monkeypatch):
     folder, events = pause_env
     monkeypatch.setattr(dp, "_timeout_minutes", lambda: 0.005)
-    decision, _, _ = asyncio.run(pause_once(folder, events))  # no operator answer: the timeout ends it
+    decision, _, _ = asyncio.run(pause_once(folder, events))
     assert decision is None
     monkeypatch.setattr(dp, "_timeout_minutes", lambda: 5)
     page = FakePage()
@@ -248,8 +248,6 @@ def test_a_pause_ends_when_nobody_answers_or_the_page_is_closed(pause_env, monke
     decision, _, _ = asyncio.run(pause_once(folder, events, page=page))
     assert decision is None
 
-
-# ───────────── stepping through, signing in, saving state, waiting longer, fast fail ─────────────
 
 async def breakpoint_once(folder, events, *answers, reload=None, step_no=2, **kwargs):
     fresh = [{"screen": f"S{i}"} for i in range(1, 5)]
@@ -262,7 +260,7 @@ async def breakpoint_once(folder, events, *answers, reload=None, step_no=2, **kw
 
 def test_stop_before_follows_the_option_and_one_run_this_step_does_not_ask_twice(pause_env, monkeypatch):
     monkeypatch.delenv("debugPauseBefore", raising=False)
-    assert dp.stop_before(1) is False  # not asked for: never
+    assert dp.stop_before(1) is False
     monkeypatch.setenv("debugPauseBefore", "2, 4")
     dp.set_window(1)
     assert [dp.stop_before(n) for n in (1, 2, 3, 4)] == [False, True, False, True]
@@ -280,7 +278,7 @@ def test_a_run_that_never_asked_never_stops_before_a_step(monkeypatch, tmp_path)
     monkeypatch.setenv("debugPauseBefore", "all")
     monkeypatch.delenv("debugOnFailure", raising=False)
     monkeypatch.setenv("debugDir", str(tmp_path))
-    assert dp.stop_before(1) is False  # pause on failure is off
+    assert dp.stop_before(1) is False
 
 
 def test_before_a_step_run_it_go_on_or_skip_it(pause_env, monkeypatch):
@@ -292,14 +290,14 @@ def test_before_a_step_run_it_go_on_or_skip_it(pause_env, monkeypatch):
     paused = events[0]
     assert paused["reason"] == "step" and paused["can_skip"] is True and paused["field"] == ""
     assert paused["error"] == "About to run step 2: S2" and paused["step_abs"] == 2
-    assert dp.stop_before(2) is False  # it is the step they just chose to run
-    assert dp.stop_before(3) is True  # and the next one asks again
+    assert dp.stop_before(2) is False
+    assert dp.stop_before(3) is True
 
     decision, _ = asyncio.run(breakpoint_once(folder, events, "skip", step_no=3))
     assert [s["screen"] for s in decision.steps] == ["S4"] and decision.offset == 3 and dp.summary["skips"] == 1
 
     decision, _ = asyncio.run(breakpoint_once(folder, events, "go"))
-    assert decision.steps and dp.stop_before(3) is False and dp.stop_before(4) is False  # no more stops
+    assert decision.steps and dp.stop_before(3) is False and dp.stop_before(4) is False
     dp._flags.update(go=False, skip_once=None)
 
     decision, _ = asyncio.run(breakpoint_once(folder, events, "abort"))
@@ -317,7 +315,7 @@ def test_signing_in_can_pause_and_be_tried_again(pause_env):
         return decision
 
     decision = asyncio.run(run())
-    assert len(decision.steps) == 3 and decision.offset == 0  # the whole test again, signing in first
+    assert len(decision.steps) == 3 and decision.offset == 0
     assert events[0]["kind"] == "login" and events[0]["label"] == "Sign-in" and events[0]["can_skip"] is False
     assert dp.take_action_resume() == 0
 
@@ -344,13 +342,12 @@ def test_save_state_and_keep_waiting_do_not_end_the_pause(pause_env, monkeypatch
             before = len(events)
             while len(events) == before:
                 await asyncio.sleep(0.01)
-            assert not task.done()  # still waiting after each
+            assert not task.done()
         (folder / "command.json").write_text(json.dumps({"do": "retry", "seq": seq}))
         return await task
 
     assert asyncio.run(run()) is not None
     notes = [e for e in events if e["phase"] == "note"]
-    # the state after step 2: step 3 can start from it
     assert saved == [(str(folder.parent / "checkpoints"), "TC-1", 2)]
     assert "Run from step 3" in notes[0]["info"] and "another" in notes[1]["info"] and notes[1]["deadline_in"] > 0
     assert events[0]["deadline_in"] > 0 and events[0]["timeout_minutes"] > 0
@@ -368,7 +365,7 @@ def test_a_debug_run_gives_up_on_a_missing_element_sooner_and_other_runs_do_not(
     assert dp.fast_ms(30000) == 30000
     monkeypatch.setenv("debugOnFailure", "true")
     monkeypatch.setenv("debugDir", str(tmp_path))
-    assert dp.fast_ms(30000) == dp.DEFAULT_FAST_FAIL_MS and dp.fast_ms(100) == 100  # never longer than asked
+    assert dp.fast_ms(30000) == dp.DEFAULT_FAST_FAIL_MS and dp.fast_ms(100) == 100
     monkeypatch.setenv("AUTOPLAY_DEBUG_FAST_FAIL_MS", "1200")
     assert dp.fast_ms(30000) == 1200
     monkeypatch.setenv("AUTOPLAY_DEBUG_FAST_FAIL_MS", "5")
@@ -386,11 +383,11 @@ def test_a_pause_request_stops_before_the_next_step_once_even_after_run_to_the_e
     folder, _events = pause_env
     dp._flags.update(go=True, skip_once=None)
     try:
-        assert not dp.stop_before(3)  # nothing asked
+        assert not dp.stop_before(3)
         folder.mkdir(parents=True, exist_ok=True)
         (folder / "pause_request").write_text("1")
-        assert dp.stop_before(3)  # Pause was pressed
-        assert not (folder / "pause_request").exists() and not dp.stop_before(4)  # used up
+        assert dp.stop_before(3)
+        assert not (folder / "pause_request").exists() and not dp.stop_before(4)
     finally:
         dp._flags.update(go=False, skip_once=None)
 
@@ -407,8 +404,8 @@ def test_jump_leaves_out_the_steps_done_by_hand_and_goes_on_from_the_step_asked(
     folder, events = pause_env
     dp._flags.update(go=False, skip_once=None)
     decision, _ = asyncio.run(breakpoint_once(folder, events, ("jump", 4)))
-    assert [s["screen"] for s in decision.steps] == ["S4"] and decision.offset == 3  # S2 and S3 were done by hand
-    assert dp.summary["jumps"] == 1 and dp.stop_before(4) is False  # step 4 is the one they chose: no second stop
+    assert [s["screen"] for s in decision.steps] == ["S4"] and decision.offset == 3
+    assert dp.summary["jumps"] == 1 and dp.stop_before(4) is False
     summary = json.loads((folder / "summary.json").read_text())
     assert summary["jumps"] == 1
     # jumping to the very step it waits before is the same as running it
@@ -420,10 +417,10 @@ def test_jump_counts_steps_of_the_whole_test_when_the_run_started_from_a_later_s
     monkeypatch.setenv("debugPauseBefore", "all")
     folder, events = pause_env
     dp._flags.update(go=False, skip_once=None)
-    dp.set_window(5)  # a run from step 5: its list holds steps 5 to 8 of the test
+    dp.set_window(5)
     decision, _ = asyncio.run(breakpoint_once(folder, events, ("jump", 7), step_no=1))
     assert [s["screen"] for s in decision.steps] == ["S3", "S4"] and decision.offset == 2
-    assert dp.stop_before(3) is False  # test step 7 is run without asking again
+    assert dp.stop_before(3) is False
 
 
 def test_jump_after_a_failure_goes_on_from_the_step_asked_and_forgets_the_half_done_step(pause_env):
@@ -431,7 +428,7 @@ def test_jump_after_a_failure_goes_on_from_the_step_asked_and_forgets_the_half_d
     dp._resume.update(actions=3, sub=(0, 2))
     decision, _, _ = asyncio.run(pause_once(folder, events, ("jump", 3)))
     assert [s["screen"] for s in decision.steps] == ["S3", "S4"] and decision.offset == 2
-    assert dp.take_action_resume() == 0 and dp._resume["sub"] is None  # nothing of the failed step is resumed
+    assert dp.take_action_resume() == 0 and dp._resume["sub"] is None
 
 
 def test_a_jump_to_a_step_the_test_does_not_have_is_said_and_the_pause_stays(pause_env):

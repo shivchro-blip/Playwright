@@ -43,13 +43,12 @@ def wait_for(check, what: str, seconds: float = 90):
 def test_tenants_run_isolated_and_the_portfolio_reads_them(workspace: Path, tmp_path: Path):
     cp_dir = tmp_path / "cp"
     first = free_port()
-    # something else holds the port after the first tenant's (on Windows an outgoing connection often does):
-    # the next tenant must get a port that is really free
+    # something else holds the port after the first tenant's (common on Windows): the next tenant must get a free one
     held = socket.socket()
     try:
         held.bind(("127.0.0.1", first + 1))
     except OSError:
-        pass  # already taken by something else: just as good
+        pass
     env = {k: v for k, v in os.environ.items() if not k.startswith(("PYTEST_", "AUTOPLAY_"))}
     env.update({"AUTOPLAY_CP_DIR": str(cp_dir), "AUTOPLAY_CP_FIRST_PORT": str(first), "PYTHONUNBUFFERED": "1"})
     created = subprocess.run([sys.executable, "-m", "webapp.control", "tenant", "create", "Licensing team",
@@ -70,7 +69,6 @@ def test_tenants_run_isolated_and_the_portfolio_reads_them(workspace: Path, tmp_
     try:
         wait_for(lambda: call(f"{url}/cp/api/tenants")[0] == 200, "the control plane")
         tenant_url = tenants[0]["url"]
-        # the supervisor starts the tenant: its own AutoPlay, with sign-in required
         wait_for(lambda: call(f"{tenant_url}/api/summary")[0] == 401, "the tenant to start")
 
         def green():
@@ -81,7 +79,6 @@ def test_tenants_run_isolated_and_the_portfolio_reads_them(workspace: Path, tmp_
         assert first["health"] == "green" and first["summary"]["systems"] == ["SMOKE"]
         assert first["process"]["process"] == "running"
 
-        # a second, blank tenant from the API; each one's token reads only that one
         status, made = call(f"{url}/cp/api/tenants", "POST", {"name": "Payments", "admin": "boss"})
         assert status == 201 and made["admin_password"] and made["tenant"]["managed"]
         second_url = made["tenant"]["url"]
@@ -89,10 +86,10 @@ def test_tenants_run_isolated_and_the_portfolio_reads_them(workspace: Path, tmp_
         tokens = dict(line.split("=", 1) for line in (cp_dir / "secrets.env").read_text().split())
         a_token, b_token = tokens["TENANT_LICENSING_TEAM_TOKEN"], tokens["TENANT_PAYMENTS_TOKEN"]
         assert call(f"{second_url}/api/summary", token=b_token)[1]["systems"] == []
-        assert call(f"{second_url}/api/summary", token=a_token)[0] == 401  # one tenant's key opens only it
+        assert call(f"{second_url}/api/summary", token=a_token)[0] == 401
         assert call(f"{tenant_url}/api/journeys?system=SMOKE", token=b_token)[0] == 401
         status, _ = call(f"{tenant_url}/api/runs", "POST", {"system": "SMOKE"}, token=a_token)
-        assert status in (403, 422)  # the service account only reads
+        assert status in (403, 422)
         assert call(f"{url}/cp/api/tenants", "POST", {"name": "Bad", "url": "ftp://x", "token": "x" * 10})[0] == 400
 
         with sync_playwright() as p:
@@ -104,7 +101,6 @@ def test_tenants_run_isolated_and_the_portfolio_reads_them(workspace: Path, tmp_
             expect(page.get_by_test_id("cp-process-licensing-team")).to_have_text("running")
             expect(page.get_by_test_id("cp-row-payments")).to_be_visible()
 
-            # register an instance that is not there: shown as unknown with the reason
             page.get_by_test_id("cp-new").click()
             page.get_by_test_id("cp-mode").get_by_text("Register one that runs elsewhere").click()
             page.get_by_test_id("cp-name").fill("Old team")
@@ -115,7 +111,6 @@ def test_tenants_run_isolated_and_the_portfolio_reads_them(workspace: Path, tmp_
             expect(page.get_by_test_id("cp-health-old-team")).to_contain_text("Unknown")
             expect(page.get_by_test_id("cp-attention")).to_contain_text("Not reachable")
 
-            # create one from the page: the password is shown once
             page.get_by_test_id("cp-new").click()
             page.get_by_test_id("cp-name").fill("Renewals")
             page.get_by_test_id("cp-admin").fill("owner1")
@@ -141,4 +136,4 @@ def test_tenants_run_isolated_and_the_portfolio_reads_them(workspace: Path, tmp_
     # its tenants notice and stop too (their stdin, a pipe from the control plane, closed)
     wait_for(lambda: call(f"{tenant_url}/api/summary")[0] == 0, "the tenants to stop with it", 30)
     wait_for(lambda: call(f"{second_url}/api/summary")[0] == 0, "the second tenant to stop with it", 30)
-    assert (tenant_ws / "reports" / "users.json").is_file()  # each tenant's users live in its own workspace
+    assert (tenant_ws / "reports" / "users.json").is_file()

@@ -1,6 +1,4 @@
-"""Every way of starting a run takes the settings it should (audit of the Generator/Control mismatch, PR #101):
-the saved defaults keep retries and the log level, the Control tab's typed logins and options reach runs started
-from its Plan and from the Generator, a re-run stays on its runner, and a scripted re-run never waits on a pause."""
+"""Every way of starting a run takes the settings it should (Generator/Control mismatch, PR #101)."""
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -112,6 +110,6 @@ def test_command_line_retries_default_to_the_saved_choice():
 
 def test_a_hand_edited_saved_value_never_stops_a_run_from_starting():
     assert saved_run_options({"LOG_LEVEL": " info ", "retryFailed": " 1 "}) == {"LOG_LEVEL": "INFO", "retryFailed": 1}
-    assert saved_run_options({"LOG_LEVEL": "verbose", "retryFailed": "twice"}) == {}  # left out: the run's defaults
+    assert saved_run_options({"LOG_LEVEL": "verbose", "retryFailed": "twice"}) == {}
     assert saved_run_options({"retryFailed": "-3", "headlessMode": "true"}) == {"retryFailed": 0,
                                                                                 "headlessMode": "true"}

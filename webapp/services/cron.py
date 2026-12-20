@@ -1,7 +1,6 @@
-"""Five-field cron expressions (minute hour day-of-month month day-of-week), in the machine's local time.
+"""Five-field cron expressions in local time.
 
-Supports *, lists (1,15), ranges (1-5), steps (*/15, 8-18/2) and day/month names (mon, jan). As in cron,
-when both day-of-month and day-of-week are restricted, a day matches if either does.
+As in cron, when both day-of-month and day-of-week are restricted, a day matches if either does.
 """
 from __future__ import annotations
 

@@ -33,7 +33,7 @@ def test_the_scan_finds_each_known_problem_and_nothing_else(site_url):
         ("empty-heading", "#empty-heading"), ("aria-hidden-focusable", "#hidden-link"),
     }, sorted(found)
     assert [f["impact"] for f in findings] == sorted((f["impact"] for f in findings),
-                                                     key=lambda i: a11y.IMPACT_ORDER[i])  # serious first
+                                                     key=lambda i: a11y.IMPACT_ORDER[i])
     assert all(f["help"] and f["snippet"] for f in findings)
     assert "12 problems" in a11y.summarize(findings) and a11y.summarize([]) == "no problems found"
 
@@ -56,7 +56,7 @@ def test_a_run_with_a11y_scan_logs_and_attaches_findings_per_screen(workspace: P
     assert len(scans) == 1 and scans[0]["screen"] == "A11yPage" and scans[0]["url"].endswith("/a11y.html")
     assert len(scans[0]["findings"]) == 12
     plain = run_and_wait(workspace, tmp_path, tags=["a11y"], options={"headlessMode": True})
-    assert not [line for line in plain.log if "[a11y]" in line]  # off unless asked for
+    assert not [line for line in plain.log if "[a11y]" in line]
 
 
 def test_each_finding_is_reported_once_per_page(site_url):

@@ -26,8 +26,6 @@ HEALTH_PILL = {"red": ("failed", "Needs attention"), "amber": ("warn", "Warning"
                "unknown": ("idle", "Unknown")}
 
 
-# ───────────── who is acting ─────────────
-
 def _session_user(session: dict) -> User | None:
     cp = control()
     if not cp.settings.login_required:
@@ -139,8 +137,6 @@ def install_auth() -> str:
     return secret
 
 
-# ───────────── API ─────────────
-
 router = APIRouter(prefix="/cp/api")
 
 
@@ -218,8 +214,6 @@ def tenant_action(tid: str, action: str, user: User = Depends(require_admin)) ->
     cp.audit.record(user.username, f"tenant.{action}", tid)
     return cp.supervisor.state(tid)
 
-
-# ───────────── the page ─────────────
 
 def _pill(state: str, testid: str = "") -> None:
     kind, label = HEALTH_PILL.get(state, ("idle", state))

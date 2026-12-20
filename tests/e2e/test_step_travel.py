@@ -1,5 +1,4 @@
-"""Step time travel end to end: the page is saved after each step, and a failing run is compared step by step with
-the last passing run, in Test details."""
+"""Step time travel: the page is saved per step, and a failing run is compared with the last passing one."""
 from __future__ import annotations
 
 import json
@@ -47,8 +46,8 @@ def test_steps_are_pictured_and_compared_with_the_last_pass(workspace: Path, tmp
         expect(travel).to_contain_text(f"compared with the last pass, run {good.id}")
         expect(travel.get_by_test_id("travel-diffs")).to_contain_text("Step 2: SmokeHome")
         expect(travel.get_by_test_id("travel-diffs")).to_contain_text("failed here")
-        expect(travel.get_by_test_id("travel-step")).to_have_text("Step 2: SmokeHome")  # opens at the first difference
-        expect(travel.locator("img")).to_have_count(2)  # this run and the last pass, side by side
+        expect(travel.get_by_test_id("travel-step")).to_have_text("Step 2: SmokeHome")
+        expect(travel.locator("img")).to_have_count(2)
         travel.get_by_test_id("travel-prev").click()
         expect(travel.get_by_test_id("travel-step")).to_have_text("Step 1: SmokeHome")
         shot = travel.locator("img").first.get_attribute("src")

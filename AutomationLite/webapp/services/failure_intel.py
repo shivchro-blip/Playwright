@@ -1,19 +1,5 @@
-"""Failure intelligence: failures grouped by cause, across tests and runs, each group explained with its evidence.
-
-A failed result's cause signature is where it failed (the screen and field, from the report's failing step) and what
-kind of error it was (the message, with the parts that change from run to run taken out: numbers, quoted values,
-addresses). Failures with the same signature are one group: "18 tests fail on Applicant > zip: element not found in
-time" is one fix, not 18 failures to read.
-
-Each group then says what the evidence points to, and shows the evidence:
-- where: one field of one page used by many tests (fix the locator once), or one environment while the others pass
-  (the environment, its data or its deploy);
-- when: new since a run (the tests passed in the run before it), and what changed in between: the page or test
-  files edited after that last passing run;
-- how steady: failing in every recent run, or coming and going (flaky).
-
-It reads what runs already keep (results, their steps and the report's failure point), so it works on past runs too.
-"""
+"""Failures grouped by cause signature (where it failed + the masked error kind), each group explained with its
+evidence."""
 from __future__ import annotations
 
 import re
@@ -91,7 +77,7 @@ class Group:
     screen: str
     field: str
     failures: list[Failure] = field(default_factory=list)
-    explanation: list[str] = field(default_factory=list)  # what the evidence points to, most telling first
+    explanation: list[str] = field(default_factory=list)
     suggestion: str = ""
     new_since: str = ""  # the run since which these tests fail (they passed in the run before it)
     changes: list[dict] = field(default_factory=list)  # {file, at}: edits after the last passing run
@@ -131,8 +117,8 @@ class Group:
 
 
 def failures_of(run, points: dict | None = None) -> list[Failure]:
-    """The failed results of a run, each with where it failed: the report's failure point (`points`:
-    (test_id, browser) -> TestDetails) or else the failed step the runner recorded."""
+    """A run's failed results with where each failed: the report's failure point (`points`), else the runner's failed
+    step."""
     out = []
     for r in run.results.values():
         if r.outcome not in FAILED:
@@ -166,8 +152,8 @@ def _parse(at: str) -> datetime | None:
 
 
 class FailureIntel:
-    """Groups and explains failures. `details(run)` gives a run's report details (RunArtifacts); `changed(system,
-    screen, test_id)` gives the files behind a failure, each as (label, [edit times]) for the change check."""
+    """`details(run)` -> report details; `changed(system, screen, test_id)` -> [(label, [edit times])] for the change
+    check."""
 
     def __init__(self, runs: Callable[[str, str | None], list], details: Callable[[object], dict],
                  changed: Callable[[str, str, str], list[tuple[str, list[str]]]] | None = None):
@@ -175,8 +161,7 @@ class FailureIntel:
 
     def groups(self, system: str, env: str | None = None, limit: int = RECENT,
                run_id: str | None = None) -> list[Group]:
-        """The failure groups of the latest `limit` finished runs of a system (one environment, or all), or of one
-        run (`run_id`) explained against those recent runs. Biggest groups first."""
+        """Failure groups of the latest `limit` finished runs (or of one `run_id` against them), biggest first."""
         recent = [r for r in self.runs(system, env) if r.finished_at][:limit]
         if run_id:
             target = next((r for r in recent if r.id == run_id), None)
@@ -223,7 +208,6 @@ class FailureIntel:
                     passing.add(env)
         g.passing_envs = sorted(passing)
 
-        # how steady: these tests' results in the failing environments, newest first
         history = [(at, run, outcome) for t in tests for at, run, env, outcome in outcomes.get(t, [])
                    if env in g.envs]
         history.sort(reverse=True)
@@ -244,7 +228,6 @@ class FailureIntel:
         if streak and last_pass:
             g.new_since = streak[-1][1]
 
-        # what changed after the last passing run (or ever, when they never passed in these runs)
         since = last_pass[0][:19] if last_pass else ""
         bound = streak[-1][0][:19] if streak else latest_fail  # up to the first run that failed
         seen_files = set()
@@ -257,7 +240,6 @@ class FailureIntel:
                 if edits:
                     g.changes.append({"file": label, "at": edits[-1].replace("T", " ")[:16]})
 
-        # the explanation, most telling first
         n = len(tests)
         if g.kind == "unreachable":
             g.explanation.append(f"The site did not answer in {', '.join(g.envs)}: nothing about the tests changed.")
@@ -300,8 +282,7 @@ def _day_before(at: str) -> str:
 
 
 def file_changes(workspace: Path, models, history_versions) -> Callable[[str, str, str], list[tuple[str, list[str]]]]:
-    """The change check for FailureIntel: the page file of the failing screen and the test case's file, each with
-    the times it was saved (its earlier versions, from the edit history, and its last change on disk)."""
+    """Page file of the failing screen and the test case's file, each with its save times (edit history + mtime)."""
     workspace = Path(workspace)
 
     def times(path: Path) -> list[str]:
@@ -337,7 +318,6 @@ def summary(groups: Iterable[Group]) -> dict:
 
 
 def for_services(svc) -> FailureIntel:
-    """The app's FailureIntel: its runs, their report details, and the workspace's files and edit history."""
     from webapp.services import history
     from webapp.services.workspace_model import model_for
 

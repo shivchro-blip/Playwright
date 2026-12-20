@@ -20,13 +20,17 @@ logging.basicConfig(
     format='%(asctime)s - %(levelname)s - %(message)s'
 )
 
-# Main logger
 logger = logging.getLogger(__name__)
 logger.setLevel(_log_level())
 
-# Suppress third-party noisy loggers
 logging.getLogger('playwright').setLevel(logging.INFO)
 logging.getLogger('asyncio').setLevel(logging.INFO)
+
+def _root(page, action):
+    """Where an action that looks its field up again searches: the field's container ("within") or the page."""
+    within = action.get("within")
+    return page.locator(within).first if within else page
+
 
 async def fillAction(page, dictionaryContext, element, action, target):
     try:
@@ -84,8 +88,6 @@ async def clickAction(page,dictionaryContext, element, target, waitForNewTab=Fal
             new_page = None
     try:
         await expect(element).to_be_visible()
-        #await element.scroll_into_view_if_needed()
-        #await element.evaluate("el => el.scrollIntoView({ behavior: 'auto', block: 'center', inline: 'center' })")
         if focus:
             logger.info(f"FOCUSING ELEMENT - {element}")
             await element.focus()
@@ -171,7 +173,6 @@ async def setCheckedAction(page, element, locator):
 
 async def checkAction(page, element, target):
     try:
-        #await page.wait_for_timeout(500)
         await element.check()
         logger.info(f"Checked '{target}'")
     except Exception as e:
@@ -205,8 +206,13 @@ async def selectAction(page, dictionaryContext, element ,action, target, waitFor
             new_page = None
     try:
         value = action.get("value", "")
+        several = isinstance(value, list)
+        if several:  # a <select multiple>: every option in the list
+            await element.select_option([str(v) for v in value])
+            logger.info(f"Selected {value} for '{target}'")
+            value = ""
         
-        # support pipe-join + ENV / DICT tokens
+        # pipe-joined parts with ENV / DICT tokens
         if "|" in value:
             parts = value.split('|')
             out = []
@@ -220,13 +226,14 @@ async def selectAction(page, dictionaryContext, element ,action, target, waitFor
                     out.append(p)
             value = " ".join([v for v in out if v is not None]).strip()
 
-        # single token cases
         if isinstance(value, str) and value.startswith("ENV."):
             value = os.getenv(value.replace("ENV.", "").strip(), "")
         elif isinstance(value, str) and value.startswith("DICT."):
             value = dictionaryContext.get(value.replace("DICT.", "").strip())
 
-        if value.startswith("index="):
+        if several:
+            pass
+        elif value.startswith("index="):
             idx = int(value.replace("index=", "").strip())
             await element.select_option(index=idx)
         else:
@@ -247,33 +254,53 @@ DROPDOWN_POPUP = "[role='listbox']:visible"
 
 
 async def dropdownAction(page, dictionaryContext, element, action, target):
-    """A dropdown that is not a <select> (Kendo DropDownList / ComboBox, Angular Material mat-select, any
-    role="combobox" component): open it with a click, then click the option whose text is the value. The library
-    puts the options in a popup at the end of the page, so they are found by their role (listbox / option) on the
-    page, not inside the field. The value is the option's text (exact, else the first option containing it),
-    "index=N" for the Nth option, or ENV.NAME / DICT.KEY."""
+    """A dropdown that is not a <select>: Kendo DropDownList / ComboBox / AutoComplete / MultiSelect, Angular
+    Material mat-select, any role="combobox". The options are in a popup the library puts at the end of the page,
+    so they are found by role (listbox / option) on the page. A box you type in (ComboBox, AutoComplete,
+    MultiSelect) is typed to filter, then the option is clicked; any other is opened with a click.
+    The value is the option's text (exact, else the first containing it), "index=N", ENV.NAME or DICT.KEY;
+    several options (MultiSelect, mat-select multiple) as "A|B" or a list."""
     try:
-        value = action.get("value")
-        value = "" if value is None else str(value)
-        if value.startswith("ENV."):
-            value = os.getenv(value[4:].strip(), "")
-        elif value.startswith("DICT."):
-            value = str(dictionaryContext.get(value[5:].strip()) or "")
-        if not value:
+        raw = action.get("value")
+        values = raw if isinstance(raw, list) else ("" if raw is None else str(raw)).split("|")
+        picked = []
+        for value in values:
+            value = "" if value is None else str(value).strip()
+            if value.startswith("ENV."):
+                value = os.getenv(value[4:].strip(), "")
+            elif value.startswith("DICT."):
+                value = str(dictionaryContext.get(value[5:].strip()) or "")
+            if value:
+                picked.append(value)
+        if not picked:
             raise ValueError(f"'{target}' is a dropdown: the step must give the option's text (or index=N)")
         await expect(element).to_be_visible()
-        await element.click()
+        typed = await element.evaluate("e => e.tagName === 'INPUT'")
         listbox = page.locator(DROPDOWN_POPUP).last
-        await listbox.wait_for(state="visible", timeout=10000)
-        options = listbox.locator("[role='option']")
-        if value.startswith("index="):
-            option = options.nth(int(value[6:].strip()))
-        else:
-            exact = options.filter(has_text=re.compile(rf"^\s*{re.escape(value)}\s*$"))
-            option = exact.first if await exact.count() else options.filter(has_text=value).first
-        await option.click()
-        await expect(listbox).to_be_hidden(timeout=5000)
-        logger.info(f"Picked '{value}' in '{target}'")
+        for value in picked:
+            if not await listbox.is_visible():
+                if typed:  # the box filters the list as the text is typed
+                    await element.fill("")
+                    if not value.startswith("index="):
+                        await element.press_sequentially(value, delay=30)
+                else:
+                    await element.click()
+                try:
+                    await listbox.wait_for(state="visible", timeout=3000)
+                except PlaywrightError:  # some open only from the keyboard (the WAI-ARIA combobox key)
+                    await element.press("Alt+ArrowDown")
+                    await listbox.wait_for(state="visible", timeout=10000)
+            options = listbox.locator("[role='option']")
+            if value.startswith("index="):
+                option = options.nth(int(value[6:].strip()))
+            else:
+                exact = options.filter(has_text=re.compile(rf"^\s*{re.escape(value)}\s*$"))
+                option = exact.first if await exact.count() else options.filter(has_text=value).first
+            await option.click()
+            logger.info(f"Picked '{value}' in '{target}'")
+        if await listbox.is_visible():  # a multiple choice list stays open: close it
+            await element.press("Escape")
+            await expect(listbox).to_be_hidden(timeout=5000)
     except Exception as e:
         await attach_allure_failure_details(page, action=action, name="Dropdown Action Failure")
         await addFail(f"Dropdown action failed for element {element}: {e}")
@@ -291,7 +318,6 @@ async def sladocumentAction(action, page, element):
         value = action.get("value", "").replace("\\", "/")
         rows = await page.query_selector_all("tr button[alt='Click to upload file']")
         for row in range(0, len(rows)):
-            #await asyncio.sleep(1)
             await page.wait_for_timeout(1000)
             async with page.expect_file_chooser() as fc_info:
                 rowsButton = page.locator("tr button[alt='Click to upload file']").nth(row)
@@ -361,12 +387,11 @@ async def fileChooserDocumentAction(action, page, element):
         except:
             index = 0
             logger.info(f"No Index on fileChooserDocumentAction")
-        #await asyncio.sleep(1)
         await page.wait_for_timeout(1000)
         
         logger.info(f"fileChooserDocumentAction - page.expect_file_chooser")
         async with page.expect_file_chooser() as fc_info:
-            button = page.locator(locator).nth(index)
+            button = _root(page, action).locator(locator).nth(int(index))
             logger.info(f"fileChooserDocumentAction - clicking button: {button}")
             await button.click()
             file_chooser = await fc_info.value
@@ -485,7 +510,6 @@ async def confirmTextAction(page, dictionaryContext, action, element):
             break
         except Exception as e:
             await addWarn(f"Attempt to confirm text '{contains}' in element {element} failed")
-            #await asyncio.sleep(3)
 
     if not found:
         await attach_allure_failure_details(page, action=action, name="Confirm Text Action Failure")
@@ -522,7 +546,6 @@ async def confirmIconAction(action, dictionaryContext, element):
             break
         except Exception as e:
             await addWarn(f"Attempt to confirm icon '{contains}' in element {element} failed")
-            #await asyncio.sleep(3)
 
     if not found:
         await attach_allure_failure_details(action=action, name="Confirm Icon Action Failure")
@@ -536,7 +559,6 @@ async def waitAction(action):
     except (TypeError, ValueError):  # bad wait value: log and carry on (cancellation must still propagate)
         logger.error(f"Failed to wait - Action: {action}")
         await attach_allure_failure_details(page=None, action=action, name="Wait Action Failure")
-        #await addFail(f"Failed to wait - Action:{action}")   - Should we fail here?
 
 async def keyboardAction(action, page):
     try:
@@ -554,7 +576,7 @@ async def clickElementFromList(action, page):
         element = action["element"]
         
         print(f"action: {action}") 
-        element = await ActionHelper.getElementFromListByElement(page, locator, element)
+        element = await ActionHelper.getElementFromListByElement(_root(page, action), locator, element)
 
         print(f"element To Click: {element}")
         await element.click()
@@ -571,7 +593,7 @@ async def clickInElementFromList(action, page):
         actionToClick = action["actionToClick"]
         
         print(f"action: {action}") 
-        element = await ActionHelper.getElementFromListByText(page, locator, text, value)
+        element = await ActionHelper.getElementFromListByText(_root(page, action), locator, text, value)
         print(f"element: {element}")
 
         await ActionHelper.performElementAction(element,actionToClick)
@@ -648,12 +670,14 @@ async def searchRefresh(action, dictionaryContext, page):
                     return None
                 confirmFieldLocator = confirmFieldLocator.replace(f"DICT.{match}", str(value))
 
-        confirmField = page.locator(confirmFieldLocator).nth(confirmFieldIndex)
-        logger.info(f"Got Confirm Field - {confirmField}")
-
         if "DICT." in searchValue:
             strippedValue = searchValue.replace("DICT.", "").strip()
             searchValue = dictionaryContext.get(strippedValue)
+        if "{value}" in confirmFieldLocator:  # a row field (the grid row holding a cell): the row searched for
+            confirmFieldLocator = confirmFieldLocator.replace("{value}", str(searchValue).replace("'", "\\'"))
+
+        confirmField = page.locator(confirmFieldLocator).nth(confirmFieldIndex)
+        logger.info(f"Got Confirm Field - {confirmField}")
 
         for tryCount in range(retryCount):
             try:    
@@ -670,7 +694,6 @@ async def searchRefresh(action, dictionaryContext, page):
                 break
             except:
                 logger.info(f"Try #{tryCount}: Didn't confirm {searchValue}'")
-                #await page.reload()
                 await searchField.click()
                 await page.keyboard.press('Control+A') 
                 await page.keyboard.press('Backspace')
@@ -690,19 +713,17 @@ async def scanFile(action, element, page):
     try:
         await asyncio.sleep(5)
 
-        # Click "Select"
         app = Application(backend='win32').connect(title='Select Source')
         dlg = app['Select Source']
         dlg['ListBox'].select(0)
         dlg['Select'].click()
 
-        # Focus TWAIN window
         await asyncio.sleep(5)
         app = Application(backend='uia').connect(title='TWAIN Sample DS')
         dlg = app.window(title='TWAIN Sample DS')
         dlg.set_focus()
 
-        # Send TAB 16 times + Enter
+        # TAB 16 times + Enter (TWAIN sample dialog layout)
         dlg.type_keys('{TAB 16}{ENTER}', pause=0.05)
 
     except Exception as e:
@@ -725,7 +746,7 @@ async def gathersnap(action,page):
 async def downloadFile(action, element, page):
     try:
         async with page.expect_download() as download_info:
-           await page.locator(action.get("locator")).click()
+           await _root(page, action).locator(action.get("locator")).click()
         download = await download_info.value
         # The site picks suggested_filename: keep only the base name so it can't leave reports/downloads
         filename = os.path.basename(download.suggested_filename.replace("\\", "/")) or "download"
@@ -743,7 +764,7 @@ async def downloadFile(action, element, page):
 async def saveResponse(page, element, responseURL: str, key: str, dictionaryContext):
     async with page.expect_response(
             responseURL,
-            timeout=10000  # Specify the timeout here
+            timeout=10000
     ) as response_info:
         await element.click()
 

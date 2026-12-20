@@ -74,15 +74,11 @@ def get_bool_env(envVariable, default=False):
     return envValue.strip().lower() in ("true", "1", "yes")
 
 
-# -----------------------------
-#  Logging Configuration
-# -----------------------------
 import logging.handlers
 
 loggerLevelString = os.getenv("TestSuiteLoggerLevel", "INFO").upper()
 loggerLevel = getattr(logging, loggerLevelString, logging.INFO)
 
-# Setup comprehensive logging
 logger = logging.getLogger(__name__)
 logger.setLevel(loggerLevel)
 
@@ -266,7 +262,6 @@ allureErrorCategories = [
     {
         "name": "Page Object Errors",
         "messageRegex": ".*Page Config.*"
-        #"traceRegex": ".*pages/.*\\.py.*"
     },
     {
         "name": "Search Refresh Failure",
@@ -354,15 +349,14 @@ def load_common_actions():
                 except Exception as e:
                     logger.error(f"Error processing file {filepath}: {e}")
 
-    #logger.info(f"All commonActions: {commonActions}")
 
 build_screen_cache(systemConfig)
 load_common_actions()
 
 
 def _refresh_definitions():
-    """Pause on failure: read the pages, common actions and reusable tests again, so a fix saved while the test waits
-    is what runs next."""
+    """Pause on failure: re-read pages, common actions and reusable tests so a fix saved during the pause is what runs
+    next."""
     build_screen_cache(RUN_SYSTEM_CONFIG)
     build_screen_cache(systemConfig)
     load_common_actions()
@@ -403,10 +397,8 @@ async def loadFromDictionary(dictionaryContext, key):
     return dictionaryContext.get(key)
 
 async def finalize_and_attach_videos(context, test_id: str | None, save_dir: str = "reports/videos"):
-    """
-    Close each page to finalize its video, copy to a stable location with a UNIQUE name,
-    and attach to Allure. Call BEFORE closing context/browser.
-    """     
+    """Close each page to finalize its video, copy it under a unique name and attach it to Allure. Call before closing
+    the context."""
 
     os.makedirs(save_dir, exist_ok=True)
 
@@ -427,7 +419,7 @@ async def finalize_and_attach_videos(context, test_id: str | None, save_dir: str
     for idx, p in enumerate(pages, start=1):
         video = getattr(p, "video", None)
 
-        # Close page FIRST so Playwright finalizes the .webm
+        # close first so Playwright finalizes the .webm
         try:
             await p.close()
         except Exception:
@@ -452,11 +444,10 @@ async def finalize_and_attach_videos(context, test_id: str | None, save_dir: str
         dest_path = os.path.join(save_dir, filename)
 
         try:
-            shutil.copy2(src_path, dest_path)  # stable copy for artifacts
+            shutil.copy2(src_path, dest_path)
         except Exception:
-            dest_path = src_path  # fallback
+            dest_path = src_path
 
-        # Attach as WEBM (Chromium default)
         try:
             allure.attach.file(dest_path, name=filename, attachment_type=AttachmentType.WEBM)
         except Exception:
@@ -475,13 +466,12 @@ async def run_login_pretest(page, browser, dictionaryContext, system_needed, env
         await addFail(f"Missing login data for system '{system_needed}' in env '{env}'")
 
     base_url        = sys_env.get("base_url")
-    logged_in_check = sys_env.get("logged_in_check")   # selector used to verify login success
+    logged_in_check = sys_env.get("logged_in_check")
     login_pre       = sys_env.get("login_pre")         # {"type":"steps","path":"../Tests/<SYSTEM>/auth/login.json"}
 
     if not base_url or not logged_in_check:
         await addFail(f"Login config requires 'base_url' and 'logged_in_check' for {system_needed}/{env}")
 
-    # go to root; quick short-circuit if already logged in
     await page.goto(base_url)
     try:
         if logged_in_check and await page.locator(logged_in_check).is_visible():
@@ -489,7 +479,6 @@ async def run_login_pretest(page, browser, dictionaryContext, system_needed, env
     except Exception:
         pass
 
-    # execute JSON-driven pre-steps (same engine)
     if login_pre and login_pre.get("type") == "steps":
         steps_path = login_pre.get("path")
         if not steps_path:
@@ -521,14 +510,12 @@ async def run_login_pretest(page, browser, dictionaryContext, system_needed, env
         logger.info(f"No login_pre or loginPage for {system_needed}/{env}: the test signs in itself")
 
     else:
-        # legacy fallback if present
         try:
             from utils.auth_helper import login_if_needed
             await login_if_needed(page, system_needed, env)
         except Exception as e:
             await addFail(f"Legacy login failed: {e}")
 
-    # verify success
     try:
         await expect(page.locator(logged_in_check)).to_be_visible(timeout=30000)
     except Exception as e:
@@ -571,7 +558,6 @@ async def run_steps(steps, page, browser, dictionaryContext, testSystem, current
                                            reload_steps=reload_steps, test_id=test_id, step_offset=decision.offset,
                                            env=env)
             raise
-        #await asyncio.sleep(2)
         current_login_state["system"] = system_needed
         current_login_state["base_url"] = base_url
     else:
@@ -663,23 +649,20 @@ async def run_steps(steps, page, browser, dictionaryContext, testSystem, current
                         await attach_allure_failure_details(page, step, name="ReusableTestCaseFailure", extra_label="Reusable Test Case Not Found!")
                         await addFail(f"Reusable Test Case: {tcID} not found!")
     
-                    # Allow nested test to specify its own system/env; fallback to parent
                     nested_system = nested_tc.get("system", system_needed)
                     nested_env = resolve_env(nested_system, nested_tc.get("env") or nested_tc.get("envConfig") or env)
 
-                    # Rebuild screen cache for that system
                     build_screen_cache(nested_system)
 
                     nested_system_data = login_data["systems"].get(nested_system, {}).get(nested_env, {})
 
-                    # Decide if we need per-context http auth
                     http_credentials = None
                     if nested_system_data.get("loginType") == "urlEmbed":
                         username = os.getenv(nested_system_data.get("username_env", ""))
                         password = os.getenv(nested_system_data.get("password_env", ""))
                         http_credentials = {"username": username, "password": password}
 
-                    # Create a fresh context for the nested case (so Basic Auth/header state is isolated)
+                    # fresh context so Basic Auth/header state is isolated
                     context_args = {}
                     if http_credentials:
                         context_args["http_credentials"] = http_credentials
@@ -697,9 +680,7 @@ async def run_steps(steps, page, browser, dictionaryContext, testSystem, current
                     allure.dynamic.label("nestedTestCase", tcID)
                     logger.info(f"[NESTED CASE] Running on new page for system: {nested_system} / env: {nested_env}")
                     try:
-                        # Fresh login tracker for nested world
                         new_login_state = {"system": None, "base_url": None}
-                        #await new_page.goto("about:blank") #Maybe Need
                         new_page = await run_steps(
                             nested_tc.get("steps", []),
                             new_page,
@@ -786,7 +767,6 @@ async def run_single_step(step, page, base_url, browser, systemConfig, dictionar
         logger.error("Page config not found: %s", f"{screen_name}.json")
         await attach_allure_failure_details(page, step, name="POMFailure", extra_label=f"Page Config - {screen_name} Not Found!")
         await addFail(f"Page Config: {screen_name} not found!")
-        #return page
 
     duplicate_files = screen_duplicates.get(screen_name)
     if duplicate_files:
@@ -805,24 +785,13 @@ async def run_single_step(step, page, base_url, browser, systemConfig, dictionar
 
     dynamic_page = DynamicPage(page, screen_name, screen_config, browser)
     await dynamic_page.navigate(base_url)
-    #await page.wait_for_load_state("networkidle")
     page = await dynamic_page.execute_actions(step, dictionaryContext)
     return page
 
-# ---------------------------------
-# Browser list from env
-# ---------------------------------
 
 def get_browsers_from_env() -> list[str]:
-    """
-    Read a comma-separated list of browsers from env.
-    Example in .env (or OS env):
-
-        browsers=chrome,edge,firefox
-
-    Defaults to ['chrome'] if empty/missing.
-    """
-    raw = os.getenv("browsers", "chrome")   # case-insensitive key is fine
+    """Comma-separated `browsers` env var (e.g. chrome,edge,firefox); defaults to ['chrome']."""
+    raw = os.getenv("browsers", "chrome")
     parts = [p.strip().lower() for p in raw.split(",")]
     browsers = [p for p in parts if p]
 
@@ -832,37 +801,22 @@ def get_browsers_from_env() -> list[str]:
     logger.info(f"[config] BROWSERS from env = {browsers}")
     return browsers
 
-# ---------------------------------
-# browser_name fixture
-# ---------------------------------
 
 @pytest.fixture(scope="session", params=get_browsers_from_env())
 def suite_browser(request):
-    """
-    One test run per browser in `browsers` env variable.
-    e.g. browsers=chrome,edge → session runs twice.
-    """
+    """One session per browser in the `browsers` env var."""
     return request.param
 
-# ---------------------------------
-# Allure parameter helper
-# ---------------------------------
 
 @pytest.fixture(autouse=True)
 def allure_browser_param(suite_browser):
-    """
-    Makes `browser` show in the Parameters section in Allure.
-    Autouse so all tests that use suite_browser indirectly pick it up.
-    """
+    """Shows `browser` under Parameters in Allure."""
     try:
         allure.dynamic.parameter("browser", suite_browser)
     except Exception:
         # Older allure versions may not support dynamic.parameter
         pass
 
-# ---------------------------------
-# Browser resolver (sync)
-# ---------------------------------
 
 def resolve_browser_type(p, browser_name: str):
     name = (browser_name or "chrome").lower()
@@ -885,18 +839,9 @@ def resolve_browser_type(p, browser_name: str):
     logger.warning(f"[browser_context] Unknown browser '{browser_name}', defaulting to Chrome channel.")
     return p.chromium, {"channel": "chrome"}
 
-# ---------------------------------
-# Browser context fixture
-# ---------------------------------
 
 @pytest_asyncio.fixture
 async def browser_context(test_case, suite_browser):
-    """
-    Creates a Playwright browser/page/context based on:
-      - test_case.system / env
-      - browser_name (chrome/edge/firefox/...)
-      - your existing recording + viewport logic
-    """
     global slowmoConfig
 
     # the same choice as the test_case fixture: the test's own system, the run's environment (see resolve_env)
@@ -950,7 +895,7 @@ async def browser_context(test_case, suite_browser):
         launch_args = {
             "headless": headlessFlag,
             "slow_mo": int(slowmoConfig),
-            **extra_launch,  # channel, etc.
+            **extra_launch,
         }
         if debug_pause.enabled() and getattr(browser_type, "name", "") == "chromium":
             # pause on failure: the web app can look at the paused page (check or pick a locator on it) over this port
@@ -993,14 +938,10 @@ async def browser_context(test_case, suite_browser):
         try:
             yield page, browser, context
         finally:
-            # Don't close context here if your recording logic relies on later teardown
             pass
 @pytest.fixture
 def test_case(request, monkeypatch):
-    """
-    Receives each JSON test case via indirect param.
-    Applies per-test system/env overrides and exposes the case to other fixtures.
-    """
+    """Receives each JSON test case via indirect param and applies its system/env overrides."""
     case = request.param
 
     # The test's own system wins; the environment is the run's (Run setup) unless the system does not have it

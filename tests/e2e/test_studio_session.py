@@ -25,7 +25,7 @@ def test_pick_and_run_steps_live(site_url: str):
 
             notes = await s.pick(*await centre(s, "#notes"), taken={search.name})
             assert notes.cfg == {"locator": "#notes"} and notes.name != search.name
-            assert await s.pick(5, 5, taken=set()) is None  # the page's margin: nothing to pick
+            assert await s.pick(5, 5, taken=set()) is None
 
             await s.perform(search.cfg, "fill", "playwright")
             assert await s.page.input_value("#q") == "playwright"

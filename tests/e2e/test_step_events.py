@@ -19,8 +19,8 @@ def test_steps_are_recorded_with_their_result_and_time(workspace: Path, tmp_path
     assert isinstance(ok[0]["seconds"], (int, float)) and ok[0]["seconds"] >= 0
     bad = by_test["TC-SMOKE-004-MissingElement"].steps
     assert [(s["label"], s["status"]) for s in bad] == [("SmokeHome", "failed")]
-    assert bad[0]["error"]  # why it failed, from the step itself
-    assert all(r.step == "" for r in run.results.values())  # nothing left "running" after the run
+    assert bad[0]["error"]
+    assert all(r.step == "" for r in run.results.values())
     saved = json.loads((run.dir / "run.json").read_text(encoding="utf-8"))
     assert {r["test_id"]: len(r["steps"]) for r in saved["results"]}["TC-SMOKE-001-Search"] == 1
 
@@ -45,6 +45,6 @@ def test_the_step_a_running_test_is_on_is_known_while_it_runs(workspace: Path, t
         seen |= {r.step for r in run.results.values() if r.step}
         time.sleep(0.2)
     assert run.status == "passed", "\n".join(run.log[-40:])
-    assert any(s.startswith("2 of 3: SmokeHome") for s in seen), seen  # caught on the slow step
+    assert any(s.startswith("2 of 3: SmokeHome") for s in seen), seen
     steps = next(iter(run.results.values())).steps
     assert [s["status"] for s in steps] == ["passed"] * 3 and steps[1]["seconds"] >= 3

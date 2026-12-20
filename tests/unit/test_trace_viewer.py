@@ -1,4 +1,3 @@
-"""Opening a run's trace in Playwright's viewer on the app's own machine."""
 from __future__ import annotations
 
 import sys

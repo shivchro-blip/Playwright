@@ -30,8 +30,6 @@ def pick_tags(page, *tags: str, remove: str = "smoke") -> None:
     page.keyboard.press("Escape")
 
 
-# ───────────── the console ─────────────
-
 def test_a_reopened_run_shows_its_whole_log_and_the_tools_find_filter_wrap_and_copy(workspace: Path, tmp_path: Path):
     run = run_and_wait(workspace, tmp_path, tags=["E2E"])  # four tests: two pass, one fails, one is missing a field
     assert len(run.log) > 450  # more than the 400 lines the page used to keep
@@ -39,7 +37,6 @@ def test_a_reopened_run_shows_its_whole_log_and_the_tools_find_filter_wrap_and_c
         browser, page = open_app(p, url)
         rows = page.locator(".any-console-body .any-cl")
         expect(rows.first).to_be_visible()
-        # every line of console.log, not the last 400 (the app's own closing notes are not in that file)
         assert rows.count() > 450 and abs(rows.count() - len(run.log)) <= 8
 
         tools = page.get_by_role("toolbar", name="Console tools")
@@ -59,7 +56,7 @@ def test_a_reopened_run_shows_its_whole_log_and_the_tools_find_filter_wrap_and_c
         expect(tools).to_contain_text("lines hidden by the filter")
         assert 0 < rows.count() < total
         assert page.locator(".any-console-body .any-cl:not(:has(.lvl-ERROR)):not(.cl-fail)").evaluate_all(
-            "els => els.filter(e => !/^E\\s{2,}/.test(e.textContent)).length") == 0  # only errors are left
+            "els => els.filter(e => !/^E\\s{2,}/.test(e.textContent)).length") == 0
         tools.get_by_label("Which lines to show").select_option("all")
         expect(rows).to_have_count(total)
 
@@ -87,14 +84,12 @@ def test_scrolling_up_in_a_live_console_holds_the_place_and_offers_jump_to_lates
         body.evaluate("el => { el.scrollTop = 0; }")
         jump = page.get_by_role("button", name="jump to latest")
         expect(jump).to_be_visible(timeout=60_000)
-        assert body.evaluate("el => el.scrollTop") < 40  # the place was held while lines kept arriving
+        assert body.evaluate("el => el.scrollTop") < 40
         jump.click()
         expect(jump).to_have_count(0)
         assert body.evaluate("el => el.scrollHeight - el.scrollTop - el.clientHeight") < 10
         browser.close()
 
-
-# ───────────── what went wrong, and the keyboard ─────────────
 
 def test_what_went_wrong_lists_the_failures_and_leads_to_details_test_case_and_log(workspace: Path, tmp_path: Path):
     run_and_wait(workspace, tmp_path, tags=["E2E"])
@@ -103,15 +98,15 @@ def test_what_went_wrong_lists_the_failures_and_leads_to_details_test_case_and_l
         panel = page.get_by_test_id("what-went-wrong")
         expect(panel).to_be_visible()
         failed = panel.get_by_test_id("failed-test")
-        expect(failed).to_have_count(2)  # BadAutoGen and MissingElement; the two passes are not listed
+        expect(failed).to_have_count(2)
         expect(failed.first).to_contain_text("TC-SMOKE-00")
         missing = failed.filter(has_text="MissingElement")
-        expect(missing).to_contain_text("SmokeHome")  # where it stopped
+        expect(missing).to_contain_text("SmokeHome")
 
-        expect(missing.get_by_test_id("fail-rerun")).to_be_visible()  # Re-run: just this test case again
-        missing.get_by_test_id("fail-show-log").click()  # the console jumps to the test's lines
+        expect(missing.get_by_test_id("fail-rerun")).to_be_visible()
+        missing.get_by_test_id("fail-show-log").click()
         expect(page.locator(".any-ct-count")).to_contain_text("1 of")
-        missing.get_by_test_id("fail-open-test").click()  # and the Generator opens the test case
+        missing.get_by_test_id("fail-open-test").click()
         expect(page.locator("#tc-id")).to_have_value("TC-SMOKE-004-MissingElement")
         browser.close()
 
@@ -122,10 +117,10 @@ def test_rerun_button_runs_only_that_failed_test(workspace: Path, tmp_path: Path
         browser, page = open_app(p, url)
         failed = page.get_by_test_id("what-went-wrong").get_by_test_id("failed-test")
         failed.filter(has_text="MissingElement").get_by_test_id("fail-rerun").click()
-        expect(page.get_by_text("Re-running TC-SMOKE-004-MissingElement")).to_be_visible()  # a new run, one test
+        expect(page.get_by_text("Re-running TC-SMOKE-004-MissingElement")).to_be_visible()
         page.wait_for_function("document.body.innerText.includes('1 done') || "
                                "document.body.innerText.includes('1/1')", timeout=120_000)
-        expect(page.get_by_test_id("failed-test")).to_have_count(1)  # only that test ran again (and failed again)
+        expect(page.get_by_test_id("failed-test")).to_have_count(1)
         browser.close()
 
 
@@ -133,7 +128,7 @@ def test_failure_details_open_from_the_keyboard_and_focus_comes_back(workspace: 
     run_and_wait(workspace, tmp_path, tags=["E2E"])
     with running_app(tmp_path) as url, sync_playwright() as p:
         browser, page = open_app(p, url)
-        chip = page.get_by_role("button", name="Details of TC-SMOKE-004-MissingElement")  # a real button now
+        chip = page.get_by_role("button", name="Details of TC-SMOKE-004-MissingElement")
         chip.focus()
         page.keyboard.press("Enter")
         dialog = page.get_by_role("dialog", name="Test details")
@@ -141,11 +136,11 @@ def test_failure_details_open_from_the_keyboard_and_focus_comes_back(workspace: 
         page.keyboard.press("Escape")
         expect(dialog).to_be_hidden()
         expect(chip).to_be_focused()
-        page.get_by_test_id("skip-link").focus()  # the first tab stop skips the bar
+        page.get_by_test_id("skip-link").focus()
         expect(page.get_by_test_id("skip-link")).to_be_visible()
         page.keyboard.press("Enter")
         assert page.evaluate("document.activeElement.id") == "any-main"
-        expect(page.get_by_test_id("clear-runs")).to_have_text("Delete run…")  # says what it does
+        expect(page.get_by_test_id("clear-runs")).to_have_text("Delete run…")
         expect(page.get_by_test_id("clear-runs")).to_contain_text("Delete run")
         browser.close()
 
@@ -165,34 +160,30 @@ def test_a_browser_that_cannot_start_is_one_cause_with_a_way_out(workspace: Path
         browser.close()
 
 
-# ───────────── the run strip ─────────────
-
 def test_the_run_strip_follows_a_run_on_every_tab_and_opens_it_in_control(workspace: Path, tmp_path: Path):
     with running_app(tmp_path) as url, sync_playwright() as p:
         browser, page = open_app(p, url)
         strip = page.get_by_test_id("run-strip")
-        expect(strip.get_by_role("button", name="Show this run in Control")).to_have_count(0)  # nothing to say
+        expect(strip.get_by_role("button", name="Show this run in Control")).to_have_count(0)
         page.get_by_role("tab", name="Generator").click()
         page.get_by_role("tab", name="Test cases").click()
         page.get_by_text("TC-SMOKE-004").first.click()
         page.get_by_role("region", name="Test case editor").get_by_role("button", name="Run", exact=True).click()
         page.get_by_role("tab", name="History").click()
         button = strip.get_by_role("button", name="Show this run in Control")
-        expect(button).to_contain_text("Running", timeout=60_000)  # a run is going, and this is another tab
-        expect(button).to_contain_text("Failed", timeout=240_000)  # and it ended: not missed
+        expect(button).to_contain_text("Running", timeout=60_000)
+        expect(button).to_contain_text("Failed", timeout=240_000)
         page.get_by_role("tab", name="Control").click()
-        expect(button).to_have_count(0)  # Control shows it in full
+        expect(button).to_have_count(0)
         page.get_by_role("tab", name="History").click()
         expect(button).to_contain_text("Failed")
         button.click()
         expect(page.get_by_role("tab", name="Control")).to_have_attribute("aria-selected", "true")
         expect(page.locator(".any-headline")).to_have_text("Failed")
         page.get_by_role("tab", name="History").click()
-        expect(strip.get_by_role("button", name="Show this run in Control")).to_have_count(0)  # seen: gone
+        expect(strip.get_by_role("button", name="Show this run in Control")).to_have_count(0)
         browser.close()
 
-
-# ───────────── the Generator ─────────────
 
 def open_test(page, test: str = "TC-SMOKE-002") -> None:
     page.get_by_role("tab", name="Generator").click()
@@ -208,10 +199,10 @@ def test_the_generator_keeps_its_place_between_tabs_and_after_a_reload(workspace
         open_test(page)
         page.get_by_role("tab", name="History").click()
         page.get_by_role("tab", name="Generator").click()
-        expect(page.get_by_role("tab", name="Test cases")).to_have_attribute("aria-selected", "true")  # not Pages
-        expect(page.locator("#tc-id")).to_have_value("TC-SMOKE-002-NotesAutoGen")  # and the test is still open
+        expect(page.get_by_role("tab", name="Test cases")).to_have_attribute("aria-selected", "true")
+        expect(page.locator("#tc-id")).to_have_value("TC-SMOKE-002-NotesAutoGen")
 
-        page.reload(wait_until="networkidle")  # nothing unsaved: no prompt, and it comes back to the same place
+        page.reload(wait_until="networkidle")
         page.get_by_role("tab", name="Generator").click()
         expect(page.get_by_role("tab", name="Test cases")).to_have_attribute("aria-selected", "true")
         expect(page.locator("#tc-id")).to_have_value("TC-SMOKE-002-NotesAutoGen", timeout=15_000)
@@ -226,8 +217,8 @@ def test_a_reload_with_unsaved_edits_asks_first(workspace: Path, tmp_path: Path)
         page.on("dialog", lambda d: (asked.append(d.type), d.dismiss()))
         page.locator("#tc-desc").fill("an edit that is not saved")
         expect(page.get_by_text("unsaved").first).to_be_visible()
-        page.wait_for_function("window.__anyUnsaved === true", timeout=10_000)  # told to the browser within a second
-        page.evaluate("setTimeout(() => location.reload(), 0)")  # the dialog is dismissed: the page stays
+        page.wait_for_function("window.__anyUnsaved === true", timeout=10_000)
+        page.evaluate("setTimeout(() => location.reload(), 0)")
         page.wait_for_function("true")
         for _ in range(50):
             if asked:
@@ -248,15 +239,14 @@ def test_the_toolbar_leads_with_save_run_and_check_and_problems_are_a_list_with_
         bar = editor.get_by_role("toolbar", name="Test case actions")
         for name in ("Check", "More", "Run", "Debug", "From step...", "Save"):
             expect(bar.get_by_role("button", name=name, exact=True)).to_be_visible()
-        assert bar.get_by_role("button").count() <= 8  # not thirteen
+        assert bar.get_by_role("button").count() <= 8
         for name in ("Delete test case...", "Copy as a new test case...", "Go back to the saved version"):
-            expect(page.get_by_text(name)).to_have_count(0)  # tucked away until More is opened
+            expect(page.get_by_text(name)).to_have_count(0)
         page.get_by_test_id("tc-more").click()
         expect(page.get_by_test_id("tc-delete")).to_be_visible()
         expect(page.get_by_test_id("tc-history")).to_be_visible()
         page.keyboard.press("Escape")
 
-        # a warning that names a step has a way to it; an error blocks saving and is not a folded warning
         page.get_by_label("Step 1 target").fill("NoSuchPage")
         page.keyboard.press("Enter")
         bar.get_by_role("button", name="Check").click()
@@ -269,7 +259,7 @@ def test_the_toolbar_leads_with_save_run_and_check_and_problems_are_a_list_with_
         expect(page.get_by_test_id("tc-errors")).to_have_text("1 error blocks saving")
         expect(page.get_by_test_id("tc-problems").get_by_role("alert")).to_contain_text("testCaseID is required")
         bar.get_by_role("button", name="Save", exact=True).click()
-        expect(page.get_by_test_id("tc-errors")).to_be_visible()  # a refused save leaves the reasons on the page
+        expect(page.get_by_test_id("tc-errors")).to_be_visible()
         browser.close()
 
 
@@ -285,8 +275,7 @@ def test_a_run_from_the_generator_says_how_it_will_run_and_links_to_where_that_i
 
 
 def test_a_run_from_the_generator_uses_the_options_now_on_the_control_tab(workspace: Path, tmp_path: Path):
-    """The same test must not behave differently from Generator Run than from Control Run: Run (Debug, From step)
-    takes the browsers and options the Control tab shows now, saved as defaults or not."""
+    """Generator Run takes the browsers and options Control shows now, saved as defaults or not."""
     import json
 
     with running_app(tmp_path) as url, sync_playwright() as p:
@@ -303,6 +292,6 @@ def test_a_run_from_the_generator_uses_the_options_now_on_the_control_tab(worksp
     data = json.loads(sorted((tmp_path / "runs").glob("*/run.json"))[-1].read_text(encoding="utf-8"))
     options = data["config"]["options"]
     assert options["slowmo"] == 120 and options["selfHeal"] is True
-    assert options["headlessMode"] is True  # still what Control shows (the saved default)
-    assert not options.get("debugOnFailure")  # the pause options belong to Debug, not to a plain Run
+    assert options["headlessMode"] is True
+    assert not options.get("debugOnFailure")
     assert data["config"]["browsers"] == ["chromium"]

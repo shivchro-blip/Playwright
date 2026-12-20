@@ -1,4 +1,3 @@
-"""Run what matters: the planner's choices in a time budget, and why."""
 from __future__ import annotations
 
 from datetime import datetime

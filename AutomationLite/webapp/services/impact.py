@@ -1,16 +1,4 @@
-"""Change impact: which test cases and journeys a change reaches, so a release tests what it touched.
-
-A change is something in the workspace (a page's field locator, a test case, a common action, a data file, the
-system's settings) or a screen of the application that its developers say they changed. From git (the files that
-differ between two commits, compared key by key) or from a list of screens, the impact is worked out on the
-workspace as it is now:
-
-- a test case is impacted when it changed, when it calls a common action or reuses a test case that changed, when
-  it uses a changed page or field, when its data file changed, or when its system's settings changed;
-- calls are followed through common actions and reused test cases (three levels, like the runner);
-- a changed field that no test case uses is "not covered": a change nothing will check;
-- a test case that uses a field or page that was removed will break, and is flagged first.
-"""
+"""Change impact: which test cases and journeys a workspace change or a changed app screen reaches."""
 from __future__ import annotations
 
 import json
@@ -51,8 +39,6 @@ class Change:
                  "system": f"settings of {self.name}", "other": self.name}[self.kind]
         return f"{where} ({'screen changed in the app' if self.how == 'app' else self.how})"
 
-
-# ───────────── what changed: key by key ─────────────
 
 def _dict(data, key: str) -> dict:
     value = data.get(key) if isinstance(data, dict) else None
@@ -128,8 +114,6 @@ def diff_file(rel: str, old: dict | None, new: dict | None) -> list[Change]:
     return [Change("other", rel)] if old != new else []
 
 
-# ───────────── what changed: from git ─────────────
-
 def _git(repo: Path, *args: str) -> str:
     try:
         done = subprocess.run(["git", "-C", str(repo), *args], capture_output=True, text=True, timeout=60,
@@ -153,8 +137,7 @@ def _parse(text: str | None) -> dict | None:
 
 
 def changes_from_git(workspace: Path, base: str, head: str = "") -> list[Change]:
-    """What changed in the workspace between two commits (head empty: the files as they are now, including
-    changes not committed yet and new files)."""
+    """What changed between two commits (empty head: the working tree, uncommitted and new files included)."""
     for ref in (base, head):
         if ref and (not REF_RE.match(ref) or ref.startswith("-")):
             raise ImpactError(f"Not a git commit or branch: {ref!r}")
@@ -193,8 +176,6 @@ def changes_from_git(workspace: Path, base: str, head: str = "") -> list[Change]
     return list(dict.fromkeys(out))
 
 
-# ───────────── who it reaches ─────────────
-
 @dataclass
 class TestNode:
     test_id: str
@@ -207,7 +188,6 @@ class TestNode:
 
 @dataclass
 class Model:
-    """The workspace as it is now: test cases per system and common actions."""
     tests: dict[tuple[str, str], TestNode] = field(default_factory=dict)  # (system, id)
     common: dict[str, list[dict]] = field(default_factory=dict)
 
@@ -255,7 +235,7 @@ class Footprint:
     pages: set[str] = field(default_factory=set)
     fields: set[tuple[str, str]] = field(default_factory=set)
     common: set[str] = field(default_factory=set)
-    tests: set[str] = field(default_factory=set)  # reused test cases
+    tests: set[str] = field(default_factory=set)
 
 
 def footprint(node: TestNode, model: Model) -> Footprint:
@@ -309,7 +289,7 @@ class ImpactedJourney:
     system: str
     criticality: str
     tests: list[str]
-    of: int  # how many test cases the journey has
+    of: int
 
 
 @dataclass

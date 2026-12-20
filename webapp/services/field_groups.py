@@ -1,10 +1,4 @@
-"""Yes/No choices on a page: one control for two fields.
-
-A question that is answered by clicking Yes or No is two fields on the page (`ChildSupport_Yes`, `ChildSupport_No`),
-and only one of them may be clicked. The editor shows such a pair as one row with a Yes/No choice, and "add all page
-fields" adds one of the two, instead of both. The files are not changed: the choice is written as the same
-`"ChildSupport_No": "click"` entry as before. No UI imports here: this is plain data and unit-tested.
-"""
+"""Yes/No field pairs (X_Yes, X_No) shown as one choice; the saved entry is unchanged. No UI imports."""
 from __future__ import annotations
 
 from typing import Iterable
@@ -33,8 +27,7 @@ def choice_groups(names: Iterable[str]) -> dict[str, dict[str, str]]:
 
 
 def fields_to_add(names: Iterable[str], taken: Iterable[str] = ()) -> list[str]:
-    """The fields "add all page fields" adds: every field not on the step yet, but one field per Yes/No pair
-    (DEFAULT_OPTION), and none for a pair that already has one of its fields on the step."""
+    """Fields "add all page fields" adds: one per Yes/No pair (DEFAULT_OPTION), none for a pair already on the step."""
     names, taken = list(names), set(taken)
     groups = choice_groups(names)
     answered = {base for base, options in groups.items() if taken & set(options.values())}

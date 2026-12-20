@@ -1,4 +1,3 @@
-"""Trends: pass rate by day, slowest tests, where failures happen."""
 from __future__ import annotations
 
 from datetime import date

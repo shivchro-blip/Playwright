@@ -1,4 +1,3 @@
-"""Journeys tab: the business transactions of a system, and whether each one works on each environment."""
 from __future__ import annotations
 
 from typing import Callable
@@ -65,7 +64,6 @@ class JourneysPanel:
             self.signature = sig
             self.body.refresh()
 
-    # ───── overview ─────
 
     @ui.refreshable_method
     def body(self) -> None:
@@ -134,7 +132,6 @@ class JourneysPanel:
                 icon_button("pencil", f"Edit {j.name}", lambda j=j: self.edit(j.id)) \
                     .props(f'data-testid="journey-edit-{j.id}"')
 
-    # ───── actions ─────
 
     def run(self, journey_id: str, env: str) -> None:
         journey = self.svc.journeys.store.get(journey_id)
@@ -159,7 +156,7 @@ class JourneysPanel:
         options = self.svc.journeys.test_ids(self.system)
         chosen = list(existing.tests) if existing else []
         options = sorted(set(options) | set(chosen), key=str.casefold)
-        # at the page's top level: the view that opened it refreshes on live updates, which would remove it
+        # top level: the opening view refreshes on live updates and would remove it
         with ui.context.client.layout, ui.dialog() as dialog, ui.card().classes("any-app any-dialog w-[40rem]").props(
                 'role="dialog" aria-label="Journey"'):
             text("h2", f"Edit {existing.name}" if existing else f"New journey in {self.system}", "any-title")
@@ -189,8 +186,7 @@ class JourneysPanel:
                     .props('data-testid="jr-save"').classes("any-primary")
         choice = await dialog
         dialog.delete()
-        # go on in the page's layout: the button that opened the dialog may have been redrawn meanwhile (a run
-        # finished), and a notice or a confirm made in its place would fail
+        # page layout: the opening button may have been redrawn meanwhile (a run finished)
         with client.layout:
             if choice == "delete" and existing:
                 from webapp.ui.generator import confirm
@@ -222,7 +218,7 @@ class JourneysPanel:
         if found is None:
             return
         j = found.journey
-        # at the page's top level: the view that opened it refreshes on live updates, which would remove it
+        # top level: the opening view refreshes on live updates and would remove it
         with ui.context.client.layout, ui.dialog() as dialog, ui.card().classes("any-app any-dialog any-details").props(
                 'role="dialog" aria-label="Journey details" data-testid="journey-detail"'):
             with ui.element("div").classes("any-details-head"):

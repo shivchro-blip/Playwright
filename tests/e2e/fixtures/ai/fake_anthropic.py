@@ -1,8 +1,4 @@
-"""A stand-in for the Anthropic Messages API (POST /v1/messages) for tests: no key, no network.
-
-It answers structured-output requests with a canned object picked by the schema's properties, and records
-every request so tests can check what would have been sent. Run as a script to serve on a port.
-"""
+"""A stand-in for the Anthropic Messages API: canned structured answers, recorded requests, no network."""
 from __future__ import annotations
 
 import json

@@ -124,7 +124,7 @@ async def run_api_request(endpoint_key: str, dictionaryContext, env=None):
     timeout = endpoint.get("timeout", DEFAULT_TIMEOUT)  # seconds; without one a hung server hangs the test forever
 
     try:
-        # Header and body values can hold tokens/credentials: log names only
+        # header and body values can hold tokens/credentials: log names only
         logger.info(f"url: {url}\nheaders: {list(headers)}\nbody keys: {list(body)}")
         if method == "GET":
             res = await asyncio.to_thread(requests.get, url, headers=headers, params=body, timeout=timeout)
@@ -144,7 +144,7 @@ async def run_api_request(endpoint_key: str, dictionaryContext, env=None):
             logger.warning("[API_REQUEST] Response is not valid JSON.")
             json_response = {}
 
-        save_map = endpoint.get("save", {})                         # Save response to DICT based on endpoint config
+        save_map = endpoint.get("save", {})
         logger.info(f"Save Map:\n{save_map}")
         for dict_key, source_key in save_map.items():
             if source_key == "$status_code":
@@ -161,7 +161,6 @@ async def run_api_request(endpoint_key: str, dictionaryContext, env=None):
                 else:
                     logger.warning(f"[API_REQUEST] Key '{source_key}' not found in response.")
 
-        # Store full response
         dictionaryContext.set("API_RESPONSE_JSON", json_response)
 
         return json_response
