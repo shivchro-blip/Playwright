@@ -6,6 +6,7 @@ from typing import Callable
 from nicegui import ui
 from nicegui.elements.mixins.text_element import TextElement
 
+from webapp.services.table_pages import ROWS_CHOICES
 from webapp.ui.theme import icon, svg
 
 TEST_ID_RE = re.compile(r"^(TC-.+?-\d+)-(.+)$")
@@ -99,7 +100,7 @@ def test_case_template(muted_expr: str = "false") -> str:
 
 def pager_template(total: int) -> str:
     """Bottom slot for q-table: 'Showing a–b of n', rows per page, prev/next. Uses q-table's own pagination."""
-    options = "".join(f'<option value="{n}">{n or "All"}</option>' for n in (5, 7, 10, 15, 20, 25, 50, 0))
+    options = "".join(f'<option value="{n}">{n or "All"}</option>' for n in ROWS_CHOICES)
     rpp = "props.pagination.rowsPerPage"
     page = "props.pagination.page"
     # q-table's own (filtered) row count; the server-side count until q-table is reachable
