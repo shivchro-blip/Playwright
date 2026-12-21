@@ -24,6 +24,11 @@
       "type": "select",
       "autoGen": "state"
     },
+    "zip": {
+      "locator": "[id='Address_Being_Applied_For.Address.addressWrapper.zip']",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
     "county": {
       "locator": "select[id='Address_Being_Applied_For.Address.addressWrapper.county']",
       "type": "select",
