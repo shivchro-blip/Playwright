@@ -1,0 +1,27 @@
+{
+    "testCases": [
+      {
+        "testCaseID": "TC_PORTAL_006_BOTTLING_INIT",
+        "system": "SLA",
+        "env": "dev",
+        "module": "Individual",
+        "tags": [ "all", "smoke", "TC_PORTAL_006_BOTTLING_INIT" ],
+        "steps": [
+          {
+            "commonAction": "startApplicationNYBE",
+            "override": "NYBESearchApplications|searchBox|Bottling Permit (Non Licensee)"
+          },
+          { "commonAction": "appInfoToRepresentativePage" },
+          { "screen": "licenseVerificationPage" },
+          { "screen": "applicantInfoQuestionsPage" },
+          { "screen": "applicationDetailsPage" },
+          { "screen": "addressBeingAppliedPage" },
+          { "screen": "bondPage" },
+          { "commonAction": "appDocUpload" },
+          { "commonAction": "summaryToConfirmSubmission" },
+          { "commonAction": "saveAppIdFromDash" }
+
+        ]
+      }
+    ]
+}

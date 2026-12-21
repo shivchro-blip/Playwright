@@ -1,0 +1,17 @@
+{
+  "fields": {
+    "applyOnline": {
+      "locator": "span[id='REPORT_APPLY_ONLINE'] a:has-text('Apply Online')",
+      "type": "button"
+    },
+    "applyOnlineHeader": {
+      "locator": "div[id='nybe-desc-banner-button-div'] a:has-text('Apply Online')",
+      "type": "button"
+    },
+    "proceed": {
+      "locator": "a[id='proceed-link']",
+      "type": "button",
+      "waitForNewTab": true
+    }
+  }
+}

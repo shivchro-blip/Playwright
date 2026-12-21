@@ -1,0 +1,51 @@
+{
+  "fields": {
+    "SelectParameter": {
+      "locator": "select",
+      "type": "select",
+      "index": "0"
+    },
+    "SelectValue": {
+      "role": "textbox",
+      "type": "text",
+      "index": "0"
+    },
+    "Submit": {
+      "locator": "text=Submit",
+      "type": "button"
+    },
+    "MiscItemId": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1'] a",
+      "type": "text",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "ValidateCase": {
+      "locator": "[aria-rowindex='3'] [aria-colindex='2'] a",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "ApplicationId": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3'] a",
+      "type": "text",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "SelectValueInput": {
+      "locator": "app-general-search input",
+      "type": "text"
+    },
+    "CaseId": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2'] a",
+      "type": "text",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "ExportToExcel": {
+      "locator": "button:text('Export to Excel')",
+      "type": "button"
+    }
+
+  }
+}

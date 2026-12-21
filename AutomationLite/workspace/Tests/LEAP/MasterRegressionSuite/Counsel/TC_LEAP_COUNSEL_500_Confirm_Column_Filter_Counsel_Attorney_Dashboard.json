@@ -1,0 +1,320 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_COUNSEL_500_Confirm_Column_Filter_Counsel_Attorney_Dashboard_My_Queue",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Counsel",
+      "tags": [ "all", "Counsel", "Confirm_Column_Filter", "Confirm_Column_Filter_Counsel", "TC_LEAP_COUNSEL_500_Confirm_Column_Filter_Counsel_Attorney_Dashboard_My_Queue" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "COUNSEL": "click",
+            "AttorneyDashboard": "click"
+          }
+        },
+        {
+          "screen": "AttorneyDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectedQueue": "My Queue",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "CaseReferralID|CaseReferralID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "CaseReferralIDFilter|DICT.CaseReferralID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|2": "LicenseDescription|LicenseDescription|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "LicenseDescriptionFilter|DICT.LicenseDescription|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|3": "LegalNameMyQ|LegalNameMyQ|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "LegalNameMyQFilter|DICT.LegalNameMyQ|ApplicationsGrid|2|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|4": "LicenseStatus|LicenseStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "LicenseStatusFilter|DICT.LicenseStatus|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|5": "AppLicensePermitID|AppLicensePermitID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "AppLicensePermitIDFilter|DICT.AppLicensePermitID|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|6": "Status|Status|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "StatusFilter|DICT.Status|ApplicationsGrid|5|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|7": "County|County|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|7": "CountyFilter|DICT.County|ApplicationsGrid|6|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|8": "Zone|Zone|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|8": "ZoneFilter|DICT.Zone|ApplicationsGrid|7|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|9": "DateReceived|DateReceived|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|9": "DateReceivedFilter|DICT.DateReceived|ApplicationsGrid|8|Date|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|10": "ReturnDate|ReturnDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|10": "ReturnDateFilter|DICT.ReturnDate|ApplicationsGrid|9|Date|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|11": "HearingDate|HearingDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|11": "HearingDateFilter|DICT.HearingDate|ApplicationsGrid|10|Date|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|12": "ResponseReceivedDate|ResponseReceivedDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|12": "ResponseReceivedDateFilter|DICT.ResponseReceivedDate|ApplicationsGrid|11|Date|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|13": "RecentStatusDate|RecentStatusDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|13": "RecentStatusDateFilter|DICT.RecentStatusDate|ApplicationsGrid|12|Date|0|ApplicationsGridPageButton|3|False"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "ExternalIntakeReferral": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "AttorneyDashboard": "click"
+          }
+        },
+        {
+          "screen": "AttorneyDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectedQueue": "My Queue",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "CaseReferralID|CaseReferralID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "CaseReferralIDFilter|DICT.CaseReferralID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|2": "LicenseDescription|LicenseDescription|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "LicenseDescriptionFilter|DICT.LicenseDescription|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|3": "LegalNameMyQ|LegalNameMyQ|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "LegalNameMyQFilter|DICT.LegalNameMyQ|ApplicationsGrid|2|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|4": "LicenseStatus|LicenseStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "LicenseStatusFilter|DICT.LicenseStatus|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|5": "AppLicensePermitID|AppLicensePermitID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "AppLicensePermitIDFilter|DICT.AppLicensePermitID|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|6": "Status|Status|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "StatusFilter|DICT.Status|ApplicationsGrid|5|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|7": "County|County|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|7": "CountyFilter|DICT.County|ApplicationsGrid|6|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|8": "Zone|Zone|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|8": "ZoneFilter|DICT.Zone|ApplicationsGrid|7|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|9": "DateReceived|DateReceived|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|9": "DateReceivedFilter|DICT.DateReceived|ApplicationsGrid|8|Date|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|10": "ReturnDate|ReturnDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|10": "ReturnDateFilter|DICT.ReturnDate|ApplicationsGrid|9|Date|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|11": "HearingDate|HearingDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|11": "HearingDateFilter|DICT.HearingDate|ApplicationsGrid|10|Date|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|12": "ResponseReceivedDate|ResponseReceivedDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|12": "ResponseReceivedDateFilter|DICT.ResponseReceivedDate|ApplicationsGrid|11|Date|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|13": "RecentStatusDate|RecentStatusDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|13": "RecentStatusDateFilter|DICT.RecentStatusDate|ApplicationsGrid|12|Date|0|ApplicationsGridPageButton|3|True"
+          }
+        }
+
+      ]
+    },
+
+    {
+      "testCaseID": "TC_LEAP_COUNSEL_500_Confirm_Column_Filter_Counsel_Attorney_Dashboard_Claim_Cases",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Counsel",
+      "tags": [ "all", "Counsel", "Confirm_Column_Filter", "Confirm_Column_Filter_Counsel", "TC_LEAP_COUNSEL_500_Confirm_Column_Filter_Counsel_Attorney_Dashboard_Claim_Cases" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "COUNSEL": "click",
+            "AttorneyDashboard": "click"
+          }
+        },
+        {
+          "screen": "AttorneyDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectedQueue": "Claim Cases",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "ClaimCaseReferralID|ClaimCaseReferralID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "ClaimCaseReferralIDFilter|DICT.ClaimCaseReferralID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|2": "ClaimLicenseDescription|ClaimLicenseDescription|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "ClaimLicenseDescriptionFilter|DICT.ClaimLicenseDescription|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|3": "ClaimLegalNameMyQ|ClaimLegalNameMyQ|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "ClaimLegalNameMyQFilter|DICT.ClaimLegalNameMyQ|ApplicationsGrid|2|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|4": "ClaimLicenseStatus|ClaimLicenseStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "ClaimLicenseStatusFilter|DICT.ClaimLicenseStatus|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|5": "ClaimAppLicensePermitID|ClaimAppLicensePermitID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "ClaimAppLicensePermitIDFilter|DICT.ClaimAppLicensePermitID|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|6": "ClaimStatus|ClaimStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "ClaimStatusFilter|DICT.ClaimStatus|ApplicationsGrid|5|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|7": "ClaimCounty|ClaimCounty|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|7": "ClaimCountyFilter|DICT.ClaimCounty|ApplicationsGrid|6|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|8": "ClaimZone|ClaimZone|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|8": "ClaimZoneFilter|DICT.ClaimZone|ApplicationsGrid|7|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|9": "ClaimDateReceived|ClaimDateReceived|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|9": "ClaimDateReceivedFilter|DICT.ClaimDateReceived|ApplicationsGrid|8|Date|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|10": "ClaimReturnDate|ClaimReturnDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|10": "ClaimReturnDateFilter|DICT.ClaimReturnDate|ApplicationsGrid|9|Date|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|11": "ClaimHearingDate|ClaimHearingDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|11": "ClaimHearingDateFilter|DICT.ClaimHearingDate|ApplicationsGrid|10|Date|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|12": "ClaimResponseReceivedDate|ClaimResponseReceivedDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|12": "ClaimResponseReceivedDateFilter|DICT.ClaimResponseReceivedDate|ApplicationsGrid|11|Date|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|13": "ClaimRecentStatusDate|ClaimRecentStatusDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|13": "ClaimRecentStatusDateFilter|DICT.ClaimRecentStatusDate|ApplicationsGrid|12|Date|0|ApplicationsGridPageButton|3|False"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "ExternalIntakeReferral": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "AttorneyDashboard": "click"
+          }
+        },
+        {
+          "screen": "AttorneyDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectedQueue": "Claim Cases",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "ClaimCaseReferralID|ClaimCaseReferralID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "ClaimCaseReferralIDFilter|DICT.ClaimCaseReferralID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|2": "ClaimLicenseDescription|ClaimLicenseDescription|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "ClaimLicenseDescriptionFilter|DICT.ClaimLicenseDescription|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|3": "ClaimLegalNameMyQ|ClaimLegalNameMyQ|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "ClaimLegalNameMyQFilter|DICT.ClaimLegalNameMyQ|ApplicationsGrid|2|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|4": "ClaimLicenseStatus|ClaimLicenseStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "ClaimLicenseStatusFilter|DICT.ClaimLicenseStatus|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|5": "ClaimAppLicensePermitID|ClaimAppLicensePermitID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "ClaimAppLicensePermitIDFilter|DICT.ClaimAppLicensePermitID|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|6": "ClaimStatus|ClaimStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "ClaimStatusFilter|DICT.ClaimStatus|ApplicationsGrid|5|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|7": "ClaimCounty|ClaimCounty|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|7": "ClaimCountyFilter|DICT.ClaimCounty|ApplicationsGrid|6|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|8": "ClaimZone|ClaimZone|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|8": "ClaimZoneFilter|DICT.ClaimZone|ApplicationsGrid|7|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|9": "ClaimDateReceived|ClaimDateReceived|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|9": "ClaimDateReceivedFilter|DICT.ClaimDateReceived|ApplicationsGrid|8|Date|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|10": "ClaimReturnDate|ClaimReturnDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|10": "ClaimReturnDateFilter|DICT.ClaimReturnDate|ApplicationsGrid|9|Date|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|11": "ClaimHearingDate|ClaimHearingDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|11": "ClaimHearingDateFilter|DICT.ClaimHearingDate|ApplicationsGrid|10|Date|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|12": "ClaimResponseReceivedDate|ClaimResponseReceivedDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|12": "ClaimResponseReceivedDateFilter|DICT.ClaimResponseReceivedDate|ApplicationsGrid|11|Date|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|13": "ClaimRecentStatusDate|ClaimRecentStatusDate|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|13": "ClaimRecentStatusDateFilter|DICT.ClaimRecentStatusDate|ApplicationsGrid|12|Date|0|ApplicationsGridPageButton|3|True"
+          }
+        }
+
+      ]
+    },
+
+
+    {
+      "testCaseID": "TC_LEAP_COUNSEL_500_Confirm_Column_Filter_Counsel_Attorney_Dashboard_Reconsideration_Queue",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Counsel",
+      "tags": [ "all", "Counsel", "Confirm_Column_Filter", "Confirm_Column_Filter_Counsel", "TC_LEAP_COUNSEL_500_Confirm_Column_Filter_Counsel_Attorney_Dashboard_Reconsideration_Queue" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "COUNSEL": "click",
+            "AttorneyDashboard": "click"
+          }
+        },
+        {
+          "screen": "AttorneyDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectedQueue": "Reconsideration Queue",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "ReconApplicationID|ReconApplicationID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "ReconApplicationIDFilter|DICT.ReconApplicationID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|2": "ReconLicenseDescription|ReconLicenseDescription|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "ReconLicenseDescriptionFilter|DICT.ReconLicenseDescription|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|3": "ReconLegalNameMyQ|ReconLegalNameMyQ|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "ReconLegalNameMyQFilter|DICT.ReconLegalNameMyQ|ApplicationsGrid|2|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|4": "ReconSource|ReconSource|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "ReconSourceFilter|DICT.ReconSource|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|5": "ReconStatus|ReconStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "ReconStatusFilter|DICT.ReconStatus|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|6": "ReconCounty|ReconCounty|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "ReconCountyFilter|DICT.ReconCounty|ApplicationsGrid|5|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|7": "ReconZone|ReconZone|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|7": "ReconZoneFilter|DICT.ReconZone|ApplicationsGrid|6|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|8": "ReconDateReceived|ReconDateReceived|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|8": "ReconDateReceivedFilter|DICT.ReconDateReceived|ApplicationsGrid|7|Date|0|ApplicationsGridPageButton|3|False"
+
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "ExternalIntakeReferral": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "AttorneyDashboard": "click"
+          }
+        },
+        {
+          "screen": "AttorneyDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectedQueue": "Reconsideration Queue",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "ReconApplicationID|ReconApplicationID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "ReconApplicationIDFilter|DICT.ReconApplicationID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|2": "ReconLicenseDescription|ReconLicenseDescription|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "ReconLicenseDescriptionFilter|DICT.ReconLicenseDescription|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|3": "ReconLegalNameMyQ|ReconLegalNameMyQ|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "ReconLegalNameMyQFilter|DICT.ReconLegalNameMyQ|ApplicationsGrid|2|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|4": "ReconSource|ReconSource|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "ReconSourceFilter|DICT.ReconSource|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|5": "ReconStatus|ReconStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "ReconStatusFilter|DICT.ReconStatus|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|6": "ReconCounty|ReconCounty|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "ReconCountyFilter|DICT.ReconCounty|ApplicationsGrid|5|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|7": "ReconZone|ReconZone|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|7": "ReconZoneFilter|DICT.ReconZone|ApplicationsGrid|6|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|8": "ReconDateReceived|ReconDateReceived|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|8": "ReconDateReceivedFilter|DICT.ReconDateReceived|ApplicationsGrid|7|Date|0|ApplicationsGridPageButton|3|True"
+
+          }
+        }
+
+      ]
+    }
+
+
+
+
+  ]
+}

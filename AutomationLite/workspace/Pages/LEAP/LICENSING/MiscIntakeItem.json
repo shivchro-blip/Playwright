@@ -1,0 +1,64 @@
+{
+  "fields": {
+    "AddNewItem": {
+      "locator": "text=Add New Misc. Item",
+      "type": "button"
+    },
+    "Category": {
+      "locator": "select",
+      "type": "select",
+      "index": "0"
+    },
+    "Bureau": {
+      "locator": "select",
+      "type": "select",
+      "index": "1"
+    },
+    "ShortDescription": {
+      "role": "textbox",
+      "type": "text",
+      "index": "0",
+      "autoGen": "desc"
+    },
+    "DocDescription": {
+      "role": "textbox",
+      "type": "text",
+      "index": "2",
+      "autoGen": "desc"
+    },
+    "LongDescription": {
+      "role": "textbox",
+      "type": "text",
+      "index": "1",
+      "autoGen": "desc"
+    },
+    "AttachDocument": {
+      "locator": "input[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "DocType": {
+      "locator": "role=button",
+      "type": "button",
+      "index": "0"
+    },
+    "DocTypeSelect": {
+      "locator": "20 DAY NOTICE",
+      "type": "button",
+      "role": "option"
+    },
+    "Confirm": {
+      "locator": "text=Confirm",
+      "type": "button"
+    },
+    "Submit": {
+      "locator": "text=submit",
+      "type": "button",
+      "index": "1"
+    },
+    "ConfirmYes": {
+      "locator": "text=Yes",
+      "type": "button"
+    }
+  }
+}

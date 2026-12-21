@@ -1,0 +1,14 @@
+{
+    "fields": {
+        "ReviewNonFullBoardCalendarItemGrid": {
+            "tableId": ".k-grid",
+            "type": "table"
+        },
+      "Edit": {
+        "locator": "span[title='Edit']",
+        "type": "button",
+        "autoGen": "click",
+        "waitForNewTab": true
+      }
+    }
+}

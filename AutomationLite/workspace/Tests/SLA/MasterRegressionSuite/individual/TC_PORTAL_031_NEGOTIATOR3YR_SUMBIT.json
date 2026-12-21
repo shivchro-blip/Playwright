@@ -1,0 +1,23 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_031_NEGOTIATOR3YR_SUMBIT",
+      "system": "SLA",
+      "env": "dev",
+      "module": "Individual",
+      "tags": [ "all", "smoke", "TC_PORTAL_031_NEGOTIATOR3YR_SUMBIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE",
+          "override": "NYBESearchApplications|searchBox|Distribution Negotiator Permit (3 Years)"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" },
+        { "commonAction": "saveAppIdFromDash" }
+      ]
+    }
+  ]
+}

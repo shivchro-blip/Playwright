@@ -15,7 +15,7 @@ def manager(tmp_path: Path, monkeypatch) -> RunManager:
 
 
 def _config() -> RunConfig:
-    return RunConfig(system="GOOGLE", env="dev", tags=["smoke"])
+    return RunConfig(system="SLA", env="dev", tags=["smoke"])
 
 
 def test_entered_values_reach_the_subprocess_environment(manager, monkeypatch):
@@ -55,14 +55,14 @@ def test_invalid_names_rejected(manager):
 
 
 def test_rerun_of_one_test_runs_only_that_test_on_its_browser(manager):
-    config = RunConfig(system="GOOGLE", env="dev", tags=["smoke"], browsers=["chrome", "firefox"], workers=3,
+    config = RunConfig(system="SLA", env="dev", tags=["smoke"], browsers=["chrome", "firefox"], workers=3,
                        test_ids=["TC-1", "TC-2"])
     run = manager.start(config, credentials={"APP_PASS": "s3cret-value"})
     run.status = "failed"
     again = manager.rerun_test(run.id, "TC-2[set a]", "firefox")
     assert again.id != run.id and again.config.test_ids == ["TC-2"]
     assert again.config.browsers == ["firefox"] and again.config.workers == 1
-    assert again.config.system == "GOOGLE" and again.config.env == "dev" and again.config.tags == ["smoke"]
+    assert again.config.system == "SLA" and again.config.env == "dev" and again.config.tags == ["smoke"]
     assert again._secrets == {"APP_PASS": "s3cret-value"}
     assert manager.rerun_test(run.id, "TC-3").config.browsers == ["chrome", "firefox"]
     with pytest.raises(ValueError):

@@ -1,0 +1,14 @@
+{
+  "fields": {
+    "applicationType": {
+      "locator": "select[name=\"Forms\"]",
+      "type": "select",
+      "autoGen": "appType"
+    },
+    "StartAppButton": {
+      "locator": "text=Start Application",
+      "type": "button",
+      "autoGen": "click"
+    }
+  }
+}

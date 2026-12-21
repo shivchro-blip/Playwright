@@ -1,0 +1,52 @@
+{
+    "testCases": [
+      {
+        "testCaseID": "TC_LEAP_LIC_0013_NYC_SLA_LIC_Remove_Additional_Bar"
+,
+        "system": "LEAP",
+        "env": "qa",
+        "module": "Licensing",
+        "tags": [ "all","AdditionalBar", "Licensing", "Surrender1", "TC_LEAP_LIC_0013_NYC_SLA_LIC_Remove_Additional_Bar" ],
+        "developer": "Tyrell",
+        "steps": [
+
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "LICENSING": "click",
+              "Dashboard": "hover",
+              "ClericalQueue": "click"
+            }
+          },
+          {
+            "screen": "ClericalQueue",
+            "formData": {
+              "CUSTOMFIELD_WAIT": 3,
+            "NewApplication": "click",
+            "NewLicense": "click",
+            "CountyDropDown": "click",
+            "Albany": "click",
+            "LicenseDropDown": "click",
+            "AircraftBeer": "click",
+            "PlusSign": "click",
+            "AdditionalBarsYes": "click",
+            "AdditionalBarDropdown": "click",
+            "AdditionalBar": "click",
+            "AddPermitButton": "click",
+            "NoOfAdditionalBars": "1",
+              "AdditionalBarDropdown|": "click",
+            "AdditionalBar|": "click",
+            "AddPermitButton|": "click",
+            "NoOfAdditionalBarsRow2": "1",
+              "CUSTOMFIELD_WAIT|": "2",
+              "DeleteAdditionalBar": "click",
+              "ConfirmDeleteQA": "click",
+            "Next": "click",
+              "CUSTOMFIELD_SAVEFIELD": "InitAdditionalBarID|InitAdditionalBarID|",
+            "Continue": "click"
+            }
+          }
+                  ]
+      }
+    ]
+}

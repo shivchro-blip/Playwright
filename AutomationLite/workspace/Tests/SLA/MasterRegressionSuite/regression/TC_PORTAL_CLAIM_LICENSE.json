@@ -1,0 +1,81 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_CLAIM_LICENSE_AIRCRAFT_BEER_MAIN",
+      "system": "SLA",
+      "env": "qa",
+      "module": "Regression",
+      "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_CLAIM_LICENSE_AIRCRAFT_BEER_MAIN" ],
+      "steps": [
+        {
+          "testCase": "TC_LEAP_LIC_004_New_License_Approved"
+        },
+        {
+          "testCase": "LEAP_GATHER_LICENSE_NUMBER"
+        },
+        {
+          "testCase": "PORTAL_CLAIM_LICENSE"
+        }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_CLAIM_LICENSE_CLUB_BEER_MAIN",
+      "system": "SLA",
+      "env": "qa",
+      "module": "Regression",
+      "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_CLAIM_LICENSE_CLUB_BEER_MAIN" ],
+      "steps": [
+        {
+          "testCase": "TC_LEAP_LIC_010_New_License_Club_Beer_Approved"
+        },
+        {
+          "testCase": "LEAP_GATHER_LICENSE_NUMBER"
+        },
+        {
+          "testCase": "PORTAL_CLAIM_LICENSE"
+        }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_CLAIM_LICENSE_WHOLESALE_BEER_BEER_MAIN",
+      "system": "SLA",
+      "env": "qa",
+      "module": "Regression",
+      "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_CLAIM_LICENSE_WHOLESALE_BEER_BEER_MAIN" ],
+      "steps": [
+        {
+          "testCase": "TC_LEAP_LIC_011_New_License_Wholesale_Beer_Beer_Approved"
+        },
+        {
+          "testCase": "LEAP_GATHER_LICENSE_NUMBER"
+        },
+        {
+          "testCase": "PORTAL_CLAIM_LICENSE"
+        }
+      ]
+    },
+    {
+      "testCaseID": "LEAP_GATHER_LICENSE_NUMBER",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Regression",
+      "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_CLAIM_LICENSE" ],
+      "steps": [
+        { "commonAction": "LeapFinalSaveClaimInfo" }
+      ]
+    },
+    {
+      "testCaseID": "PORTAL_CLAIM_LICENSE",
+      "system": "SLA",
+      "env": "qa",
+      "module": "Regression",
+      "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_CLAIM_LICENSE" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE"
+        },
+        { "commonAction": "ClaimLicenseInPortal" }
+      ]
+    }
+  ]
+}

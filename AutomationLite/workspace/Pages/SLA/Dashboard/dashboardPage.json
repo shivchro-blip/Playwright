@@ -1,0 +1,45 @@
+{
+  "fields": {
+    "MyLicenses": {
+      "locator": "[href='/Dashboard/MyLicenses']",
+      "type": "button"
+    },
+    "Home": {
+      "locator": "[href='/Dashboard/Home']",
+      "type": "button",
+      "index": "0"
+    },
+    "DevTools": {
+      "locator": "Developer Tools",
+      "type": "link",
+      "role": "link"
+    },
+    "needsAttention": {
+      "locator": "[href='/Dashboard/NeedAttention']",
+      "type": "button"
+    },
+    "viewSummary": {
+      "locator": "View Summary",
+      "type": "button",
+      "role": "link",
+      "index": "0"
+    },
+    "applicationsTable": {
+      "locator": "#applicationsTable",
+      "type": "table",
+      "index": "0"
+    },
+    "heading": {
+      "role": "main"
+    },
+    "viewSummaryAppID": {
+      "locator": "div[class='card mb-3']:has(input[value=DICT.ApplicationID]) a:text('View Summary')",
+      "type": "button"
+    },
+    "viewSummaryButton": {
+      "locator": "div[class='card mb-3'] a:text('View Summary')",
+      "type": "button",
+      "index": "0"
+    }
+  }
+}

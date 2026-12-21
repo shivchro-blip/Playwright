@@ -1,0 +1,9 @@
+{
+  "path": "welcome",
+  "fields": {
+    "HomePageTitle": {
+      "role": "heading",
+      "type": "text"
+    }
+  }
+}

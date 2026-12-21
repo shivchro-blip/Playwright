@@ -1,0 +1,39 @@
+{
+    "commonActions": {
+        "DashboardToFinalApprovalPage": {
+            "steps": [
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "LICENSING": "click",
+                        "Dashboard": "hover",
+                        "LbQueue": "click"
+                    }
+                },
+                {
+                    "screen": "lBQueuePage",
+                    "formData": {
+                        "LicensesOrPermits": "Licenses",
+                        "QueueType": "Amendments",
+                        "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+                        "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|AssertNewAppID|5",
+                        "Claim": "click",
+                        "CUSTOMFIELD_SEARCHREFRESH|": "MyQueueIdFilter|DICT.InitAppID|AssertMyQueueAppID|5",
+                        "EditExaminer": "click"
+                    }
+                },
+                {
+                    "screen": "Actions",
+                    "formData": {
+                        "Actions": "click",
+                        "Decision": "Approved",
+                        "TextAddComments": "Approve Comment",
+                        "Submit": "click",
+                        "Yes": "click"
+                    }
+                }
+            ]
+        }
+    }
+}
+       

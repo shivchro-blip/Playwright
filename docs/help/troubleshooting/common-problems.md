@@ -47,7 +47,7 @@ Do not set `NODE_TLS_REJECT_UNAUTHORIZED=0`: it switches certificate checking of
 
 If `pip install` fails with a certificate error, `setup.ps1` retries with `--trusted-host pypi.org --trusted-host files.pythonhosted.org`; this is safe there because every package in `requirements-lock.txt` is checked against its hash. You can also set `$env:PIP_CERT = "C:\path\to\company-root.pem"` (or `pip config set global.cert ...`). `--trusted-host` only affects pip; it does not help the Chromium download, which is why that step has its own fix above.
 
-## Google (or another public site) shows a captcha
+## A public site shows a captcha
 
 Search engines answer automated searches with a captcha page (`/sorry/`). Test forms and pages without submitting searches.
 

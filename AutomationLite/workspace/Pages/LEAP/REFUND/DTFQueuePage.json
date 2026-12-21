@@ -1,0 +1,24 @@
+{
+    "fields": {
+"Edit": {
+        "locator": "[title=Edit]",
+        "type": "button",
+        "index": "0"
+      },
+      "RefundID": {
+        "locator": "input",
+        "type": "text",
+        "index": "0"
+      },
+       "Amount": {
+        "locator": "kendo-numerictextbox",
+        "type": "number",
+        "index": "2"
+      },
+      "Save": {
+        "locator": "[title=Save]",
+        "type": "button"
+      }
+    }
+
+  }

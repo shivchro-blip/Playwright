@@ -1,0 +1,24 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Corporate Information",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "corpInfoQ1": {
+      "locator": "input[name='Corporate_Info.CorpInfoQ1']",
+      "type": "text",
+      "autoGen": "country"
+    },
+    "corpInfoQ2": {
+      "locator": "input[name='Corporate_Info.CorpInfoQ2']",
+      "type": "text",
+      "autoGen": "dob"
+    },
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

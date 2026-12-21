@@ -1,0 +1,305 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_HEARING_001_ETE_Flow_For_Disciplinary_Hearing_Without_Supplemental_Documents_Letter_Of_Controversion_Received",
+      "system": "LEAP",
+      "env": "UT",
+      "module": "Hearing",
+      "tags": [ "all", "Hearing", "TC_LEAP_HEARING_001_ETE_Flow_For_Disciplinary_Hearing_Without_Supplemental_Documents_Letter_Of_Controversion_Received" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "testCase": "TC_LEAP_COUNSEL_003_ETE_Attorney_Review_NOP_Schedule_Hearing_Adding_Witness_Scheduled_Case"
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "HEARING": "click",
+            "HearingBureauDashboard": "click"
+          }
+        },
+        {
+          "screen": "HearBureauDashboardPage",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "CaseIdStatusFilter": "Awaiting Review",
+            "LicensePermitIdFilter": "DICT.licenseID",
+            "CUSTOMFIELD_WAIT": 3,
+            "CUSTOMFIELD_SAVEFIELD": "caseID|TargetCaseId|",
+            "EditCaseId": "click"
+          }
+        },
+        {
+          "screen": "HearAssignmentPage",
+          "formData": {
+            "AssignedALJ": "DICT.username[2]|DICT.username[1]",
+            "AssignedALJSelect": "click",
+            "CUSTOMFIELD_WAIT": 10,
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "HEARING": "click",
+            "ALJDashboard": "click"
+          }
+        },
+        {
+          "screen": "HearALJQueuePage",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "CaseAppIdFilter|DICT.caseID|AssertCaseID|5",
+                "EditCaseAppId": "click"
+            }
+        },
+        {
+          "screen": "HearALJActionPage",
+          "formData": {
+            "ConcludeHear": "click",
+            "CUSTOMFIELD_WAIT": 2,
+            "SuppDocAcceptedNo": "click",
+            "ALJNote": null,
+            "Submit": "click",
+            "CUSTOMFIELD_WAIT|1": 5,
+            "YesForSuppDocAcceptedNo": "click"
+          }
+        },
+        {
+          "screen": "HearALJQueuePage",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "CaseAppIdFilter|DICT.caseID|AssertCaseID|5",
+                "EditCaseAppId": "click"
+            }
+        },
+        {
+          "screen": "NotesPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 20,
+            "HearingInfo": "click"
+          }
+        },
+        {
+          "screen": "HearInfoPage",
+          "formData": {
+            "ViewHearNotesButton": "click"
+          }
+        },
+        {
+          "screen": "NotesPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 20,
+            "Exhibits": "click"
+          }
+        },
+        {
+          "screen": "HearExhibitsPage",
+          "formData": {
+            "ExhibitName": null,
+            "ExhibitType": "ALJ NOTES",
+            "AttachDoc": null,
+            "ReceivedDate": null,
+            "TodaySelect": null,
+            "CUSTOMFIELD_WAIT": 5,
+            "Confirm": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "HEARING": "click",
+            "ALJDashboard": "click"
+          }
+        },
+        {
+          "screen": "HearALJQueuePage",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "CaseAppIdFilter|DICT.caseID|AssertCaseID|5",
+                "EditCaseAppId": "click"
+            }
+        },
+        {
+          "screen": "HearCreateALJReportPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "ReportType": "Disciplinary",
+            "CUSTOMFIELD_WAIT|1": 10,
+            "Status": "Sustained",
+            "DownloadReport": "click",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "ViewSuppDocButton": "click",
+            "CUSTOMFIELD_WAIT|3": 3,
+            "ViewUploadALJButton": "click",
+            "DocDescription": null,
+            "DocType": "ALJ REPORT",
+            "AttachDoc": null,
+            "CUSTOMFIELD_WAIT|4": 10,
+            "ReceivedDate": null,
+            "TodaySelect": null,
+            "CUSTOMFIELD_WAIT|5": 5,
+            "Confirm": "click",
+            "CUSTOMFIELD_WAIT|6": 5,
+            "Preview": "click",
+            "CUSTOMFIELD_WAIT|7": 10,
+            "Submit": "click",
+            "CUSTOMFIELD_WAIT|8": 5,
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "HEARING": "click",
+            "HearingBureauReportReviewDashboard": "click"
+          }
+        },
+        {
+          "screen": "HearBureauReportDashboardPage",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "CaseAppIdFilter|DICT.caseID|AssertCaseID|5",
+                "EditCaseAppId": "click"
+            }
+        },
+        {
+          "screen": "HearBureauReviewActionPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "Action": "Request For Decision Clarification",
+            "AdditionalInforRequired": null,
+            "CUSTOMFIELD_WAIT|2": 5,
+            "Submit": "click",
+            "CUSTOMFIELD_WAIT|4": 5,
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "HEARING": "click",
+            "ALJDashboard": "click"
+          }
+        },
+        {
+          "screen": "HearALJQueuePage",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "CaseAppIdFilter|DICT.caseID|AssertCaseID|5",
+                "EditCaseAppId": "click"
+            }
+        },
+        {
+          "screen": "HearCreateALJReportPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "DownloadReport": "click",
+            "ViewSuppDocButton": "click",
+            "ViewUploadALJButton": "click",
+            "DocDescription": null,
+            "DocType": "ALJ REPORT",
+            "AttachDoc": null,
+            "CUSTOMFIELD_WAIT|1": 10,
+            "ReceivedDate": null,
+            "TodaySelect": null,
+            "CUSTOMFIELD_WAIT|2": 5,
+            "Confirm": "click",
+            "CUSTOMFIELD_WAIT|3": 5,
+            "Yes1": "click",
+            "CUSTOMFIELD_WAIT|4": 5,
+            "Preview": "click",
+            "CUSTOMFIELD_WAIT|5": 10,
+            "Submit": "click",
+            "CUSTOMFIELD_WAIT|6": 5,
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "HEARING": "click",
+            "HearingBureauReportReviewDashboard": "click"
+          }
+        },
+        {
+          "screen": "HearBureauReportDashboardPage",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "CaseAppIdFilter|DICT.caseID|AssertCaseID|5",
+                "EditCaseAppId": "click"
+            }
+        },
+        {
+          "screen": "HearBureauReviewActionPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "Action": "Report Complete",
+            "CUSTOMFIELD_WAIT|1": 5,
+            "Submit": "click",
+            "CUSTOMFIELD_WAIT|2": 5,
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "HEARING": "click",
+            "HearingBureauDashboard": "click"
+          }
+        },
+        {
+          "screen": "HearBureauDashboardPage",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "CaseIdFilter": "DICT.caseID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditCaseId": "click"
+          }
+        },
+        {
+          "screen": "HearDocumentsPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "DocDescription": null,
+            "DocType": "LETTER OF CONTROVERSION",
+            "ReceivedDate": null,
+            "TodaySelect": null,
+            "AttachLetterDoc": null,
+            "CUSTOMFIELD_WAIT|1": 5,
+            "Confirm": "click",
+            "CUSTOMFIELD_WAIT|2": 5,
+            "Save": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "HEARING": "click",
+            "HearingBureauDashboard": "click"
+          }
+        },
+        {
+          "screen": "HearBureauDashboardPage",
+            "formData": {
+                "SelectQueue": "Disciplinary Cases",
+                "CaseIdFilter": "DICT.caseID",
+                "CUSTOMFIELD_WAIT": 5
+            }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel1Dashboard",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "CaseIDFilter|DICT.caseID|TargetCaseID|5",
+                "DisciplinaryTypeFilter": "Full Board Calendar",
+                "CUSTOMFIELD_WAIT|1": 20
+            }
+        }
+      ]
+    }
+  ]
+}
+

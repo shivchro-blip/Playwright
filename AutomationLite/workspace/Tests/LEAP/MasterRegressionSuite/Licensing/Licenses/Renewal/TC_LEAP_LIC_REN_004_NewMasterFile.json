@@ -1,0 +1,81 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_LIC_REN_004_NewMasterFile",
+      "system": "LEAP",
+      "env": "dev",
+      "module": "Licensing - Renewal",
+      "tags": [ "Licensing", "TC_LEAP_LIC_REN_004_NewMasterFile" ],
+      "developer": "Roshani",
+
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "testCase": "GroceryStoreMasterFile"
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "NewRenewal": "click",
+            "MF/CC": "click",
+            "MasterFileStatus": "click",
+            "LegalNameRadio": "click",
+            "LegalName": "drug",
+            "Search": "click",
+            "EligibleLicSelect": "click",
+            "Next": "click",
+            "Continue": "click"
+          }
+        },
+
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "5",
+            "FeesAndBond": "click"
+          }
+        },
+
+
+        {
+          "screen": "FeesAndBond",
+          "formData": {
+            "PreviewSubmitTab": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "2",
+            "CUSTOMFIELD_SAVEFIELD": "MasterFile1|MasterFile|",
+            "Ok": "click"
+          }
+        }
+
+
+      ]
+    }
+  ]
+}

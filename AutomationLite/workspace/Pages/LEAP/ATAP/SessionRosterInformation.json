@@ -1,0 +1,12 @@
+{
+  "fields": {
+
+    "Approve": {
+      "locator": "app-atap-review-roster>div>div:nth-child(4)>button:nth-child(1)",
+      "type": "button",
+      "autoGen": "click"
+    }
+
+  }
+}
+

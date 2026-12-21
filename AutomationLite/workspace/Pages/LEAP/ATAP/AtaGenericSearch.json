@@ -1,0 +1,27 @@
+{
+  "fields": {
+    "SelectParameter": {
+      "locator": "app-atap-general-search>div:nth-child(1)>div>app-general-search>div>div:nth-child(2)>div>div:nth-child(1)>div:nth-child(2)>div:nth-child(1)>select",
+      "type": "select",
+      "index": "0"
+
+    },
+    "SelectValue": {
+      "locator": "app-general-search>div>div:nth-child(2)>div>div:nth-child(1)>div:nth-child(2)>div:nth-child(3)>div>input",
+      "type": "text"
+    },
+    "Submit": {
+      "locator": "text=Submit",
+      "type": "button"
+    },
+    "SchoolId": {
+      "locator": "app-atap-general-search>div:nth-child(3)>div>div>kendo-grid>div>kendo-grid-list>div>div:nth-child(1)>table>tbody>tr>td:nth-child(2)",
+      "type": "text"
+    },
+    "ExportToExcel2": {
+      "locator": "span:text('Export to Excel')",
+      "type": "button"
+    }
+  }
+}
+

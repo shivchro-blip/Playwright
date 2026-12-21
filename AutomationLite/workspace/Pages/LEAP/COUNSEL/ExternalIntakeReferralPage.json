@@ -1,0 +1,202 @@
+{
+  "fields": {
+    "CommunicationType": {
+      "locator": "select[formcontrolname='communicationTypeId']",
+      "type": "select",
+      "autoGen": null
+    },
+    "CommunicationTypeClick": {
+      "locator": "select[formcontrolname='communicationTypeId']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Source": {
+      "locator": "select[formcontrolname='sourceId']",
+      "type": "select",
+      "autoGen": null
+    },
+    "SourceClick": {
+      "locator": "select[formcontrolname='sourceId']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "FirstName": {
+      "locator": "input[formcontrolname='firstName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "MiddleName": {
+      "locator": "input[formcontrolname='middleName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "Lastname": {
+      "locator": "input[formcontrolname='lastName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "AddressLine1": {
+      "locator": "input[formcontrolname='addressLine1']",
+      "type": "text",
+      "index": "1",
+      "autoGen": "addressLine1"
+    },
+    "AddressLine2": {
+      "locator": "input[formcontrolname='addressLine2']",
+      "type": "text",
+      "index": "1",
+      "autoGen": "addressLine1"
+    },
+    "City": {
+      "locator": "input[formcontrolname='city']",
+      "type": "text",
+      "index": "1",
+      "autoGen": "city"
+    },
+    "Zip": {
+      "locator": "input[formcontrolname='zipCode']",
+      "type": "text",
+      "index": "1",
+      "autoGen": "zipcode"
+    },
+    "ValidateAddress": {
+      "locator": "text=Validate Address",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "SuggestedAddress": {
+      "locator": "[name='address']",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "ValidateContinue": {
+      "locator": "text=Continue",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Email": {
+      "locator": "input[formcontrolname='pdemail']",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "PhoneNumber": {
+      "locator": "input[formcontrolname='phoneNo']",
+      "type": "text",
+      "autoGen": "phone"
+    },
+    "FaxNumber": {
+      "locator": "input[formcontrolname='pdfaxNo']",
+      "type": "text",
+      "autoGen": "phone"
+    },
+    "SaleToMinor": {
+      "locator": "label[for='chkCompType19']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "DateOfIncident": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "TodaySelect": {
+      "type": "button",
+      "locator": ".k-calendar-nav-today",
+      "autoGen": "click"
+    },
+    "TimeOfIncident": {
+      "locator": "[title='Toggle time list']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "TimeNowSelect": {
+      "locator": "[aria-label='Select now']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "PoliceContactedNo": {
+      "locator": "label[for='isPoliceContactedNo']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "InChargeOfEstablishmentNo": {
+      "locator": "label[for='isCaseInchargeKnownNo']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "HowIncidentKnown": {
+      "locator": "textarea[formcontrolname='incidentKnownReason']",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "EvidenceOfIncidentNo": {
+      "locator": "label[for='isEvidenceOfIncidentNo']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "License/PermitID": {
+      "locator": "input[formcontrolname='licensePermitNo']",
+      "type": "text"
+    },
+    "SearchLicense/PermitID": {
+      "locator": "button i[class='fa fa-search']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SearchLicenseGridClick": {
+      "locator": "input[id='checkbox-0']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "OkButton": {
+      "locator": "input[value='Ok']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "CommunicationTypeError": {
+      "locator": "text=Communication type is required"
+    },
+    "SourceError": {
+      "locator": "text=Source is required"
+    },
+    "ComplaintTypeError": {
+      "locator": "text=Please select complaint type"
+    },
+    "AnyEvidence": {
+      "locator": "label[for='isEvidenceOfIncidentYes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "AttachDocument": {
+      "locator": "input[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "DocumentTypeError": {
+      "locator": "text=Document Type is required."
+    },
+    "EmailError": {
+      "locator": "text=Please provide a valid email address"
+    },
+    "Confirm": {
+      "locator": "button:text('Confirm')",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Submit": {
+      "locator": "input[value='Submit']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Yes": {
+      "locator": "span:text('Yes')",
+      "type": "button",
+      "autoGen": "click"
+    }
+  }
+}

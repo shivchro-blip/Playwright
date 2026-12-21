@@ -24,7 +24,7 @@ def tone(outcome: str) -> str:
 
 
 def split_test_id(test_id: str) -> tuple[str, str]:
-    """'TC-GOOGLE-001-HomePage' -> ('HomePage', 'TC-GOOGLE-001'); IDs that don't match stay whole."""
+    """'TC-SLA-001-HomePage' -> ('HomePage', 'TC-SLA-001'); IDs that don't match stay whole."""
     m = TEST_ID_RE.match(test_id or "")
     return (m.group(2), m.group(1)) if m else (test_id, "")
 

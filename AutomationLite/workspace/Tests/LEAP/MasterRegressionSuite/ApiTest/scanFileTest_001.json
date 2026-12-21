@@ -1,0 +1,57 @@
+{
+    "testCases": [
+      {
+        "testCaseID": "scanFileTest_001",
+        "system": "LEAP",
+        "env": "UT",
+        "module": "Licensing",
+        "tags": [ "ScanFileTest_001" ],
+        "steps": [
+          {
+            "screen": "Home",
+            "formData": {
+              "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+            }
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "LICENSING": "click",
+              "Dashboard": "hover",
+              "ClericalQueue": "click"
+            }
+          },
+          {
+            "screen": "ClericalQueue",
+            "formData": {
+              "CUSTOMFIELD_WAIT": 3,
+              "NewApplication": "click",
+              "NewLicense": "click",
+              "CountyDropDown": "click",
+              "Albany": "click",
+              "LicenseDropDown": "click",
+              "AircraftBeer": "click",
+              "AddPermitButton": "click",
+              "Next": "click",
+              "Continue": "click"
+            }
+          },
+          {
+            "screen": "PreviewSubmit",
+            "formData": {
+              "CUSTOMFIELD_WAIT": "5",
+              "DocumentsTab": "click"
+            }
+          },
+          {
+            "screen": "Documents",
+            "formData": {
+              "ScanFile": "click",
+              "CUSTOMFIELD_SCANFILE": "ScanFile",
+              "CUSTOMFIELD_WAIT": 10
+            }
+          }
+        ]
+      }
+    ]
+}

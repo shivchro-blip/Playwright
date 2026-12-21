@@ -1,0 +1,39 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "ApiTest_001",
+      "system": "LEAP",
+      "env": "dev",
+      "module": "ApiTest",
+      "tags": [ "all", "ApiTest" ],
+      "steps": [
+        { "commonAction": "StartLeapApp" },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "5",
+            "ApplicantInfoTab": "click"
+          }
+        },
+        {
+          "screen": "ApplicationInformation",
+          "formData": {
+            "IndividualOrganization": "1",
+            "CorporateStructure": "1",
+            "FirstName": "NA-0557-25-02999",
+            "MiddleName": "605460",
+            "CUSTOMFIELD_SAVEFIELD": "APITESTID3|MiddleName|",
+            "CUSTOMFIELD_SAVEFIELD|": "APITESTID2|MiddleName|"
+          }
+        },
+
+        { "API_REQUEST": "apiTest1" },
+
+        { "API_REQUEST": "apiTest2" },
+
+        { "API_REQUEST": "apiTest3" }
+        
+      ]
+    }
+  ]
+}

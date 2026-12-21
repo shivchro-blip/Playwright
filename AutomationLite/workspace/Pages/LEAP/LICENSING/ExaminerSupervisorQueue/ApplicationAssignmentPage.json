@@ -1,0 +1,162 @@
+{
+    "fields": {
+        "SelectExaminer": {
+            "locator": "td select:enabled[name='examinerId']",
+            "type": "select"
+        },
+        "SelectExaminerRow1": {
+            "locator": "role=combobox",
+            "type": "select",
+            "index": "1"
+        },
+        "SelectExaminer2": {
+            "locator": "role=combobox",
+            "type": "select",
+            "index": "2"
+        },
+        "SelectExaminerRow3": {
+            "locator": "role=combobox",
+            "type": "select",
+            "index": "3"
+        },
+        "AssignToExaminer": {
+            "locator": "text=Assign to Examiner",
+            "type": "button"
+        },
+        "AddBarCheckBox": {
+            "locator": "[class='mdc-checkbox__native-control mdc-checkbox--selected']",
+            "type": "checkbox",
+            "index": "1"
+        },
+        "DeficiencyMet": {
+            "locator": ".k-grid Select",
+            "type": "select"
+        },
+        "SelectExaminerLicenseUT": {
+            "locator": "tr:has-text('DICT.LicenseID') select",
+            "type": "select",
+            "index": "0"
+        },
+        "SelectExaminerUT": {
+            "locator": "tr:has-text('DICT.InitAppID') select",
+            "type": "select",
+            "index": "0"
+        },
+        "SelectExaminer3": {
+            "locator": "tr:has-text('DICT.InitAppID') kendo-dropdownlist",
+            "type": "select",
+            "index": "0"
+        },
+
+        "SelectExaminer4": {
+            "locator": "tr:has-text('Additional Bar') kendo-dropdownlist",
+            "type": "select",
+            "index": "0"
+        },
+
+        "SelectExaminer4UT": {
+            "locator": "tr:has-text('Additional Bar') select",
+            "type": "select",
+            "index": "0"
+        },
+        "SelectExaminerRen": {
+            "locator": "tr:has-text('DICT.RenAppID') kendo-dropdownlist",
+            "type": "select",
+            "index": "0"
+        },
+        "SelectExaminerRenRow2": {
+            "locator": "tr:has-text('DICT.RenAppID') kendo-dropdownlist",
+            "type": "select",
+            "index": "1"
+        },
+        "SelectExaminerRenRow3": {
+            "locator": "tr:has-text('DICT.RenAppID') kendo-dropdownlist",
+            "type": "select",
+            "index": "2"
+        },
+        "SelectExaminerRenUT": {
+            "locator": "tr:has-text('DICT.RenAppID') kendo-dropdownlist",
+            "type": "select",
+            "index": "0"
+        },
+        "SelectExaminerRenUTPerm": {
+            "locator": "tr:has-text('DICT.RenLicenseID') kendo-dropdownlist",
+            "type": "select",
+            "index": "0"
+        },
+
+        "SelectExaminerAmend": {
+            "locator": "tr:has-text('DICT.LicenseID') kendo-dropdownlist",
+            "type": "select",
+            "index": "0"
+        },
+        "SelectExaminerQA": {
+            "locator": "tr:has-text('DICT.LicenseID') kendo-dropdownlist",
+            "type": "select",
+            "index": "0"
+        },
+         "SelectExaminerQARow2": {
+            "locator": "tr:has-text('DICT.InitAppID') kendo-dropdownlist",
+            "type": "select",
+            "index": "1"
+        },
+
+        "Searchbox": {
+            "locator": "input[role='searchbox']",
+            "type": "text"
+        },
+        "Cancel": {
+            "locator": "text=Cancel",
+            "type": "button"
+        },
+        "ConfirmAppID": {
+            "locator": ".k-master-row [aria-colindex='3']",
+            "type": "text",
+            "index": "0"
+        },
+        "SelectExaminerClick": {
+            "locator": "button[aria-label='Select']",
+            "type": "button",
+            "index": 1
+        },
+        "SelectExaminerInput": {
+            "locator": "input[role='searchbox']",
+            "type": "text"
+        },
+        "SelectExaminerAmendCL": {
+            "locator": "tr:has-text('DICT.AmendmentID') kendo-dropdownlist",
+            "type": "select",
+            "index": "0"
+        },
+        "SelectExaminer_QA": {
+            "locator": "tr:has-text('DICT.InitAppID') kendo-dropdownlist",
+            "type": "button",
+            "index": "0"
+        },
+        "Searchbox_QA": {
+            "locator": "input[role='searchbox']",
+            "type": "text"
+        },
+        "SelectExaminerList": {
+            "locator": "li[role='option']",
+            "type": "select",
+            "index": "0"
+        },
+        "SelectExaminerTempRetail": {
+            "locator": "tr:has-text('DICT.TempRetailID') kendo-dropdownlist",
+            "type": "select"
+        },
+        "SelectExaminerLiquidator": {
+            "locator": "tr:has-text('DICT.LiquidatorID') kendo-dropdownlist",
+            "type": "select"
+        },
+        "SelectExaminerCombinedCraft": {
+            "locator": "tr:has-text('DICT.CombinedCraftAppID') kendo-dropdownlist",
+            "type": "select"
+        },
+        "SelectExaminer5": {
+            "locator": "tr:has-text('DICT.InitAppID2') kendo-dropdownlist",
+            "type": "select"
+        }
+    }
+}

@@ -1,0 +1,54 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Applicant Info Questions",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "appInfoQuestion1": {
+      "locator": "select[name='ApplicantInfoQuestions.AppInfoQuestion1']",
+      "type": "select",
+      "autoGen": "convictedOfFelony"
+    },
+    "wholesaleInterestYes": {
+      "locator": "#app > main > div > div > form > div > div.row > div > div.card.pt-3 > div:nth-child(2) > div > div > div > div > div > div > div:nth-child(2) > label",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "licenseNumber": {
+      "locator": "input[name='ApplicantInfoQuestions.LicenseNumber']",
+      "type": "fill",
+      "autoGen": "recordnum"
+    },
+    "natureOfInterest": {
+      "locator": "select[name='ApplicantInfoQuestions.AppInfoQuestion5']",
+      "type": "select",
+      "autoGen": "natureOfInterest"
+    },
+    "AppInfoQuestion3": {
+      "locator": "label[for='ApplicantInfoQuestions.AppInfoQuestion3_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "AppInfoQuestion4": {
+      "locator": "select[name='ApplicantInfoQuestions.AppInfoQuestion4']",
+      "type": "select",
+      "autoGen": "recordnum"
+    },
+    "ForeignOrUS": {
+      "locator": "select[name='ApplicantInfoQuestions.AppInfoForeignOrUS']",
+      "type": "select",
+      "autoGen": "frgnUS"
+    },
+    "EverAppliedForBeerWine": {
+      "locator": "label[for='ApplicantInfoQuestions.AppInfoQuestion2_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "fields": {
+    "DocumentDescription": {
+      "role": "textbox",
+      "type": "text",
+      "index": "0",
+      "autoGen": "desc"
+    },
+    "DocType": {
+      "locator": "role=button",
+      "type": "button",
+      "index": "0"
+    },
+    "DocTypeSelect": {
+      "locator": "SUPPLEMENTAL DOCUMENTATION",
+      "type": "button",
+      "role": "option"
+    },
+    "AttachDisapprovalDoc": {
+      "locator": "[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "Confirm": {
+      "locator": "text=Confirm",
+      "type": "button"
+    },
+    "Submit": {
+      "locator": "text=Submit",
+      "type": "button",
+      "index": "0"
+    },
+    "SubmitYes": {
+      "locator": "text=Yes",
+      "type": "button",
+      "index": "0"
+
+    },
+    "confirmYes": {
+      "locator": "[class='btn btn-submit px-5 py-2 rounded k-button k-button-md k-rounded-md k-button-solid-primary k-button-solid']"
+    }
+  }
+
+}

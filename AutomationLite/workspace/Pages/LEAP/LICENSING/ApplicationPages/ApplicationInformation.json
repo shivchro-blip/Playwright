@@ -1,0 +1,383 @@
+{
+    "titleLocator": ".w-100.mb-3",
+    "titleContains": "Applicant Information",
+  "fields": {
+    "ApplicantInfoTab": {
+      "locator": "//span[normalize-space()='Applicant Information']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "PrincipalTab": {
+      "locator": "//span[normalize-space()='Principal']",
+      "type": "button",
+      "index": "0"
+
+    },
+    "FeesAndBondTab": {
+      "locator": "//span[normalize-space()='Fees & Bond']",
+      "type": "button",
+      "index": "0"
+    },
+    "CommunicationsTab": {
+      "locator": "//span[normalize-space()='Communications']",
+      "type": "button",
+      "index": "0"
+    },
+    "IndividualOrganization": {
+      "locator": "[formcontrolname='individualOrganization']",
+      "type": "select",
+      "autoGen": "phoneCountryCode"
+    },
+    "CorporateStructure": {
+      "locator": "[formcontrolname='corporateStructure']",
+      "type": "select",
+      "autoGen": "phoneCountryCode"
+    },
+    "FirstName": {
+      "locator": "[formcontrolname='firstName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "MiddleName": {
+      "locator": "[formcontrolname='middleName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "LastName": {
+      "locator": "[formcontrolname='lastName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "Suffix": {
+      "locator": "[formcontrolname='suffix']",
+      "type": "select",
+      "autoGen": "getIntBetween(1, 8)"
+    },
+    "SSN": {
+      "locator": "#ssn",
+      "type": "text",
+      "autoGen": "ssn"
+    },
+    "FEIN": {
+      "locator": "[formcontrolname='fein']",
+      "type": "text",
+      "autoGen": "fein"
+    },
+    "viewFEIN": {
+      "locator": "[class='far fa-eye eyeCSS ng-star-inserted']",
+      "type": "button",
+      "index": "0"
+    },
+    "LegalName": {
+      "locator": "[formcontrolname='legalName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "AddressLine1": {
+      "locator": "[formcontrolname='addressLine1']",
+      "type": "text",
+      "index": "0",
+      "autoGen": "addressLine1"
+
+    },
+    "AddressLine2": {
+      "locator": "[formcontrolname='addressLine2']",
+      "type": "text"
+    },
+    "City": {
+      "locator": "#city",
+      "type": "text",
+      "index": "0",
+      "autoGen": "city"
+    },
+
+    "PostalCode": {
+      "type": "text",
+      "placeholder": "Postal Code",
+      "index": "0"
+    },
+    "SelectCountryRegion": {
+      "locator": "kendo-dropdownlist[formcontrolname='countryId']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SearchboxCountryRegion": {
+      "locator": "input[role='searchbox']",
+      "type": "text",
+      "autoGen": "CountryRegion"
+    },
+    "SelectCountryRegionList": {
+      "locator": "li[role='option']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SelectStateProvince": {
+      "locator": "kendo-dropdownlist[formcontrolname='stateId']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SearchboxStateProvince": {
+      "locator": "input[role='searchbox']",
+      "type": "text",
+      "autoGen": "StateProvince"
+    },
+    "SelectStateProvinceList": {
+      "locator": "li[role='option']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "County": {
+      "locator": "[formcontrolname='county']",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "Zip": {
+      "type": "text",
+      "index": "0",
+      "placeholder": "Zip Code",
+      "autoGen": "zipcode"
+    },
+    "ValidateAddress": {
+      "locator": "text=Validate Address",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SuggestedAddress": {
+      "locator": "[name='address']",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "ValidateContinue": {
+      "locator": "text=Continue",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "PhoneNumberType": {
+      "locator": "app-phone > div > div > div > div > .row > div:nth-child(2) > .form-control",
+      "type": "select",
+      "index": "0",
+      "autoGen": "getIntBetween(1, 5)"
+
+    },
+    "CountryCode": {
+      "locator": "app-phone > div > div > div > div > .row > div:nth-child(4) > .form-control",
+      "type": "text",
+      "index": "0",
+      "autoGen": "phoneCountryCode"
+
+    },
+    "ContactPhoneNumber": {
+      "locator": "div:nth-child(6) > .ng-star-inserted > .form-control",
+      "type": "text",
+      "index": "0",
+      "autoGen": "phone"
+    },
+    "Extension": {
+      "locator": "app-phone > div > div > div > div > .row > div:nth-child(8) > .form-control",
+      "type": "text",
+      "index": "0",
+      "autoGen": "getIntBetween(100, 999)"
+    },
+    "Email": {
+      "locator": "div:nth-child(5) > div > div:nth-child(2) > .form-control",
+      "type": "text",
+      "index": "0",
+      "autoGen": "email"
+    },
+    "ConfirmEmail": {
+      "locator": "div:nth-child(5) > div > div:nth-child(4) > .form-control",
+      "type": "text",
+      "index": "0",
+      "autoGen": "email"
+
+    },
+    "BusinessWebsite": {
+      "locator": "[formcontrolname='website']",
+      "type": "text",
+      "autoGen": "adWebsite"
+
+    },
+    "DBA": {
+      "locator": "div:nth-child(2) > div > div > div:nth-child(2) > .form-control",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "IsMailingAddressSame": {
+      "locator": "input[type='checkbox']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "ValidateAddressBus": {
+      "locator": "text=Validate Address",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "SuggestedAddressBus": {
+      "locator": "[name='address']",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "ValidateContinueBus": {
+      "locator": "text=Continue",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "PhoneNumberTypeBus": {
+      "locator": "app-phone > div > div > div > div > .row > div:nth-child(2) > .form-control",
+      "type": "select",
+      "index": "1",
+      "autoGen": "getIntBetween(1, 5)"
+    },
+    "CountryCodeBus": {
+      "locator": "app-phone > div > div > div > div > .row > div:nth-child(4) > .form-control",
+      "type": "text",
+      "index": "1",
+      "autoGen": "phoneCountryCode"
+
+    },
+    "ContactPhoneNumberBus": {
+      "locator": "div:nth-child(6) > .ng-star-inserted > .form-control",
+      "type": "text",
+      "index": "1",
+      "autoGen": "phone"
+    },
+    "ExtensionBus": {
+      "locator": "app-phone > div > div > div > div > .row > div:nth-child(8) > .form-control",
+      "type": "text",
+      "index": "1",
+      "autoGen": "getIntBetween(100, 999)"
+    },
+    "Save": {
+      "locator": "Save",
+      "type": "button",
+      "role": "button",
+      "autoGen": "click"
+    },
+    "Next": {
+      "locator": "text=Next",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "contactPhone": {
+      "locator": "[mask='000-000-0000']",
+      "type": "text",
+      "index": "0",
+      "autoGen": "phone"
+    },
+    "AddPhonePersonal": {
+      "locator": "text=Add Phone Details",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "AddPhoneBus": {
+      "locator": "text=Add Phone Details",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "PleaseConfirm": {
+      "locator": ".dialogFont",
+      "type": "text",
+      "index": "0"
+    },
+    "ApplicantInformation": {
+      "locator": "text=Applicant Information",
+      "type": "button",
+      "index": "0"
+    },
+    "PremisesAddressLine1": {
+      "locator": "[formcontrolname='addressLine1']",
+      "type": "text",
+      "index": "1",
+      "autoGen": "addressLine1"
+
+    },
+    "PremisesAddressLine2": {
+      "locator": "[formcontrolname='addressLine2']",
+      "type": "text"
+    },
+    "PremisesCity": {
+      "locator": "#city",
+      "type": "text",
+      "index": "1",
+      "autoGen": "city"
+    },
+
+    "PremiesPostalCode": {
+      "type": "text",
+      "placeholder": "Postal Code",
+      "index": "1"
+    },
+    "SelectPremisesCountryRegion": {
+      "locator": "kendo-dropdownlist[formcontrolname='countryId']",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "SearchboxPremisesCountryRegion": {
+      "locator": "input[role='searchbox']",
+      "type": "text",
+      "autoGen": "CountryRegion"
+    },
+    "SelectPremisesCountryRegionList": {
+      "locator": "li[role='option']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SelectPremisesStateProvince": {
+      "locator": "kendo-dropdownlist[formcontrolname='stateId']",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "SearchboxPremisesStateProvince": {
+      "locator": "input[role='searchbox']",
+      "type": "text",
+      "autoGen": "StateProvince"
+    },
+    "SelectPremisesStateProvinceList": {
+      "locator": "li[role='option']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SelectPremisesCounty": {
+      "locator": "kendo-dropdownlist[formcontrolname='county']",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "SearchboxPremisesCounty": {
+      "locator": "input[role='searchbox']",
+      "type": "text",
+      "autoGen": "county"
+    },
+    "SelectPremisesCountyList": {
+      "locator": "li[role='option']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "PremisesZip": {
+      "type": "text",
+      "index": "1",
+      "placeholder": "Zip Code",
+      "autoGen": "zipcode"
+    },
+    "LegalNameSave": {
+      "locator": "[formcontrolname='legalName']",
+      "type": "text"
+    }
+  }
+}

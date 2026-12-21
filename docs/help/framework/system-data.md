@@ -5,9 +5,6 @@
 ```json
 {
   "systems": {
-    "GOOGLE": {
-      "dev": { "base_url": "https://www.google.com", "logged_in_check": "textarea[name='q']" }
-    },
     "MYAPP": {
       "dev": {
         "base_url": "https://myapp.example.com",

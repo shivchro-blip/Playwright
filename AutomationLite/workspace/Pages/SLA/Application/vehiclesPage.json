@@ -1,0 +1,59 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Vehicles",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "vehicleType": {
+      "locator": "input[name='Vehicles.vehicleDetails.vehicleType']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "vehicleType2": {
+      "locator": "input[name=\"Vehicles\\.vehicleDetails\\[0\\]\\.vehicleType\"]",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "vehicleMake": {
+      "locator": "input[name='Vehicles.vehicleDetails.vehicleMake']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "vehicleMake2": {
+      "locator": "input[name=\"Vehicles\\.vehicleDetails\\[0\\]\\.vehicleMake\"]",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "vehicleVIN": {
+      "locator": "input[name='Vehicles.vehicleDetails.vehicleVIN']",
+      "type": "text",
+      "autoGen": "vin"
+    },
+    "vehicleVIN2": {
+      "locator": "input[name=\"Vehicles\\.vehicleDetails\\[0\\]\\.vehicleVIN\"]",
+      "type": "text",
+      "autoGen": "vin"
+    },
+    "vehicleYear": {
+      "role": "spinbutton",
+      "type": "text",
+      "autoGen": "getDateBetween(-1000, -2000, '%Y')"
+    },
+    "vehicleNameOwner": {
+      "locator": "input[name='Vehicles.vehicleDetails.vehicleNameOwner']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "vehicleNameOwner2": {
+      "locator": "input[name=\"Vehicles\\.vehicleDetails\\[0\\]\\.vehicleNameOwner\"]",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

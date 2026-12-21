@@ -1,0 +1,40 @@
+{
+  "fields": {
+    "CaseAppIdFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='Case ID/Application ID Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "EditCaseAppId": {
+      "locator": "[title='Edit']",
+      "type": "button",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "ValidateHearingStatus": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='7']",
+      "type": "text",
+      "index": "0"
+    },
+    "ValidateStatus": {
+      "locator": "kendo-grid-list tr td",
+      "type": "text",
+      "index": "0"
+    },
+    "AssertCaseID": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+      "type": "text",
+      "index": "0"
+    },
+    "LegalName": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicensePermitID": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4']",
+      "type": "text",
+      "index": "0"
+    }
+  }
+}

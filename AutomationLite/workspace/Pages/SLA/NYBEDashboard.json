@@ -1,0 +1,8 @@
+{
+  "fields": {
+    "searchApplications": {
+      "locator": "a:has-text('Search Applications')",
+      "type": "button"
+    }
+  }
+}

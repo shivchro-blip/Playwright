@@ -1,0 +1,9 @@
+{
+  "fields": {
+    "ViewHearNotesButton": {
+      "locator": ".fa-plus-circle",
+      "type": "button",
+      "index": "0"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "fields": {
+    "ClassNumber": {
+      "locator": "input[formcontrolname='classNumber']",
+      "type": "text",
+      "index": "0"
+
+    },
+    "Search": {
+      "locator": "button:text('Search')",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Edit": {
+      "locator": "span[title='Edit']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "ProviderName": {
+      "locator": "input[formcontrolname='providerName']",
+      "type": "text",
+      "index": "0"
+
+    }
+  }
+}
+

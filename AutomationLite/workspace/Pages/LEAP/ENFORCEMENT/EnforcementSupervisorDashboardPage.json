@@ -1,0 +1,537 @@
+{
+	"fields": {
+		"LegalNameFilter": {
+			"locator": "input[aria-label='Legal Name Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"AssertNewComplaintsLegalName": {
+			"locator": "new-complaints-queue-grid [aria-rowindex='3'] [aria-colindex='2']",
+			"type": "text",
+			"index": "0"
+		},
+		"TableLoaders": {
+			"locator": "span:has-text('Loading information')",
+			"type": "text"
+		},
+		"Edit": {
+			"tableId": ".k-grid",
+			"type": "table",
+			"index": "0",
+			"waitForNewTab": true
+		},
+		"TargetComplaintID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+			"type": "text",
+			"index": "0"
+		},
+		"SelectQueue": {
+			"locator": "select[id='selectedQueue']",
+			"type": "select"
+		},
+		"License/PermitIDFilter": {
+			"locator": "input[aria-label='License/Permit ID Filter']",
+			"type": "text"
+		},
+		"AssertLicensePermitID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='5']"
+		},
+		"EditLicense": {
+			"locator": "tr:has-text('DICT.LicenseID') [title='Edit']",
+			"type": "button",
+			"autoGen": "click",
+			"waitForNewTab": true
+		},
+		"EditCase": {
+			"locator": "tr:has-text('DICT.CaseID') [title='Edit']",
+			"type": "button",
+			"autoGen": "click",
+			"waitForNewTab": true
+		},
+		"NoRecords": {
+			"locator": "kendo-grid-list tr td"
+		},
+		"CaseIDFilter": {
+			"locator": "input[aria-label='Case ID Filter']",
+			"type": "text"
+		},
+		"AssertCaseID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']"
+		},
+		"ValidateNewComplaint": {
+			"locator": "new-complaints-queue-grid [aria-rowindex='3'] [aria-colindex='1'] a",
+			"type": "button",
+			"autoGen": "click"
+		},
+		"ValidateCompletedCases": {
+			"locator": "completedcases-grid [aria-rowindex='3'] [aria-colindex='1'] a",
+			"type": "button",
+			"autoGen": "click"
+		},
+		"PrincipalNameFilter": {
+			"locator": "input[aria-label='Principal Name Filter']",
+			"type": "text"
+		},
+		"AssertPrincipalName": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2']"
+		},
+		"ArrestDate": {
+			"locator": "[title='Toggle Calendar']",
+			"type": "button",
+			"index": "0",
+			"autoGen": "click"
+		},
+		"EditPrincipal": {
+			"locator": "[title='Edit']",
+			"type": "button",
+			"index": "0",
+			"autoGen": "click",
+			"waitForNewTab": true
+		},
+
+
+		"ApplicationsGrid": {
+			"locator": "kendo-grid-list[class='k-grid-container']",
+			"type": "text",
+			"index": "0"
+		},
+		"ApplicationsGridPageButton": {
+			"locator": "kendo-pager-numeric-buttons",
+			"type": "button",
+			"index": "0"
+		},
+		"NewComplaintID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+			"type": "text",
+			"index": "0"
+		},
+		"NewComplaintIDFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='Complaint ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"NewLegalName": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2']",
+			"type": "text",
+			"index": "0"
+		},
+		"NewLegalNameFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='Legal Name Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"NewType": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3']",
+			"type": "text",
+			"index": "0"
+		},
+		"NewTypeFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='Type Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"NewApplicationID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4']",
+			"type": "text",
+			"index": "0"
+		},
+		"NewApplicationIDFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] [aria-label='Application ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"NewLicensePermitID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='5']",
+			"type": "text",
+			"index": "0"
+		},
+		"NewLicensePermitIDFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] [aria-label='License/Permit ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"NewAssignedSupervisor": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6']",
+			"type": "text",
+			"index": "0"
+		},
+		"NewAssignedSupervisorFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] [aria-label='Assigned Supervisor Filter']",
+			"type": "text",
+			"index": "0"
+		},
+
+
+		"CompletedCaseID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+			"type": "text",
+			"index": "0"
+		},
+		"CompletedCaseIDFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='Case ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"CompletedLegalName": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2']",
+			"type": "text",
+			"index": "0"
+		},
+		"CompletedLegalNameFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='Legal Name Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"CompletedDateAssigned": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3']",
+			"type": "text",
+			"index": "0"
+		},
+		"CompletedDateAssignedFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='Date Assigned Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"CompletedStatus": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4']",
+			"type": "text",
+			"index": "0"
+		},
+		"CompletedStatusFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] [aria-label='Status Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"CompletedAssignedSupervisor": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='5']",
+			"type": "text",
+			"index": "0"
+		},
+		"CompletedAssignedSupervisorFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] [aria-label='Assigned Supervisor Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"CompletedPriority": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6']",
+			"type": "text",
+			"index": "0"
+		},
+		"CompletedPriorityFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] [aria-label='Priority Filter']",
+			"type": "text",
+			"index": "0"
+		},
+
+
+		"MeetingAssignmentID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+			"type": "text",
+			"index": "0"
+		},
+		"MeetingAssignmentIDFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='Assignment ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"MeetingDateAssigned": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2']",
+			"type": "text",
+			"index": "0"
+		},
+		"MeetingDateAssignedFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='Date Assigned Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"MeetingStatus": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3']",
+			"type": "text",
+			"index": "0"
+		},
+		"MeetingStatusFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='Status Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"MeetingAssignedSupervisor": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4']",
+			"type": "text",
+			"index": "0"
+		},
+		"MeetingAssignedSupervisorFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] [aria-label='Assigned Supervisor Filter']",
+			"type": "text",
+			"index": "0"
+		},
+
+
+
+		"TaskForceAssignmentID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2']",
+			"type": "text",
+			"index": "0"
+		},
+		"TaskForceAssignmentIDFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='Assignment ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"TaskForceDateAssigned": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3']",
+			"type": "text",
+			"index": "0"
+		},
+		"TaskForceDateAssignedFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='Date Assigned Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"TaskForceStatus": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4']",
+			"type": "text",
+			"index": "0"
+		},
+		"TaskForceStatusFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] [aria-label='Status Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"TaskForceSupervisor": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='5']",
+			"type": "text",
+			"index": "0"
+		},
+		"TaskForceSupervisorFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] [aria-label='Supervisor Filter']",
+			"type": "text",
+			"index": "0"
+		},
+
+
+		"SecretaryCaseID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+			"type": "text",
+			"index": "0"
+		},
+		"SecretaryCaseIDFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='Case ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"SecretaryLegalName": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2']",
+			"type": "text",
+			"index": "0"
+		},
+		"SecretaryLegalNameFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='Legal Name Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"SecretaryDateAssigned": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3']",
+			"type": "text",
+			"index": "0"
+		},
+		"SecretaryDateAssignedFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='Date Assigned Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"SecretarySecretaryStatus": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4']",
+			"type": "text",
+			"index": "0"
+		},
+		"SecretaryStatusFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] [aria-label='Status Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"SecretaryAssignedSupervisor": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='5']",
+			"type": "text",
+			"index": "0"
+		},
+		"SecretaryAssignedSupervisorFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] [aria-label='Assigned Supervisor Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"SecretaryPriority": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6']",
+			"type": "text",
+			"index": "0"
+		},
+		"SecretaryPriorityFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] [aria-label='Priority Filter']",
+			"type": "text",
+			"index": "0"
+		},
+
+
+
+		"CounselCaseID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+			"type": "text",
+			"index": "0"
+		},
+		"CounselCaseIDFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='Case ID/Assignment ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"CounselLegalName": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2']",
+			"type": "text",
+			"index": "0"
+		},
+		"CounselLegalNameFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='Legal Name Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"CounselDateAssigned": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3']",
+			"type": "text",
+			"index": "0"
+		},
+		"CounselDateAssignedFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='Date Assigned Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"CounselStatus": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4']",
+			"type": "text",
+			"index": "0"
+		},
+		"CounselStatusFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] [aria-label='Status Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"CounselAssignedSupervisor": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='5']",
+			"type": "text",
+			"index": "0"
+		},
+		"CounselAssignedSupervisorFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] [aria-label='Assigned Supervisor Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"CounselPriority": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6']",
+			"type": "text",
+			"index": "0"
+		},
+		"CounselPriorityFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] [aria-label='Priority Filter']",
+			"type": "text",
+			"index": "0"
+		},
+
+
+
+		"LicensingCaseID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicensingCaseIDFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='Case ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicensingLegalName": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicensingLegalNameFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='Legal Name Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicensingDateAssigned": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicensingDateAssignedFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='Date Assigned Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicensingStatus": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicensingStatusFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] [aria-label='Status Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicensingAssignedSupervisor": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='5']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicensingAssignedSupervisorFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] [aria-label='Assigned Supervisor Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicensingPriority": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicensingPriorityFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] [aria-label='Priority Filter']",
+			"type": "text",
+			"index": "0"
+		},
+
+
+
+		"ArrestDCJSID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+			"type": "text",
+			"index": "0"
+		},
+		"ArrestDCJSIDFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='DCJS ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"ArrestPrincipalName": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2']",
+			"type": "text",
+			"index": "0"
+		},
+		"ArrestPrincipalNameFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='Principal Name Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"ArrestDateOfArrest": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3']",
+			"type": "text",
+			"index": "0"
+		},
+		"ArrestDateOfArrestFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='Date Of Arrest Filter']",
+			"type": "text",
+			"index": "0"
+		}
+
+
+
+
+	}
+
+}

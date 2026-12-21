@@ -1,0 +1,26 @@
+{
+    "testCases": [
+      {
+        "testCaseID": "TC_PORTAL_009_BROKER3YR_INIT",
+        "system": "SLA",
+        "env": "dev",
+        "module": "Individual",
+        "tags": [ "all", "smoke", "TC_PORTAL_009_BROKER3YR_INIT" ],
+        "steps": [
+          {
+            "commonAction": "startApplicationNYBE",
+            "override": "NYBESearchApplications|searchBox|Broker\\'s Permit (3 Years)"
+          },
+          { "commonAction": "appInfoToRepresentativePage" },
+          { "screen": "applicantInfoQuestionsPage" },
+          { "screen": "personalQuestionairePage" },
+          { "screen": "applicationDetailsPage" },
+          { "screen": "bondPage" },
+          { "commonAction": "appDocUpload" },
+          { "commonAction": "summaryToConfirmSubmission" },
+          { "commonAction": "saveAppIdFromDash" }
+
+        ]
+      }
+    ]
+}

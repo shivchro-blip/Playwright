@@ -1,0 +1,148 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_ATAP_002_E2E_For_ATAP_Application_Approval_For_Program_Type_Online",
+      "system": "LEAP",
+      "env": "UT",
+      "module": "ATAP",
+      "tags": [ "TC_LEAP_ATAP_002_E2E_For_ATAP_Application_Approval_For_Program_Type_Online", "all", "ATAP" ],
+      "developer": "Roshani",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "IntakeApplication": "click"
+          }
+        },
+        {
+          "screen": "IntakeApplication",
+          "formData": {
+            "ProviderName": null,
+            "federalIdNo": null,
+            "addressLine1": null,
+            "City": null,
+            "zipCode": null,
+            "SelectCounty": null,
+            "SearchboxCounty": null,
+            "SelectCountyList": null,
+            "validateAddress": null,
+            "suggestedAddress": null,
+            "continueAddress": null,
+            "providerTelephoneNo": null,
+            "providerEmailAddress": null,
+            "programType0": null,
+            "programType1": null,
+            "signatureYes": null,
+            "DirectorFirstName": null,
+            "ProgramName": null,
+            "programDate": "click",
+            "SessionMonthAug": "click",
+            "CUSTOMFIELD_KEYBOARD": "SessionDateClose|Enter",
+            "AttachDoc": null,
+            "CUSTOMFIELD_WAIT": 10,
+            "CUSTOMFIELD_SAVEFIELD": "providername|ProviderName|",
+            "programType0|": "click",
+            "Submit": "click",
+            "Yes": "click"
+
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "ATAPReviewDashboard": "click"
+          }
+        },
+        {
+          "screen": "ATAPReviewDashboard",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "ProviderNameFilter|DICT.providername|AssertProviderName|5",
+                "Edit": "click"
+            }
+        },
+        {
+          "screen": "ApplicationDetails",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|appID|",
+            "Actions": "click",
+            "taskDecision": "Conditionally Approved",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "ATAPSupportStaffDashboard": "click"
+          }
+        },
+        {
+          "screen": "ATAPSupportStaffDashboard",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "RecordIDFilter|DICT.InitAppID|AssertRecordID|5",
+                "Edit": "click"
+
+            }
+        },
+        {
+          "screen": "ApplicationDetails",
+          "formData": {
+            "CheckNo": null,
+            "ItemNo": null,
+            "AmtRec": null,
+            "BAtchNo": null,
+            "AddCheck": null,
+            "SubmitPayment": null,
+            "YesPayment": null
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "AtaGenericSearch": "click"
+          }
+        },
+        {
+          "screen": "AtaGenericSearch",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectParameter": "Application and Session ID",
+            "CUSTOMFIELD_FILLFIELD": "InitAppID|SelectValue",
+            "Submit": "click",
+
+            "CUSTOMFIELD_SAVEFIELD": "schoolId|SchoolId|"
+
+          }
+
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "ApplicationSearch": "click"
+          }
+        },
+        {
+          "screen": "ApplicationSearch",
+          "formData": {
+            "ProviderName": "DICT.providername",
+            "Search": null,
+            "Edit": null
+          }
+        }
+
+      ]
+    }
+  ]
+}

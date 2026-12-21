@@ -1,0 +1,111 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Representative",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "contactType": {
+      "locator": "select[name='Representative.contactType']",
+      "type": "select",
+      "autoGen": "contactType"
+    },
+    "firstName": {
+      "locator": "input[name='Representative.person.firstName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "middleName": {
+      "locator": "input[name='Representative.person.middleName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "lastName": {
+      "locator": "input[name='Representative.person.lastName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "addressLine1": {
+      "locator": "input[name='Representative.address.addressWrapper.addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "city": {
+      "locator": "input[name='Representative.address.addressWrapper.city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "country": {
+      "locator": "select[name='Representative.address.addressWrapper.country']",
+      "type": "select",
+      "autoGen": "country"
+    },
+    "state": {
+      "locator": "select[name='Representative.address.addressWrapper.state']",
+      "type": "select",
+      "autoGen": "state"
+    },
+    "county": {
+      "label": "County",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "validateAddress": {
+      "locator": "[id='Representative.address.addressWrapper.addressButton']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "useSelectedAddress": {
+      "locator": "text=Use Selected Address",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "email": {
+      "locator": "input[name='Representative.communication.email']",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "confirmEmail": {
+      "locator": "input[name='Representative.communication.confirmEmail']",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "phoneCountryCode": {
+      "locator": "input[name='Representative.communication.phones[0].countryCode']",
+      "type": "text",
+      "autoGen": "phoneCountryCode"
+    },
+    "phone": {
+      "locator": "input[name='Representative.communication.phones[0].phone']",
+      "type": "text",
+      "autoGen": "phone"
+    },
+    "phoneExtension": {
+      "locator": "input[name='Representative.communication.phones[0].phoneExtension']",
+      "type": "number"
+    },
+    "SubjectOfAppearance": {
+      "locator": "select[name='Representative.subjectOfAppearance']",
+      "type": "select"
+    },
+    "OtherDescription": {
+      "locator": "#app > main > div > div > form > div > div.row > div > div.card.pt-3 > div:nth-child(9) > div > div > div > div > div > textarea",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "compensatedNo": {
+      "locator": "label[for='Representative.areYouBeingCompensated_no']",
+      "type": "button"
+    },
+    "compensationType": {
+      "locator": "select[name='Representative.compensationType']",
+      "type": "select",
+      "trigger": true
+    },
+    "saveAndContinue": {
+      "locator": "#saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

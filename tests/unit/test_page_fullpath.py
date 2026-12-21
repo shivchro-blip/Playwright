@@ -23,7 +23,7 @@ def navigate(config):
     return page.opened
 
 
-@pytest.mark.parametrize("value", ["https://about.google/", "http://localhost:8080/x", "file:///tmp/a.html",
+@pytest.mark.parametrize("value", ["https://about.example/", "http://localhost:8080/x", "file:///tmp/a.html",
                                    "about:blank"])
 def test_full_urls_are_accepted(value):
     assert is_full_url(value)

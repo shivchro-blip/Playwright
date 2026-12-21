@@ -1,0 +1,50 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Address Being Applied For",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "addressLine1": {
+      "locator": "[id='Address_Being_Applied_For.Address.addressWrapper.addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "city": {
+      "locator": "[id='Address_Being_Applied_For.Address.addressWrapper.city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "country": {
+      "locator": "[id='Address_Being_Applied_For.Address.addressWrapper.country']",
+      "type": "select",
+      "autoGen": "country"
+    },
+    "state": {
+      "locator": "select[id='Address_Being_Applied_For.Address.addressWrapper.state']",
+      "type": "select",
+      "autoGen": "state"
+    },
+    "county": {
+      "locator": "select[id='Address_Being_Applied_For.Address.addressWrapper.county']",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "validateAddress": {
+      "role": "button",
+      "name": "Validate Address",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "useSelectedAddress": {
+      "locator": "text=Use Selected Address",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

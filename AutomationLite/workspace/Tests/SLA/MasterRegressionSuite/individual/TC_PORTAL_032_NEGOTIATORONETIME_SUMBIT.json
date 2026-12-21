@@ -1,0 +1,23 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_032_NEGOTIATORONETIME_SUMBIT",
+      "system": "SLA",
+      "env": "dev",
+      "module": "Individual",
+      "tags": [ "all", "smoke", "TC_PORTAL_032_NEGOTIATORONETIME_SUMBIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE",
+          "override": "NYBESearchApplications|searchBox|Distribution Negotiator Permit (One Time)"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" },
+        { "commonAction": "saveAppIdFromDash" }
+      ]
+    }
+  ]
+}

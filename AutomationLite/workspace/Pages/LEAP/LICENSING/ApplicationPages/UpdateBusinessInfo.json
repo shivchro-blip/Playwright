@@ -1,0 +1,75 @@
+{
+  "fields": {
+    "LegalName": {
+      "locator": "input[placeholder='Legal Name']",
+      "type": "text"
+    },
+    "FEIN": {
+      "locator": "input[placeholder='FEIN']",
+      "type": "text"
+    },
+    "LicensePermitID": {
+      "locator": "input[placeholder='License/Permit ID']",
+      "type": "text"
+    },
+    "Search": {
+      "locator": "button[class='btn btn-submit mr-3']",
+      "type": "button"
+    },
+    "Approved": {
+      "locator": "div[class='mdc-radio']",
+      "type": "radio",
+      "index": "0"
+    },
+    "InProgress": {
+      "locator": "div[class='mdc-radio']",
+      "type": "radio",
+      "index": "1"
+    },
+    "ApplicationID": {
+      "locator": "input[placeholder='Application ID']",
+      "type": "text"
+    },
+    "EditBusinessInfo": {
+      "locator": "button[class='btn btn-submit mr-2']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "ExpandDetails": {
+      "locator": "[title='Expand Details'][aria-label='Expand Details']",
+      "type": "button",
+      "index": "0"
+    },
+    "Preview": {
+      "locator": "span[title='Preview']",
+      "type": "button",
+      "index": "0"
+    },
+    "UpdateBusinessInfo": {
+      "locator": "span[class='k-link-text']",
+      "type": "button",
+       "index": "0"
+    },
+     "ActivePrincipals": {
+      "locator": "span:has-text('Active Principals')",
+      "type": "button",
+       "index": "1"
+    },
+     "InactivePrincipals": {
+      "locator": "span[class='k-link-text']",
+      "type": "button",
+       "index": "2"
+    },
+     "PendingPrincipals": {
+      "locator": "span[class='k-link-text']",
+      "type": "button",
+       "index": "3"
+    },
+    "Status": {
+        "locator": "input[class='k-input-inner']",
+        "type": "text",
+        "index": "3"
+    }
+  }
+}

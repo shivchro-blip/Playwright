@@ -1,0 +1,56 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_039_STEAMSHIPONETIME",
+      "system": "SLA",
+      "env": "dev",
+      "module": "Individual",
+      "tags": [ "all", "smoke", "TC_PORTAL_039_STEAMSHIPONETIME" ],
+      "steps": [
+        {
+          "screen": "NYBEDashboard",
+          "formData": {
+            "searchApplications": "click"
+          }
+        },
+        {
+          "screen": "NYBESearchApplications",
+          "formData": {
+            "searchBox": "Steamship Company Permit (Ship Stores - Three Years)",
+            "searchButton": "click",
+            "searchBox|": "Steamship Company Permit (Ship Stores - One Time)",
+            "CUSTOMFIELD_SAVEFIELD": "licenseType|searchBox|",
+            "howToApply": "click"
+          }
+        },
+        {
+          "screen": "NYBEPermitPage",
+          "formData": {
+            "applyOnline": "click",
+            "proceed": "click"
+          }
+        },
+        {
+          "screen": "SLALandingPage",
+          "formData": {
+            "loginToMylicenseNyGov": "click"
+          }
+        },
+        {
+          "screen": "selectABusinessPage",
+          "formData": {
+            "bizNotListedRadio": "click",
+            "StartAppButton": "click"
+          }
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "corporateInformationPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" },
+        { "commonAction": "saveAppIdFromDash" }
+      ]
+    }
+  ]
+}

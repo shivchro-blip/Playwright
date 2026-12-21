@@ -1,0 +1,49 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Schedule",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "startDate": {
+      "locator": "input[name='Schedule.schedules[0].startDate']",
+      "type": "text",
+      "autoGen": "getDateBetween(22, 23, '%Y-%m-%d')"
+    },
+    "endDate": {
+      "locator": "input[name='Schedule.schedules[0].endDate']",
+      "type": "text",
+      "autoGen": "getDateBetween(23, 24, '%Y-%m-%d')"
+    },
+    "startTime": {
+      "locator": "select[name='Schedule.schedules[0].startTime']",
+      "type": "select",
+      "autoGen": "time"
+    },
+    "endTime": {
+      "locator": "select[name='Schedule.schedules[0].endTime']",
+      "type": "select",
+      "autoGen": "time"
+    },
+    "eventDate": {
+      "locator": "input[name='Schedule.schedules[0].dateOfEvent']",
+      "type": "text",
+      "autoGen": "getDateBetween(20, 22, '%Y-%m-%d')"
+    },
+    "rainDate": {
+      "locator": "input[name='Schedule.schedules[0].rainDate']",
+      "type": "text",
+      "autoGen": "getDateBetween(23, 24, '%Y-%m-%d')"
+    },
+    "numberOfBars": {
+      "locator": "input[name='Schedule.schedules[0].noOfBars']",
+      "type": "text",
+      "autoGen": "recordnum"
+    },
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

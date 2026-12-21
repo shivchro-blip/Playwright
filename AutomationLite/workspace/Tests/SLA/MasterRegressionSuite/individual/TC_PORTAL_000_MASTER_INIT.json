@@ -1,0 +1,713 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_001_AIRCRAFT3YR_INIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:4f5663d5"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "corporateInformationPage" },
+        { "commonAction": "appDocUpload" },
+        {
+          "commonAction": "summaryToConfirmSubmission"
+        }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_002_AIRCRAFTONETIME_INIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:c51817d0"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "corporateInformationPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_003_ALCOHOL3YR_INIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:4bdd9935"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicationDetailsPage" },
+        { "commonAction": "appDocUpload" },
+        {
+          "commonAction": "summaryToConfirmSubmission"
+        }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_006_BOTTLING_INIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master", "leap", "endtoend" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:ca8f1400"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "screen": "bondPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_007_BREWERTASTINGANNUAL_INIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master", "leap", "endtoend" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:20d00902"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "licenseVerificationPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_008_BREWERTASTINGONETIME_SUMBIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master", "leap", "endtoend" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:cabd142d"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "schedulePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_009_BROKER3YR_INIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master", "leap", "endtoend" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:533279fe"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "personalQuestionairePage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "bondPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_011_CHARITABLE_INIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master", "leap", "endtoend" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:f857ec32"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "schedulePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "screen": "eventInfoPage" },
+        { "screen": "venuePage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_013_DRUGSTORE_SUMBIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:6c468079"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_014_BROKERONETIME_INIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:5288d768"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "personalQuestionairePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_015_ENTERTAINERMINOR_SUMBIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:1e653d77"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "screen": "venuePage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_016_FIREINSURANCESALVAGE_INIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master", "leap", "endtoend" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:e62804e5"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_018_FLEETTRUCKING_SUBMIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master", "leap", "endtoend" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:feee2189"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "corporateInformationPage" },
+        { "screen": "bondPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_019_HOMEMADEWINETASTING_INIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master", "leap", "endtoend" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:c2b1eab3"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "screen": "venuePage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_020_HOSPITAL_SUMBIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master", "leap", "endtoend" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:ffb4d195"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_021_INDUSTRIALALCOHOL3YR_INIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master", "leap", "endtoend" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:bb8d310d"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_025_INSTITUTEOFHIGHEREDUCATIONONETIME_SUMBIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:f370bada"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "commonAction": "appDocUpload" },
+        {
+          "commonAction": "summaryToConfirmSubmission"
+        }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_026_LIENOR_INIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:937757e3"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_027_MANUFACTURERNONBEVERAGEPRODUCTS3YR_SUMBIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master", "leap", "endtoend" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:19105dae"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "personalQuestionairePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_028_MANUFACTURERNONBEVERAGEPRODUCTSONETIME_INIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:97f7d0de"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "commonAction": "appDocUpload" },
+        {
+          "commonAction": "summaryToConfirmSubmission"
+        }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_029_MARKETING3YR_SUMBIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:b927c7fd"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    },
+    {
+      "testCaseID": "TTC_PORTAL_030_MARKETINGONETIME_SUMBIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:0211f7ee"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicantDetailsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "commonAction": "appDocUpload" },
+        {
+          "commonAction": "summaryToConfirmSubmission"
+        }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_031_NEGOTIATOR3YR_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:a4ceb5e0"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_032_NEGOTIATORONETIME_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:f02793ef"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_033_PLENARYMARKETRESEARCH_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:ff53905e"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "schedulePage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_034_PLENARYMISCELLANEOUS_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:a76cb8ef"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "schedulePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "screen": "venuePage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_036_SHERIFFETAL.PERMIT_INIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master", "leap", "endtoend" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:c040e7b5"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "screen": "venuePage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_037_NYSFAIR_INIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:02aa2324"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicationDetailsPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_038_STEAMSHIP3YR_SUMBIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:8a2513c5"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "corporateInformationPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_039_STEAMSHIPONETIME_SUMBIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:1c963577"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "corporateInformationPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_040_TAXICABDELIVERY_SUMBIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:c85be364"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "vehiclesPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "bondPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_041_TEMPORARYBEERWINE_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master", "leap", "endtoend" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:f21ba8c1"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "schedulePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "screen": "eventInfoPage" },
+        { "screen": "venuePage" },
+        { "screen": "securityPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_042_TRUCKING_INIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:3676b379"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "vehiclesPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "corporateInformationPage" },
+        { "screen": "bondPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_043_TRUCKINGONETIME_SUMBIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:8f46b0f1"
+        },
+
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "vehiclesPage" },
+        { "screen": "schedulePage" },
+        { "commonAction": "appDocUpload" },
+        {
+          "commonAction": "summaryToConfirmSubmission"
+        }
+      ]
+
+    },
+    {
+      "testCaseID": "TC_PORTAL_044_WAREHOUSE_SUMBIT_MASTER",
+      "system": "SLA",
+      "env": "dev",
+      "tags": [ "master" ],
+      "module": "Master",
+      "steps": [
+        {
+          "commonAction": "startApplication",
+          "override": "developerToolsPage|applicationType|df9f8143:fc2159df"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "screen": "bondPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" }
+
+      ]
+    }
+
+  ]
+}

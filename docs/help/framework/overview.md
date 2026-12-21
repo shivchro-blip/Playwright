@@ -40,7 +40,7 @@ A formData value can override the action - see *Form Data and Page Mapping*.
 ## Running without the web app
 
 ```
-set systemConfig=GOOGLE
+set systemConfig=SLA
 set envConfig=dev
 set runTags=smoke
 set browsers=chrome

@@ -1,0 +1,35 @@
+{
+  "fields": {
+    "Actions": {
+      "locator": "text=Action",
+      "type": "button"
+
+    },
+    "ActionDropdown": {
+      "locator": "select[formcontrolname='taskDecision']",
+      "type": "select"
+
+    },
+    "Submit": {
+      "locator": "app-tab-action>div>div:nth-child(2)>div>span:nth-child(1)>input",
+      "type": "button"
+
+    },
+    "Yes": {
+      "locator": "kendo-dialog-actions>div>button:nth-child(2)>span",
+      "type": "button"
+
+    },
+    "DocumentTab": {
+      "locator": "kendo-tabstrip>div>ul>li:nth-child(3)>span",
+      "type": "button"
+
+    },
+    "Action": {
+      "locator": "kendo-tabstrip>div>ul>li:nth-child(6)>span",
+      "type": "button"
+
+    }
+  }
+}
+

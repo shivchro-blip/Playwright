@@ -1,0 +1,24 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_043_TRUCKINGONETIME_INIT",
+      "system": "SLA",
+      "env": "dev",
+      "module": "Individual",
+      "tags": [ "all", "smoke", "TC_PORTAL_043_TRUCKINGONETIME_INIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBEOverview",
+          "override": "NYBESearchApplications|searchBox|One Time Trucking Permit"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "vehiclesPage" },
+        { "screen": "schedulePage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" },
+        { "commonAction": "saveAppIdFromDash" }
+      ]
+
+    }
+  ]
+}

@@ -27,7 +27,7 @@ Use the existing schedule channels or run-finished automation for Slack, Teams o
 For a local dry plan, from a Git checkout with a configured workspace, substitute your own system, environment and tags.
 
 ~~~shell
-python -m webapp.ops plan --system GOOGLE --env dev --tags GOOGLE --parts 2 --independent --folder batch
+python -m webapp.ops plan --system SLA --env dev --tags smoke --parts 2 --independent --folder batch
 ~~~
 
 Only confirm independence when accounts and data are isolated. Related cases and shared data sets stay together, which can reduce the number of parts. Add --base REVISION for an advisory impact list. Unknown changes retain the full selection. Use the existing Impact interface to run a reviewed subset.

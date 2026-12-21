@@ -1,0 +1,39 @@
+{
+  "fields": {
+    "HasTheLicenseeSummonsForCrime": {
+      "locator": "#mat-radio-0-input[value='No']",
+      "type": "button",
+      "index": "0"
+    },
+    "HasAnyPersonInvolvedSummonsForCrime": {
+      "locator": "#mat-radio-2-input[value='No']",
+      "type": "button",
+      "index": "0"
+    },
+    "Checkbox": {
+      "locator": "#mat-mdc-checkbox-0-input",
+      "type": "button",
+      "index": "0"
+    },
+    "Submit": {
+      "locator": "text=Submit",
+      "type": "button",
+      "index": "0"
+    },
+    "Yes": {
+      "locator": "button span.k-button-text:has-text('Yes')",
+      "type": "button",
+      "index": "0"
+    },
+    "SurID": {
+      "locator": ".removeBold",
+      "type": "text",
+      "index": "0"
+    },
+    "Actions": {
+      "locator": "//span[normalize-space()='Actions']",
+      "type": "button",
+      "index": "0"
+    }
+  }
+}

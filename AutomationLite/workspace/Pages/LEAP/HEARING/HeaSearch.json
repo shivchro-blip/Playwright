@@ -1,0 +1,31 @@
+{
+  "fields": {
+    "SelectParameter": {
+      "role": "combobox",
+      "type": "select",
+      "index": "0"
+    },
+    "SelectValue": {
+      "locator": "input[type=\"text\"]",
+      "type": "text",
+      "index": "0"
+    },
+    "Submit": {
+      "locator": "text=Submit",
+      "type": "button"
+    },
+    "ApplicationPage": {
+      "locator": "kendo-grid-list>div>div:nth-child(1)>table>tbody>tr>td:nth-child(2)>a:nth-child(2)",
+      "type": "table"
+    },
+    "ExportToExcel": {
+      "locator": "button:text('Export to Excel')",
+      "type": "button"
+    },
+    "DownloadPDF": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='16'] span[title='Download PDF']",
+      "type": "button"
+    }
+
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "titleLocator": ".form-main-title.pt-3.pb-2",
+  "titleContains": "Intake Application",
+  "errorLocators": [ "alert.alert-danger" ],
+  "errorContains": [ "is required", "Provider Name" ],
+
+  "fields": {
+    "ProviderName": {
+      "locator": "id=providerName",
+      "type": "text",
+      "autoGen": "fullname"
+    },
+    "federalIdNo": {
+      "locator": "id=federalIdNo",
+      "type": "text",
+      "autoGen": "fein"
+    },
+    "addressLine1": {
+      "locator": "[formcontrolname='addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "City": {
+      "locator": "[formcontrolname='city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "zipCode": {
+      "locator": "[formcontrolname='zipCode']",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "county": {
+      "locator": "select[formcontrolname='county']",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "validateAddress": {
+      "locator": "text=Validate Address",
+      "type": "button",
+      "index": "0"
+    },
+    "suggestedAddress": {
+      "locator": "[name=address]",
+      "type": "radio",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "continueAddress": {
+      "locator": "text=Continue ",
+      "type": "button"
+    },
+
+    "providerTelephoneNo": {
+      "locator": "[id='proTelNumber']",
+      "type": "text",
+      "autoGen": "phone"
+    },
+    "providerEmailAddress": {
+      "locator": "[id='proEmailAddress']",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "programType0": {
+      "locator": "app-atap-intake-form>div>div:nth-child(2)>form>div:nth-child(5)>div:nth-child(2)>div:nth-child(1)>label",
+      "type": "checkbox",
+      "autoGen": "click"
+    },
+    "programType1": {
+      "locator": "app-atap-intake-form>div>div:nth-child(2)>form>div:nth-child(5)>div:nth-child(2)>div:nth-child(2)>label",
+      "type": "checkbox",
+      "autoGen": "click"
+    },
+    "signatureYes": {
+      "locator": "app-atap-intake-form>div>div:nth-child(2)>form>div:nth-child(5)>div:nth-child(6)>div:nth-child(1)>label",
+      "type": "radio",
+      "autoGen": "click"
+    },
+    "DirectorFirstName": {
+      "locator": "id=dirFirstName",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "ProgramName": {
+      "locator": "id=programName",
+      "type": "text",
+      "autoGen": "legalName"
+    },
+    "programDate": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0"
+    },
+    "SessionMonthAug": {
+      "locator": "li:has-text('Aug')",
+      "type": "button",
+      "index": "0"
+    },
+
+    "SelectDocType": {
+      "locator": "role=button",
+      "type": "button",
+      "index": "2"
+    },
+    "DocTypeSelect": {
+      "locator": "20 DAY NOTICE",
+      "type": "button",
+      "role": "option"
+    },
+
+    "AttachDoc": {
+      "locator": "[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "Submit": {
+      "locator": "app-atap-intake-form>div>div:nth-child(2)>form>div:nth-child(7)>div>span:nth-child(1)>input",
+      "type": "button"
+
+
+    },
+    "Yes": {
+      "locator": "kendo-dialog>div>kendo-dialog-actions>div>button:nth-child(2)",
+      "type": "button"
+    },
+    "SelectCounty": {
+      "locator": "kendo-dropdownlist[formcontrolname='county']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SearchboxCounty": {
+      "locator": "input[role='searchbox']",
+      "type": "text",
+      "autoGen": "county"
+    },
+    "SelectCountyList": {
+      "locator": "li[role='option']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    }
+  }
+}

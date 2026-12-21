@@ -1,0 +1,56 @@
+{
+    "fields": {
+        "Next": {
+            "locator": "text=Next",
+            "type": "button"
+        },
+        "Digest": {
+            "locator": "//span[normalize-space()='Digest']",
+            "type": "button",
+            "index": "0"
+        },
+        "AttachDoc": {
+            "locator": "[formcontrolname='file']",
+            "type": "document",
+            "autoGen": "document"
+        },
+        "DocType": {
+            "locator": "kendo-combobox button kendo-svgicon",
+            "type": "button",
+            "index": "0"
+        },
+        "DocTypeSelectCorporateChange": {
+            "locator": "CORPORATE CHANGE APPLICATION",
+            "type": "button",
+            "role": "option"
+        },
+        "DocTypeEndorsementApplication": {
+            "locator": "ENDORSEMENT APPLICATION",
+            "type": "button",
+            "role": "option"
+        },
+        "AttachDoc2": {
+            "locator": "[formcontrolname='file']",
+            "type": "document",
+            "autoGen": "document"
+        },
+        "DocType2": {
+            "locator": "kendo-combobox button kendo-svgicon",
+            "type": "button",
+            "index": "0"
+        },
+        "DocTypeMethodOfOperation": {
+            "locator": "METHOD OF OPERATION ",
+            "type": "button",
+            "role": "option"
+        },
+        "Confirm": {
+            "locator": "text=Confirm",
+            "type": "button"
+        },
+        "Confirm2": {
+            "locator": "text=Confirm",
+            "type": "button"
+        }
+    }
+}

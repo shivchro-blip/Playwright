@@ -1,0 +1,47 @@
+{
+    "fields": {
+        "SelectQueue": {
+            "locator": "[id='selectedQueue']",
+            "type": "select"
+        },
+        "StatusFilter": {
+            "tableId": ".k-grid",
+            "type": "table"
+
+        },
+      "Edit": {
+        "locator": "[title='Edit']",
+        "type": "button",
+        "index": "0",
+        "waitForNewTab": true
+      },
+      "EditCaseID": {
+        "locator": "tr:has-text('DICT.CaseID') [title='Edit']",
+        "type": "button",
+        "atuoGen": "click",
+        "waitForNewTab": true
+      },
+        "HearingFilter": {
+            "tableId": ".k-grid",
+            "type": "table"
+
+        },
+        "DisciplinaryCasesGrid": {
+            "tableId": "app-disciplinary-cases-queue",
+            "type": "table",
+            "index": "0"
+        },
+        "TableLoaders": {
+            "locator": "span:has-text('Loading information')",
+            "type": "text"
+        },
+        "DisciplinaryCaseFilter": {
+            "locator": "input[aria-label='Case ID Filter']",
+            "type": "text"
+        },
+        "AssertCaseID": {
+            "locator": "td a:has-text('DICT.CaseID')"
+        }
+    }
+}
+

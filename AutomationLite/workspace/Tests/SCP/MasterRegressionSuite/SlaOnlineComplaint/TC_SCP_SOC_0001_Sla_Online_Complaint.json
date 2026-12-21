@@ -1,0 +1,131 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_SCP_SOC_0001_Sla_Online_Complaint",
+      "system": "SCP",
+      "env": "qa",
+      "module": "SlaOnlineComplaint",
+      "tags": [ "all", "SCP", "SlaOnlineComplaint", "TC_SCP_SOC_0001_Sla_Online_Complaint" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "testCase": "TC_SCP_SOC_0001_Sla_Online_Complaint_SCP"
+        },
+        {
+          "testCase": "TC_SCP_SOC_0001_Sla_Online_Complaint_LEAP"
+        }
+      ]
+    },
+    {
+      "testCaseID": "TC_SCP_SOC_0001_Sla_Online_Complaint_SCP",
+      "system": "SCP",
+      "env": "qa",
+      "module": "SlaOnlineComplaint",
+      "tags": [ "all", "subSlaOnlineComplaint", "TC_SCP_SOC_0001_Sla_Online_Complaint_SCP" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "SlaOnlineComplaintPage",
+          "formData": {
+            "SaleToMinor": null,
+            "SaleToIntoxicatedPatron": null,
+            "AssaultFight": null,
+            "Noise": null,
+            "Other": null,
+            "Displayname": null,
+            "CUSTOMFIELD_SAVEFIELD": "Displayname|Displayname|",
+            "Address": null,
+            "CUSTOMFIELD_SAVEFIELD|1": "Address|Address|",
+            "City": null,
+            "CUSTOMFIELD_SAVEFIELD|2": "City|City|",
+            "Zip": null,
+            "CUSTOMFIELD_SAVEFIELD|3": "Zip|Zip|",
+            "County": null,
+            "CUSTOMFIELD_SAVEFIELD|4": "County|County|",
+            "NatureIncident": null,
+            "CUSTOMFIELD_SAVEFIELD|5": "NatureIncident|NatureIncident|",
+            "ChooseDate": null,
+            "TodaySelect": null,
+            "Evidence": null,
+            "Discover": null,
+            "CUSTOMFIELD_SAVEFIELD|6": "Discover|Discover|",
+            "InCharge": null,
+            "PoliceContact": null,
+            "WhereOccur": null,
+            "InvolvedPerson": null,
+            "InvolvedPersonSpecify": null,
+            "CUSTOMFIELD_SAVEFIELD|7": "InvolvedPersonSpecify|InvolvedPersonSpecify|",
+            "Duration": null,
+            "CUSTOMFIELD_SAVEFIELD|8": "Duration|Duration|",
+            "NoiseSource": null,
+            "CUSTOMFIELD_SAVEFIELD|9": "NoiseSource|NoiseSource|",
+            "AdditionalDetails": null,
+            "CUSTOMFIELD_SAVEFIELD|10": "AdditionalDetails|AdditionalDetails|",
+            "Name": null,
+            "CUSTOMFIELD_SAVEFIELD|11": "Name|Name|",
+            "Phone": null,
+            "CUSTOMFIELD_SAVEFIELD|12": "Phone|Phone|",
+            "Email": null,
+            "CUSTOMFIELD_SAVEFIELD|13": "Email|Email|",
+            "Submit": null
+          }
+        }
+
+      ]
+    },
+    {
+      "testCaseID": "TC_SCP_SOC_0001_Sla_Online_Complaint_LEAP",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "SlaOnlineComplaint",
+      "tags": [ "all", "subSlaOnlineComplaint", "TC_SCP_SOC_0001_Sla_Online_Complaint_LEAP" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "ENFORCEMENT": "click",
+            "ComplaintSearch": "click"
+          }
+        },
+        {
+          "screen": "EnforcementComplaintSearchPage",
+          "formData": {
+            "SelectParameter": "LegalName",
+            "CUSTOMFIELD_FILLFIELD": "Displayname|SelectValue",
+            "Submit": null,
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 5,
+            "ComplaintSearch": "click|3|Complaint ID|"
+          }
+        },
+        {
+          "screen": "EnforcementComplaintDetailsPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "LegalName|DICT.Displayname",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "AddressLine1|DICT.Address",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "City|DICT.City",
+            "CUSTOMFIELD_CONFIRMTEXT|3": "ZipCode|DICT.Zip",
+            "CUSTOMFIELD_CONFIRMTEXT|4": "County|DICT.County",
+            "CUSTOMFIELD_CONFIRMTEXT|5": "FirstName|DICT.Name",
+            "CUSTOMFIELD_CONFIRMTEXT|6": "Email|DICT.Email",
+            "CUSTOMFIELD_CONFIRMTEXT|7": "AdditionalDetail|DICT.AdditionalDetails",
+            "CUSTOMFIELD_CONFIRMTEXT|8": "IncidentKnownReason|DICT.Discover",
+            "CUSTOMFIELD_CONFIRMTEXT|9": "IncidentDuration|DICT.Duration",
+            "CUSTOMFIELD_CONFIRMTEXT|10": "NoiseSource|DICT.NoiseSource",
+            "CUSTOMFIELD_CONFIRMTEXT|11": "ComplaintInvolvePeopleReason|DICT.InvolvedPersonSpecify",
+            "CUSTOMFIELD_CONFIRMTEXT|12": "NatureOfIncident|DICT.NatureIncident"
+          }
+        }
+      ]
+    }
+  ]
+}

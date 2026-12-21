@@ -1,0 +1,10 @@
+{
+  "fields": {
+    "VoteRecord": {
+      "locator": "tr:has-text('DICT.agendaID')[aria-rowindex='3'] [aria-colindex='7'] button ",
+      "type": "button",
+      "waitForNewTab": true
+    }
+
+  }
+}

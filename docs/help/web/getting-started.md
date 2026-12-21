@@ -58,6 +58,6 @@ Credentials live in `.env` (for example `MYAPP_DEV_USERNAME=` / `MYAPP_DEV_PASSW
 
 ## Your first run
 
-1. **Control** tab: System `GOOGLE`, Environment `dev`, Tags `smoke`.
+1. **Control** tab: System `SLA`, Environment `dev`, Tags `smoke`.
 2. Leave **Headless** off to watch the browser.
 3. Click **Run**. Results appear per test and browser; click **Console log** for the full output.
