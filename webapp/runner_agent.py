@@ -96,7 +96,9 @@ def fetch_missing_credentials(run: Run, workspace: Path, env_file: Path | None) 
     """Fill login values this machine lacks from its own secret store (SECRET_*, see webapp/services/vault.py)."""
     from dotenv import dotenv_values
 
+    from webapp.services.linked_logins import linked_logins
     from webapp.services.system_data import SystemDataService
+    from webapp.services.test_catalog import TestCatalogService
     from webapp.services.vault import Vault, missing_credentials
 
     saved = dotenv_values(env_file) if env_file and env_file.is_file() else {}
@@ -107,8 +109,13 @@ def fetch_missing_credentials(run: Run, workspace: Path, env_file: Path | None) 
     vault = Vault(lambda key: lookup(key) if key.startswith("SECRET_") else None)
     if not vault.configured():
         return
-    login = SystemDataService(workspace / "Data" / "systemData.json").login(run.config.system, run.config.env)
-    names = [k for k in ((login.username_env, login.password_env) if login else ()) if k]
+    systems = SystemDataService(workspace / "Data" / "systemData.json")
+    config = run.config
+    test_ids = config.test_ids or [t.test_id for t in
+                                   TestCatalogService(workspace).load(config.system).select(config.tags)]
+    others = linked_logins(workspace, systems, config.system, config.env, test_ids)
+    logins = [systems.login(*at) for at in [(config.system, config.env), *others]]
+    names = list(dict.fromkeys(k for login in logins if login for k in (login.username_env, login.password_env) if k))
     status = [{"key": k, "set": bool(lookup(k) or run._secrets.get(k))} for k in names]
     wanted = missing_credentials(status, {})
     if not wanted:

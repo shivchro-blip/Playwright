@@ -88,7 +88,7 @@ def test_prepare_credentials_merges_typed_values_then_the_store(monkeypatch):
 
     status = {"dev": [{"key": "VAULT_USER", "set": False}, {"key": "VAULT_PASS", "set": False}],
               "test": [{"key": "VAULT_PASS", "set": False}, {"key": "OTHER", "set": True}]}
-    me = SimpleNamespace(credential_status=lambda system, env: status.get(env), vault=command_vault())
+    me = SimpleNamespace(credential_status=lambda system, env, test_ids=None: status.get(env), vault=command_vault())
     prepare = lambda *a, **kw: Services.prepare_credentials(me, *a, **kw)  # noqa: E731
 
     values, missing, errors = prepare("S", ["dev", "test"], {"VAULT_USER": "typed-user"})
@@ -119,7 +119,7 @@ def test_a_schedule_runs_with_the_stores_values_unless_it_targets_a_runner():
     catalog = SimpleNamespace(load=lambda system: SimpleNamespace(select=lambda tags: []))
     scheduler = Scheduler(SimpleNamespace(), runs, catalog, None)
     calls = []
-    scheduler.credentials_for = lambda system, env, vault: calls.append(vault) or {"PW": "from-store"}
+    scheduler.credentials_for = lambda system, env, vault, test_ids: calls.append(vault) or {"PW": "from-store"}
     base = {"name": "n", "cron": "0 6 * * *", "system": "S", "env": "dev", "tags": ["smoke"]}
     scheduler._start(validate(base))
     scheduler._start(validate({**base, "runner": "lab1"}))
