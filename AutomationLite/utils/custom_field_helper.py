@@ -192,14 +192,18 @@ async def customField_WaitForContainsLoop_CreateAction(pomFields, field_value):
     return action
 
 async def customField_ConfirmText_CreateAction(pomFields, field_value):
-    screenFieldName, contains = field_value.split('|')
+    # field|text, or field|text|false to ignore case
+    screenFieldName, contains, *options = field_value.split('|')
+    if len(options) > 1:
+        raise ValueError(f"CUSTOMFIELD_CONFIRMTEXT takes field|text|caseSensitive, got {field_value!r}")
     fieldConfig = await actionHelper.getFieldConfig(pomFields, screenFieldName)
     action = {
         "type": "confirmtext",
         "field": screenFieldName,
         "locator": fieldConfig.get("locator"),
         "role": fieldConfig.get("role"),
-        "contains": contains
+        "contains": contains,
+        "caseSensitive": not options or options[0].strip().lower() != "false"
     }
     logger.info(f"Custom ConfirmText Action: {action}")
     return action

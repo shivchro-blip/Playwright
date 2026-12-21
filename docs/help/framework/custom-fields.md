@@ -185,12 +185,15 @@ At execution time, each `contains` value can be a `DICT.*` token (resolved by th
 
 ## `CUSTOMFIELD_CONFIRMTEXT`
 
-**Purpose:** Assert that an element contains the expected text (supports `DICT.*`).
+**Purpose:** Assert that an element contains the expected text (supports `DICT.*`). For a text box, or a grid cell that shows a text box instead of text, the box's value is checked.
 
 ### `field_value` format
 ```
 <pomFieldName>|<containsText>
+<pomFieldName>|<containsText>|false
 ```
+
+The check is case sensitive; `false` as a third part ignores case.
 
 ### Returns
 ```json
@@ -199,7 +202,8 @@ At execution time, each `contains` value can be a `DICT.*` token (resolved by th
   "field": "<pomFieldName>",
   "locator": "<from POM>",
   "role": "<from POM>",
-  "contains": "<containsText>"
+  "contains": "<containsText>",
+  "caseSensitive": true
 }
 ```
 

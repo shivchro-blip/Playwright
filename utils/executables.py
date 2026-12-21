@@ -554,6 +554,22 @@ async def waitWhileLoadingAction(action,element, page):
             raise TimeoutError(f"Still loading after {timeout}s")
         await asyncio.sleep(0.25)
 
+# the boxes whose value can be the text of a cell: not the tick boxes, radios and buttons a row or a header carries
+TEXT_BOXES = ("textarea:visible, input:visible:not([type=checkbox]):not([type=radio]):not([type=button])"
+              ":not([type=submit]):not([type=reset]):not([type=image]):not([type=file])")
+
+
+async def _value_box(element):
+    """The box whose value confirm text reads: the element itself, or the text box inside an element that shows
+    no text of its own (a grid cell being edited). None: read the element's text."""
+    if await element.evaluate("e => e.tagName === 'INPUT' || e.tagName === 'TEXTAREA'"):
+        return element
+    if (await element.inner_text()).strip():
+        return None
+    boxes = element.locator(TEXT_BOXES)
+    return boxes.first if await boxes.count() else None
+
+
 async def confirmTextAction(page, dictionaryContext, action, element):
     found = False
     logger.info(f"confirmTextAction - element: {element} - action: {action}")
@@ -561,9 +577,15 @@ async def confirmTextAction(page, dictionaryContext, action, element):
     if "DICT." in contains:
         strippedValue = contains.replace("DICT.", "").strip()
         contains = dictionaryContext.get(strippedValue)
+    case_sensitive = action.get("caseSensitive", True)
     for _ in range(10):
         try:
-            await expect(element).to_contain_text(contains)
+            box = await _value_box(element)  # asked each time: the page may still be drawing the cell
+            if box is None:
+                await expect(element).to_contain_text(contains, ignore_case=not case_sensitive)
+            else:  # "contains", as for text, not the whole value
+                flags = 0 if case_sensitive else re.IGNORECASE
+                await expect(box).to_have_value(re.compile(re.escape(contains), flags))
             found = True
             break
         except Exception as e:
