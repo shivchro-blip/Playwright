@@ -28,6 +28,34 @@ python tools\compact_html.py page.html --keep-chrome      # keep the header, nav
 
 Copy the form (or the popup's `modal-content`), not the whole page, to get the smallest result.
 
+## `html_to_step.py`: the test step for a page, from its HTML
+
+Give it a page's HTML (the whole page or the `compact_html.py` result) and it finds which page object it is and writes
+the step with the fields that are on that HTML. Run it with the project's Python (it uses Playwright, with JavaScript
+and the network off, to look each field's locator up in the HTML the same way a run does):
+
+```powershell
+Get-Clipboard -Raw | .venv\Scripts\python tools\html_to_step.py -
+.venv\Scripts\python tools\html_to_step.py page.html                 # reads a file and copies the step
+.venv\Scripts\python tools\html_to_step.py page.html --system LEAP   # default: suiteConfig's systemConfig
+.venv\Scripts\python tools\html_to_step.py page.html --page applicantInfoQuestionsPage   # skip the search
+```
+
+It prints the step, for example:
+
+```json
+{ "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "AppInfoQuestion3": null, "saveAndContinue": "click" } }
+```
+
+- The page is the one whose `titleContains` is in the HTML's title; with none, the one with the most fields found.
+- A field gets `null` (its `autoGen` gives the value) and the page's submit button gets `"click"`. A field with no
+  `autoGen` also gets `null` and is listed: put its value in the step.
+- Left out, and listed under the step: fields that are not on this HTML, fields that are there but hidden (they
+  appear after another answer), a second field for the same control or the same radio question, and the page's
+  controls that have no field in the page object yet (add them to the POM to fill them).
+
+The step only lists fields the page object already has; it never makes up locators.
+
 ## `capture_pages.py`: capture an application page by page, with no HTML to copy
 
 For a long flow (an application with many "Save & Continue" pages). Instead of copying each page's HTML out of the
