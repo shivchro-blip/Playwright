@@ -663,3 +663,19 @@ def test_a_kendo_uploads_hidden_input_is_held_by_its_component_and_position():
                                              "autoGen": "document", "index": "0"}
     assert fields["DocumentsUpload2"].cfg["index"] == "1"
     assert fields["File"].cfg == {"locator": "[formcontrolname='file']", "type": "document", "autoGen": "document"}
+
+
+def test_radios_outside_any_container_are_one_question_clicked_through_their_own_labels():
+    d = hp.build("""<label class="required">Do you have an interest?</label>
+        <div><input type="radio" id="Q3_yes" name="Q3" value="Yes"><label for="Q3_yes">Yes</label></div>
+        <div><input type="radio" id="Q3_no" name="Q3" value="No"><label for="Q3_no">No</label></div>
+        <div><input type="radio" name="Size" value="S"><input type="radio" name="Size" value="L"></div>
+        <button type="submit">Save &amp; Continue</button>""")
+    fields = by_name(d)
+    assert fields["DoYouHaveAnInterest_Yes"].cfg == {"locator": "label[for='Q3_yes']", "type": "click"}
+    assert fields["DoYouHaveAnInterest_No"].cfg == {"locator": "label[for='Q3_no']", "type": "click"}
+    assert fields["DoYouHaveAnInterest_No"].kind == "choice" and fields["DoYouHaveAnInterest_No"].group == \
+        fields["DoYouHaveAnInterest_Yes"].group
+    sizes = [f.cfg["locator"] for f in d.fields if "Size" in f.cfg["locator"]]
+    assert sizes == ["input[type='radio'][name='Size'][value='S']", "input[type='radio'][name='Size'][value='L']"]
+    assert d.form_data()["DoYouHaveAnInterest_No"] == "click" and "DoYouHaveAnInterest_Yes" not in d.form_data()

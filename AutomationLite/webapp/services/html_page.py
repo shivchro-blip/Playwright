@@ -415,7 +415,9 @@ class _Builder:
             if self.typed_dropdown(ctl):  # a ComboBox / AutoComplete / MultiSelect box: read in widgets()
                 continue
             c = _container(ctl, self.attr)
-            groups.setdefault(id(c) if c is not None else id(ctl), (c, []))[1].append(ctl)
+            loose_radio = c is None and (ctl.attrs.get("type") or "").lower() == "radio" and ctl.attrs.get("name")
+            key = id(c) if c is not None else ("radio", ctl.attrs["name"]) if loose_radio else id(ctl)
+            groups.setdefault(key, (c, []))[1].append(ctl)
         for container, ctls in groups.values():
             self.container(container, ctls)
         self.grids()
@@ -467,6 +469,14 @@ class _Builder:
             return
         labs = [self.labels_for.get(r.attrs.get("id", "")) for r in radios]
         shown = [(lab.text() if lab else "") for lab in labs]
+        if container is None:  # no container to hold: each option by its own label, else by its value
+            asked = [lab for lab in self.order if self.next_box.get(id(lab)) is radios[0]]
+            if asked and not question:
+                question = asked[-1].text()
+                base = pascal(question, 40) or base
+                required = required or p["required_class"] in asked[-1].classes()
+            self.loose_radios(radios, labs, shown, base, question, required, hidden)
+            return
         yes = [i for i, (lab, t) in enumerate(zip(labs, shown))
                if (yes_for and lab is not None and lab.attrs.get("for", "").startswith(yes_for))
                or (not yes_for and t.lower() == "yes")]
@@ -499,6 +509,21 @@ class _Builder:
                 sel = f"label:text-is('{_q(text)}')"
             self.add(FieldDraft(self.unique(f"{base}_{option}"), {"locator": f"{loc} {sel}", "type": "click"},
                                 text or option, "option", required, hidden, base, text))
+
+    def loose_radios(self, radios, labs, shown, base, question, required, hidden) -> None:
+        for r, lab, text in zip(radios, labs, shown):
+            rid, value = r.attrs.get("id", ""), r.attrs.get("value", "")
+            if lab is not None and rid and not self.generated(rid):
+                loc = f"label[for='{_q(rid)}']"
+            elif value and r.attrs.get("name") and not self.generated(r.attrs["name"]):
+                loc = f"input[type='radio'][name='{_q(r.attrs['name'])}'][value='{_q(value)}']"
+            else:
+                self.skipped += 1
+                continue
+            option = pascal(text, 30) or pascal(value, 30) or "Option"
+            kind = "choice" if text.lower() in ("yes", "no") and len(radios) == 2 else "option"
+            self.add(FieldDraft(self.unique(f"{base}_{option}"), {"locator": loc, "type": "click"},
+                                question or text or option, kind, required, hidden, base, text or value))
 
     def uploads(self, files, texts, container, question, required, hidden) -> None:
         up = self.profile["upload"]

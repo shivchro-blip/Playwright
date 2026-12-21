@@ -174,6 +174,16 @@ Rename and Tidy each ask you to **Preview** first: it lists the files that would
 
 Tick **Add** for the fields to put on the open page and **Step** for the fields in the first step; the names can be changed, and the steps follow. **Add steps to the open test** appends the first step and the common action that moves on to the test case you have open (save the page first, so the step can find it). Everything the builder could not decide is listed above the fields: required fields no rule fits, a list with Add New links, a page without buttons.
 
+**What the pages already have.** Build also compares the fields with every page of the system, in headless Chromium with JavaScript and the network off: a page's field is the same as a built one when its locator finds the same element in the pasted HTML, however either is written (`#id`, `label[for=...]`, a long `nth-child` path; a label counts as the control it labels). Then:
+
+- A field the open page already has is marked **existing** with its name (`on applicantInfoQuestionsPage as AppInfoQuestion3`): it is not added again, and the steps use its name and its own value (a click, or `null` when its autoGen gives the value). Only the new fields are ticked to **Add**; a new field whose name is taken gets a number.
+- When the HTML is another page (its title, else the most fields found), a line says so with **Open <page>**: it opens that page and builds again there.
+- The page's fields that are on the HTML but were not built from it (a Save & Continue the page already has, for example) are listed under **Also on <page> and in this HTML**, ticked for the step when they move on: the step then ends by clicking it instead of the common action.
+- A field that is also on other pages says `also on <page>.<field>` (a candidate for a shared component).
+- An existing field that holds its element by its place in the page (`nth-child`, a long `>` chain, an indexed XPath), when the HTML gives a sturdier locator, offers **Replace its locator** (off): ticked, the field keeps its name and settings and gets the new locator, so no test changes.
+
+**From a test case.** **From HTML** in the test case's Steps does it all from there: paste and Build, check the **Page** it found (or pick **New page...** with a folder and name), then **Add step to this test**. The step is added with the page's existing fields and the new ones are added to that page (opened in Pages, not saved): Save the page and then the test.
+
 How a site is built is a profile of data, not code. The built-in **OPA** (Oracle Policy Automation) profile (`data-attributeid`, `boolRadioY_`, `label.radio_label`, `hasDatepicker`, `fileUpload_button`) is used when the HTML looks like that site; change it, or add one for another site, in `Data/pageConventions.json`:
 
 ```json

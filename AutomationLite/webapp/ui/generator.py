@@ -507,6 +507,11 @@ class TestEditor:
                               on_click=lambda: open_intent_dialog(self)) \
                         .props('data-testid="intent-open"').classes("any-btn is-32") \
                         .tooltip("Write steps in your own words; they become steps on the pages' real fields")
+                    ui.button("From HTML", icon=icon("sparkles"), color=None,
+                              on_click=lambda: open_html_page(self.gen.pages, for_test=True)) \
+                        .props('data-testid="html-open-test"').classes("any-btn is-32") \
+                        .tooltip("Paste a page's HTML: the step is added with the page's existing fields, "
+                                 "and the new ones are added to that page")
             if not self.steps:
                 ui.label("No steps yet.").classes("any-muted text-sm")
             for i, step in enumerate(self.steps):
