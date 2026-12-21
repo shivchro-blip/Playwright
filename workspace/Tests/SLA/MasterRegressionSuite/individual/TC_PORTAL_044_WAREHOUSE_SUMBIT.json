@@ -5,7 +5,7 @@
       "system": "SLA",
       "env": "dev",
       "module": "Individual",
-      "tags": [ "all", "portal", "individual", "TC_PORTAL_044_WAREHOUSE_SUMBIT" ],
+      "tags": [ "all", "smoke", "TC_PORTAL_044_WAREHOUSE_SUMBIT" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBE",

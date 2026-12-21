@@ -1,11 +1,11 @@
 {
   "testCases": [
     {
-      "testCaseID": "TC_PORTAL_034_PLENARYMISCELLANEOUS",
+      "testCaseID": "TC_PORTAL_034_PLENARYMISCELLANEOUS_SUMBIT",
       "system": "SLA",
       "env": "dev",
       "module": "Individual",
-      "tags": [ "all", "portal", "individual", "TC_PORTAL_034_PLENARYMISCELLANEOUS" ],
+      "tags": [ "all", "smoke", "TC_PORTAL_034_PLENARYMISCELLANEOUS_SUMBIT" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBE",
