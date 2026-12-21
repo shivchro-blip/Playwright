@@ -1,13 +1,15 @@
 {
+  "titleLocator": ".page-header",
+  "titleContains": "Personal Questionnaire",
   "errorLocators": [ "label.error" ],
-  "errorContains": [ "is required", "must be validated", "Must show at least 5 years of history."],
+  "errorContains": [ "is required", "must be validated", "Must show at least 5 years of history." ],
   "fields": {
-    "Personal_Questionnaire.principalInfo[0].personalInfo.usCitizen_yes": {
+    "usCitizenYes": {
       "locator": "label[for='Personal_Questionnaire.principalInfo[0].personalInfo.usCitizen_yes']",
       "type": "button",
       "autoGen": "click"
     },
-    "Personal_Questionnaire.principalInfo[0].personalInfo.married_no": {
+    "marriedNo": {
       "locator": "label[for='Personal_Questionnaire.principalInfo[0].personalInfo.married_no']",
       "type": "button",
       "autoGen": "click"
@@ -25,7 +27,7 @@
     "position": {
       "locator": "select[name='Personal_Questionnaire.principalInfo[0].position.positionId']",
       "type": "select",
-      "autoGen": "recordtype"
+      "autoGen": "principalTitle"
     },
     "residencyFrom": {
       "locator": "input[name='Personal_Questionnaire.principalInfo[0].residencyHistory.items[0].from']",
@@ -199,18 +201,8 @@
       "type": "button",
       "autoGen": "click"
     },
-    "hasSpouseRelationship": {
-      "locator": "label[for='']",
-      "type": "button",
-      "autoGen": "click"
-    },
     "hasPrincipalConvicted": {
       "locator": "label[for='Personal_Questionnaire.principalInfo[0].criminal.hasPrincipalConvicted_no']",
-      "type": "button",
-      "autoGen": "click"
-    },
-    "hasSpouseConvicted": {
-      "locator": "label[for='']",
       "type": "button",
       "autoGen": "click"
     },
@@ -219,18 +211,8 @@
       "type": "button",
       "autoGen": "click"
     },
-    "hasSpouseDrivingIntoxicated": {
-      "locator": "label[for='']",
-      "type": "button",
-      "autoGen": "click"
-    },
     "hasPrincipalConvictionsReported": {
       "locator": "label[for='Personal_Questionnaire.principalInfo[0].criminal.hasPrincipalConvictionsReported_no']",
-      "type": "button",
-      "autoGen": "click"
-    },
-    "hasSpouseConvictionsReported": {
-      "locator": "label[for='']",
       "type": "button",
       "autoGen": "click"
     },
@@ -239,18 +221,12 @@
       "type": "button",
       "autoGen": "click"
     },
-    "hasSpouseArrests": {
-      "locator": "label[for='']",
-      "type": "button",
-      "autoGen": "click"
-    },
-
-    "Personal_Questionnaire.principalInfo[0].personalInfo.usCitizen_yes2": {
+    "usCitizenYes2": {
       "locator": "label[for='Personal_Questionnaire.principalInfo[1].personalInfo.usCitizen_yes']",
       "type": "button",
       "autoGen": "click"
     },
-    "Personal_Questionnaire.principalInfo[0].personalInfo.married_no2": {
+    "marriedNo2": {
       "locator": "label[for='Personal_Questionnaire.principalInfo[1].personalInfo.married_no']",
       "type": "button",
       "autoGen": "click"
@@ -268,7 +244,7 @@
     "position2": {
       "locator": "select[name='Personal_Questionnaire.principalInfo[1].position.positionId']",
       "type": "select",
-      "autoGen": "recordtype"
+      "autoGen": "principalTitle"
     },
     "residencyFrom2": {
       "locator": "input[name='Personal_Questionnaire.principalInfo[1].residencyHistory.items[0].from']",
@@ -442,18 +418,8 @@
       "type": "button",
       "autoGen": "click"
     },
-    "hasSpouseRelationship2": {
-      "locator": "label[for='']",
-      "type": "button",
-      "autoGen": "click"
-    },
     "hasPrincipalConvicted2": {
       "locator": "label[for='Personal_Questionnaire.principalInfo[1].criminal.hasPrincipalConvicted_no']",
-      "type": "button",
-      "autoGen": "click"
-    },
-    "hasSpouseConvicted2": {
-      "locator": "label[for='']",
       "type": "button",
       "autoGen": "click"
     },
@@ -462,18 +428,8 @@
       "type": "button",
       "autoGen": "click"
     },
-    "hasSpouseDrivingIntoxicated2": {
-      "locator": "label[for='']",
-      "type": "button",
-      "autoGen": "click"
-    },
     "hasPrincipalConvictionsReported2": {
       "locator": "label[for='Personal_Questionnaire.principalInfo[1].criminal.hasPrincipalConvictionsReported_no']",
-      "type": "button",
-      "autoGen": "click"
-    },
-    "hasSpouseConvictionsReported2": {
-      "locator": "label[for='']",
       "type": "button",
       "autoGen": "click"
     },
@@ -482,18 +438,12 @@
       "type": "button",
       "autoGen": "click"
     },
-    "hasSpouseArrests2": {
-      "locator": "label[for='']",
-      "type": "button",
-      "autoGen": "click"
-    },
-
-    "Personal_Questionnaire.principalInfo[0].personalInfo.usCitizen_yes3": {
+    "usCitizenYes3": {
       "locator": "label[for='Personal_Questionnaire.principalInfo[2].personalInfo.usCitizen_yes']",
       "type": "button",
       "autoGen": "click"
     },
-    "Personal_Questionnaire.principalInfo[0].personalInfo.married_no3": {
+    "marriedNo3": {
       "locator": "label[for='Personal_Questionnaire.principalInfo[2].personalInfo.married_no']",
       "type": "button",
       "autoGen": "click"
@@ -511,7 +461,7 @@
     "position3": {
       "locator": "select[name='Personal_Questionnaire.principalInfo[2].position.positionId']",
       "type": "select",
-      "autoGen": "recordtype"
+      "autoGen": "principalTitle"
     },
     "residencyFrom3": {
       "locator": "input[name='Personal_Questionnaire.principalInfo[2].residencyHistory.items[0].from']",
@@ -685,18 +635,8 @@
       "type": "button",
       "autoGen": "click"
     },
-    "hasSpouseRelationship3": {
-      "locator": "label[for='']",
-      "type": "button",
-      "autoGen": "click"
-    },
     "hasPrincipalConvicted3": {
       "locator": "label[for='Personal_Questionnaire.principalInfo[2].criminal.hasPrincipalConvicted_no']",
-      "type": "button",
-      "autoGen": "click"
-    },
-    "hasSpouseConvicted3": {
-      "locator": "label[for='']",
       "type": "button",
       "autoGen": "click"
     },
@@ -705,18 +645,8 @@
       "type": "button",
       "autoGen": "click"
     },
-    "hasSpouseDrivingIntoxicated3": {
-      "locator": "label[for='']",
-      "type": "button",
-      "autoGen": "click"
-    },
     "hasPrincipalConvictionsReported3": {
       "locator": "label[for='Personal_Questionnaire.principalInfo[2].criminal.hasPrincipalConvictionsReported_no']",
-      "type": "button",
-      "autoGen": "click"
-    },
-    "hasSpouseConvictionsReported3": {
-      "locator": "label[for='']",
       "type": "button",
       "autoGen": "click"
     },
@@ -725,12 +655,6 @@
       "type": "button",
       "autoGen": "click"
     },
-    "hasSpouseArrests3": {
-      "locator": "label[for='']",
-      "type": "button",
-      "autoGen": "click"
-    },
-
     "saveAndContinue": {
       "locator": "id=saveAndContinueBtn",
       "type": "button",
