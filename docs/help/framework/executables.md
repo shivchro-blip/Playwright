@@ -242,6 +242,8 @@ When no regex is used, the executor applies some system-specific cleanup:
 **Purpose:** Assert element contains a text value (supports `DICT.*` token).
 
 ### Behavior
+- reads a text box's value: the element itself, or the box inside an element that shows no text (a grid cell being edited). Otherwise reads the element's text
+- case sensitive unless the action has `"caseSensitive": false`
 - 10 attempts
 - warns on failures; fails hard at end
 
