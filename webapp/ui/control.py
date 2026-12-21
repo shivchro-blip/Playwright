@@ -9,7 +9,7 @@ from nicegui import run as nrun
 from nicegui import ui
 
 from webapp.services.env_config import LEVELS
-from webapp.services.list_views import ALL_FOLDERS, folder_choices, folder_of, in_folder, visible_tags
+from webapp.services.list_views import ALL_FOLDERS, folder_choices, folder_of, in_folder
 from webapp.services.run_manager import Run, RunConfig
 from webapp.auth import audit, guard
 from webapp.state import services
@@ -191,7 +191,7 @@ class ControlPanel:
                 tags = self.catalog.tags_for(_split(cfg["runTags"]), system)
                 with field("Tags", "sel-tags"):
                     self.tags_select = self._select(
-                        sorted(set(self.catalog.picker_tags()) | set(tags), key=str.casefold), tags, "sel-tags",
+                        sorted(set(self.catalog.all_tags()) | set(tags), key=str.casefold), tags, "sel-tags",
                         multiple=True, with_input=True, new_value_mode="add-unique", clearable=True,
                         on_change=self._on_tags_change,
                     ).classes("any-multi")
@@ -395,7 +395,7 @@ class ControlPanel:
             if self.show_selected_only and id(t) not in selected:
                 continue
             name, code = split_test_id(t.test_id)
-            shown_tags = visible_tags(t.test_id, t.tags)
+            shown_tags = list(t.tags)
             rows.append({"key": i, "run": id(t) in checked, "match": id(t) in selected, "test_id": t.test_id,
                          "name": name, "code": code, "description": t.description, "tag_list": shown_tags,
                          "tags": ", ".join(shown_tags), "file": t.file, "steps": t.steps})
@@ -782,7 +782,7 @@ class ControlPanel:
         current = self.tags_select.value or []
         if system_changed:  # tags of the previous system (e.g. GOOGLE) don't carry over
             current = self.catalog.tags_for(current, self.system_select.value)
-        self.tags_select.set_options(sorted(set(self.catalog.picker_tags()) | set(current), key=str.casefold),
+        self.tags_select.set_options(sorted(set(self.catalog.all_tags()) | set(current), key=str.casefold),
                                      value=current)
         self.tests_view.refresh()
 

@@ -63,7 +63,7 @@ def restore(c, item):
     c.env_select.value = cfg.env
     c._sync_compare()
     c.compare_select.value = item["also"]
-    c.tags_select.set_options(sorted(set(c.catalog.picker_tags()) | set(cfg.tags)), value=cfg.tags)
+    c.tags_select.set_options(sorted(set(c.catalog.all_tags()) | set(cfg.tags)), value=cfg.tags)
     c.browsers_select.value = cfg.browsers
     c._sync_runners()
     c.runner_select.value = cfg.runner

@@ -22,7 +22,7 @@ from webapp.services.refactor import Plan, Refactor, RefactorError, apply_plan
 from webapp.services.tidy import analyze as tidy_analyze, build_plan as tidy_plan
 from webapp.services.usage import Usage, UsageIndex
 from webapp.services.field_groups import choice_groups, fields_to_add, split_option
-from webapp.services.list_views import ALL_FOLDERS, folder_choices, folder_of, in_folder, visible_tags
+from webapp.services.list_views import ALL_FOLDERS, folder_choices, folder_of, in_folder
 from webapp.services.pom_service import FIELD_TYPES, PAGE_KEYS
 from webapp.services.test_case_service import STEP_KINDS
 from webapp.auth import audit, guard
@@ -229,7 +229,7 @@ class TestEditor:
             if not in_folder(folder_of(r.file), self.folder):
                 continue
             name, code = split_test_id(r.test_id)
-            shown_tags = visible_tags(r.test_id, r.tags)
+            shown_tags = list(r.tags)
             rows.append({"key": f"{r.file}#{r.index}", "file": r.file, "index": r.index, "test_id": r.test_id,
                          "name": name, "code": code, "description": r.description, "tag_list": shown_tags,
                          "tags": ", ".join(shown_tags), "steps": r.steps, "dup": r.duplicate})
