@@ -9,7 +9,7 @@ from nicegui import run as nrun
 from nicegui import ui
 
 from webapp.services.env_config import LEVELS
-from webapp.services.list_views import ALL_FOLDERS, folder_choices, folder_of, in_folder
+from webapp.services.list_views import ALL_FOLDERS, folder_choices, folder_of, in_folder, visible_tags
 from webapp.services.run_manager import Run, RunConfig
 from webapp.auth import audit, guard
 from webapp.state import services
@@ -395,7 +395,7 @@ class ControlPanel:
             if self.show_selected_only and id(t) not in selected:
                 continue
             name, code = split_test_id(t.test_id)
-            shown_tags = list(t.tags)
+            shown_tags = visible_tags(t.test_id, t.tags)
             rows.append({"key": i, "run": id(t) in checked, "match": id(t) in selected, "test_id": t.test_id,
                          "name": name, "code": code, "description": t.description, "tag_list": shown_tags,
                          "tags": ", ".join(shown_tags), "file": t.file, "steps": t.steps})

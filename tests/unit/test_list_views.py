@@ -1,7 +1,8 @@
 """The folder filter and the tags worth showing, and what the catalog and the test list now carry."""
 import json
 
-from webapp.services.list_views import ALL_FOLDERS, NO_FOLDER, folder_choices, folder_of, in_folder, picker_tags
+from webapp.services.list_views import ALL_FOLDERS, NO_FOLDER, folder_choices, folder_of, in_folder, picker_tags, \
+    visible_tags
 from webapp.services.test_case_service import TestCaseService
 from webapp.services.test_catalog import TestCatalogService
 from webapp.services.pom_service import PomService
@@ -22,6 +23,11 @@ def test_in_folder():
     assert in_folder("A", ALL_FOLDERS) and in_folder("", ALL_FOLDERS)
     assert in_folder("A", "A") and not in_folder("B", "A")
     assert in_folder("", NO_FOLDER) and not in_folder("A", NO_FOLDER)
+
+
+def test_a_tag_equal_to_the_tests_own_id_is_not_shown():
+    assert visible_tags("TC_1", ["SYS", "TC_1", "smoke"]) == ["SYS", "smoke"]
+    assert visible_tags("TC_1", ["tc_1"]) == [] and visible_tags("TC_1", ["TC_10"]) == ["TC_10"]
 
 
 def test_the_picker_drops_only_tags_that_are_just_one_tests_id():
