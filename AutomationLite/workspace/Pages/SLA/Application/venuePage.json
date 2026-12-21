@@ -44,8 +44,7 @@
       "autoGen": "click"
     },
     "venue.VenueQ10": {
-      "name": "*Name of Place where Event",
-      "role": "textbox",
+      "locator": "input[name='Venue.VenueQ10']",
       "type": "text",
       "autoGen": "name"
     },
@@ -68,7 +67,7 @@
     "liquirAuthlicensenum": {
       "locator": "input[name='Venue.VenueLicNum1']",
       "type": "text",
-      "autoGen": "aeb_cardNum"
+      "autoGen": "getIntBetween(10000000000000, 99999999999999)"
     },
     "telephoneNumber": {
       "locator": "input[name='Venue.VenuePhoneN']",
