@@ -5,7 +5,7 @@
       "system": "SLA",
       "env": "dev",
       "module": "Individual",
-      "tags": [ "all", "portal", "individual", "TC_PORTAL_013_DRUGSTORE_SUMBIT" ],
+      "tags": [ "all", "smoke", "TC_PORTAL_013_DRUGSTORE_SUMBIT" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBE",
@@ -25,7 +25,7 @@
       "system": "LEAP",
       "env": "dev",
       "module": "Individual",
-      "tags": [ "all", "portal", "subIndividual", "TC_PORTAL_013_DRUGSTORE_SUMBIT" ],
+      "tags": [ "all", "subIndividual", "TC_PORTAL_013_DRUGSTORE_LEAP_APPROVAL" ],
       "steps": [
         { "commonAction": "LeapApproval" }
       ]

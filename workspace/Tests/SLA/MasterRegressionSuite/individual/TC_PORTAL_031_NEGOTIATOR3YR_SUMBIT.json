@@ -1,11 +1,11 @@
 {
   "testCases": [
     {
-      "testCaseID": "TC_PORTAL_031_NEGOTIATOR3YR",
+      "testCaseID": "TC_PORTAL_031_NEGOTIATOR3YR_SUMBIT",
       "system": "SLA",
       "env": "dev",
       "module": "Individual",
-      "tags": [ "all", "portal", "individual", "TC_PORTAL_031_NEGOTIATOR3YR" ],
+      "tags": [ "all", "smoke", "TC_PORTAL_031_NEGOTIATOR3YR_SUMBIT" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBE",

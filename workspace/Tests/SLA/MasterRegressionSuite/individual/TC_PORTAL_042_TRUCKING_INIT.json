@@ -5,7 +5,7 @@
 			"system": "SLA",
 			"env": "dev",
 			"module": "Individual",
-			"tags": [ "all", "portal", "individual", "TC_PORTAL_042_TRUCKING_INIT" ],
+			"tags": [ "all", "smoke", "TC_PORTAL_042_TRUCKING_INIT" ],
 			"steps": [
 				{
 					"commonAction": "startApplicationNYBE",
@@ -27,7 +27,7 @@
 			"system": "LEAP",
 			"env": "dev",
 			"module": "Individual > Leap",
-			"tags": [ "all", "portal", "subIndividual", "TC_PORTAL_042_TRUCKING_INIT-LeapApproval" ],
+			"tags": [ "all", "subIndividual", "TC_PORTAL_042_TRUCKING_INIT-LeapApproval" ],
 			"steps": [
 
 				{ "commonAction": "LeapApproval" }

@@ -5,7 +5,7 @@
       "system": "SLA",
       "env": "qa",
       "module": "Individual",
-      "tags": [ "all", "portal", "individual", "TC_PORTAL_017_FLEETCOMPANY_INIT_MAIN" ],
+      "tags": [ "all", "smoke", "TC_PORTAL_017_FLEETCOMPANY_INIT_MAIN" ],
       "steps": [
         {
           "testCase": "TC_PORTAL_CLAIM_LICENSE_WHOLESALE_BEER_BEER_MAIN"
@@ -20,7 +20,7 @@
       "system": "SLA",
       "env": "dev",
       "module": "Individual",
-      "tags": [ "all", "portal", "subIndividual", "TC_PORTAL_017_FLEETCOMPANY_INIT" ],
+      "tags": [ "all", "subIndividual", "TC_PORTAL_017_FLEETCOMPANY_INIT" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBEBase",

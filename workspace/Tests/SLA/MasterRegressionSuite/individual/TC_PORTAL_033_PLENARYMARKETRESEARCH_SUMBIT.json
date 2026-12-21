@@ -1,11 +1,11 @@
 {
   "testCases": [
     {
-      "testCaseID": "TC_PORTAL_033_PLENARYMARKETRESEARCH",
+      "testCaseID": "TC_PORTAL_033_PLENARYMARKETRESEARCH_SUMBIT",
       "system": "SLA",
       "env": "dev",
       "module": "Individual",
-      "tags": [ "all", "portal", "individual", "TC_PORTAL_033_PLENARYMARKETRESEARCH" ],
+      "tags": [ "all", "smoke", "TC_PORTAL_033_PLENARYMARKETRESEARCH_SUMBIT" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBE",

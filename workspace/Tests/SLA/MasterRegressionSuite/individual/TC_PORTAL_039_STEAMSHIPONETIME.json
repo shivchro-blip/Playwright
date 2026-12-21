@@ -1,11 +1,11 @@
 {
   "testCases": [
     {
-      "testCaseID": "TC_PORTAL_039_STEAMSHIPONETIME_SUMBIT",
+      "testCaseID": "TC_PORTAL_039_STEAMSHIPONETIME",
       "system": "SLA",
       "env": "dev",
       "module": "Individual",
-      "tags": [ "all", "portal", "individual", "TC_PORTAL_039_STEAMSHIPONETIME_SUMBIT" ],
+      "tags": [ "all", "smoke", "TC_PORTAL_039_STEAMSHIPONETIME" ],
       "steps": [
         {
           "screen": "NYBEDashboard",
