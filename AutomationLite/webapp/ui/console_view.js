@@ -52,11 +52,13 @@ export default {
         </label>
         <label class="any-ct-field any-ct-find"><span class="any-ct-sr">Find in the console</span>
           <input type="search" v-model="query" placeholder="Find" autocomplete="off" aria-label="Find in the console"
-                 @keydown.enter.prevent="step($event.shiftKey ? -1 : 1)" />
+                 @keydown.enter.prevent="step($event.shiftKey ? -1 : 1)" @keydown.esc.prevent="clearSearch" />
         </label>
+        <button v-if="query.trim()" type="button" class="any-ct-btn" aria-label="Clear console search" @click="clearSearch">Clear</button>
         <span class="any-ct-count" role="status">{{ countLabel }}</span>
         <button type="button" class="any-ct-btn" aria-label="Previous match" :disabled="!matches.length" @click="step(-1)">&#8593;</button>
         <button type="button" class="any-ct-btn" aria-label="Next match" :disabled="!matches.length" @click="step(1)">&#8595;</button>
+        <button type="button" class="any-ct-btn" :disabled="!query.trim()" :aria-pressed="matchesOnly ? 'true' : 'false'" @click="matchesOnly = !matchesOnly">Matches only</button>
         <button type="button" class="any-ct-btn" :aria-pressed="wrap ? 'true' : 'false'" @click="wrap = !wrap">Wrap lines</button>
         <button type="button" class="any-ct-btn" @click="copy">{{ copied || 'Copy' }}</button>
         <span v-if="hiddenCount" class="any-ct-hidden">{{ hiddenCount }} lines hidden by the filter</span>
@@ -73,12 +75,13 @@ export default {
     maxLines: { type: Number, default: 1500 },
   },
   data() {
-    return { items: [], nextId: 0, pinned: true, isActive: this.active, level: "all", query: "", wrap: false, hit: -1, unseen: 0, copied: "" };
+    return { items: [], nextId: 0, pinned: true, isActive: this.active, level: "all", query: "", matchesOnly: false, wrap: false, hit: -1, unseen: 0, copied: "" };
   },
   computed: {
     visible() {
       const min = this.level === "error" ? 2 : this.level === "warn" ? 1 : 0;
-      return min ? this.items.filter((i) => i.sev >= min) : this.items;
+      const q = this.matchesOnly ? this.query.trim().toLowerCase() : "";
+      return this.items.filter((i) => i.sev >= min && (!q || i.plain.toLowerCase().includes(q)));
     },
     matches() {
       const q = this.query.trim().toLowerCase();
@@ -98,12 +101,19 @@ export default {
     active(value) { this.isActive = value; },
     query() { this.hit = this.matches.length ? 0 : -1; this.$nextTick(this.showHit); },
     level() { this.hit = this.matches.length ? 0 : -1; },
+    matchesOnly() { this.hit = this.matches.length ? 0 : -1; this.$nextTick(this.showHit); },
   },
   methods: {
+    clearSearch() {
+      this.query = "";
+      this.matchesOnly = false;
+      this.hit = -1;
+    },
     push(lines) {
       const atBottom = this.pinned;
       for (const text of lines) this.items.push({ id: this.nextId++, ...parse(String(text)) });
       if (this.items.length > this.maxLines) this.items.splice(0, this.items.length - this.maxLines);
+      if (this.hit < 0 && this.matches.length) this.hit = 0;
       if (atBottom) this.$nextTick(this.scrollToBottom);
       else this.unseen += lines.length;
     },
