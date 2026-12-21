@@ -12,8 +12,8 @@
           "override": "NYBESearchApplications|searchBox|Aircraft Permit (Three Years)"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "applicantInfoQuestionsPage" },
-        { "screen": "corporateInformationPage" },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "AppInfoQuestion3": null, "saveAndContinue": "click" } },
+        { "screen": "corporateInformationPage", "formData": { "corpInfoQ2": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" },
         { "commonAction": "saveAppIdFromDash" }
