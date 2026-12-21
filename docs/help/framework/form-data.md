@@ -111,6 +111,7 @@ Keys must be unique in JSON, so add pipe suffixes to use a field more than once 
 | `fields.<name>.role` / `name` | Locate by ARIA role and name instead of a CSS locator. |
 | `fields.<name>.waitForNewTab` | The action opens a new tab; continue there. |
 | `fields.<name>.typeKeys` | `true`: type the value key by key instead of filling it at once. For boxes whose page only reacts to key presses, such as an SSN split over three boxes that is combined on `keyup` (with `fill`, Save says the field is required). |
+| `fields.<name>.all` | `true`, on a `fileChooserDocument` field: upload the file through every visible button the locator finds, not only the first (each document row of an upload table, whatever the rows are called). |
 | `fields.<name>.indexed` | `true`: a step `index` replaces this field's `index` (repeated sections). |
 | `fields.<name>.picker` | Locator of the button that opens the calendar, for `datepicker` fields. |
 

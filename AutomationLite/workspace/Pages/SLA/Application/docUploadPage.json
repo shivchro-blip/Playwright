@@ -21,9 +21,10 @@
       "index": "0"
     },
     "requiredDocs": {
-      "locator": "button[id='Miscellaneous Document_AddButton']",
+      "locator": "button[id$='_AddButton']:not([id='documentType_File_AddButton'])",
       "type": "fileChooserDocument",
-      "autoGen": "document"
+      "autoGen": "document",
+      "all": true
     },
     "correctionDocs": {
       "locator": "button[id='documentType_File_AddButton']",

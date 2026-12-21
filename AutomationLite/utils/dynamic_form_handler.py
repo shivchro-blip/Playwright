@@ -467,6 +467,7 @@ async def generate_action(dictionaryContext, field_name, raw_value, field_config
         auto_gen    = field_config.get("autoGen")
         picker      = field_config.get("picker")
         type_keys   = field_config.get("typeKeys")
+        every       = field_config.get("all")
         required    = field_config.get("required", True)
     else:
         await attach_allure_failure_details(name=f"Generate Action Failure - No Field Config for: {field_name}")
@@ -536,6 +537,7 @@ async def generate_action(dictionaryContext, field_name, raw_value, field_config
         "required":         required,
         **({"picker": picker} if picker else {}),
         **({"typeKeys": True} if type_keys else {}),
+        **({"all": True} if every else {}),
         **({"value": value} if value is not None else {}),
     }
 
@@ -653,7 +655,9 @@ async def execute_actions(page, actions, pomFields, test_data, pageErrorLocators
                     if within:  # actions that look the field up again themselves keep to the same container
                         action.setdefault("within", within)
                     _set_locator_problem(None)
-                    element = await get_element(dictionaryContext, target, scope, locator, role, index, placeholder, contains, name, text,
+                    # a field with "all" acts on every match itself: the first is the one checked as ready
+                    first = 0 if index is None and action.get("all") else index
+                    element = await get_element(dictionaryContext, target, scope, locator, role, first, placeholder, contains, name, text,
                                                 label, nested, hasTextDirty)
                     if element is None and _locator_problem:
                         raise ValueError(f"Field '{target}': {_locator_problem}")

@@ -1,0 +1,58 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Document Upload</title>
+<style>.d-none { display: none; }</style></head>
+<body>
+<h1 class="page-header">Document Upload</h1>
+<table class="table">
+  <thead><tr><th>#</th><th>Document Type</th><th>Upload</th><th>File Name</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>TTB Permit *</td>
+      <td><input id="TTBPermit_File" class="d-none" type="file" name="TTB Permit_File">
+        <button id="TTB Permit_AddButton" type="button" aria-label="Upload Document">+</button>
+        <button id="TTB Permit_DeleteButton" class="d-none" type="button" aria-label="Delete">x</button></td>
+      <td><p class="m-0"></p></td></tr>
+    <tr><td>2</td><td>Miscellaneous Document</td>
+      <td><input id="MiscellaneousDocument_File" class="d-none" type="file" name="Miscellaneous Document_File">
+        <button id="Miscellaneous Document_AddButton" type="button" aria-label="Upload Document">+</button>
+        <button id="Miscellaneous Document_DeleteButton" class="d-none" type="button" aria-label="Delete">x</button></td>
+      <td><p class="m-0"></p></td></tr>
+    <tr><td><label for="extraDocumentSelectId">Document Type</label>
+        <select id="extraDocumentSelectId"><option value="AFFIDAVIT">Affidavit</option></select></td>
+      <td><input id="documentType_File" class="d-none" type="file" name="documentType_File">
+        <button id="documentType_File_AddButton" type="button" aria-label="Upload Document">+</button></td></tr>
+  </tbody>
+</table>
+<label class="error d-none" id="error"></label>
+<button id="saveAndContinueBtn" type="submit">Save &amp; Continue</button>
+<div id="log"></div>
+<script>
+  // as the site does: the row's button opens its hidden file input; once a file is in, the button is hidden
+  for (const add of document.querySelectorAll("button[id$='_AddButton']")) {
+    const row = add.closest("tr");
+    const input = row.querySelector("input[type=file]");
+    add.addEventListener("click", () => input.click());
+    input.addEventListener("change", () => {
+      const name = input.files[0] ? input.files[0].name : "";
+      const shown = row.querySelector("p");
+      if (shown) shown.textContent = name;
+      row.dataset.file = name;
+      add.classList.add("d-none");
+      const del = row.querySelector("button[id$='_DeleteButton']");
+      if (del) del.classList.remove("d-none");
+    });
+  }
+  document.getElementById("saveAndContinueBtn").addEventListener("click", () => {
+    const rows = [...document.querySelectorAll("tbody tr")].filter((r) => r.querySelector("p"));
+    const missing = rows.filter((r) => r.cells[1].textContent.includes("*") && !r.dataset.file);
+    const error = document.getElementById("error");
+    if (missing.length) {
+      error.textContent = missing.map((r) => r.cells[1].textContent.replace("*", "").trim()).join(", ") + " is required";
+      error.classList.remove("d-none");
+      return;
+    }
+    const extra = document.querySelector("tbody tr:last-child").dataset.file || "none";
+    document.getElementById("log").textContent = "saved: " + rows.map((r) =>
+      r.cells[1].textContent.replace("*", "").trim() + "=" + r.dataset.file).join("; ") + "; extra=" + extra;
+  });
+</script>
+</body></html>

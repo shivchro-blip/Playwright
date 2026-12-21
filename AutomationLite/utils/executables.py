@@ -373,9 +373,47 @@ async def documentAction(action, page, element):
         await attach_allure_failure_details(page, action=action, name="Document Action Failure")
         await addFail(f"Document upload failed for element {element}: {e}")
 
+
+VISIBLE_IDS = "els => els.map(e => [e.id || '', !!(e.offsetWidth || e.offsetHeight || e.getClientRects().length)])"
+
+
+async def _upload_through(page, button, value):
+    async with page.expect_file_chooser() as fc_info:
+        await button.click()
+        file_chooser = await fc_info.value
+        await page.wait_for_timeout(1000)
+        await file_chooser.set_files(value)
+
+
+async def _upload_to_each(page, action, value):
+    """A field with "all": true: the file goes through every visible button the locator finds (each document row of
+    an upload table, whatever the rows are called). The buttons are read first and held by their id, so a row
+    that changes once its file is in does not move the others."""
+    matches = _root(page, action).locator(action.get("locator"))
+    found = await matches.evaluate_all(VISIBLE_IDS)
+    shown = [(i, eid) for i, (eid, visible) in enumerate(found) if visible]
+    if not shown:
+        raise ValueError(f"no visible element matches {action.get('locator')!r}")
+    ids = [eid for _, eid in shown]
+    for i, eid in shown:
+        if eid and ids.count(eid) == 1:
+            quoted = eid.replace("\\", "\\\\").replace("'", "\\'")
+            button = _root(page, action).locator(f"[id='{quoted}']").first
+        else:
+            button = matches.nth(i)
+        await page.wait_for_timeout(1000)
+        await _upload_through(page, button, value)
+        logger.info(f"fileChooserDocumentAction - uploaded through {eid or f'match {i}'}")
+    return len(shown)
+
+
 async def fileChooserDocumentAction(action, page, element):
     try:
         value = action.get("value", "").replace("\\", "/")
+        if action.get("all"):
+            count = await _upload_to_each(page, action, value)
+            logger.info(f"fileChooserDocumentAction - {count} file(s) set - COMPLETE")
+            return
         logger.info(f"fileChooserDocumentAction - value: {value}")
         locator = action.get("locator")
         logger.info(f"fileChooserDocumentAction - locator: {locator}")
