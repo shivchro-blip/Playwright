@@ -119,7 +119,7 @@
   };
   for (const box of document.querySelectorAll("[role='combobox']")) {
     if (box.tagName === "INPUT") {
-      box.addEventListener("input", () => setTimeout(() => open(box, box.value), 150));
+      box.addEventListener("input", () => { clearTimeout(box.timer); box.timer = setTimeout(() => open(box, box.value), 150); });
     } else {
       box.addEventListener("click", () => (popup && popup.box === box ? close() : open(box)));
     }
