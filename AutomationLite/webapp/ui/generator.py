@@ -260,7 +260,7 @@ class TestEditor:
             table.add_slot("body-cell-file", '<q-td :props="props" class="any-num any-small">{{ props.value }}</q-td>')
             table.add_slot("body-cell-steps", '<q-td :props="props" class="any-num">{{ props.value }}</q-td>')
             table.add_slot("no-data", '<div class="any-muted text-sm">'
-                                      '{{ props.filter ? "No test cases match your search." : ' 
+                                      '{{ props.filter ? "No test cases match your search." : '
                                       '"No test cases for this system yet - use + to create one." }}</div>')
             self.search.bind_value(table, "filter")
             table.on("rowClick", lambda e: self.open(e.args[1]["file"], e.args[1]["index"]))
