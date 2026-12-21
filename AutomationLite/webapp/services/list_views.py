@@ -32,14 +32,8 @@ def in_folder(rel_folder: str, wanted: str) -> bool:
     return (rel_folder or NO_FOLDER) == wanted
 
 
-def visible_tags(test_id: str, tags: Iterable[str]) -> list[str]:
-    """The tags worth showing: a tag equal to the test's own ID says nothing the ID does not already say."""
-    own = (test_id or "").strip().casefold()
-    return [t for t in tags if t.strip().casefold() != own]
-
-
 def picker_tags(all_tags: Iterable[str], tests: Iterable[tuple[str, Iterable[str]]]) -> list[str]:
-    """Tags for the picker, minus one that is only the ID of the single test carrying it. `tests`: (ID, tags)."""
+    """Tags to suggest, minus one that is only the ID of the single test carrying it. `tests`: (ID, tags)."""
     tests = [(tid, list(tags)) for tid, tags in tests]
     ids = {tid.strip().casefold() for tid, _ in tests}
     uses = Counter(t.strip().casefold() for _, tags in tests for t in tags)

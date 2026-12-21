@@ -34,7 +34,7 @@ class Catalog:
         return sorted({t for tc in self.tests for t in tc.tags}, key=str.casefold)
 
     def picker_tags(self) -> list[str]:
-        """The tags to offer in the picker: all but one that is just the ID of the single test carrying it."""
+        """The tags to suggest for a draft: all but one that is just the ID of the single test carrying it."""
         return picker_tags(self.all_tags(), ((t.test_id, t.tags) for t in self.tests))
 
     def tags_for(self, current: list[str], system: str | None = None) -> list[str]:
