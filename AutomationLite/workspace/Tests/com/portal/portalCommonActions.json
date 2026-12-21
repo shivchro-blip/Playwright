@@ -224,7 +224,7 @@
             "zip": "12206",
             "chargesApplied": "click",
             "submitPayment": "click",
-            "CUSTOMFIELD_WAIT": 10
+            "CUSTOMFIELD_WAITWHILELOADING": "submitPayment"
           }
         },
         {
