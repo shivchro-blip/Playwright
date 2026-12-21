@@ -1,0 +1,20 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Numbers</title></head>
+<body>
+<h1 class="page-header">Numbers</h1>
+<label for="ext">Extension</label>
+<input id="ext" type="number" min="0" maxlength="4">
+<label for="kept">Kept</label>
+<input id="kept" type="number" value="42">
+<p>Amount</p>
+<amount-box><span class="prefix">$</span><input class="inner" type="text"></amount-box>
+<button id="saveAndContinueBtn" type="submit">Save &amp; Continue</button>
+<div id="log"></div>
+<script>
+  // as a wrapped numeric box does: only the input inside takes the value
+  document.getElementById("saveAndContinueBtn").addEventListener("click", () => {
+    document.getElementById("log").textContent = "saved: ext=" + document.getElementById("ext").value +
+      "; kept=" + document.getElementById("kept").value + "; amount=" + document.querySelector("amount-box input").value;
+  });
+</script>
+</body></html>

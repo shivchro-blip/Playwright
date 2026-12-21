@@ -59,9 +59,14 @@
       "locator": "select[name='Principal.principals[0].address.addressWrapper.state']",
       "autoGen": "state"
     },
+    "zip": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[0].address.addressWrapper.zip']",
+      "autoGen": "zipcode"
+    },
     "county": {
       "type": "select",
-      "label": "County",
+      "locator": "select[name='Principal.principals[0].address.addressWrapper.county']",
       "autoGen": "county"
     },
     "validateAddress": {
@@ -84,6 +89,11 @@
       "locator": "input[name='Principal.principals[0].communication.confirmEmail']",
       "autoGen": "email"
     },
+    "phoneType": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[0].communication.phones[0].phoneType']",
+      "autoGen": "phoneType"
+    },
     "phoneCountryCode": {
       "type": "text",
       "locator": "input[name='Principal.principals[0].communication.phones[0].countryCode']",
@@ -102,7 +112,12 @@
       "locator": "button:has-text(\"Add More\")",
       "type": "button",
       "autoGen": "click",
-      "index": "0"
+      "index": 0
+    },
+    "phoneType1": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[0].communication.phones[1].phoneType']",
+      "autoGen": "phoneType"
     },
     "phoneCountryCode1": {
       "locator": "input[name='Principal.principals[0].communication.phones[1].countryCode']",
@@ -122,7 +137,12 @@
       "locator": "button:has-text(\"Add More\")",
       "type": "button",
       "autoGen": "click",
-      "index": "0"
+      "index": 0
+    },
+    "phoneType2": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[0].communication.phones[2].phoneType']",
+      "autoGen": "phoneType"
     },
     "phoneCountryCode2": {
       "locator": "input[name='Principal.principals[0].communication.phones[2].countryCode']",
@@ -147,7 +167,7 @@
       "locator": "button:has-text(\"Add More\")",
       "type": "button",
       "autoGen": "click",
-      "index": "1"
+      "index": 1
     },
     "firstName2": {
       "type": "text",
@@ -204,9 +224,14 @@
       "locator": "select[name='Principal.principals[1].address.addressWrapper.state']",
       "autoGen": "state"
     },
+    "zip2": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[1].address.addressWrapper.zip']",
+      "autoGen": "zipcode"
+    },
     "county2": {
       "type": "select",
-      "label": "County",
+      "locator": "select[name='Principal.principals[1].address.addressWrapper.county']",
       "autoGen": "county"
     },
     "validateAddress2": {
@@ -224,10 +249,15 @@
       "locator": "input[name='Principal.principals[1].communication.email']",
       "autoGen": "email"
     },
-    "confirmEmail12": {
+    "confirmEmail2": {
       "type": "text",
       "locator": "input[name='Principal.principals[1].communication.confirmEmail']",
       "autoGen": "email"
+    },
+    "phoneTypeP2": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[1].communication.phones[0].phoneType']",
+      "autoGen": "phoneType"
     },
     "phoneCountryCodep2": {
       "type": "text",
@@ -252,7 +282,7 @@
       "locator": "button:has-text(\"Add More\")",
       "type": "button",
       "autoGen": "click",
-      "index": "2"
+      "index": 2
     },
     "firstName3": {
       "type": "text",
@@ -309,9 +339,14 @@
       "locator": "select[name='Principal.principals[2].address.addressWrapper.state']",
       "autoGen": "state"
     },
+    "zip3": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[2].address.addressWrapper.zip']",
+      "autoGen": "zipcode"
+    },
     "county3": {
       "type": "select",
-      "label": "County",
+      "locator": "select[name='Principal.principals[2].address.addressWrapper.county']",
       "autoGen": "county"
     },
     "validateAddress3": {
@@ -333,6 +368,11 @@
       "type": "text",
       "locator": "input[name='Principal.principals[2].communication.confirmEmail']",
       "autoGen": "email"
+    },
+    "phoneTypeP3": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[2].communication.phones[0].phoneType']",
+      "autoGen": "phoneType"
     },
     "phoneCountryCodeP3": {
       "type": "text",

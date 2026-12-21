@@ -61,6 +61,9 @@ async def action_handler(page, dictionaryContext, action_type, locator=None, ele
         elif action_type == "dropdown":
             await Executables.dropdownAction(page, dictionaryContext, element, action, target)
 
+        elif action_type == "type_number":
+            await Executables.typeNumberAction(page, dictionaryContext, element, action, target)
+
         elif action_type == "number":
             await Executables.numberAction(page, element, action["value"])
 
