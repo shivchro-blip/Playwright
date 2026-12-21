@@ -28,6 +28,8 @@ A variable that is **not** set in `.env` or the environment gets a box: type the
 
 Preview of what will run: test case, tags, file and step count. **Selected only** hides tests that do not match the tags. Duplicate test IDs are flagged. The count at the top reads "N of M selected": M is the number of test cases the selected tags match (hover it to see how many test cases the whole system has), and N is how many of those are still ticked. Untick a test to leave it out of the run; it stays unticked when you change tags.
 
+The table opens on the page that holds the first ticked test, also after you tick or untick one or change the order. The **Rows per page** you pick in the Tests, results and Run history tables is kept in your browser, so it stays the same after a run or a reload.
+
 **See a test case's steps.** Click a test case (or the step count at the end of its row) to open its steps in a popup: step number, what it is (a page, a common action, a reused test or an API request) and, for a page, the names of the fields it fills. The values are not shown. It reads the test case's file as it is now, so you do not need the Generator just to look. The checkbox in the row only ticks or unticks the test; it does not open the popup.
 
 When a test case has a description, it is shown under its ID. A tag that only repeats a test's own ID is not shown in the table (it says nothing the ID does not), but every tag, ID tags included, is offered in the **Tags** picker, so a single test can be run by picking its ID tag.

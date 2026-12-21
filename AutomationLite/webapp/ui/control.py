@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from webapp.ui import workbench
 
+import json
 import re
 
 from nicegui import run as nrun
@@ -11,6 +12,7 @@ from nicegui import ui
 from webapp.services.env_config import LEVELS
 from webapp.services.list_views import ALL_FOLDERS, folder_choices, folder_of, in_folder, visible_tags
 from webapp.services.run_manager import Run, RunConfig
+from webapp.services import table_pages
 from webapp.auth import audit, guard
 from webapp.state import services
 from webapp.ui.live import live
@@ -114,6 +116,8 @@ class ControlPanel:
         self.last_signature: tuple = ()
         self._projection = {}
         self.show_selected_only = True
+        self.rows_per_page = dict(table_pages.DEFAULTS)  # replaced by this browser's saved choice once it connects
+        self.tests_sort: tuple[str | None, bool] = (None, False)
         self.folder = ALL_FOLDERS  # the folder filter of the Tests table: only its tests can be run
         # Test IDs unchecked in the Tests table. Only tag-matched tests can be checked: the suite filters by tags
         # first and by test ID second, so an empty set keeps the old behaviour (run everything the tags match).
@@ -124,6 +128,7 @@ class ControlPanel:
         self._allure = self.svc.runs.allure_available()  # the Allure button only shows when the CLI exists
 
         self._build(cfg, system)
+        ui.timer(0.1, self._load_rows_per_page, once=True)
         self.initial_controls = self._options()
         latest = next(iter(self.svc.runs.list()), None)
         if latest:
@@ -409,14 +414,19 @@ class ControlPanel:
                            f'dropdown-icon="{icon("chevron-down")}" popup-content-class="any-menu"').classes("w-64")
                 ui.label("Only the tests of this folder are run.").classes("any-muted text-xs")
         with ui.element("div").classes("any-table-wrap").props('tabindex="0"'):
-            table = ui.table(rows=rows, row_key="key", pagination=10, columns=[
+            per_page = self.rows_per_page["tests"]
+            sort_by, descending = self.tests_sort
+            # open on the page of the first ticked test, whatever page the list was on before it was rebuilt
+            page = table_pages.first_marked_page(rows, "run", per_page, sort_by, descending)
+            table = ui.table(rows=rows, row_key="key", columns=[
                 {"name": "run", "label": "", "field": "run", "align": "center",
                  "headerClasses": "any-col-check", "classes": "any-col-check"},
                 {"name": "test_id", "label": "Test case", "field": "test_id", "align": "left", "sortable": True},
                 {"name": "tags", "label": "Tags", "field": "tags", "align": "left"},
                 {"name": "file", "label": "File", "field": "file", "align": "left", "sortable": True},
                 {"name": "steps", "label": "Steps", "field": "steps", "align": "right", "sortable": True},
-            ]).classes("w-full")
+            ], pagination={"rowsPerPage": per_page, "page": page, "sortBy": sort_by, "descending": descending},
+                on_pagination_change=self._tests_paged).classes("w-full")
             styled_table(table, len(rows))
             table.add_slot("header-cell-run", f'''
                 <q-th :props="props" class="any-col-check"><span class="any-check-hit">
@@ -503,7 +513,9 @@ class ControlPanel:
             self.debug_view(None)
             self.failure_view(None, [])
             with ui.element("div").classes("any-table-wrap").props('tabindex="0"'):
-                self.results_table = ui.table(rows=[], row_key="nodeid", pagination=10,
+                self.results_table = ui.table(rows=[], row_key="nodeid",
+                                              pagination={"rowsPerPage": self.rows_per_page["results"]},
+                                              on_pagination_change=lambda e: self._remember_rows("results", e.value),
                                               columns=RESULT_COLUMNS).classes("w-full")
                 styled_table(self.results_table, 0, wide=True)
                 result_slots(self.results_table)
@@ -641,7 +653,8 @@ class ControlPanel:
             ui.label("No runs yet.").classes("any-muted px-6 pb-5 text-sm")
             return
         with ui.element("div").classes("any-table-wrap").props('tabindex="0"'):
-            table = ui.table(rows=rows, row_key="id", pagination=5, columns=[
+            table = ui.table(rows=rows, row_key="id", pagination={"rowsPerPage": self.rows_per_page["history"]},
+                             on_pagination_change=lambda e: self._remember_rows("history", e.value), columns=[
                 {"name": "started", "label": "Started", "field": "started", "align": "left", "sortable": True},
                 {"name": "status", "label": "Status", "field": "status", "align": "left"},
                 {"name": "system", "label": "System", "field": "system", "align": "left"},
@@ -785,6 +798,40 @@ class ControlPanel:
         self.tags_select.set_options(sorted(set(self.catalog.all_tags()) | set(current), key=str.casefold),
                                      value=current)
         self.tests_view.refresh()
+
+    async def _load_rows_per_page(self) -> None:
+        """Apply the rows per page this browser saved for the Control tables."""
+        try:
+            saved = await ui.run_javascript(
+                f"try {{ return JSON.parse(localStorage.getItem({table_pages.STORAGE_KEY!r}) || '{{}}') }}"
+                " catch (e) { return {} }", timeout=5)
+        except Exception:  # noqa: BLE001 - the browser did not answer: keep the defaults
+            return
+        rows = table_pages.clean_rows(saved)
+        if rows == self.rows_per_page:
+            return
+        self.rows_per_page = rows
+        self.results_table.pagination = {**self.results_table.pagination, "rowsPerPage": rows["results"], "page": 1}
+        self.tests_view.refresh()
+        self.history.refresh()
+
+    def _remember_rows(self, table: str, pagination: dict) -> bool:
+        """Keep the rows per page picked in one of the tables, here and in the browser. True when it changed."""
+        value = pagination.get("rowsPerPage") if isinstance(pagination, dict) else None
+        if not isinstance(value, int) or value not in table_pages.ROWS_CHOICES or value == self.rows_per_page[table]:
+            return False
+        self.rows_per_page[table] = value
+        ui.run_javascript(f"localStorage.setItem({table_pages.STORAGE_KEY!r}, "
+                          f"{json.dumps(json.dumps(self.rows_per_page))})")
+        return True
+
+    def _tests_paged(self, e) -> None:
+        pagination = e.value if isinstance(e.value, dict) else {}
+        sort = (pagination.get("sortBy") or None, bool(pagination.get("descending")))
+        resized = self._remember_rows("tests", pagination)
+        if resized or sort != self.tests_sort:  # a new page size or order: go back to the first ticked test
+            self.tests_sort = sort
+            self.tests_view.refresh()
 
     def _set_selected_only(self, value: bool) -> None:
         self.show_selected_only = value
