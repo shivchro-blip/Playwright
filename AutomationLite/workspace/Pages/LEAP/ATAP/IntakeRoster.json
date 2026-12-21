@@ -1,0 +1,26 @@
+{
+  "fields": {
+    "uploadButton": {
+      "locator": "[id='file']",
+      "type": "document",
+      "autoGen": "documentRoster"
+
+    },
+    "uploadRoaster": {
+      "locator": "atap-intake-roster>div>div:nth-child(2)>div>div:nth-child(3)>button",
+      "type": "button"
+
+    },
+    "Submit": {
+      "locator": "text=Submit",
+      "type": "button"
+
+    },
+    "Yes": {
+      "locator": "kendo-dialog-actions>div>button:nth-child(2)>span",
+      "type": "button"
+
+    }
+  }
+}
+

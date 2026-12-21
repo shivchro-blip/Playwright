@@ -24,7 +24,7 @@ def manager(tmp_path: Path, monkeypatch) -> RunManager:
 
 
 def _config(**kw) -> RunConfig:
-    return RunConfig(**{"system": "GOOGLE", "env": "dev", "tags": ["smoke"], **kw})
+    return RunConfig(**{"system": "SLA", "env": "dev", "tags": ["smoke"], **kw})
 
 
 @pytest.mark.parametrize("key", ["PYTHONPATH", "PYTHONSTARTUP", "LD_PRELOAD", "PATH",
@@ -43,7 +43,7 @@ def test_run_options_used_by_the_ui_are_accepted(manager: RunManager):
                "browserConfigWidth": "1700", "browserConfigHeight": "750"}
     run = manager.start(_config(options=options))
     env = manager._environment(run)
-    assert env["headlessMode"] == "true" and env["slowmo"] == "400" and env["systemConfig"] == "GOOGLE"
+    assert env["headlessMode"] == "true" and env["slowmo"] == "400" and env["systemConfig"] == "SLA"
 
 
 @pytest.mark.parametrize("system", ["..", "../..", "a/b", "a\\b", "."])

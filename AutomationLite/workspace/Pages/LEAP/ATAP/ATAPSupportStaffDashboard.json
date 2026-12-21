@@ -1,0 +1,46 @@
+{
+    "fields": {
+        "ATAPSuportStaff": {
+            "tableId": ".k-grid",
+            "type": "table",
+            "index": "0"
+
+        },
+        "Edit": {
+            "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6'] a:nth-child(1) i",
+            "type": "button",
+            "autoGen": "click",
+            "waitForNewTab": true
+        },
+
+        "ClassNo": {
+            "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3'] a",
+            "type": "text"
+
+        },
+        "ProviderNameFilter": {
+            "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] input",
+            "type": "text"
+        },
+        "ProviderName": {
+            "locator": "td:has-text('DICT.providername')",
+            "type": "text"
+        },
+        "TableLoaders": {
+            "locator": "span:has-text('Loading information')",
+            "type": "text"
+        },
+        "RecordIDFilter": {
+            "locator": "input[aria-label='Record ID Filter']",
+            "type": "text"
+        },
+        "AssertRecordID": {
+            "locator": "app-atap-support-staff-queue [aria-rowindex='3'] [aria-colindex='1']"
+        },
+        "AssertProviderName": {
+            "locator": "app-atap-support-staff-queue [aria-rowindex='3'] [aria-colindex='2']",
+            "type": "text"
+        }
+    }
+}
+

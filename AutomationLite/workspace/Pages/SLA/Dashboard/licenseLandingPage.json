@@ -1,0 +1,122 @@
+{
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "catererPermit": {
+      "type": "radio",
+      "autoGen": "click",
+      "nested": [
+        {
+          "method": "get_by_role",
+          "options": {
+            "role": "row",
+            "name": "0417-25-201788 Cabaret"
+          }
+        },
+        {
+          "method": "get_by_role",
+          "options": { "role": "radio" }
+        }
+      ]
+    },
+    "fleetCompanyPermit": {
+      "type": "radio",
+      "autoGen": "click",
+      "nested": [
+        {
+          "method": "get_by_role",
+          "options": {
+            "role": "row",
+            "name": "0002-25-101811 Wholesale Beer"
+          }
+        },
+        {
+          "method": "get_by_role",
+          "options": { "role": "radio" }
+        }
+      ]
+    },
+    "clubCatererPermit": {
+      "type": "radio",
+      "autoGen": "click",
+      "nested": [
+        {
+          "method": "get_by_role",
+          "options": {
+            "role": "row",
+            "name": "0249-25-201815 Club"
+          }
+        },
+        {
+          "method": "get_by_role",
+          "options": { "role": "radio" }
+        }
+      ]
+    },
+    "CatererPermitOneTime": {
+      "type": "radio",
+      "autoGen": "click",
+      "nested": [
+        {
+          "method": "get_by_role",
+          "options": { "role": "row" }
+        },
+        {
+          "method": "filter",
+          "options": {
+            "has_text": "Aircraft"
+          }
+        },
+        {
+          "method": "get_by_role",
+          "options": { "role": "radio" }
+        }
+      ]
+    },
+    "CatererClubPermitOneTime": {
+      "type": "radio",
+      "autoGen": "click",
+      "nested": [
+        {
+          "method": "get_by_role",
+          "options": { "role": "row" }
+        },
+        {
+          "method": "filter",
+          "options": {
+            "has_text": "Club"
+          }
+        },
+        {
+          "method": "get_by_role",
+          "options": { "role": "radio" }
+        }
+      ]
+    },
+    "fleetCompanyTruckingPermit": {
+      "type": "radio",
+      "autoGen": "click",
+      "nested": [
+        {
+          "method": "get_by_role",
+          "options": { "role": "row" }
+        },
+        {
+          "method": "filter",
+          "options": {
+            "has_text": "Wholesale Beer"
+          }
+        },
+        {
+          "method": "get_by_role",
+          "options": { "role": "radio" }
+        }
+      ]
+    },
+    "StartAppButton": {
+      "locator": "text=Start Application",
+      "type": "button",
+      "autoGen": "click"
+    }
+  }
+}

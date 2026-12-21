@@ -1,0 +1,15 @@
+{
+    "fields": {
+        "AgendaTab": {
+            "locator": "//span[normalize-space()='Agenda']",
+            "type": "button",
+            "index": "0"
+        },
+        "ReasonForReferral": {
+            "locator": "input[formcontrolname='reasonForReferral']"
+        },
+        "Memo": {
+            "locator": "textarea[formcontrolname='memo']"
+        }
+    }
+}

@@ -1,0 +1,141 @@
+
+{
+  "fields": {
+    "ConcludeHear": {
+      "locator": "text=Yes",
+      "type": "button",
+      "index": "0"
+    },
+    "SuppDocAcceptedNo": {
+      "locator": "text=No",
+      "type": "button",
+      "index": "2"
+    },
+    "SuppDocAcceptedYes": {
+      "locator": "text=Yes",
+      "type": "button",
+      "index": "1"
+    },
+    "SuppDocDueDate": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear1": {
+      "locator": "li:has-text('2025')",
+      "type": "button",
+      "index": "0"
+    },
+    "SLAReceivedDateMonth": {
+      "locator": "li:has-text('May')",
+      "type": "button",
+      "index": "0"
+    },
+    "SLAReceivedDateClose": {
+      "role": "textbox",
+      "type": "text",
+      "index": "0",
+      "autoGen": "name"
+    },
+    "TodaySelect": {
+      "type": "button",
+      "locator": ".k-calendar-nav-today",
+      "autoGen": "click"
+    },
+    "ALJNote": {
+      "locator": "[formcontrolname='aljNote']",
+      "type": "text",
+      "autoGen": "getStrBetween('ALJ Note ', 30)"
+    },
+    "Submit": {
+      "locator": "input[type='button'][value='Submit']",
+      "type": "button"
+    },
+    "YesForSuppDocAcceptedNo": {
+      "locator": "text=Yes",
+      "type": "button",
+      "index": "2"
+    },
+    "YesForSuppDocAcceptedYes": {
+      "locator": "text=Yes",
+      "type": "button",
+      "index": "2"
+    },
+    "Yes": {
+      "locator": "text=Yes",
+      "type": "button",
+      "index": "2"
+    },
+    "ValidateNotes": {
+      "locator": "textarea",
+      "index": "0",
+      "type": "text"
+    },
+    "ReportType": {
+      "locator": "app-create-alj-report>div>div>div:nth-child(3)>div:nth-child(2)>select",
+      "type": "select",
+      "autoGen": null
+    },
+    "Download": {
+      "locator": "i[class='fas fas fa-download']",
+      "type": "button"
+
+    },
+    "plusbutton2": {
+      "locator": "i[data-target='#collapse2']",
+      "type": "button"
+
+    },
+    "DocType": {
+      "locator": ".doc-select-wrapper button",
+      "type": "button",
+      "index": "0"
+    },
+    "DocTypeSelect": {
+      "locator": "ALJ REPORT",
+      "type": "button",
+      "role": "option"
+    },
+    "DocDescription": {
+      "locator": "[formcontrolname='description']",
+      "type": "text",
+      "autoGen": "getStrBetween('Document Description ', 30)"
+    },
+    "AttachDoc": {
+      "locator": "[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "Confirm": {
+      "locator": "text=Confirm",
+      "type": "button"
+    },
+    "Preview": {
+      "locator": "text=Preview",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "HearingInfo": {
+      "locator": "//span[normalize-space()='Hearing Info']",
+      "type": "button",
+      "index": "0"
+    },
+    "HearingDateplus": {
+      "locator": "i[class='fas fa-plus-circle']",
+      "type": "button"
+    },
+
+    "Exhibits": {
+      "locator": "//span[normalize-space()='Exhibits']",
+      "type": "button",
+      "index": "0"
+    },
+    "YesAJLReort": {
+      "locator": "kendo-dialog-actions>div>button:nth-child(2)>span",
+      "type": "button"
+    }
+  }
+
+
+}

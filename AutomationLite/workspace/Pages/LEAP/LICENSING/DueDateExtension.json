@@ -1,0 +1,98 @@
+{
+  "fields": {
+    "AppID": {
+      "locator": "input[placeholder='Application ID']",
+      "type": "text"
+
+    },
+    "Search": {
+      "locator": "app-search-due-date-extension>div:nth-child(2)>div:nth-child(1)>div>app-search-common>div:nth-child(3)>div>button",
+      "type": "button",
+      "index": "0"
+    },
+
+    "Edit": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6'] [title='Edit']",
+      "type": "button",
+      "index": "0"
+    },
+    "Approve": {
+      "locator": ".mat-radio-outer-circle",
+      "value": "true",
+      "index": "0",
+      "type": "radio"
+
+    },
+    "Disapprove": {
+      "locator": ".mat-radio-outer-circle",
+      "value": "false",
+      "index": "1",
+      "type": "radio"
+
+    },
+    "AttachDoc": {
+      "locator": "[formcontrolname='file']",
+      "type": "document"
+
+    },
+    "IsSendNotificationToOther": {
+      "locator": "other:",
+      "type": "checkbox"
+
+    },
+    "SendNotificationToOther": {
+      "locator": "#sendNotificationToOthert",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "DocType": {
+      "locator": "kendo-combobox[name='Select']",
+      "type": "button",
+      "role": "option"
+
+    },
+    "NoOfDaysExtend": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] input",
+      "type": "text"
+
+    },
+    "Comments": {
+      "locator": "textarea[name='description']",
+      "type": "text"
+
+    },
+    "save": {
+      "locator": "text=Save",
+      "type": "button",
+      "index": "0"
+
+    },
+    "Cancel": {
+      "locator": "input[class='btn btn-cancel']",
+      "type": "button",
+      "index": "1"
+
+    },
+    "Yes": {
+      "locator": "input[class='btn btn-cancel']",
+      "type": "button"
+    },
+    "CurrentDueDate": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2']",
+      "type": "fill"
+    },
+    "ExtendDueDate": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "ExtendDate": {
+      "role": "combobox",
+      "index": "0",
+        "name": "null"
+    }
+   
+  }
+}
+

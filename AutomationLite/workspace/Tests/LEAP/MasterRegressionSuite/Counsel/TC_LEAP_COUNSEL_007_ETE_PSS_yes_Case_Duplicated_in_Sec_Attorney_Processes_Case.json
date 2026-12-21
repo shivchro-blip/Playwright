@@ -1,0 +1,425 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_COUNSEL_007_ETE_PSS_yes_Case_Duplicated_in_Sec_Attorney_Processes_Case",
+      "system": "LEAP",
+      "env": "UT",
+      "module": "Counsel",
+      "tags": [ "all", "Counsel", "TC_LEAP_COUNSEL_007_ETE_PSS_yes_Case_Duplicated_in_Sec_Attorney_Processes_Case" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "NewApplication": "click",
+            "NewPermits": "click",
+            "TemporaryPermit": "click",
+            "TemporaryPermitName": "click",
+            "TemporaryRetail": "click",
+            "AddPermitButton": "click",
+            "Next": "click",
+            "Continue": "click"
+          }
+        },
+        {
+          "commonAction": "LeapCommonApplication"
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "PreviewSubmit": "click",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "WaitForSubmission",
+
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Search": "click"
+          }
+        },
+        {
+          "screen": "LicensingSearchPage",
+          "formData": {
+            "SelectParameter": "ApplicationId",
+            "CUSTOMFIELD_FILLFIELD": "InitAppID|SelectValue",
+            "Submit": "click",
+            "SearchLicensingPageTable": "save|3|Assigned To|Assignee"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "CUSTOMFIELD_WAIT": 10,
+            "IdFilterLeap": "DICT.InitAppID",
+            "IdFilterClose": "click",
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "commonAction": "ApplicationAssignmentPageUT"
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Temp & Liq. Examiner Queue",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|ApplicationID|5",
+            "Edit": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Actions": "click",
+            "Decision": "Approve",
+            "TextAddComments": "Approve Comment",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+
+            "CUSTOMFIELD_SAVEFIELD": "LicenseID|LicenseID|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "ReferralSearch": "click"
+          }
+        },
+        {
+          "screen": "ReferralSearchPage",
+          "formData": {
+            "CUSTOMFIELD_FILLFIELD": "LicenseID|License/PermitID",
+            "Submit": "click",
+            "CUSTOMFIELD_SEARCHREFRESH": "LicenseIdFilter|DICT.LicenseID|LicenseId|2",
+            "EditReferralNew": "click"
+          }
+        },
+        {
+          "screen": "ExternalIntakeReferralPage",
+          "formData": {
+            "CommunicationType": "1: 11",
+            "CommunicationTypeClick": null,
+            "Source": "5",
+            "SourceClick": null,
+            "FirstName": null,
+            "MiddleName": null,
+            "Lastname": null,
+            "AddressLine1": null,
+            "AddressLine2": null,
+            "City": null,
+            "Zip": null,
+            "ValidateAddress": null,
+            "SuggestedAddress": null,
+            "ValidateContinue": null,
+            "Email": null,
+            "PhoneNumber": null,
+            "FaxNumber": null,
+            "SaleToMinor": null,
+            "DateOfIncident": null,
+            "TodaySelect": null,
+            "PoliceContactedNo": null,
+            "InChargeOfEstablishmentNo": null,
+            "HowIncidentKnown": null,
+            "EvidenceOfIncidentNo": null,
+            "Submit": null,
+            "Yes": null
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "CounselSupportStaffDashboard": "click"
+          }
+        },
+        {
+          "screen": "CounselSupportStaffDashboardPage",
+          "formData": {
+            "IdFilterClaim": "fill|2|License / Permit ID|DICT.LicenseID",
+            "CUSTOMFIELD_WAIT": 5,
+            "ClaimLicenseID": null,
+            "CUSTOMFIELD_WAIT|": 5,
+            "IdFilterMyQueue": "fill|2|License / Permit ID|DICT.LicenseID",
+            "CUSTOMFIELD_WAIT|1": 5,
+            "ValidateClaim": "click|3|Case/Referral ID|"
+
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "ExternalIntakeReferral": "click"
+          }
+        },
+        {
+          "screen": "ExternalIntakeReferralPage",
+          "formData": {
+            "License/PermitID": "DICT.LicenseID",
+            "SearchLicense/PermitID": null,
+            "CUSTOMFIELD_WAIT": 5,
+            "SearchLicenseGridClick": null,
+            "OkButton": null,
+            "CommunicationType": "1: 11",
+            "CommunicationTypeClick": null,
+            "Source": "5",
+            "SourceClick": null,
+            "FirstName": null,
+            "MiddleName": null,
+            "Lastname": null,
+            "AddressLine1": null,
+            "AddressLine2": null,
+            "City": null,
+            "Zip": null,
+            "ValidateAddress": null,
+            "SuggestedAddress": null,
+            "ValidateContinue": null,
+            "Email": null,
+            "PhoneNumber": null,
+            "FaxNumber": null,
+            "SaleToMinor": null,
+            "DateOfIncident": null,
+            "TodaySelect": null,
+            "PoliceContactedNo": null,
+            "InChargeOfEstablishmentNo": null,
+            "HowIncidentKnown": null,
+            "EvidenceOfIncidentNo": null,
+            "Submit": null,
+            "Yes": null
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "CounselSupportStaffDashboard": "click"
+          }
+        },
+        {
+          "screen": "CounselSupportStaffDashboardPage",
+          "formData": {
+            "IdFilterClaim": "fill|2|License / Permit ID|DICT.LicenseID",
+            "CUSTOMFIELD_WAIT": 5,
+            "ClaimLicenseID": null,
+            "CUSTOMFIELD_WAIT|": 5,
+            "IdFilterMyQueue": "fill|2|License / Permit ID|DICT.LicenseID",
+            "CUSTOMFIELD_WAIT|1": 5,
+            "ValidateClaim": "click|3|Case/Referral ID|"
+
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "ExternalIntakeReferral": "click"
+          }
+        },
+        {
+          "screen": "ExternalIntakeReferralPage",
+          "formData": {
+            "License/PermitID": "DICT.LicenseID",
+            "SearchLicense/PermitID": null,
+            "CUSTOMFIELD_WAIT": 5,
+            "SearchLicenseGridClick": null,
+            "OkButton": null,
+            "CommunicationType": "1: 11",
+            "CommunicationTypeClick": null,
+            "Source": "5",
+            "SourceClick": null,
+            "PoliceContactedNo": null,
+            "InChargeOfEstablishmentNo": null,
+            "HowIncidentKnown": null,
+            "EvidenceOfIncidentNo": null,
+            "Submit": null,
+            "Yes": null,
+            "CUSTOMFIELD_CONFIRMTEXT": "ComplaintTypeError|Please select complaint type",
+            "CommunicationType|": "Select",
+            "CommunicationTypeClick|": null,
+            "SaleToMinor": null,
+            "Submit|": null,
+            "Yes|": null,
+            "CUSTOMFIELD_CONFIRMTEXT|": "CommunicationTypeError|Communication type is required",
+            "Source|0": "Select",
+            "SourceClick|0": null,
+            "CommunicationType|0": "1: 11",
+            "CommunicationTypeClick|0": null,
+            "Submit|0": null,
+            "Yes|0": null,
+            "CUSTOMFIELD_CONFIRMTEXT|0": "SourceError|Source is required",
+            "CommunicationType|1": "Select",
+            "CommunicationTypeClick|1": null,
+            "Submit|1": null,
+            "Yes|1": null,
+            "CUSTOMFIELD_CONFIRMTEXT|1": "CommunicationTypeError|Communication type is required",
+            "CUSTOMFIELD_CONFIRMTEXT|2": "SourceError|Source is required",
+            "AnyEvidence|3": null,
+            "AttachDocument|3": null,
+            "Confirm|3": null,
+            "CUSTOMFIELD_CONFIRMTEXT|3": "DocumentTypeError|Document Type is required.",
+            "EvidenceOfIncidentNo|4": null,
+            "Email|4": "Invalid Email",
+            "Submit|4": null,
+            "Yes|4": null,
+            "CUSTOMFIELD_CONFIRMTEXT|4": "EmailError|Please provide a valid email address"
+
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "CounselSupportStaffDashboard": "click"
+          }
+        },
+        {
+          "screen": "CounselSupportStaffDashboardPage",
+          "formData": {
+            "IdFilterMyQueue": "fill|2|License / Permit ID|DICT.LicenseID",
+            "CUSTOMFIELD_WAIT": 5,
+            "EditLicenseID": null
+
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Actions": "click",
+            "TaskDecision": "Assign Attorney",
+            "AssignAttorney": "DICT.username[2]|DICT.username[1]",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "AttorneyDashboard": "click"
+          }
+        },
+        {
+          "screen": "AttorneyDashboardPage",
+          "formData": {
+            "MyQueueLicenseFilter": "DICT.LicenseID",
+            "CUSTOMFIELD_WAIT": 5,
+            "WorkflowIcon": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "AttorneyDashboard": "click"
+          }
+        },
+        {
+          "screen": "AttorneyDashboardPage",
+          "formData": {
+            "MyQueueLicenseFilter": "DICT.LicenseID",
+            "CUSTOMFIELD_WAIT": 5,
+            "LicenseEdit": null
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Actions": "click",
+            "TaskDecisionClick": null,
+            "TaskDecision": "Prepare Charges and NOP",
+            "ChargeType": "ADVERTISING TO PUBLIC",
+            "Submit": "click",
+            "Yes": "click",
+            "ProposeSummarySuspensionYes": "click",
+            "MemoText": null,
+            "ChoosePleadingStandardPleading1": "click",
+            "MailingAddressTypeList3": "click",
+            "SendOn/After": "click",
+            "CalendarToday_QA": "click",
+            "Preview": "click"
+
+          }
+        },
+        {
+          "screen": "NOPLetterPreviewPage",
+          "formData": {
+            "Submit": null,
+            "Yes": null
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "CounselSupportStaffDashboard": "click"
+          }
+        },
+        {
+          "screen": "CounselSupportStaffDashboardPage",
+          "formData": {
+            "IdFilterMyQueue": "fill|2|License / Permit ID|DICT.LicenseID",
+            "CUSTOMFIELD_WAIT": 5,
+            "WorkflowHistoryLicense": null
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "COUNSEL": "click",
+            "AttorneyDashboard": "click",
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel1Dashboard",
+          "formData": {
+            "IdFilterMyQueue": "fill|2|License/Permit ID|DICT.LicenseID",
+            "CUSTOMFIELD_WAIT": 10
+          }
+        }
+      ]
+    }
+  ]
+}

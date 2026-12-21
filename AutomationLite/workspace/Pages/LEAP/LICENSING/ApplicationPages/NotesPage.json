@@ -1,0 +1,41 @@
+{
+  "fields": {
+    "Next": {
+      "locator": "text=Next",
+      "type": "button"
+    },
+    "Notes": {
+      "locator": "//span[normalize-space()='Notes']",
+      "type": "button",
+      "index": "0"
+    },
+ 
+    "Actions": {
+      "locator": "[title='Actions']",
+      "type": "button",
+      "index": "0"
+    },
+    "Documents": {
+      "locator": "//span[normalize-space()='Documents']",
+      "type": "button",
+      "index": "0"
+    },
+    "HearingInfo": {
+      "locator": "//span[normalize-space()='Hearing Info']",
+      "type": "button",
+      "index": "0"
+    },
+    "Exhibits": {
+      "locator": "//span[normalize-space()='Exhibits']",
+      "type": "button",
+      "index": "0"
+    },
+    "NotesValidate": {
+      "locator": "kendo-grid-list tr"
+    },
+    "TableLoaders": {
+      "locator": "span:has-text('Loading information')",
+      "type": "text"
+    }
+  }
+}

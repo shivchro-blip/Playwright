@@ -1,0 +1,115 @@
+{
+    "fields": {
+        "EventInformationTab": {
+            "locator": "//span[normalize-space()='Event Information']",
+            "type": "button",
+            "index": "0"
+        },
+        "OpenToPublic": {
+            "locator": "label[for='mat-radio-8-input']",
+            "type": "button"
+        },
+        "EventAdvertised": {
+            "locator": "label[for='mat-radio-15-input']",
+            "type": "button"
+        },
+        "TypeOfEvent": {
+            "locator": "button[aria-label='Select']",
+            "type": "button"
+        },
+        "Meeting": {
+            "locator": "Meeting",
+            "type": "button",
+            "role": "option"
+        },
+        "EventFundraiser": {
+            "locator": "label[for='mat-radio-21']",
+            "type": "button"
+        },
+        "Save": {
+            "locator": "Save",
+            "type": "button",
+            "role": "button"
+        },
+        "Next": {
+            "locator": "text=Next",
+            "type": "button"
+        },
+        "WillTheEventBeOpenToThePublicYes": {
+            "locator": "#mat-radio-1-input",
+            "type": "button"
+        },
+        "HasThisEventBeenAdvertisedYes": {
+            "locator": "#mat-radio-6-input",
+            "type": "button"
+        },
+        "AnniversaryParty": {
+            "locator": "Anniversary Party",
+            "type": "button",
+            "role": "option"
+        },
+        "WillAllTicketsBeSoldPriorYes": {
+            "locator": "input#mat-radio-13-input",
+            "type": "button",
+            "index": "0"
+        },
+          "WillAllTicketsBeSoldPriorYes2": {
+            "locator": "input#mat-radio-9-input",
+            "type": "button",
+            "index": "0"
+        },
+        "AssocPermitWillAllTicketsBeSoldPriorYes": {
+            "locator": "text=Yes",
+            "type": "button",
+            "index": "1"
+        },
+        "AdverticementTypeWeb": {
+            "locator": "text=web",
+            "type": "button",
+            "index": "0"
+        },
+        "LinkAdWebSite": {
+            "locator": "role=textbox",
+            "type": "text",
+            "index": 0
+        },
+        "IsEventFundraiserNo": {
+            "locator": "input#mat-radio-9-input",
+            "type": "button"
+        },
+        "AssocPermitIsEventFundraiserNo": {
+            "locator": "#mat-radio-7-input",
+            "type": "button"
+        },
+        "LicenseVerification": {
+            "locator": "//span[normalize-space()='License Verification']",
+            "type": "button",
+            "index": "0"
+        },
+        "VenueTab": {
+            "locator": "//span[normalize-space()='Venue']",
+            "type": "button",
+            "index": "0"
+        },
+        "OpenToPublicIndex1": {
+            "locator": "input[type='radio']",
+            "type": "button",
+            "index": "1"
+        },
+        "EventAdvertisedIndex6": {
+            "locator": "input[type='radio']",
+            "type": "button",
+            "index": "6"
+        },
+        "TicketsBeSoldPriorIndex3": {
+            "locator": "input[type='radio']",
+            "type": "button",
+            "index": "3"
+        },
+        "EventFundraiserIndex7": {
+            "locator": "input[type='radio']",
+            "type": "button",
+            "index": "7"
+        }
+    }
+}

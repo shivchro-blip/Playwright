@@ -1,0 +1,38 @@
+{
+	"testCases": [
+		{
+			"testCaseID": "TC_PORTAL_042_TRUCKING_INIT",
+			"system": "SLA",
+			"env": "dev",
+			"module": "Individual",
+			"tags": [ "all", "smoke", "TC_PORTAL_042_TRUCKING_INIT" ],
+			"steps": [
+				{
+					"commonAction": "startApplicationNYBE",
+					"override": "NYBESearchApplications|searchBox|Trucking Permit"
+				},
+				{ "commonAction": "appInfoToRepresentativePage" },
+				{ "screen": "vehiclesPage" },
+				{ "screen": "applicantInfoQuestionsPage" },
+				{ "screen": "corporateInformationPage" },
+				{ "screen": "bondPage" },
+				{ "commonAction": "appDocUpload" },
+				{ "commonAction": "summaryToConfirmSubmission" },
+				{ "commonAction": "saveAppIdFromDash" }
+
+			]
+		},
+		{
+			"testCaseID": "TC_PORTAL_042_TRUCKING_INIT-LeapApproval",
+			"system": "LEAP",
+			"env": "dev",
+			"module": "Individual > Leap",
+			"tags": [ "all", "subIndividual", "TC_PORTAL_042_TRUCKING_INIT-LeapApproval" ],
+			"steps": [
+
+				{ "commonAction": "LeapApproval" }
+
+			]
+		}
+	]
+}

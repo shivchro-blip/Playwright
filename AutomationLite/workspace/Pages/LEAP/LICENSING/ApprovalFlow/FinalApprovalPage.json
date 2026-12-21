@@ -1,0 +1,198 @@
+{
+  "fields": {
+    "Decision": {
+      "locator": "[name='selectedDecision']",
+      "type": "select"
+    },
+    "ReasonsDisapprovalAddAll": {
+      "locator": "text=Add All",
+      "type": "button"
+    },
+    "AttachDisapproval": {
+      "locator": "text=Attach Disapproval Letter",
+      "type": "button"
+    },
+    "AttachDisapprovalDoc": {
+      "locator": "[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "DocType": {
+      "locator": ".doc-select-wrapper button",
+      "type": "button",
+      "index": "0"
+    },
+    "DocTypeSelect": {
+      "locator": "DISAPPROVAL LETTER",
+      "type": "button",
+      "role": "option"
+    },
+    "ValidateText": {
+      "locator": "label:has-text('Decision:')",
+      "type": "text"
+    },
+    "Confirm": {
+      "locator": "text=Confirm",
+      "type": "button"
+    },
+    "Submit": {
+      "locator": "input[type='button'][value='Submit']",
+      "type": "button"
+    },
+    "Submit2": {
+      "locator": "span[class='btn btn-submit mr-2']",
+      "type": "button"
+    },
+    "Submit3": {
+      "locator": "button[class='btn btn-submit ng-star-inserted']",
+      "type": "button"
+    },
+    "Submit4": {
+      "locator": "button[class='btn btn-submit mr-2']",
+      "type": "button"
+    },
+    "ConfirmRecord1": {
+      "locator": "input",
+      "type": "button",
+      "index": "3"
+    },
+    "ConfirmRecord2": {
+      "locator": "input",
+      "type": "button",
+      "index": "4"
+    },
+    "ConfirmRecord3": {
+      "locator": "id=mat-mdc-checkbox-3-input",
+      "type": "button"
+    },
+    "ConfirmRecord4": {
+      "locator": "id=mat-mdc-checkbox-4-input",
+      "type": "button"
+    },
+    "Yes": {
+      "locator": "text=Yes",
+      "type": "button",
+      "index": "0"
+    },
+    "YesRen": {
+      "locator": "text=Yes",
+      "type": "button",
+      "index": "1"
+    },
+    "Actions": {
+      "locator": "//span[normalize-space()='Actions']",
+      "type": "button",
+      "index": "0"
+    },
+    "ActionsMethodOfOperation": {
+      "locator": ".k-tabstrip-items-wrapper li .k-link-text:has-text('Actions')",
+      "type": "button",
+      "index": "0"
+    },
+
+    "TableLoaders": {
+      "locator": "span:has-text('Loading information')",
+      "type": "text"
+    },
+    "TextAddComments": {
+      "locator": "textarea[id='reason']",
+      "type": "text"
+    },
+    "ExpirationDate": {
+      "locator": "role=textbox",
+      "type": "date",
+      "index": "2"
+    },
+    "ExpirationDateCombinedCraft": {
+      "locator": "role=textbox",
+      "type": "date",
+      "index": "9"
+    },
+    "EffectiveDate": {
+      "locator": "role=textbox",
+      "type": "date",
+      "index": "1"
+    },
+    "EffectiveDateCombinedCraft": {
+      "locator": "role=textbox",
+      "type": "date",
+      "index": "8"
+    },
+    "DocDescription": {
+      "locator": "[formcontrolname='description']",
+      "type": "text",
+      "autoGen": "getStrBetween('Document Description ', 40)"
+    },
+    "ReceivedDate": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "TodaySelect": {
+      "type": "button",
+      "locator": ".k-calendar-nav-today",
+      "autoGen": "click"
+    },
+    "AttachDocument": {
+      "locator": "input[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "DocTypeSelectWithdrawn": {
+      "locator": "WITHDRAWAL LETTER",
+      "type": "button",
+      "role": "option",
+      "autoGen": "click"
+    },
+    "SafeKeeping": {
+      "locator": "text=Send License to Safekeeping",
+      "type": "text"
+    },
+    "RenewalSubmitYes": {
+      "locator": "text=Yes",
+      "type": "button",
+      "index": "1"
+
+    },
+    "SubmitYes": {
+      "locator": "kendo-dialog-actions button",
+      "type": "button",
+      "index": "1"
+    },
+    "AdditionalInformationRequiredNo": {
+      "locator": "id=mat-radio-0-input",
+      "name": "name=mat-radio-group-0",
+      "type": "button"
+    },
+    "IsFullBoardReviewRequiredYes": {
+      "locator": "id=mat-radio-3-input",
+      "name": "name=mat-radio-group-9",
+      "type": "button"
+    },
+    "ApplicationComplete": {
+      "locator": "id=applicationCompleteYes",
+      "type": "button"
+    },
+    "Preview": {
+      "locator": "text=Preview",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "ActionIcon": {
+      "locator": "[class='fa fa-gavel']",
+      "type": "button"
+    },
+    "ConditionsMet": {
+      "locator": "select",
+      "type": "select",
+      "index": "0"
+    },
+    "ConditionsMet2": {
+      "locator": "select",
+      "type": "select",
+      "index": "1"
+    }
+  }
+}

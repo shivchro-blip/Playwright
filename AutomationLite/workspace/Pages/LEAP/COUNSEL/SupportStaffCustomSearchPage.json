@@ -1,0 +1,28 @@
+{
+    "fields": {
+        "LicensePermitIDSearch": {
+            "locator": "input[formcontrolname='licensePermitNo']",
+            "type": "text"
+        },
+        "Search": {
+            "locator": "button:text('Search')",
+            "type": "button",
+            "autoGen": "click"
+        },
+      "Edit": {
+        "locator": "i[title='Edit']",
+        "type": "button",
+        "autoGen": "click",
+        "waitForNewTab": true
+      },
+        "TableLoaders": {
+            "locator": "span:has-text('Loading information')",
+            "type": "text"
+        },
+        "CaseIDSearch": {
+            "locator": "input[id='caseNo']",
+            "type": "text"
+        }
+
+    }
+}

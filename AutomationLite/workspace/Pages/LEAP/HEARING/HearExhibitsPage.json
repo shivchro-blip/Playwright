@@ -1,0 +1,77 @@
+{
+  "fields": {
+    "HearDate": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAHearDateYear1": {
+      "locator": "li:has-text('2025')",
+      "type": "button",
+      "index": "0"
+    },
+    "SLAHearDateMonth": {
+      "locator": "li:has-text('May')",
+      "type": "button",
+      "index": "0"
+    },
+    "SLAHearDateClose": {
+      "role": "textbox",
+      "type": "text",
+      "index": "0",
+      "autoGen": "name"
+    },
+    "ExhibitName": {
+      "locator": "[formcontrolname='description']",
+      "type": "text",
+      "autoGen": "getStrBetween('Exhibit Name ', 30)"
+    },
+    "ExhibitType": {
+      "locator": "[role='combobox'][aria-haspopup='listbox'][class='k-input-inner']",
+      "type": "text",
+      "index": "0"
+    },
+    "AttachDoc": {
+      "locator": "[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "ReceivedDate": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear1": {
+      "locator": "li:has-text('')",
+      "type": "button",
+      "index": "1"
+    },
+    "SLAReceivedDateMonth": {
+      "locator": "li:has-text('')",
+      "type": "button",
+      "index": "1"
+    },
+    "SLAReceivedDateClose": {
+      "role": "textbox",
+      "type": "text",
+      "index": "1",
+      "autoGen": "name"
+    },
+    "Confirm": {
+      "locator": "text=Confirm",
+      "type": "button"
+    },
+    "TodaySelect": {
+      "type": "button",
+      "locator": ".k-calendar-nav-today",
+      "autoGen": "click"
+    },
+    "Actions": {
+      "locator": "//span[normalize-space()='Actions']",
+      "type": "button",
+      "index": "0"
+    }
+  }
+}

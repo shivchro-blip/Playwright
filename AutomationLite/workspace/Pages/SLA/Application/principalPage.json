@@ -1,0 +1,363 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Principal",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "firstName": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[0].person.firstName']",
+      "autoGen": "name"
+    },
+    "middleName": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[0].person.middleName']",
+      "autoGen": "name"
+    },
+    "lastName": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[0].person.lastName']",
+      "autoGen": "name"
+    },
+    "suffix": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[0].person.suffix']",
+      "autoGen": "suffix"
+    },
+    "ssn": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[0].person.socialSecurityNo']",
+      "autoGen": "ssn"
+    },
+    "dob": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[0].person.birthDate']",
+      "autoGen": "dob"
+    },
+    "convictedOfCrime": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[0].convictedOfCrime']",
+      "autoGen": "convictedOfCrime"
+    },
+    "addressLine1": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[0].address.addressWrapper.addressLine1']",
+      "autoGen": "addressLine1"
+    },
+    "city": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[0].address.addressWrapper.city']",
+      "autoGen": "city"
+    },
+    "country": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[0].address.addressWrapper.country']",
+      "autoGen": "country"
+    },
+    "state": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[0].address.addressWrapper.state']",
+      "autoGen": "state"
+    },
+    "county": {
+      "type": "select",
+      "label": "County",
+      "autoGen": "county"
+    },
+    "validateAddress": {
+      "type": "button",
+      "locator": "id=Principal.principals[0].address.addressWrapper.addressButton",
+      "autoGen": "click"
+    },
+    "useSelectedAddress": {
+      "type": "button",
+      "locator": "button:has-text('Use Selected Address')",
+      "autoGen": "click"
+    },
+    "email": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[0].communication.email']",
+      "autoGen": "email"
+    },
+    "confirmEmail": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[0].communication.confirmEmail']",
+      "autoGen": "email"
+    },
+    "phoneCountryCode": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[0].communication.phones[0].countryCode']",
+      "autoGen": "phoneCountryCode"
+    },
+    "phone": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[0].communication.phones[0].phone']",
+      "autoGen": "phone"
+    },
+    "phoneExtension": {
+      "type": "number",
+      "locator": "input[name='Principal.principals[0].communication.phones[0].phoneExtension']"
+    },
+    "AddMorePhone": {
+      "locator": "button:has-text(\"Add More\")",
+      "type": "button",
+      "autoGen": "click",
+      "index": "0"
+    },
+    "phoneCountryCode1": {
+      "locator": "input[name='Principal.principals[0].communication.phones[1].countryCode']",
+      "type": "text",
+      "autoGen": "phoneCountryCode"
+    },
+    "phone1": {
+      "locator": "input[name='Principal.principals[0].communication.phones[1].phone']",
+      "type": "text",
+      "autoGen": "phone"
+    },
+    "phoneExtension1": {
+      "locator": "input[name='Principal.principals[0].communication.phones[1].phoneExtension']",
+      "type": "number"
+    },
+    "AddMorePhone2": {
+      "locator": "button:has-text(\"Add More\")",
+      "type": "button",
+      "autoGen": "click",
+      "index": "0"
+    },
+    "phoneCountryCode2": {
+      "locator": "input[name='Principal.principals[0].communication.phones[2].countryCode']",
+      "type": "text",
+      "autoGen": "phoneCountryCode"
+    },
+    "phone2": {
+      "locator": "input[name='Principal.principals[0].communication.phones[2].phone']",
+      "type": "text",
+      "autoGen": "phone"
+    },
+    "phoneExtension2": {
+      "locator": "input[name='Principal.principals[0].communication.phones[2].phoneExtension']",
+      "type": "number"
+    },
+    "principalTitle": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[0].title']",
+      "autoGen": "principalTitle"
+    },
+    "AddMorePrinciple": {
+      "locator": "button:has-text(\"Add More\")",
+      "type": "button",
+      "autoGen": "click",
+      "index": "1"
+    },
+    "firstName2": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[1].person.firstName']",
+      "autoGen": "name"
+    },
+    "middleName2": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[1].person.middleName']",
+      "autoGen": "name"
+    },
+    "lastName2": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[1].person.lastName']",
+      "autoGen": "name"
+    },
+    "suffix2": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[1].person.suffix']",
+      "autoGen": "suffix"
+    },
+    "ssn2": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[1].person.socialSecurityNo']",
+      "autoGen": "ssn"
+    },
+    "dob2": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[1].person.birthDate']",
+      "autoGen": "dob"
+    },
+    "convictedOfCrime2": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[1].convictedOfCrime']",
+      "autoGen": "convictedOfCrime"
+    },
+    "addressLine1p2": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[1].address.addressWrapper.addressLine1']",
+      "autoGen": "addressLine1"
+    },
+    "city2": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[1].address.addressWrapper.city']",
+      "autoGen": "city"
+    },
+    "country2": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[1].address.addressWrapper.country']",
+      "autoGen": "country"
+    },
+    "state2": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[1].address.addressWrapper.state']",
+      "autoGen": "state"
+    },
+    "county2": {
+      "type": "select",
+      "label": "County",
+      "autoGen": "county"
+    },
+    "validateAddress2": {
+      "type": "button",
+      "locator": "id=Principal.principals[1].address.addressWrapper.addressButton",
+      "autoGen": "click"
+    },
+    "useSelectedAddress2": {
+      "type": "button",
+      "locator": "button:has-text('Use Selected Address')",
+      "autoGen": "click"
+    },
+    "email2": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[1].communication.email']",
+      "autoGen": "email"
+    },
+    "confirmEmail12": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[1].communication.confirmEmail']",
+      "autoGen": "email"
+    },
+    "phoneCountryCodep2": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[1].communication.phones[0].countryCode']",
+      "autoGen": "phoneCountryCode"
+    },
+    "phoneP2": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[1].communication.phones[0].phone']",
+      "autoGen": "phone"
+    },
+    "phoneExtensionP2": {
+      "type": "number",
+      "locator": "input[name='Principal.principals[1].communication.phones[0].phoneExtension']"
+    },
+    "principalTitleP2": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[1].title']",
+      "autoGen": "principalTitle"
+    },
+    "AddMorePrinciple3": {
+      "locator": "button:has-text(\"Add More\")",
+      "type": "button",
+      "autoGen": "click",
+      "index": "2"
+    },
+    "firstName3": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[2].person.firstName']",
+      "autoGen": "name"
+    },
+    "middleName3": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[2].person.middleName']",
+      "autoGen": "name"
+    },
+    "lastName3": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[2].person.lastName']",
+      "autoGen": "name"
+    },
+    "suffix3": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[2].person.suffix']",
+      "autoGen": "suffix"
+    },
+    "ssn3": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[2].person.socialSecurityNo']",
+      "autoGen": "ssn"
+    },
+    "dob3": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[2].person.birthDate']",
+      "autoGen": "dob"
+    },
+    "convictedOfCrime3": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[2].convictedOfCrime']",
+      "autoGen": "convictedOfCrime"
+    },
+    "addressLine1P3": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[2].address.addressWrapper.addressLine1']",
+      "autoGen": "addressLine1"
+    },
+    "city3": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[2].address.addressWrapper.city']",
+      "autoGen": "city"
+    },
+    "country3": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[2].address.addressWrapper.country']",
+      "autoGen": "country"
+    },
+    "state3": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[2].address.addressWrapper.state']",
+      "autoGen": "state"
+    },
+    "county3": {
+      "type": "select",
+      "label": "County",
+      "autoGen": "county"
+    },
+    "validateAddress3": {
+      "type": "button",
+      "locator": "id=Principal.principals[2].address.addressWrapper.addressButton",
+      "autoGen": "click"
+    },
+    "useSelectedAddress3": {
+      "type": "button",
+      "locator": "button:has-text('Use Selected Address')",
+      "autoGen": "click"
+    },
+    "email3": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[2].communication.email']",
+      "autoGen": "email"
+    },
+    "confirmEmail3": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[2].communication.confirmEmail']",
+      "autoGen": "email"
+    },
+    "phoneCountryCodeP3": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[2].communication.phones[0].countryCode']",
+      "autoGen": "phoneCountryCode"
+    },
+    "phoneP3": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[2].communication.phones[0].phone']",
+      "autoGen": "phone"
+    },
+    "phoneExtensionP3": {
+      "type": "number",
+      "locator": "input[name='Principal.principals[2].communication.phones[0].phoneExtension']"
+    },
+    "principalTitleP3": {
+      "type": "select",
+      "locator": "select[name='Principal.principals[2].title']",
+      "autoGen": "principalTitle"
+    },
+    "saveAndContinue": {
+      "type": "button",
+      "locator": "#saveAndContinueBtn",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

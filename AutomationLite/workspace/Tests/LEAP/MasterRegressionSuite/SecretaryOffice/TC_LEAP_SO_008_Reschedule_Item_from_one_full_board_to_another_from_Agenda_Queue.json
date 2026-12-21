@@ -1,0 +1,261 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_SO_008_Reschedule_Item_from_one_full_board_to_another_from_Agenda_Queue",
+      "system": "LEAP",
+      "env": "UT",
+      "module": "SecretaryOffice",
+      "tags": [ "all", "SecretaryOffice", "TC_LEAP_SO_008" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "testCase": "TC_LEAP_SO_000_Create_Case_PreReq"
+        },
+
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel1Dashboard",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "DisciplinaryStatusFilter": "Awaiting Review",
+            "DisciplinaryTypeFilter": "Full Board Calendar Item",
+            "CaseIDFilter": "DICT.CaseID",
+            "TypeFilterOperators": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "FilterOperators|Is equal to",
+            "Equalfilter": "click",
+            "EditCaseID": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeCaseDetailsActions",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1,
+            "DocumentsTab": "click"
+          }
+        },
+
+        {
+          "screen": "Documents",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1
+          }
+        },
+        {
+          "screen": "SecretarysOfficeCaseDetailsActions",
+          "formData": {
+            "AgendaTab": "click"
+          }
+        },
+        {
+          "screen": "AgendaPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1
+          }
+        },
+        {
+          "screen": "SecretarysOfficeCaseDetailsActions",
+          "formData": {
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1,
+            "RecommendForReturnNo": "click",
+            "NotesMISC": "This is the test of the notes section I would like to fill a decent amount of data here since it is a rather large box. That is the reason there is such a verbose line in the code and why you are seeing this now and the text box should have a decent amount of information at the end of this. The end. Thank you for your time also this is a test!",
+            "Submit": "click",
+            "SubmitYes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel1Dashboard",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "CaseIDFilter": "DICT.CaseID",
+            "CUSTOMFIELD_WAIT": 2
+          }
+        },
+
+        {
+          "testCase": "TC_LEAP_SO_000_Create_Case_PreReq"
+        },
+
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel1Dashboard",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "DisciplinaryStatusFilter": "Awaiting Review",
+            "DisciplinaryTypeFilter": "Full Board Calendar Item",
+            "CaseIDFilter": "DICT.CaseID",
+            "TypeFilterOperators": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "FilterOperators|Is equal to",
+            "Equalfilter": "click",
+            "EditCaseID": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeCaseDetailsActions",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1,
+            "DocumentsTab": "click"
+          }
+        },
+
+        {
+          "screen": "Documents",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1
+          }
+        },
+        {
+          "screen": "SecretarysOfficeCaseDetailsActions",
+          "formData": {
+            "AgendaTab": "click"
+          }
+        },
+        {
+          "screen": "AgendaPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1
+          }
+        },
+        {
+          "screen": "SecretarysOfficeCaseDetailsActions",
+          "formData": {
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1,
+            "RecommendForReturnNo": "click",
+            "NotesMISC": "This is the test of the notes section I would like to fill a decent amount of data here since it is a rather large box. That is the reason there is such a verbose line in the code and why you are seeing this now and the text box should have a decent amount of information at the end of this. The end. Thank you for your time also this is a test!",
+            "Submit": "click",
+            "SubmitYes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel1Dashboard",
+          "formData": {
+            "SelectQueue": "Disciplinary Cases",
+            "CaseIDFilter": "DICT.CaseID",
+            "CUSTOMFIELD_WAIT": 2
+          }
+        },
+
+
+        { "commonAction": "SecretaryScheduleFullBoard" },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel2Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel2Dashboard",
+          "formData": {
+            "SelectQueue": "Full Board Schedule Queue",
+            "CUSTOMFIELD_WAIT": 1,
+            "AgendaIdFilter": "DICT.agendaID1",
+            "CUSTOMFIELD_WAIT|1": 1,
+            "EditButton": "click"
+          }
+        },
+        {
+          "screen": "FullBoardScheduleEdit",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1,
+            "ScheduledRecord": "click",
+            "CUSTOMFIELD_KEYBOARD": "ScheduledRecord|Tab",
+            "CUSTOMFIELD_KEYBOARD|": "ScheduledRecord|Space",
+            "RescheduleButton": null,
+            "CUSTOMFIELD_WAIT|1": 1,
+            "SelectAgendaID": "DICT.agendaID2",
+            "CUSTOMFIELD_KEYBOARD|1": "Cancel|Enter",
+            "Save": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel2Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel2Dashboard",
+          "formData": {
+            "AgendaIdFilter": "DICT.agendaID1",
+            "CUSTOMFIELD_WAIT": 2,
+            "AgendaId": "click"
+          }
+        },
+        {
+          "screen": "FullBoardScheduleView",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 2
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel1Dashboard": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "SecretarysLevel2Dashboard": "click"
+          }
+        },
+        {
+          "screen": "SecretarysOfficeLevel2Dashboard",
+          "formData": {
+            "AgendaIdFilter": "DICT.agendaID2",
+            "CUSTOMFIELD_WAIT": 2,
+            "AgendaId": "click"
+          }
+        },
+        {
+          "screen": "FullBoardScheduleView",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 2
+          }
+        }
+
+      ]
+    }
+  ]
+}

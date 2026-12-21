@@ -1,0 +1,30 @@
+{
+  "fields": {
+    "Deficiencies": {
+      "locator": "mat-radio-button[value='deficiencies']",
+      "type": "button"
+    },
+    "Conditions": {
+      "locator": "mat-radio-button[value='Conditions']",
+      "type": "button"
+    },
+    "ApplicationId": {
+      "locator": "role=textbox",
+      "type": "text",
+      "index": "0"
+    },
+    "Search": {
+      "locator": "button:has-text('Search')",
+      "type": "button"
+    },
+    "Edit": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6'] [title='Edit']",
+      "type": "button",
+      "waitForNewTab": true
+    },
+    "TableLoaders": {
+      "locator": "span:has-text('Loading information')",
+      "type": "text"
+    }
+  }
+}

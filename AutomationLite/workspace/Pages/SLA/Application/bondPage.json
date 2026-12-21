@@ -1,0 +1,43 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Bond",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "bondNumber": {
+      "role": "textbox",
+      "name": "*Enter Bond Number",
+      "type": "text",
+      "autoGen": "fein"
+    },
+    "bondExpirationDate": {
+      "role": "spinbutton",
+      "name": "*Bond Expiration Date (YYYY)",
+      "type": "text",
+      "autoGen": "getDateBetween(1000, 2000, '%Y')"
+    },
+    "bondCompany": {
+      "locator": "select[name='Bond.BondCompany']",
+      "label": "BondCompany",
+      "type": "select",
+      "autoGen": "bondCompany",
+      "validator": "bondCompanyValidator"
+    },
+    "phone": {
+      "locator": "input[name='Bond.BondCompanyPhone']",
+      "type": "text",
+      "autoGen": "phone"
+    },
+    "email": {
+      "locator": "input[name='Bond.BondCompanyEmail']",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "fields": {
+    "License/PermitID": {
+      "locator": "input[formcontrolname='licensePermitId']",
+      "type": "text"
+    },
+    "Submit": {
+      "locator": ".btn-submit",
+      "type": "button"
+    },
+    "IdFilter": {
+      "tableId": ".k-grid",
+      "type": "table",
+      "index": "0"
+    },
+    "EditReferral": {
+      "tableId": ".k-grid",
+      "type": "table",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "EditReferralNew": {
+      "locator": "tr:has-text('DICT.LicenseID') [title='Edit']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+
+    },
+    "LicenseIdFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] input",
+      "type": "index",
+      "index": "0"
+    },
+    "LicenseId": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3'] a",
+      "type": "index",
+      "index": "0"
+    },
+
+    "TableLoaders": {
+      "locator": "span:has-text('Loading information')",
+      "type": "text"
+    }
+
+  }
+}

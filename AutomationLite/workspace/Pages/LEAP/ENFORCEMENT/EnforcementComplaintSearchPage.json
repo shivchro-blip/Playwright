@@ -1,0 +1,30 @@
+{
+  "fields": {
+    "SelectParameter": {
+      "locator": "select",
+      "type": "select",
+      "index": "0"
+    },
+    "SelectValue": {
+      "role": "textbox",
+      "type": "text",
+      "index": "0"
+    },
+    "TableLoaders": {
+      "locator": "span:has-text('Loading information')",
+      "type": "text",
+      "index": "0"
+    },
+    "Submit": {
+      "locator": "button[type='submit']:text('Submit')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "ComplaintSearch": {
+      "tableId": ".k-grid",
+      "type": "table",
+      "waitForNewTab": true
+    }
+  }
+}

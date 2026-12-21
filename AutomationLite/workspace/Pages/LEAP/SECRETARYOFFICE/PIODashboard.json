@@ -1,0 +1,9 @@
+{
+  "fields": {
+    "AgendaIdFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] input",
+      "type": "text",
+      "index": "0"
+    }
+  }
+}

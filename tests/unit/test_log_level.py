@@ -16,7 +16,7 @@ def manager(tmp_path: Path, monkeypatch) -> RunManager:
 
 
 def _config(**options) -> RunConfig:
-    return RunConfig(system="GOOGLE", env="dev", tags=["smoke"], options=options)
+    return RunConfig(system="SLA", env="dev", tags=["smoke"], options=options)
 
 
 def test_chosen_level_reaches_pytest_and_the_framework_loggers(manager: RunManager):

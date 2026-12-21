@@ -1,0 +1,500 @@
+{
+    "testCases": [
+        {
+            "testCaseID": "TC_LEAP_LIC_SUR_Intake_surrender_on_license_with_additional_bars_Approve_surrender_verify_license_and_additional_bars_are_inactived",
+            "system": "LEAP",
+            "env": "qa",
+            "module": "Licensing",
+            "tags": [ "all", "Licensing", "Surrender1", "TC_LEAP_LIC_SUR_Intake_surrender_on_license_with_additional_bars_Approve_surrender_verify_license_and_additional_bars_are_inactived" ],
+            "developer": "Tyrell",
+            "steps": [
+
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "LICENSING": "click",
+                        "Dashboard": "hover",
+                        "ClericalQueue": "click"
+                    }
+                },
+                {
+                    "screen": "ClericalQueue",
+                    "formData": {
+                        "CUSTOMFIELD_WAIT": 3,
+                        "NewApplication": "click",
+                        "NewLicense": "click",
+                        "CountyDropDown": "click",
+                        "Albany": "click",
+                        "LicenseDropDown": "click",
+                        "AircraftBeer": "click",
+                        "PlusSign": "click",
+                        "AdditionalBarsYes": "click",
+                        "AdditionalBarDropdown": "click",
+                        "AdditionalBar": "click",
+                        "AddPermitButton": "click",
+                        "NoOfAdditionalBars": "1",
+                        "Next": "click",
+                        "CUSTOMFIELD_SAVEFIELD": "InitAdditionalBarID|InitAdditionalBarID|",
+                        "Continue": "click"
+                    }
+                },
+                {
+                    "screen": "PreviewSubmit",
+                    "formData": {
+                        "CUSTOMFIELD_WAIT": "5",
+                        "ApplicantInfoTab": "click"
+                    }
+                },
+                {
+                    "screen": "ApplicationInformation",
+                  "formData": {
+                    "IndividualOrganization": "1",
+                    "CorporateStructure": "1",
+                    "FirstName": null,
+                    "MiddleName": null,
+                    "LastName": null,
+                    "Suffix": "1",
+                    "SSN": null,
+                    "AddressLine1": null,
+                    "SelectCountryRegion": null,
+                    "SearchboxCountryRegion": null,
+                    "SelectCountryRegionList": null,
+                    "SelectStateProvince": null,
+                    "SearchboxStateProvince": null,
+                    "SelectStateProvinceList": null,
+                    "City": null,
+                    "Zip": null,
+                    "ValidateAddress": "click",
+                    "CUSTOMFIELD_CONFIRMTEXT": "PleaseConfirm|Please Confirm",
+                    "SuggestedAddress": "click",
+                    "ValidateContinue": "click",
+                    "PhoneNumberType": "1",
+                    "CountryCode": "1",
+                    "ContactPhoneNumber": null,
+                    "Extension": "123",
+                    "Email": null,
+                    "ConfirmEmail": null,
+                    "BusinessWebsite": null,
+                    "DBA": null,
+                    "IsMailingAddressSame": "click",
+                    "ValidateAddressBus": "click",
+                    "CUSTOMFIELD_CONFIRMTEXT|1": "PleaseConfirm|Please Confirm",
+                    "SuggestedAddressBus": "click",
+                    "ValidateContinueBus": "click",
+                    "PhoneNumberTypeBus": "1",
+                    "CountryCodeBus": "1",
+                    "ContactPhoneNumberBus": "5183900829",
+                    "ExtensionBus": "123",
+                    "Save": "click",
+                    "Next": "click"
+                  }
+                },
+                {
+                    "screen": "PrincipalPage",
+                  "formData": {
+                    "FirstName": null,
+                    "MiddleName": null,
+                    "LastName": null,
+                    "Suffix": "1",
+                    "SSN": null,
+                    "SSN|": "click",
+                    "CUSTOMFIELD_KEYBOARD": "SSN|Tab",
+                    "CUSTOMFIELD_KEYBOARD|": "SSN|Tab",
+                    "CUSTOMFIELD_TYPEDATE": "-|7700",
+                    "CUSTOMFIELD_KEYBOARD|8": "SSN|Enter",
+                    "Search": "click",
+                    "CUSTOMFIELD_WAIT": 1,
+                    "Ok": "click",
+                    "ConvictedOfCrime": "1",
+                    "AddressLine1": null,
+                    "AddressLine2": "Apt 3",
+                    "City": null,
+                    "Zip": null,
+                    "SelectCounty": null,
+                    "SearchboxCounty": null,
+                    "SelectCountyList": null,
+                    "ValidateAddress": "click",
+                    "CUSTOMFIELD_CONFIRMTEXT": "PleaseConfirm|Please Confirm",
+                    "SuggestedAddress": "click",
+                    "ValidateContinue": "click",
+                    "PhoneNumberType": "1",
+                    "ContactPhoneNumber": null,
+                    "Email": null,
+                    "ConfirmEmail": null,
+                    "PercentageOfOwnership": "99",
+                    "FingerPrintReviewed": "click",
+                    "PrincipalTitle": "1",
+                    "NumberOfShares": "2",
+                    "SignatureYes": "setchecked",
+                    "AddPrincipal": "click",
+                    "Save": "click",
+                    "Next": "click"
+                  }
+                },
+                {
+                    "screen": "Representative",
+                    "formData": {
+                        "FeesAndBond": "click"
+                    }
+                },
+                {
+                    "screen": "FeesAndBond",
+                    "override": "true",
+                    "formData": {
+                        "AddCheck": "click",
+                        "CUSTOMFIELD_SAVEFIELD": "Fee|FeeAmount|\\$(\\d+)",
+                        "PaymentSource": "click",
+                        "Lockbox": "click",
+                        "CheckMoneyOrderNo": "556445",
+                        "BatchNo": "123454",
+                        "ItemNo": "12348794",
+                        "SLAReceivedDate": "click",
+                        "Today": "click",
+                        "Amount": "4000",
+                        "ApplyPayments": "click",
+                        "DollarSign": "click",
+                        "checkMoneyOrder": "click",
+                        "PaymentOption": "click",
+                        "PlusSign": "click"
+                    }
+                },
+                {
+                    "screen": "FeesAndBond",
+                  "formData": {
+                    "CUSTOMFIELD_WAIT": "1",
+                    "AddCheck": "click",
+                    "CUSTOMFIELD_SAVEFIELD": "Fee|FeeAmount2|\\$(\\d+)",
+
+                    "PaymentSourceRow2AdditionalBar": "click",
+                    "Lockbox": "click",
+                    "CheckMoneyOrderNoRow2": "123456",
+                    "BatchNoRow2": "123456",
+                    "ItemNoRow2": "123456",
+                    "SLAReceivedDateRow2": "click",
+                    "Today": "click",
+                    "AmountRow2": "DICT.Fee",
+                    "ApplyPayments": "click",
+                    "DollarSign2": "click",
+                    "checkMoneyOrder2": "click",
+                    "PaymentOption2": "click",
+                    "PlusSign2": "click",
+                    "Save": "click",
+                    "Next": "click"
+
+                  }
+                },
+                {
+                    "screen": "PreviewSubmit",
+                    "formData": {
+                        "PreviewSubmit": "click",
+                        "Submit": "click",
+                        "Yes": "click"
+                    }
+                },
+                {
+                    "screen": "LeapConfirmation",
+                    "formData": {
+                        "CUSTOMFIELD_WAITWHILELOADING": "WaitForSubmission",
+                        "CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID|"
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+                        "LICENSING": "click",
+                        "Dashboard": "hover",
+                        "ExaminerSupervisorQueue": "click"
+                    }
+                },
+                {
+                    "screen": "ExaminerSupervisorPage",
+                    "formData": {
+                        "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+                        "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+                        "AssignToExaminerLeap": "click"
+                    }
+                },
+                {
+                    "screen": "ApplicationAssignmentPage",
+                    "formData": {
+                        "AddBarCheckBox": "click",
+                        "SelectExaminer3": "click",
+                        "Searchbox": "|DICT.username[2]|DICT.username[1]",
+                        "SelectExaminerList": "click",
+                        "AssignToExaminer": "click"
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "LICENSING": "click",
+                        "Dashboard": "hover",
+                        "ExaminerQueue": "click"
+                    }
+                },
+                {
+                    "screen": "ExaminerQueuePage",
+                    "formData": {
+                        "Queue": "Licensing Examiner Queue",
+                        "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+                        "CUSTOMFIELD_WAIT": "1",
+                        "EditExaminer": "click|4|Actions|Edit"
+                    }
+                },
+                {
+                    "screen": "NotesPage",
+                    "formData": {
+                        "Notes": "click",
+                        "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+                        "Actions": "click"
+                    }
+                },
+                {
+                    "screen": "Actions",
+                    "formData": {
+                        "Decision": "Send to Licensing Board",
+                        "Submit": "click",
+                        "Yes": "click"
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "LICENSING": "click",
+                        "Dashboard": "hover",
+                        "LbQueue": "click"
+                    }
+                },
+                {
+                    "screen": "lBQueuePage",
+                    "formData": {
+                        "LicensesOrPermits": "Licenses",
+                        "QueueType": "New Application",
+                        "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+                        "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|AssertNewAppID|5",
+                        "Claim": "click",
+                        "CUSTOMFIELD_SEARCHREFRESH|": "MyQueueIdFilter|DICT.InitAppID|AssertMyQueueAppID|5",
+                        "EditExaminer": "click"
+                    }
+                },
+                {
+                    "screen": "NotesPage",
+                    "formData": {
+                        "Notes": "click",
+                        "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders"
+                    }
+                },
+                {
+                    "screen": "FinalApprovalPage",
+                    "formData": {
+                        "Actions": "click",
+                        "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+                        "CUSTOMFIELD_CONFIRMTEXT": "Decision|Select",
+                        "Decision": "1",
+                        "Submit": "click",
+                        "Yes": "click"
+                    }
+                },
+                {
+                    "screen": "LeapConfirmation",
+                    "formData": {
+                        "CUSTOMFIELD_SAVEFIELD": "LicenseID|LicenseID|"
+
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "LICENSING": "click",
+                        "Dashboard": "hover",
+                        "ExaminerSupervisorQueue": "click"
+                    }
+                },
+                {
+                    "screen": "ExaminerSupervisorPage",
+                    "formData": {
+                        "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+                        "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAdditionalBarID|ApplicationID|5",
+                        "AssignToExaminerLeap": "click"
+                    }
+                },
+                {
+                    "screen": "ApplicationAssignmentPage",
+                    "formData": {
+                        "SelectExaminer4": "click",
+                        "Searchbox": "|DICT.username[2]|DICT.username[1]",
+                        "SelectExaminerList": "click",
+                        "AssignToExaminer": "click"
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "LICENSING": "click",
+                        "Dashboard": "hover",
+                        "ExaminerQueue": "click"
+                    }
+                },
+                {
+                    "screen": "ExaminerQueuePage",
+                    "formData": {
+                        "Queue": "Licensing Examiner Queue",
+                        "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAdditionalBarID|AddBarApplicationLicenseID|5",
+                        "CUSTOMFIELD_WAIT": "1",
+                        "EditExaminer": "click|4|Actions|Edit"
+                    }
+                },
+
+                {
+                    "screen": "NotesPage",
+                    "formData": {
+                        "Notes": "click",
+                        "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+                        "Actions": "click"
+                    }
+                },
+               {
+                    "screen": "Actions",
+                    "formData": {
+                        "Decision": "Send to Licensing Board",
+                        "Submit": "click",
+                        "Yes": "click"
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "LICENSING": "click",
+                        "Dashboard": "hover",
+                        "LbQueue": "click"
+                    }
+                },
+                {
+                    "screen": "lBQueuePage",
+                    "formData": {
+                        "LicensesOrPermits": "Licenses",
+                        "QueueType": "New Application",
+                        "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+                        "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAdditionalBarID|AssertNewAppAddBarID|5",
+                        "Claim": "click",
+                        "CUSTOMFIELD_SEARCHREFRESH|": "MyQueueIdFilter|DICT.InitAdditionalBarID|AssertMyQueueAppID|5",
+                        "EditExaminer": "click"
+                    }
+                },
+                {
+                    "screen": "NotesPage",
+                    "formData": {
+                        "Notes": "click",
+                        "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders"
+                    }
+                },
+                {
+                    "screen": "FinalApprovalPage",
+                    "formData": {
+                        "Actions": "click",
+                        "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+                        "CUSTOMFIELD_CONFIRMTEXT": "Decision|Select",
+                        "Decision": "1",
+                        "Submit": "click",
+                        "Yes": "click"
+                    }
+                },
+                {
+                    "screen": "LeapConfirmation",
+                    "formData": {
+                        "CUSTOMFIELD_SAVEFIELD": "AddBarLicenseID|LicenseID|"
+
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "LICENSING": "click",
+                        "Dashboard": "hover",
+                        "ClericalQueue": "click"
+                    }
+                },
+                {
+                    "screen": "ClericalQueue",
+                    "formData": {
+                        "SurrenderLicensePermit": "click",
+                        "LicenseID": "DICT.LicenseID",
+                        "SearchSurrender": "click",
+                        "Surrender": "click",
+                        "Next": "click",
+                        "Continue": "click"
+
+                    }
+                },
+                {
+                    "screen": "Surrender",
+                    "formData": {
+                        "CUSTOMFIELD_WAIT": "2",
+                        "HasTheLicenseeSummonsForCrime": "click",
+                        "HasAnyPersonInvolvedSummonsForCrime": "click",
+                        "Checkbox": "click",
+                        "Submit": "click",
+                        "Yes": "click",
+                        "CUSTOMFIELD_SAVEFIELD": "SurID|SurID|"
+
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "LICENSING": "click",
+                        "Dashboard": "hover",
+                        "ExaminerQueue": "click"
+                    }
+                },
+                {
+                    "screen": "ExaminerQueuePage",
+                    "formData": {
+                        "Queue": "Licensing Examiner Queue",
+                        "QueueType": "Surrender",
+                        "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.SurID|SurApplicationLicenseID|5",
+                        "CUSTOMFIELD_WAIT": "1",
+                        "EditExaminer": "click|4|Actions|Edit"
+                    }
+                },
+                {
+                    "screen": "Surrender",
+                    "formData": {
+                        "Actions": "click"
+
+                    }
+                },
+                {
+                    "screen": "SurrenderActions",
+                    "formData": {
+                        "NotDeficient": "click",
+                        "Submit": "click",
+                        "Yes": "click"
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "LICENSING": "click",
+                        "Search": "click"
+                    }
+                },
+                {
+                    "screen": "LicensingSearchPage",
+                    "formData": {
+                        "SelectParameter": "ApplicationId",
+                        "CUSTOMFIELD_FILLFIELD": "InitAppID|SelectValue",
+                        "Submit": "click",
+                        "CUSTOMFIELD_CONFIRMTEXT": "LicenseStatus|Surrendered",
+                        "SelectParameter|": "LegalName",
+                        "SelectParameter||": "ApplicationId",
+                        "CUSTOMFIELD_FILLFIELD|": "InitAdditionalBarID|SelectValue",
+                        "Submit|": "click",
+                        "CUSTOMFIELD_CONFIRMTEXT|": "LicenseStatus|Surrendered"
+                    }
+                }
+            ]
+        }
+    ]
+}

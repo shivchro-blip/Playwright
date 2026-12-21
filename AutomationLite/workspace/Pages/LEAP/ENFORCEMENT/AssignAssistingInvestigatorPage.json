@@ -1,0 +1,9 @@
+{
+    "fields": {
+        "SelectExaminerUT": {
+            "locator": "tr:has-text('DICT.InitAppID') select",
+            "type": "select",
+            "index": "0"
+        }
+    }
+}

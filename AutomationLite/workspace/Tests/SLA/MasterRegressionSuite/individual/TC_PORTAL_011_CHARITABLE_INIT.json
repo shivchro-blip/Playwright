@@ -1,0 +1,27 @@
+{
+    "testCases": [
+      {
+        "testCaseID": "TC_PORTAL_011_CHARITABLE_INIT",
+        "system": "SLA",
+        "env": "dev",
+        "module": "Individual",
+        "tags": [ "all", "smoke", "TC_PORTAL_011_CHARITABLE_INIT" ],
+        "steps": [
+          {
+            "commonAction": "startApplicationNYBE",
+            "override": "NYBESearchApplications|searchBox|Charitable Auction Permit (One Time)"
+          },
+          { "commonAction": "appInfoToRepresentativePage" },
+          { "screen": "schedulePage" },
+          { "screen": "applicantInfoQuestionsPage" },
+          { "screen": "addressBeingAppliedPage" },
+          { "screen": "eventInfoPage" },
+          { "screen": "venuePage" },
+          { "commonAction": "appDocUpload" },
+          { "commonAction": "summaryToConfirmSubmission" },
+          { "commonAction": "saveAppIdFromDash" }
+
+        ]
+      }
+    ]
+}

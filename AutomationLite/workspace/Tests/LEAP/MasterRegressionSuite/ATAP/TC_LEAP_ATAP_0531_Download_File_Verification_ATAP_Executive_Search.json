@@ -1,0 +1,60 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_ATAP_0531_Download_File_Verification_ATAP_Executive_Search",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "ATAP",
+      "tags": [ "all", "ATAP", "Download_File_Verification", "TC_LEAP_ATAP_0531_Download_File_Verification_ATAP_Executive_Search" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "LicensesOrPermits": "Licenses",
+            "CUSTOMFIELD_WAIT|1": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "LicApplicationID|LicApplicationID|",
+            "CUSTOMFIELD_SAVEFIELD|2": "LicLegalName|LicLegalName|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ATAP": "click",
+            "AtaExecutiveSearch": "click"
+          }
+        },
+        {
+          "screen": "AtapExecutiveSearch",
+          "formData": {
+            "LicensesOrPermits": "Licensing",
+            "LicenseSearch": null,
+            "SelectParameter": "Application ID",
+            "SelectValue": "DICT.LicApplicationID",
+            "Submit": "click",
+            "CUSTOMFIELD_WAIT": 5,
+            "CUSTOMFIELD_DOWNLOAD|1": "ExportToExcel|download/downloadAtapESFiles|Default|True|filePathKey",
+            "CUSTOMFIELD_DOWNLOAD|2": "DownloadPDF|download/downloadAtapESFiles|Default|True|filePathKey"
+          }
+        }
+      ]
+    }
+  ]
+}

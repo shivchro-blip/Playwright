@@ -1,0 +1,117 @@
+{
+  "fields": {
+    "CaseId": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3'] a",
+      "type": "button"
+    },
+    "ScheduledCaseId": {
+      "locator": "tr:has-text('DICT.CaseID') a",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "ScheduledCaseNewApp": {
+      "locator": ".k-grid:has-text('DICT.CaseID') [aria-rowindex='3'] [aria-colindex='3'] a",
+      "type": "button",
+      "waitForNewTab": true
+
+    },
+    "ScheduledCaseIdFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] input",
+      "type": "text",
+      "index": "1"
+    },
+    "ScheduledCaseIdFilter_QA": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='Case ID Filter']",
+      "type": "text",
+      "index": "1"
+    },
+    "MiscIdInput": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "MiscId": {
+      "locator": "[class='col-12 mb-3'] .k-grid [aria-rowindex='3'] [aria-colindex='5'] a",
+      "type": "button",
+      "waitForNewTab": true
+    },
+    "MiscStatusFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "ScheduledApplicationId": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4'] a",
+      "type": "button",
+      "index": "1"
+    },
+    "ScheduledApplicationIdNewApp": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4'] a",
+      "type": "button",
+      "index": "1"
+    },
+    "ScheduledApplicationIdNewApp2": {
+      "locator": "tr:has-text('DICT.licenseAppId')[aria-rowindex='3'] [aria-colindex='4'] a",
+      "type": "button"
+    },
+    "ScheduledApplicationIdFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] input",
+      "type": "text",
+      "index": "1"
+    },
+    "ScheduledRecord": {
+      "locator": "[aria-label='DBA Filter'] button ",
+      "type": "button",
+      "index": "1"
+    },
+    "AddToCalender": {
+      "locator": "[aria-label='DBA Filter'] button ",
+      "type": "button",
+      "index": "0"
+    },
+    "AddButton": {
+      "locator": "text=add",
+      "type": "button",
+      "index": "0"
+    },
+    "Save": {
+      "locator": "text=save",
+      "type": "button",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "RescheduleButton": {
+      "locator": "text=Reschedule",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "AssignedAgendaId": {
+      "locator": "role=combobox",
+      "type": "text",
+      "index": "10"
+    },
+    "RemoveButton": {
+      "locator": "text=Remove",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "FullBoardEditConfirmText": {
+      "locator": "text=Full Board Schedule - Edit",
+      "type": "text"
+    },
+    "SelectAgendaID": {
+      "locator": "input[role='combobox'][aria-haspopup='listbox'][class='k-input-inner']",
+      "type": "text",
+      "index": "0"
+    },
+    "SelectAgendaIDList": {
+      "locator": "li[role='option']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    }
+  }
+}

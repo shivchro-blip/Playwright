@@ -1,0 +1,25 @@
+{
+	"testCases": [
+		{
+			"testCaseID": "TC_PORTAL_030_MARKETINGONETIME_SUMBIT",
+			"system": "SLA",
+			"env": "dev",
+			"module": "Individual",
+			"tags": [ "all", "smoke", "TC_PORTAL_030_MARKETINGONETIME_SUMBIT" ],
+			"steps": [
+				{
+					"commonAction": "startApplicationNYBE",
+					"override": "NYBESearchApplications|searchBox|Alcoholic Beverage Control Marketing Permit (One Time)"
+				},
+				{ "commonAction": "appInfoToRepresentativePage" },
+				{ "screen": "licenseVerificationPage" },
+				{ "screen": "applicantInfoQuestionsPage" },
+				{ "screen": "applicantDetailsPage" },
+				{ "screen": "addressBeingAppliedPage" },
+				{ "commonAction": "appDocUpload" },
+				{ "commonAction": "summaryToConfirmSubmission" },
+				{ "commonAction": "saveAppIdFromDash" }
+			]
+		}
+	]
+}

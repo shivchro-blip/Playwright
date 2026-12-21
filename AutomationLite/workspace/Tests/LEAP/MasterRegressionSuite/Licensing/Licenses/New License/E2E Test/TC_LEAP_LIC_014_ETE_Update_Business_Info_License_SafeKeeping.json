@@ -1,0 +1,330 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_LIC_014_ETE_Update_Business_Info_License_SafeKeeping",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Licensing - E2E",
+      "tags": [ "all", "TC_LEAP_LIC_014_ETE_Update_Business_Info_License_SafeKeeping" ],
+      "developer": "Parker",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 3,
+            "NewApplication": "click",
+            "NewLicense": "click",
+            "CountyDropDown": "click",
+            "Albany": "click",
+            "LicenseDropDown": "click",
+            "AircraftBeer": "click",
+            "AddPermitButton": "click",
+            "Next": "click",
+            "Continue": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "5",
+            "ApplicantInfoTab": "click"
+          }
+        },
+        {
+          "screen": "ApplicationInformation",
+          "override": "true",
+          "formData": {
+            "IndividualOrganization": "2",
+            "CorporateStructure": "2",
+            "FEIN": null,
+            "CUSTOMFIELD_SAVEFIELD": "FEIN|FEIN|",
+            "LegalName": null,
+            "CUSTOMFIELD_SAVEFIELD|": "LegalName|LegalName|",
+            "AddressLine1": null,
+            "SelectCountryRegion": null,
+            "SearchboxCountryRegion": null,
+            "SelectCountryRegionList": null,
+            "SelectStateProvince": null,
+            "SearchboxStateProvince": null,
+            "SelectStateProvinceList": null,
+            "City": null,
+            "Zip": null,
+            "ValidateAddress": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "PleaseConfirm|Please Confirm",
+            "SuggestedAddress": "click",
+            "ValidateContinue": "click",
+            "PhoneNumberType": "1",
+            "CountryCode": "1",
+            "ContactPhoneNumber": null,
+            "Extension": "123",
+            "Email": null,
+            "ConfirmEmail": null,
+            "BusinessWebsite": null,
+            "DBA": null,
+            "IsMailingAddressSame": "click",
+            "ValidateAddressBus": "click",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "PleaseConfirm|Please Confirm",
+            "SuggestedAddressBus": "click",
+            "ValidateContinueBus": "click",
+            "PhoneNumberTypeBus": "1",
+            "CountryCodeBus": "1",
+            "ContactPhoneNumberBus": "5183900829",
+            "ExtensionBus": "123",
+            "Save": "click",
+            "Next": "click"
+          }
+        },
+        {
+          "screen": "PrincipalPage",
+          "formData": {
+            "FirstName": null,
+            "MiddleName": null,
+            "LastName": null,
+            "Suffix": "1",
+            "SSN": null,
+            "SSN|": "click",
+            "CUSTOMFIELD_KEYBOARD": "SSN|Tab",
+            "CUSTOMFIELD_KEYBOARD|": "SSN|Tab",
+            "CUSTOMFIELD_TYPEDATE": "-|7700",
+            "CUSTOMFIELD_KEYBOARD|8": "SSN|Enter",
+            "ShowSSN": "click",
+            "CUSTOMFIELD_SAVEFIELD": "SSN|SSN|",
+            "Search": "click",
+            "CUSTOMFIELD_WAIT": 1,
+            "Ok": "click",
+            "ConvictedOfCrime": "1",
+            "AddressLine1": null,
+            "AddressLine2": "Apt 3",
+            "City": null,
+            "Zip": null,
+            "SelectCounty": null,
+            "SearchboxCounty": null,
+            "SelectCountyList": null,
+            "ValidateAddress": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "PleaseConfirm|Please Confirm",
+            "SuggestedAddress": "click",
+            "ValidateContinue": "click",
+            "PhoneNumberType": "1",
+            "ContactPhoneNumber": null,
+            "Email": null,
+            "ConfirmEmail": null,
+            "PercentageOfOwnership": "99",
+            "FingerPrintReviewed": "click",
+            "PrincipalTitle": "1",
+            "NumberOfShares": "2",
+            "SignatureYes": "setchecked",
+            "AddPrincipal": "click",
+            "Save": "click",
+            "Next": "click"
+          }
+        },
+        {
+          "screen": "Representative",
+          "formData": {
+            "FeesAndBond": "click"
+          }
+        },
+        {
+          "screen": "FeesAndBond",
+          "override": "true",
+          "formData": {
+            "AddCheck": "click",
+            "CUSTOMFIELD_SAVEFIELD": "Fee|FeeAmount|\\$(\\d+)",
+            "PaymentSource": "click",
+            "Lockbox": "click",
+            "CheckMoneyOrderNo": "556445",
+            "BatchNo": "123454",
+            "ItemNo": "12348794",
+            "SLAReceivedDate": "click",
+            "Today": "click",
+            "Amount": "DICT.Fee",
+            "ApplyPayments": "click",
+            "DollarSign": "click",
+            "checkMoneyOrder": "click",
+            "PaymentOption": "click",
+            "PlusSign": "click",
+            "Save": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "SpinLoader",
+            "Next": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "PreviewSubmit": "click",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "WaitForSubmission",
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "commonAction": "ApplicationAssignmentPageUT"
+
+        },
+        { "commonAction": "dashToLBQueue" },
+
+        {
+          "screen": "lBQueuePage",
+            "formData": {
+                "QueueType": "New Application",
+                "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+                "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|AssertNewAppID|5",
+                "ClaimExaminerLicense": "click",
+                "CUSTOMFIELD_SEARCHREFRESH|": "MyQueueIdFilter|DICT.InitAppID|AssertMyQueueAppID|5",
+                "EditExaminer": "click"
+            }
+        },
+        {
+          "screen": "NotesPage",
+          "formData": {
+            "Notes": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders"
+          }
+        },
+        {
+          "screen": "FinalApprovalPage",
+          "formData": {
+            "Actions": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_CONFIRMTEXT": "Decision|Select",
+            "Decision": "1",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "ValidateText|Application(s) approved successfully",
+            "CUSTOMFIELD_SAVEFIELD": "LicenseID|LicenseID|",
+            "Continue": "click"
+
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "LICENSING": "click",
+            "SafeKeeping": "click"
+          }
+        },
+        {
+          "screen": "SafekeepingPage",
+          "formData": {
+            "LicensePermit": "DICT.LicenseID",
+            "Search": "click",
+            "SelectLicense": "click",
+            "Submit": "click",
+            "SubmitYes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "LICENSING": "click",
+            "updatebusinessinfo": "click"
+          }
+        },
+        {
+          "screen": "UpdateBusinessInfo",
+          "formData": {
+            "Approved": "click",
+            "LegalName": "DICT.LegalName",
+            "Search": "click",
+            "ExpandDetails": "click",
+            "Preview": "click",
+            "CUSTOMFIELD_WAIT": "5",
+            "EditBusinessInfo": "click"
+          }
+        },
+        {
+          "screen": "UpdateBusinessInfoPage",
+          "formData": {
+              "ActivePrincipals": "click"
+          }
+        },
+        {
+          "screen": "UpdateBusinessInfoActivePrincipals",
+          "formData": {
+            "FirstName": null,
+            "LastName": null,
+            "AddSSN": null,
+            "AddPrincipal": "click",
+            "CUSTOMFIELD_WAIT": "5",
+            "EditPrincipal": "click",
+            "UpdatePrincipal": "click",
+            "CUSTOMFIELD_WAIT|": "5",
+            "DeactivatePrincipal": "click",
+            "DeactivatePrincipalOK": "click",
+            "InactivePrincipals": "click"
+          }
+        },
+        {
+          "screen": "UpdateBusinessInfoInactivePrincipals",
+          "formData": {
+              "CUSTOMFIELD_WAIT": "20",
+              "ActivatePrincipal": "click",
+              "ActivatePrincipalOK": "click",
+              "CUSTOMFIELD_WAIT|": "5",
+              "ActivePrincipals": "click"
+          }
+        },
+        {
+          "screen": "UpdateBusinessInfoActivePrincipals",
+          "formData": {
+            "AddSSN": "DICT.SSN",
+            "SSNSearch": "click",
+            "CUSTOMFIELD_WAIT": 5,
+            "SelectPrincipal": "click",
+            "PendingPrincipals": "click"
+          }
+        },
+        {
+          "screen": "UpdateBusinessInfoPendingPrincipals",
+          "formData": {
+
+          }
+        }
+      ]
+    }
+  ]
+}

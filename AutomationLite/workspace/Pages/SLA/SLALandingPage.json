@@ -1,0 +1,13 @@
+{
+  "direct": false,
+  "fields": {
+    "login": {
+      "locator": "text=Login Here",
+      "type": "button"
+    },
+    "loginToMylicenseNyGov": {
+      "locator": "div[class='card-body login-panel']",
+      "type": "button"
+    }
+  }
+}

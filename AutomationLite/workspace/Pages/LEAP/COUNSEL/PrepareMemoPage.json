@@ -1,0 +1,51 @@
+{
+    "fields": {
+        "Memo": {
+            "locator": "textarea[formcontrolname='memoText']",
+            "type": "text",
+            "autoGen": "word"
+        },
+        "NonCalendarItemNo": {
+            "locator": "label[for='nonCalendarItemNo']",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "Submit": {
+            "locator": "input[value='Submit']",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "Yes": {
+            "locator": "button span:text('Yes')",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "NonCalendarItemValidate": {
+            "locator": "text=Non Calendar Item?:"
+        },
+        "CivilPenalty": {
+            "locator": "input[formcontrolname='civilPenalty']",
+            "type": "text"
+        },
+        "Cancellation": {
+            "locator": "label[for='acceptCNCReasonType224']",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "NonCalendarYes": {
+            "locator": "label[for='nonCalendarItemYes']",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "NonCalendarNo": {
+            "locator": "label[for='nonCalendarItemNo']",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "LetterOfWarning": {
+            "locator": "label[for='acceptCNCReasonType226']",
+            "type": "button",
+            "autoGen": "click"
+        }
+    }
+}

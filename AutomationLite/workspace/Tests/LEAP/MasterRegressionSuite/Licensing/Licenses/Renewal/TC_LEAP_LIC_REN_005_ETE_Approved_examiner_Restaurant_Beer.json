@@ -1,0 +1,274 @@
+{
+	"testCases": [
+		{
+			"testCaseID": "TC_LEAP_LIC_REN_005_ETE_Approved_examiner_Restaurant_Beer",
+			"system": "LEAP",
+			"env": "qa",
+			"module": "Licensing - Renewal",
+			"tags": [ "all", "Licensing", "TC_LEAP_LIC_REN_005_ETE_Approved_examiner_Restaurant_Beer", "Renewal" ],
+			"developer": "Owen",
+			"steps": [
+				{
+					"screen": "Home",
+					"formData": {
+						"CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+					}
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+						"LICENSING": "click",
+						"Dashboard": "hover",
+						"ClericalQueue": "click"
+					}
+				},
+				{
+					"screen": "ClericalQueue",
+					"formData": {
+						"NewApplication": "click",
+						"NewLicense": "click",
+						"CountyDropDown": "click",
+						"Albany": "click",
+						"LicenseDropDown": "click",
+						"RestaurantBeer": "click",
+						"AddPermitButton": "click",
+						"AdditionalBarsNo": "click",
+						"Next": "click",
+						"Continue": "click"
+					}
+				},
+				{
+					"commonAction": "LeapCommonApplication"
+				},
+				{
+					"screen": "PreviewSubmit",
+					"formData": {
+						"PreviewSubmit": "click",
+						"Submit": "click",
+						"Yes": "click"
+					}
+				},
+				{
+					"screen": "LeapConfirmation",
+					"formData": {
+						"CUSTOMFIELD_WAIT": "2",
+						"CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID|"
+					}
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+						"LICENSING": "click",
+						"Dashboard": "hover",
+						"ExaminerSupervisorQueue": "click"
+					}
+				},
+				{
+					"screen": "ExaminerSupervisorPage",
+					"formData": {
+						"CUSTOMFIELD_WAIT": "TableLoaders",
+						"CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+						"AssignToExaminerLeap": "click"
+					}
+				},
+				{
+					"commonAction": "ApplicationAssignmentPageUT"
+
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"LICENSING": "click",
+						"Dashboard": "hover",
+						"ExaminerQueue": "click"
+					}
+				},
+				{
+					"screen": "ExaminerQueuePage",
+					"formData": {
+						"Queue": "Licensing Examiner Queue",
+						"CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+						"EditExaminer": "click|4|Actions|Edit"
+					}
+				},
+				{
+					"screen": "InitialReviewPage",
+					"formData": {
+						"ActionsTab": "click",
+						"CUSTOMFIELD_CONFIRMTEXT": "Decision|Select",
+						"Decision": "Send to Licensing Board",
+						"Submit": "click",
+						"Yes": "click"
+					}
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"LICENSING": "click",
+						"Dashboard": "hover",
+						"LbQueue": "click"
+					}
+				},
+				{
+					"screen": "lBQueuePage",
+					"formData": {
+						"LicensesOrPermits": "Licenses",
+						"QueueType": "New Application",
+						"CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+						"CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|AssertNewAppID|5",
+						"Claim": "click",
+						"CUSTOMFIELD_SEARCHREFRESH|": "MyQueueIdFilter|DICT.InitAppID|AssertMyQueueAppID|5",
+						"EditExaminer": "click"
+					}
+				},
+				{
+					"screen": "FinalApprovalPage",
+					"formData": {
+						"Actions": "click",
+						"CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+						"CUSTOMFIELD_CONFIRMTEXT": "Decision|Select",
+						"Decision": "Approved",
+						"ExpirationDate": "click",
+						"CUSTOMFIELD_TYPEDATE": "-|0",
+						"Submit": "click",
+						"Yes": "click"
+					}
+				},
+				{
+					"screen": "LeapConfirmation",
+					"formData": {
+						"CUSTOMFIELD_SAVEFIELD": "LicenseID|LicenseID|",
+						"CUSTOMFIELD_WAIT": 5,
+						"Continue": "click"
+
+					}
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"LICENSING": "click",
+						"Dashboard": "hover",
+						"ClericalQueue": "click"
+					}
+				},
+				{
+					"screen": "ClericalQueue",
+					"formData": {
+						"NewRenewal": "click",
+						"LicenseID": "DICT.LicenseID",
+						"Search": "click",
+						"CUSTOMFIELD_WAIT": 10,
+						"CUSTOMFIELD_CONFRIMTEXT": "RenewalLicenseDescription|Restuarant-Beer",
+						"SelectToRenew": "click",
+						"Next": "click",
+						"CUSTOMFIELD_SAVEFIELD": "RenLicenseID|RenewalLicenseID|",
+						"Continue": "click",
+						"ApplicantInfoTab": "click"
+					}
+				},
+				{
+					"screen": "ApplicationInformation",
+					"formData": {
+						"AddressLine1": null,
+						"SelectCountryRegion": null,
+						"SearchboxCountryRegion": null,
+						"SelectCountryRegionList": null,
+						"SelectStateProvince": null,
+						"SearchboxStateProvince": null,
+						"SelectStateProvinceList": null,
+						"City": null,
+						"Zip": null,
+						"ValidateAddress": "click",
+						"CUSTOMFIELD_CONFIRMTEXT": "PleaseConfirm|Please Confirm",
+						"SuggestedAddress": "click",
+						"ValidateContinue": "click",
+						"PhoneNumberType": "1",
+						"CountryCode": "1",
+						"ContactPhoneNumber": null,
+						"Extension": "123",
+						"Email": null,
+						"ConfirmEmail": null,
+						"BusinessWebsite": null,
+						"PhoneNumberTypeBus": "1",
+						"CountryCodeBus": "1",
+						"ContactPhoneNumberBus": "5183900829",
+						"ExtensionBus": "123",
+						"Save": "click",
+						"FeesAndBondTab": "click"
+					}
+				},
+				{
+					"screen": "FeesAndBond",
+					"formData": {
+						"AddCheck": "click",
+						"CUSTOMFIELD_SAVEFIELD": "RenewalFee|RenewalFeeAmount|\\$(\\d+)",
+						"PaymentSource": "click",
+						"Lockbox": "click",
+						"CheckMoneyOrderNo": "556445",
+						"BatchNo": "123454",
+						"ItemNo": "12348794",
+						"SLAReceivedDate": "click",
+						"Today": "click",
+						"Amount": "DICT.RenewalFee",
+						"ApplyPayments": "click",
+						"DollarSign": "click",
+						"checkMoneyOrder": "click",
+						"PaymentOption": "click",
+						"PlusSign": "click",
+						"Save": "click",
+						"Next": "click"
+					}
+				},
+				{
+					"screen": "PreviewSubmit",
+					"formData": {
+						"PreviewSubmit": "click",
+						"Submit": "click",
+						"Yes": "click"
+					}
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"LICENSING": "click",
+						"Search": "click"
+					}
+				},
+				{
+					"screen": "LicensingSearchPage",
+					"formData": {
+						"SelectParameter": "ApplicationId",
+						"CUSTOMFIELD_FILLFIELD": "RenLicenseID|SelectValue",
+						"Submit": "click",
+						"SearchLicensingPageTable": "save|3|Assigned To|Assignee"
+					}
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"LICENSING": "click",
+						"Dashboard": "hover",
+						"ExaminerSupervisorQueue": "click"
+					}
+				},
+				{
+					"screen": "ExaminerSupervisorPage",
+					"formData": {
+						"LicensesOrPermits": "Licenses",
+						"ExaminerQueueClick_Dev": "click",
+						"ExaminerQueueInput_Dev": "DICT.Assignee",
+						"CUSTOMFIELD_KEYBOARD": "ExaminerQueueInput|Enter",
+						"QueueType": "Renewal",
+						"CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+						"CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.RenLicenseID|ApplicationID|2",
+
+						"CUSTOMFIELD_CONFIRMTEXT": "RenewalLicenseStatus|Awaiting Review",
+						"CUSTOMFIELD_CONFIRMTEXT|": "RenewalLicensePriority|High"
+					}
+				}
+			]
+		}
+	]
+}

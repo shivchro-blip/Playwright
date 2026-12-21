@@ -1,0 +1,370 @@
+{
+  "commonActions": {
+    "MultiPrincipalPage": {
+      "system": "LEAP",
+      "env": "UT",
+      "steps": [
+        {
+          "screen": "PrincipalPage",
+          "formData": {
+            "FirstName": null,
+            "MiddleName": null,
+            "LastName": null,
+            "Suffix": "1",
+            "SSN": null,
+            "SSN|": "click",
+            "CUSTOMFIELD_KEYBOARD": "SSN|Tab",
+            "CUSTOMFIELD_KEYBOARD|": "SSN|Tab",
+
+            "CUSTOMFIELD_KEYBOARD||": "SSN|0",
+            "CUSTOMFIELD_KEYBOARD|1": "SSN|1",
+            "CUSTOMFIELD_KEYBOARD|2": "SSN|2",
+            "CUSTOMFIELD_KEYBOARD|3": "SSN|2",
+            "CUSTOMFIELD_KEYBOARD|4": "SSN|2",
+            "CUSTOMFIELD_KEYBOARD|5": "SSN|0",
+            "CUSTOMFIELD_KEYBOARD|6": "SSN|0",
+            "CUSTOMFIELD_KEYBOARD|7": "SSN|2",
+            "CUSTOMFIELD_KEYBOARD|8": "SSN|Enter",
+            "Search": "click",
+            "CUSTOMFIELD_WAIT": 1,
+            "Ok": "click",
+            "ConvictedOfCrime": "1",
+            "AddressLine1": null,
+            "AddressLine2": "Apt 3",
+            "City": null,
+            "Zip": null,
+            "SelectCounty": null,
+            "SearchboxCounty": null,
+            "SelectCountyList": null,
+            "ValidateAddress": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "PleaseConfirm|Please Confirm",
+            "SuggestedAddress": "click",
+            "ValidateContinue": "click",
+            "PhoneNumberType": "1",
+            "ContactPhoneNumber": null,
+            "Email": null,
+            "ConfirmEmail": null,
+            "PercentageOfOwnership": "99",
+            "FingerPrintReviewed": "click",
+            "PrincipalTitle": "1",
+            "NumberOfShares": "2",
+            "AddPrincipal": "click"
+
+          }
+        },
+        {
+          "screen": "PrincipalPage",
+          "formData": {
+            "FirstName": null,
+            "MiddleName": null,
+            "LastName": null,
+            "Suffix": "1",
+            "SSN": null,
+            "SSN|": "click",
+            "CUSTOMFIELD_KEYBOARD": "SSN|Tab",
+            "CUSTOMFIELD_KEYBOARD|": "SSN|Tab",
+
+            "CUSTOMFIELD_KEYBOARD||": "SSN|0",
+            "CUSTOMFIELD_KEYBOARD|1": "SSN|1",
+            "CUSTOMFIELD_KEYBOARD|2": "SSN|2",
+            "CUSTOMFIELD_KEYBOARD|3": "SSN|2",
+            "CUSTOMFIELD_KEYBOARD|4": "SSN|2",
+            "CUSTOMFIELD_KEYBOARD|5": "SSN|0",
+            "CUSTOMFIELD_KEYBOARD|6": "SSN|0",
+            "CUSTOMFIELD_KEYBOARD|7": "SSN|2",
+            "CUSTOMFIELD_KEYBOARD|8": "SSN|Enter",
+            "Search": "click",
+            "CUSTOMFIELD_WAIT": 1,
+            "Ok": "click",
+            "ConvictedOfCrime": "1",
+            "AddressLine1": null,
+            "AddressLine2": "Apt 3",
+            "City": null,
+            "Zip": null,
+            "SelectCounty": null,
+            "SearchboxCounty": null,
+            "SelectCountyList": null,
+            "ValidateAddress": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "PleaseConfirm|Please Confirm",
+            "SuggestedAddress": "click",
+            "ValidateContinue": "click",
+            "PhoneNumberType": "1",
+            "ContactPhoneNumber": null,
+            "Email": null,
+            "ConfirmEmail": null,
+            "PercentageOfOwnership": "99",
+            "FingerPrintReviewed": "click",
+            "PrincipalTitle": "1",
+            "NumberOfShares": "2",
+            "AddPrincipal": "click",
+            "Save": "click",
+            "Next": null
+          }
+        }
+      ]
+    },
+    "LicensingSaveAssignee": {
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Search": "click"
+          }
+        },
+        {
+          "screen": "LicensingSearchPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 1,
+            "SelectParameter": "ApplicationId",
+            "CUSTOMFIELD_FILLFIELD": "InitAppID|SelectValue",
+            "Submit": "click",
+            "SearchLicensingPageTable": "save|3|Assigned To|Assignee"
+          }
+        }
+      ]
+    },
+    "LEAPMiscIntakeItem": {
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "SECRETARYOFFICE": "click",
+            "MiscIntakeItem": "click"
+          }
+        },
+        {
+          "screen": "MiscIntakeItem",
+          "formData": {
+            "AddNewItem": "click",
+            "Category": "236",
+            "Bureau": "4",
+            "ShortDescription": "short description",
+            "DocDescription": "doc desc",
+            "LongDescription": "long description",
+            "AttachDocument": null,
+            "DocType": "click",
+            "DocTypeSelect": "click",
+            "Confirm": "click",
+            "Submit": "click",
+            "ConfirmYes": "click"
+          }
+        }
+      ]
+    },
+    "ApplicationAssignmentPageDEV": {
+      "system": "LEAP",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "ApplicationAssignmentPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminer3": "click",
+            "Searchbox": "|DICT.username[2]|DICT.username[1]",
+            "CUSTOMFIELD_KEYBOARD": "Cancel|ArrowUp",
+            "CUSTOMFIELD_KEYBOARD|": "Cancel|Enter",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+    "ApplicationAssignmentPageLicenseQA": {
+      "system": "LEAP",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "ApplicationAssignmentPage",
+          "override": "true",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminerQA": "click",
+            "Searchbox": "|DICT.username[2]|DICT.username[1]",
+            "CUSTOMFIELD_KEYBOARD": "Cancel|Enter",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+    "ApplicationAssignmentPageLicenseUT": {
+      "system": "LEAP",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "ApplicationAssignmentPage",
+          "override": "true",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminerLicenseUT": "|DICT.username[2]|DICT.username[1]",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+    "ApplicationAssignmentPageUT": {
+      "system": "LEAP",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "ApplicationAssignmentPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminer3": "click",
+            "Searchbox": "|DICT.username[2]|DICT.username[1]",
+            "SelectExaminerList": "click",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+
+    "ApplicationAssignmentPageUTRenewal": {
+      "system": "LEAP",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "ApplicationAssignmentPage",
+          "override": "true",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminerRenUT": "click",
+            "Searchbox": "|DICT.username[2]|DICT.username[1]",
+            "SelectExaminerList": "click",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+
+    "ApplicationAssignmentPageUTRenewalPerm": {
+      "system": "LEAP",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "ApplicationAssignmentPage",
+          "override": "true",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminerRenUTPerm": "click",
+            "Searchbox": "|DICT.username[2]|DICT.username[1]",
+            "SelectExaminerList": "click",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+
+    "ExaminerSupervisorPageUT": {
+      "system": "LEAP",
+      "env": "UT",
+      "steps": [
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "ExaminerQueueClick_Dev": "click",
+            "ExaminerQueueInput_Dev": "DICT.Assignee",
+            "CUSTOMFIELD_KEYBOARD": "ExaminerQueueInput|Enter",
+
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "QueueType": "Renewal",
+            "IdFilterLeap": "DICT.RenAppID",
+            "IdFilterClose": "click",
+            "CUSTOMFIELD_WAITWHILELOADING|": "TableLoaders",
+            "AssignToExaminerLeap": "click"
+          }
+        }
+      ]
+    },
+    "ExaminerSupervisorPageDev": {
+      "system": "LEAP",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Licenses",
+            "ExaminerQueueClick_Dev": "click",
+            "ExaminerQueueInput_Dev": "DICT.Assignee",
+            "CUSTOMFIELD_KEYBOARD": "ExaminerQueueInput|Enter",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "QueueType": "Renewal",
+            "IdFilterLeap": "DICT.RenAppID",
+            "IdFilterClose": "click",
+            "CUSTOMFIELD_WAITWHILELOADING|": "TableLoaders",
+            "AssignToExaminerLeap": "click"
+          }
+        }
+      ]
+    },
+
+
+
+    "FeesAndBondPayFeeExactRow2": {
+      "system": "Leap",
+      "env": "UT",
+      "steps": [
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "FeesAndBond": "click"
+          }
+        },
+        {
+          "screen": "FeesAndBond",
+          "formData": {
+            "AddCheck": "click",
+            "CUSTOMFIELD_SAVEFIELD": "Fee|FeeAmount|\\$(\\d+)",
+            "PaymentSourceRow2": "click",
+            "Lockbox": "click",
+            "CheckMoneyOrderNoRow2": "123456",
+            "BatchNoRow2": "123456",
+            "ItemNoRow2": "123456",
+            "SLAReceivedDateRow2": "click",
+            "Today": "click",
+            "AmountRow2": "DICT.Fee",
+            "ApplyPayments": "click",
+            "DollarSign": "click",
+            "checkMoneyOrder": "click",
+            "PaymentOption2": "click",
+            "PlusSign": "click",
+            "Save": "click",
+            "Next": "click"
+
+          }
+        }
+      ]
+    },
+    "ApplicationAssignmentPageQA": {
+      "system": "LEAP",
+      "env": "qa",
+      "steps": [
+        {
+          "screen": "ApplicationAssignmentPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "SelectExaminer": "|DICT.username[2]|DICT.username[1]",
+            "CUSTOMFIELD_KEYBOARD": "Cancel|Enter",
+            "AssignToExaminer": "click"
+          }
+        }
+      ]
+    },
+    "IntakeApplicationCounty": {
+      "system": "LEAP",
+      "env": "dev",
+      "steps": [
+        {
+          "screen": "IntakeApplication",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 2,
+            "SelectCounty": null,
+            "SearchboxCounty": null,
+            "SelectCountyList": null
+          }
+        }
+      ]
+    }
+  }
+}

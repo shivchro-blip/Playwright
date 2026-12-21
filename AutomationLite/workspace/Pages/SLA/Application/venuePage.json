@@ -1,0 +1,86 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Venue",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "venue.VenueQ1": {
+      "locator": "select[name='Venue.VenueQ1']",
+      "type": "select",
+      "autoGen": "recordtype"
+    },
+
+    "venue.VenueQ2": {
+      "locator": "input[name='Venue.VenueQ2']",
+      "type": "text",
+      "autoGen": "recordnum"
+    },
+
+    "venue.VenueQ3": {
+      "locator": "input[name='Venue.VenueQ3']",
+      "type": "text",
+      "autoGen": "recordnum"
+    },
+
+    "venue.VenueQ4": {
+      "locator": "input[name='Venue.VenueQ4']",
+      "type": "text",
+      "autoGen": "recordnum"
+    },
+
+    "venue.VenueQ5": {
+      "locator": "select[name='Venue.VenueQ5']",
+      "type": "select",
+      "autoGen": "yesOrno"
+    },
+    "venue.VenueQ8_no": {
+      "locator": "label[for='Venue.VenueQ8_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "venue.VenueQ9_no": {
+      "locator": "label[for='Venue.VenueQ9_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "venue.VenueQ10": {
+      "name": "*Name of Place where Event",
+      "role": "textbox",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "venue.VenueQ11": {
+      "locator": "input[name='Venue.VenueQ11']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "venue.VenueQ12_no": {
+      "locator": "label[for='Venue.VenueQ12_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Venue.VenueQ13": {
+      "locator": "input[name='Venue.VenueQ13']",
+      "type": "text",
+      "autoGen": "name"
+    },
+
+    "liquirAuthlicensenum": {
+      "locator": "input[name='Venue.VenueLicNum1']",
+      "type": "text",
+      "autoGen": "aeb_cardNum"
+    },
+    "telephoneNumber": {
+      "locator": "input[name='Venue.VenuePhoneN']",
+      "type": "text",
+      "autoGen": "phone"
+    },
+
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

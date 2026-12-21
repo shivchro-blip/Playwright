@@ -1,0 +1,255 @@
+{
+	"fields": {
+		"IdFilterClaim": {
+			"tableId": ".k-grid",
+			"type": "table",
+			"index": "1"
+		},
+		"Claim": {
+			"locator": "tr:has-text('DICT.InitAppID') [title='Claim']",
+			"type": "button",
+			"autoGen": "click"
+		},
+		"ClaimLicenseID": {
+			"locator": "tr:has-text('DICT.LicenseID') [title='Claim']",
+			"type": "button",
+			"autoGen": "click"
+		},
+		"IdFilterMyQueue": {
+			"tableId": ".k-grid",
+			"type": "table",
+			"index": "0"
+		},
+		"ValidateClaim": {
+			"tableId": ".k-grid",
+			"type": "table",
+			"index": "0"
+		},
+		"EditCaseID": {
+			"locator": "tr:has-text('DICT.CaseID') [title='Edit']",
+			"type": "button",
+			"autoGen": "click",
+			"waitForNewTab": true
+		},
+		"EditLicenseID": {
+			"locator": "tr:has-text('DICT.LicenseID') [title='Edit']",
+			"type": "button",
+			"index": "0",
+			"autoGen": "click",
+			"waitForNewTab": true
+		},
+		"WorkflowHistoryCaseID": {
+			"locator": "tr:has-text('DICT.CaseID') [title='Workflow History']",
+			"type": "button",
+			"autoGen": "click",
+			"waitForNewTab": true
+		},
+		"WorkflowHistoryLicense": {
+			"locator": "tr:has-text('DICT.LicenseID') [title='Workflow History']",
+			"type": "button",
+			"index": "0",
+			"autoGen": "click",
+			"waitForNewTab": true
+		},
+		"Letter": {
+			"locator": "i[title='Letter']",
+			"type": "button",
+			"autoGen": "click",
+			"waitForNewTab": true
+		},
+		"LetterLicense": {
+			"locator": "tr:has-text('DICT.LicenseID') [title='Letter']",
+			"type": "button",
+			"index": "0",
+			"autoGen": "click",
+			"waitForNewTab": true
+		},
+		"LetterCaseID": {
+			"locator": "tr:has-text('DICT.CaseID') [title='Letter']",
+			"type": "button",
+			"autoGen": "click",
+			"waitForNewTab": true
+		},
+		"TableLoaders": {
+			"locator": "span:has-text('Loading information')",
+			"type": "text"
+		},
+		"AssertClaimCasesLicenseID": {
+			"locator": "app-counsel-support-staff-claim-queue [aria-rowindex='3'] [aria-colindex='5']",
+			"type": "text",
+			"index": "0"
+		},
+		"AssertClaimCasesCaseID": {
+			"locator": "app-counsel-support-staff-claim-queue [aria-rowindex='3'] [aria-colindex='1']",
+			"type": "text",
+			"index": "0"
+		},
+		"AssertMyQueueLicenseID": {
+			"locator": "app-counsel-support-staff-queue [aria-rowindex='3'] [aria-colindex='5']",
+			"type": "text",
+			"index": "0"
+		},
+		"MyQueueSaveCase": {
+			"locator": "app-counsel-support-staff-queue [aria-colindex='1'] a",
+			"type": "text",
+			"index": "0"
+		},
+		"MyQueueLicenseIDFilter": {
+			"locator": "input[aria-label='License / Permit ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"ClaimCasesLicenseIDFilter": {
+			"locator": "input[aria-label='License / Permit ID Filter']",
+			"type": "text",
+			"index": "1"
+		},
+		"MyQueueCaseIDFilter": {
+			"locator": "input[aria-label='Case/Referral ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"ClaimCasesCaseIDFilter": {
+			"locator": "input[aria-label='Case/Referral ID Filter']",
+			"type": "text",
+			"index": "1"
+		},
+		"MyQueueCaseID": {
+			"locator": "app-counsel-support-staff-queue [aria-rowindex='3'] [aria-colindex='1']",
+			"type": "text",
+			"index": "0"
+		},
+		"ClaimCaseID": {
+			"locator": "app-counsel-support-staff-claim-queue [aria-rowindex='3'] [aria-colindex='1']",
+			"type": "text",
+			"index": "0"
+		},
+
+
+		"SelectQueue": {
+			"locator": "select",
+			"type": "select",
+			"index": "0"
+		},
+		"ApplicationsGrid": {
+			"locator": "kendo-grid-list[class='k-grid-container']",
+			"type": "text",
+			"index": "0"
+		},
+		"ApplicationsGridPageButton": {
+			"locator": "kendo-pager-numeric-buttons",
+			"type": "button",
+			"index": "0"
+		},
+		"CaseReferralID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1']",
+			"type": "text",
+			"index": "0"
+		},
+		"CaseReferralIDFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='Case/Referral ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicenseTypeDescription": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicenseTypeDescriptionFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='License Type Description Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"LegalName": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3']",
+			"type": "text",
+			"index": "0"
+		},
+		"LegalNameFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='Legal Name Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"ApplicationID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='4']",
+			"type": "text",
+			"index": "0"
+		},
+		"ApplicationIDFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] [aria-label='Application ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicensePermitID": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='5']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicensePermitIDFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] [aria-label='License / Permit ID Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicenseStatus": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6']",
+			"type": "text",
+			"index": "0"
+		},
+		"LicenseStatusFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] [aria-label='License Status Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"County": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='7']",
+			"type": "text",
+			"index": "0"
+		},
+		"CountyFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='7'] [aria-label='County Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"Zone": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='8']",
+			"type": "text",
+			"index": "0"
+		},
+		"ZoneFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='8'] [aria-label='Zone Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"Status": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='9']",
+			"type": "text",
+			"index": "0"
+		},
+		"StatusFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='9'] [aria-label='Status Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"SendOnAfter": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='10']",
+			"type": "text",
+			"index": "0"
+		},
+		"SendOnAfterFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='10'] [aria-label='Send On/After Filter']",
+			"type": "text",
+			"index": "0"
+		},
+		"RecentStatusDate": {
+			"locator": ".k-grid [aria-rowindex='3'] [aria-colindex='11']",
+			"type": "text",
+			"index": "0"
+		},
+		"RecentStatusDateFilter": {
+			"locator": ".k-grid [aria-rowindex='2'] [aria-colindex='11'] [aria-label='Recent Status Date Filter']",
+			"type": "text",
+			"index": "0"
+		}
+	}
+}

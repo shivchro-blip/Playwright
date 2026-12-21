@@ -1,0 +1,114 @@
+{
+  "fields": {
+    "SelectQueue": {
+      "locator":"select",
+      "type": "select",
+      "index": "0"
+    },
+    "CaseId": {
+      "locator": "text=Case ID",
+      "type": "button",
+      "index": "0"
+    },
+    "CaseIdFilter": {
+      "locator": "[aria-label='Case ID Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "CaseIdFilterOperators": {
+      "locator": ".k-grid [aria-label='Case ID Filter'] button",
+      "type": "button",
+      "index": "0"
+
+    },
+    "LegalName": {
+      "locator":"text=Legal Name",
+      "type": "button",
+      "index": "0"
+    },
+    "LegalNameFilter": {
+      "locator": "[aria-label='Legal Name Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "LegalNameFilterOperators": {
+      "locator": "[aria-label='Legal Name Filter'] button",
+      "type": "text",
+      "index": "0"
+    },
+     "DateAssigned": {
+      "locator": "text=Date Assigned",
+      "type": "button",
+       "index": "0"
+    },
+    "PreDate": {
+      "locator": "[aria-label='Filter cell operators for Legal Name']",
+      "type": "button",
+      "index": "0"
+    },
+    "DateAssignedFilerOperators": {
+      "locator": "[aria-label='Date Assigned Filter'] kendo-dropdownlist",
+      "type": "button",
+      "index": "0"
+    },
+    "Status": {
+      "locator": ".k-grid :text('Status')",
+      "type": "button",
+      "index": "0"
+    },
+    "StatusFilter": {
+      "locator": "[aria-label='Status Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "StatusFilterOperators": {
+      "locator": "[aria-label='Status Filter'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "AssignedSupervisor": {
+      "locator": "text=Assigned Supervisor",
+      "type": "button",
+      "index": "0"
+    },
+    "AssignedSupervisorFilter": {
+      "locator": "[aria-label='Assigned Supervisor Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "AssignedSupervisorFilterOperators": {
+      "locator": "[aria-label='Assigned Supervisor Filter'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "Priority": {
+      "locator": ".k-grid :text('Priority')",
+      "type": "button",
+      "index": "0"
+    },
+    "PriorityFilter": {
+      "locator": "[aria-label='Priority Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "PriorityFilterOperators": {
+      "locator": "[aria-label='Priority Filter'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "TableHead": {
+      "locator": "thead",
+      "type": "text"
+    },
+    "FilterOperators":{
+      "locator": "kendo-list",
+      "type": "button",
+      "index": "0"
+    },
+    "NextPage": {
+      "locator": "[title='Go to the next page']",
+      "type": "button",
+      "index": "0"
+    }
+  }
+}

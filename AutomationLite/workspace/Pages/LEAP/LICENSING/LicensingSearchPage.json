@@ -1,0 +1,107 @@
+{
+  "fields": {
+    "SelectParameter": {
+      "locator": "body > app-root > layout-component > div > section > div > div.col-sm-10 > section > app-licensing-generic-search > div:nth-child(1) > div > app-general-search > div > div.col-12.form-wrapper > div > div.three-column-format.row > div:nth-child(2) > div:nth-child(1) > select",
+      "type": "select"
+    },
+    "SelectValue": {
+      "locator": "input[type=\"text\"]",
+      "type": "text",
+      "index": "0"
+    },
+    "Submit": {
+      "locator": "button[type='submit']:text('Submit')",
+      "type": "button"
+    },
+    "Clear": {
+      "locator": "text=Clear",
+      "type": "button"
+    },
+    "SearchLicensingPageTable": {
+      "tableId": ".k-grid",
+      "type": "table",
+      "waitForNewTab": true
+    },
+    "SearchLicensingPageTable2": {
+      "tableId": ".k-grid",
+      "type": "table",
+      "waitForNewTab": true
+    },
+    "SearchLicensingPageTable3": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2'] a",
+      "type": "text",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "ActiveConfirmation": {
+      "locator": "kendo-grid-list"
+    },
+    "TableLoaders": {
+      "locator": "span:has-text('Loading information')",
+      "type": "text"
+    },
+    "IntakeDeficienciesandConditions": {
+      "locator": "text=Intake Deficiencies/Conditions",
+      "type": "button",
+      "index": "0"
+    },
+    "ConfirmStatus": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='15']",
+      "type": "text",
+      "index": "0"
+    },
+    "ConfirmStatusUT": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='15']",
+      "type": "text",
+      "index": "0"
+    },
+    "ApplicationID": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='1'] a",
+      "type": "text",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "LicenseID": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='2'] a",
+      "type": "text",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "AssertAssignedTo": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='13']",
+      "type": "text",
+      "index": "0"
+    },
+    "AssertAssignedToQA": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='12']",
+      "type": "text",
+      "index": "0"
+    },
+    "ApplicationStatus": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='10']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicenseStatus": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='11']",
+      "type": "text",
+      "index": "0"
+    },
+    "ExportToExcel": {
+      "locator": "button:text('Export to Excel')",
+      "type": "button"
+    },
+    "DownloadPDF": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='16'] span[title='Download PDF']",
+      "type": "button"
+    },
+    "SaveAssignedTo": {
+      "locator": "[aria-rowindex='3'] [aria-colindex='12'] div"
+    },
+    "TargetItemCounter": {
+      "locator": "kendo-pager-info[class='k-pager-info']",
+      "type": "text",
+      "index": "0"
+    }
+  }
+}

@@ -1,0 +1,768 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Application Details",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "VendorSpaceNumber": {
+      "name": "*Applicant Vendor Space Number",
+      "type": "text",
+      "role": "textbox",
+      "autoGen": "fein"
+    },
+    "alcoholicbevTransporting": {
+      "locator": "input[name='AD_Aircraft_OneTime.AircraftOneTDate']",
+      "type": "text",
+      "autoGen": "getDateBetween(28, 30, '%Y-%m-%d')"
+    },
+    "BakingLicenseN": {
+      "locator": "input[name='AD_BankingPermit.BakingLicenseN']",
+      "type": "text",
+      "autoGen": "fein"
+    },
+    "BankingQ1": {
+      "locator": "input[name='AD_BankingPermit.BankingQ1']",
+      "type": "text",
+      "autoGen": "fein"
+    },
+    "addressLine1": {
+      "locator": "[id='AD_BankingPermit_Address_addressWrapper.Address1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "city": {
+      "locator": "[id='AD_BankingPermit_Address_addressWrapper.AddressCity']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "country": {
+      "locator": "[id='AD_BankingPermit_Address_addressWrapper.AddressCountry']",
+      "type": "select",
+      "autoGen": "country"
+    },
+    "state": {
+      "locator": "select[id='AD_BankingPermit_Address_addressWrapper.AddressState']",
+      "type": "select",
+      "autoGen": "state"
+    },
+    "county": {
+      "locator": "select[id='AD_BankingPermit_Address_addressWrapper.AddressCounty']",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "validateAddress": {
+      "locator": "[id='AD_BankingPermit.Address.addressWrapper.addressButton']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "useSelectedAddress": {
+      "locator": "text=Use Selected Address",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "alcoholic_beverages_stored": {
+      "locator": "label[for='AD_Higher_Ed_Annual.HigherEdAQ1_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "alcoholic_beverages_stored_bottling": {
+      "locator": "label[for='AD_Bottling_PermittedLocation.BottlingQ1_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "seizure": {
+      "type": "text",
+      "name": "*Date Seizure occurred",
+      "role": "textbox",
+      "autoGen": "dob"
+    },
+    "DateOfSaleEvent": {
+      "type": "text",
+      "role": "textbox",
+      "name": "*Date of Sale or Event",
+      "autoGen": "getDateBetween(90, 100, '%Y-%m-%d')"
+    },
+
+    "purposeForAlcohol": {
+      "locator": "textarea[name='AD_PlenaryMisc.PlenaryQ1']",
+      "type": "text",
+      "autoGen": "securityDescription"
+    },
+    "nameOfRectifier": {
+      "name": "*Name Of Rectifier",
+      "role": "textbox",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "rectifierSerialNum": {
+      "name": "*Rectifier NYS Licensed",
+      "role": "textbox",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "title": {
+      "locator": "select[name='AD_SheriffMarshall.ExecutorTitle']",
+      "type": "select",
+      "autoGen": "recordtype"
+    },
+    "sheriffMarshall.ExecutorQ1": {
+      "name": "*Please indicate how you came",
+      "role": "textbox",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "sheriffMarshall.ExecutorQ2": {
+      "name": "*The stock was previously",
+      "role": "textbox",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "sheriffMarshall.ExecutorQ3_no": {
+      "locator": "label[for='AD_SheriffMarshall.ExecutorQ3_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "sheriffMarshall.DateSaleEvent.DateOfSaleEvent": {
+      "name": "*Date Of Sale",
+      "role": "textbox",
+      "type": "text",
+      "autoGen": "getDateBetween(90, 100, '%Y-%m-%d')"
+    },
+    "otherBusinessinPremises": {
+      "locator": "label[for='AD_Warehouse.WarehouseQ1_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "bondSubmittedmatches": {
+      "locator": "label[for='AD_Warehouse.WarehouseQ3_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "steamdhipDate": {
+      "type": "text",
+      "locator": "input[name='AD_Steamship.SteamshipDate']",
+      "autoGen": "getDateBetween(90, 100, '%Y-%m-%d')"
+    },
+    "addText": {
+      "locator": "input[id='1642_1']",
+      "type": "radio",
+      "autoGen": "click"
+    },
+    "methodDetails": {
+      "locator": "textarea[name='AD_Broker3YR.BrokerQ2']",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "proofOfAge": {
+      "locator": ".form-check",
+      "type": "checkbox",
+      "autoGen": "click"
+    },
+    "AD_FireInsurance.InsuranceLicenseId": {
+      "locator": "input[name='AD_FireInsurance.InsuranceLicenseId']",
+      "type": "text",
+      "autoGen": "aeb_cardNum"
+
+    },
+
+    "EntertainmentType": {
+      "name": "*Entertainment Type",
+      "role": "textbox",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "StageName": {
+      "name": "*Stage Name",
+      "role": "textbox",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "DateOfEvent": {
+      "name": "*Date of Event",
+      "role": "textbox",
+      "type": "text",
+      "autoGen": "getDateBetween(90, 100, '%Y-%m-%d')"
+    },
+    "ParentConsent": {
+      "locator": "label[for='AD_EntertainerMinor.EntertainerQ3_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "AD_AlcoholPermit.ThreeYRQ1": {
+      "name": "*Purpose for which the",
+      "role": "textbox",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "brokerOneTimeMethodDetails": {
+      "locator": "textarea[name='AD_BrokerOneTime.BrokerQ2']",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "dateSaleEvent": {
+      "locator": "input[name='AD_BrokerOneTime.DateSaleEvent.TransactionDate']",
+      "type": "text",
+      "autoGen": "getDateBetween(28, 30, '%Y-%m-%d')"
+    },
+    "buildingMarketResearch": {
+      "locator": "input[name='AD_PlenaryMarket.PlenaryQ2']",
+      "type": "text",
+      "autoGen": "tempCity"
+
+    },
+    "licenseFactEvent": {
+      "locator": "label[for='AD_PlenaryMarket.PlenaryQ3_no']",
+      "type": "button",
+      "autoGen": "click"
+
+    },
+    "PartRecruited": {
+      "locator": "textarea[name='AD_PlenaryMarket.PlenaryQ4']",
+      "type": "textarea",
+      "autoGen": "word"
+
+    },
+    "NYSLicense": {
+      "locator": "input[name='AD_PlenaryMarket.PlenaryLicenseSN']",
+      "type": "text",
+      "autoGen": "aeb_cardNum"
+
+    },
+
+    "paidParticipations": {
+      "locator": "label[for='AD_PlenaryMarket.PlenaryQ5_no']",
+      "type": "button",
+      "autoGen": "click"
+
+    },
+    "moneyPaid": {
+      "locator": "input[name='AD_PlenaryMarket.PlenaryQ6']",
+      "type": "text",
+      "autoGen": "principalTitle"
+
+    },
+    "maintainList": {
+      "locator": "label[for='AD_PlenaryMarket.PlenaryQ7_no']",
+      "type": "button",
+      "autoGen": "click"
+
+    },
+    "samplesizeDetail": {
+      "locator": "textarea[name='AD_PlenaryMarket.PlenaryQ8']",
+      "type": "textarea",
+      "autoGen": "securityDescription"
+
+    },
+    "numOfSamples": {
+      "locator": "textarea[name='AD_PlenaryMarket.PlenaryQ9']",
+      "type": "textarea",
+      "autoGen": "securityDescription"
+
+    },
+    "participantsTransportation": {
+      "locator": "label[for='AD_PlenaryMarket.PlenaryQ10_no']",
+      "type": "button",
+      "autoGen": "click"
+
+    },
+    "describeTransportation": {
+      "locator": "textarea[name='AD_PlenaryMarket.PlenaryQ11']",
+      "type": "textarea",
+      "autoGen": "securityDescription"
+
+    },
+    "licenseNumber": {
+      "locator": "input[name='AD_PlenaryMarket.PlenaryLicenseSNM']",
+      "type": "text",
+      "autoGen": "aeb_cardNum"
+    },
+    "legalName": {
+      "locator": "input[name='AD_PlenaryMarket.PlenaryLegalName1']",
+      "type": "text",
+      "autoGen": "legalName"
+    },
+    "addressLinePM1": {
+      "locator": "[id='AD_PlenaryMarket.Address.addressWrapper.addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "cityPM": {
+      "locator": "[id='AD_PlenaryMarket.Address.addressWrapper.city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "countryPM": {
+      "locator": "[id='AD_PlenaryMarket.Address.addressWrapper.country']",
+      "type": "select",
+      "autoGen": "country"
+    },
+    "statePM": {
+      "locator": "select[id='AD_PlenaryMarket.Address.addressWrapper.state']",
+      "type": "select",
+      "autoGen": "state"
+    },
+    "countyPM": {
+      "locator": "select[id='AD_PlenaryMarket.Address.addressWrapper.county']",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "validateAddressPM": {
+      "locator": "[id='AD_PlenaryMarket.Address.addressWrapper.addressButton']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "useSelectedAddressPM": {
+      "locator": "text=Use Selected Address",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "email": {
+      "locator": "input[name='AD_PlenaryMarket.Email.CommEmail']",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "confirmEmail": {
+      "locator": "input[name='AD_PlenaryMarket.Email.CommConfirmEmail']",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "phoneCountryCode": {
+      "locator": "input[name='AD_PlenaryMarket.Phone.CountryCode']",
+      "type": "text",
+      "autoGen": "phoneCountryCode"
+    },
+    "phone": {
+      "locator": "input[name='AD_PlenaryMarket.Phone.PhoneNumber']",
+      "type": "text",
+      "autoGen": "phone"
+    },
+    "phoneExtension": {
+      "locator": "input[name='AD_PlenaryMarket.Phone.Extension']",
+      "type": "number"
+    },
+    "foodProvided": {
+      "locator": "label[for='AD_PlenaryMarket.Food_PlenaryMarketBlock[0].PlenaryQ12_no']",
+      "type": "button",
+      "autoGen": "click"
+
+    },
+    "typeOfFood": {
+      "locator": "input[name='AD_PlenaryMarket.Food_PlenaryMarketBlock[0].PlenaryQ13']",
+      "type": "text",
+      "autoGen": "securityDescription"
+
+    },
+    "amtOfFood": {
+      "locator": "input[name='AD_PlenaryMarket.Food_PlenaryMarketBlock[0].PlenaryQ14']",
+      "type": "text",
+      "autoGen": "securityDescription"
+
+    },
+    "product": {
+      "locator": "input[name='AD_PlenaryMarket.Product_PlenaryMarketBlock[0].PlenaryProduct']",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "licenseNumberD": {
+      "locator": "input[name='AD_PlenaryMarket.PlenaryLicenseSND']",
+      "type": "text",
+      "autoGen": "aeb_cardNum"
+    },
+    "legalName2": {
+      "locator": "input[name='AD_PlenaryMarket.PlenaryLegalName2']",
+      "type": "text",
+      "autoGen": "legalName"
+    },
+    "addressLinePMT1": {
+      "locator": "[id='AD_PlenaryMarket.AddressT.addressWrapper.addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "cityPMT": {
+      "locator": "[id='AD_PlenaryMarket.AddressT.addressWrapper.city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "countryPMT": {
+      "locator": "[id='AD_PlenaryMarket.AddressT.addressWrapper.country']",
+      "type": "select",
+      "autoGen": "country"
+    },
+    "statePMT": {
+      "locator": "select[id='AD_PlenaryMarket.AddressT.addressWrapper.state']",
+      "type": "select",
+      "autoGen": "state"
+    },
+    "countyPMT": {
+      "locator": "select[id='AD_PlenaryMarket.AddressT.addressWrapper.county']",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "validateAddressPMT": {
+      "locator": "[id='AD_PlenaryMarket.AddressT.addressWrapper.addressButton']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "useSelectedAddressPMT": {
+      "locator": "text=Use Selected Address",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "emailT": {
+      "locator": "input[name='AD_PlenaryMarket.EmailT.CommEmail']",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "confirmEmailT": {
+      "locator": "input[name='AD_PlenaryMarket.EmailT.CommConfirmEmail']",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "phoneCountryCodeT": {
+      "locator": "input[name='AD_PlenaryMarket.PhoneT.CountryCode']",
+      "type": "text",
+      "autoGen": "phoneCountryCode"
+    },
+    "phoneT": {
+      "locator": "input[name='AD_PlenaryMarket.PhoneT.PhoneNumber']",
+      "type": "text",
+      "autoGen": "phone"
+    },
+    "phoneExtensionT": {
+      "locator": "input[name='AD_PlenaryMarket.PhoneT.Extension']",
+      "type": "number"
+    },
+    "productRegistered": {
+      "locator": "label[for='AD_PlenaryMarket.Product_PlenaryMarketBlock[0].PlenaryQ15_no']",
+      "type": "button",
+      "autoGen": "click"
+
+    },
+    "vehicleInformation": {
+      "locator": "select[name='AD_Fleet.FleetVehicleType']",
+      "type": "select",
+      "autoGen": "vehicleOwnershipStatus"
+    },
+    "AD_Homemade.HomemadeSecurePlan": {
+      "locator": "textarea[name='AD_Homemade.HomemadeSecurePlan']",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "AD_Homemade.DateSaleEvent.DateOfEvent": {
+      "role": "textbox",
+      "name": "*Date of Event",
+      "type": "text",
+      "autoGen": "getDateBetween(28, 30, '%Y-%m-%d')"
+    },
+    "AD_Industrial_Alcohol.Industrial3YRQ1": {
+      "locator": "textarea[name='AD_Industrial_Alcohol.Industrial3YRQ1']",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "AD_Industrial_Alcohol.Industrial3YRQ2": {
+      "locator": "input[name='AD_Industrial_Alcohol.Industrial3YRQ2']",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "AD_Lienor.LienorQ1": {
+      "name": "*NYS Liquor Authority License",
+      "role": "textbox",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "AD_Lienor.LienorQ2": {
+      "name": "*Name of person or company",
+      "role": "textbox",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "AD_Lienor.LienorQ3": {
+      "name": "*Address where alcohol",
+      "role": "textbox",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "AD_Lienor.LienorQ4_yes": {
+      "locator": "label[for='AD_Lienor.LienorQ4_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "AD_Lienor.LienorQ5": {
+      "locator": "select[name='AD_Lienor.LienorQ5']",
+      "type": "select",
+      "autoGen": "natureOfInterest"
+    },
+    "AD_Lienor.LienorQ6_yes": {
+      "locator": "label[for='AD_Lienor.LienorQ6_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "AD_Lienor.LienorQ7_yes": {
+      "locator": "label[for='AD_Lienor.LienorQ7_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "AD_Lienor.LienorQ8": {
+      "name": "*Purpose for which the",
+      "role": "textbox",
+      "type": "text",
+      "autoGen": "desc"
+    },
+    "AD_Manufacturer3Y.AuthorizationQ3": {
+      "locator": "textarea[name='AD_Manufacturer3Y.AuthorizationQ3']",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "AD_ManufacturerOneTime.ManufacturerEventLoc": {
+      "role": "textbox",
+      "name": "*Event Location Name",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "AD_ManufacturerOneTime.AuthorizationQ2_yes": {
+      "locator": "label[for='AD_ManufacturerOneTime.AuthorizationQ2_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "AD_ManufacturerOneTime.AuthorizationQ1_yes": {
+      "locator": "label[for='AD_ManufacturerOneTime.AuthorizationQ1_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "AD_ManufacturerOneTime.AuthorizationQ3": {
+      "role": "textbox",
+      "name": "*Identify the products you",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "AD_Higher_Ed_One_Time.HigherEdAQ1_yes": {
+      "locator": "label[for='AD_Higher_Ed_One_Time.HigherEdAQ1_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "AD_Higher_Ed_One_Time.HigherEdAQ3": {
+      "role": "textbox",
+      "name": "*Warehouse Permit Location",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "AD_Higher_Ed_One_Time.DateSaleEvent.DateOfClass": {
+      "type": "text",
+      "role": "textbox",
+      "name": "*Date of Class",
+      "autoGen": "getDateBetween(28, 30, '%Y-%m-%d')"
+    },
+    "AD_Higher_Ed_One_Time.InstructorBlock[0].HigherEdANameInstruc": {
+      "type": "text",
+      "role": "textbox",
+      "name": "*Name of Instructor",
+      "autoGen": "name"
+    },
+    "AD_Higher_Ed_One_Time.InstructorBlock[0].HigherEdACourseName": {
+      "type": "text",
+      "role": "textbox",
+      "name": "*Course Name",
+      "autoGen": "word"
+    },
+    "Negotiator3Y_firstName": {
+      "locator": "input[name='AD_Negotiator3Y.NegotiatorBlock[0].FirstName']",
+      "type": "text",
+      "autoGen": "legalName"
+    },
+    "Negotiator3Y_lastName": {
+      "locator": "input[name='AD_Negotiator3Y.NegotiatorBlock[0].LastName']",
+      "type": "text",
+      "autoGen": "legalName"
+    },
+    "Negotiator3Y_behalfofApplicant": {
+      "locator": "label[for='AD_Negotiator3Y.NegotiatorBlock[0].NegotiatorQ1_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Negotiator3Y_addressLine1": {
+      "locator": "input[id='AD_Negotiator3Y.NegotiatorBlock[0].addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "Negotiator3Y_addressLine2": {
+      "locator": "input[id='AD_Negotiator3Y.NegotiatorBlock[0].addressLine2']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "Negotiator3Y_city": {
+      "locator": "input[id='AD_Negotiator3Y.NegotiatorBlock[0].city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "Negotiator3Y_state": {
+      "locator": "select[id='AD_Negotiator3Y.NegotiatorBlock[0].state']",
+      "type": "select",
+      "autoGen": "state"
+
+    },
+    "Negotiator3Y_zipcode": {
+      "locator": "input[id='AD_Negotiator3Y.NegotiatorBlock[0].ZipCode']",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "NegotiatorOneTimeDate": {
+      "locator": "input[name='AD_NegotiatorOneTime.DateSaleEvent.TransactionDate']",
+      "type": "text",
+      "autoGen": "getDateBetween(28, 30, '%Y-%m-%d')"
+    },
+    "lastName": {
+      "locator": "input[name='AD_NegotiatorOneTime.NegotiatorBlock[0].LastName']",
+      "type": "text",
+      "autoGen": "legalName"
+    },
+    "firstName": {
+      "locator": "input[name='AD_NegotiatorOneTime.NegotiatorBlock[0].FirstName']",
+      "type": "text",
+      "autoGen": "legalName"
+    },
+    "behalfofApplicant": {
+      "locator": "label[for='AD_NegotiatorOneTime.NegotiatorBlock[0].NegotiatorQ1_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "NegotiatorOneTime_addressLine1": {
+      "locator": "input[id='AD_NegotiatorOneTime.NegotiatorBlock[0].addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "NegotiatorOneTime_addressLine2": {
+      "locator": "input[id='AD_NegotiatorOneTime.NegotiatorBlock[0].addressLine2']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "NegotiatorOneTime_city": {
+      "locator": "input[id='AD_NegotiatorOneTime.NegotiatorBlock[0].city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "NegotiatorOneTime_state": {
+      "locator": "select[id='AD_NegotiatorOneTime.NegotiatorBlock[0].state']",
+      "type": "select",
+      "autoGen": "state"
+
+    },
+    "NegotiatorOneTime_zipcode": {
+      "locator": "input[id='AD_NegotiatorOneTime.NegotiatorBlock[0].ZipCode']",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "alcoholWarehousePermit": {
+      "locator": "label[for='AD_ManufacturerOneTime.AuthorizationQ2_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "alcoholWarehousePermitMarketing3YR": {
+      "locator": "label[for='AD_Marketing3YR.MarketingQ1_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "NYSTransportationPermitMarketing3YR": {
+      "locator": "label[for='AD_Marketing3YR.MarketingQ2_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "NYSTransportationPermit": {
+      "locator": "label[for='AD_ManufacturerOneTime.AuthorizationQ5_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "AD_Higher_Ed_Annual.HigherEdAQ2_yes": {
+      "locator": "label[for='AD_Higher_Ed_Annual.HigherEdAQ2_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "AD_Higher_Ed_Annual.HigherEdAQ3": {
+      "type": "text",
+      "role": "textbox",
+      "name": "*Warehouse Permit Location",
+      "autoGen": "addressLine1"
+    },
+    "AD_Higher_Ed_Annual.HigherEdAQ4": {
+      "locator": "label[for='1618_2']",
+      "type": "checkbox",
+      "autoGen": "click"
+    },
+    "AD_Warehouse.WarehouseQ2": {
+      "locator": "textarea[name='AD_Warehouse.WarehouseQ2']",
+      "type": "text",
+      "autoGen": "word"
+
+    },
+    "AD_CatererPermit.CatererPQuestion1": {
+      "locator": "textarea[name='AD_CatererPermit.CatererPQuestion1']",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "AD_CatererPermit.Address.addressWrapper.addressLine1": {
+      "locator": "input[id='AD_CatererPermit.Address.addressWrapper.addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+
+    },
+    "AD_CatererPermit.Address.addressWrapper.city": {
+      "locator": "input[id='AD_CatererPermit.Address.addressWrapper.city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "AD_CatererPermit.Address.addressWrapper.state": {
+      "locator": "select[id='AD_CatererPermit.Address.addressWrapper.state']",
+      "type": "select",
+      "autoGen": "state"
+
+    },
+    "AD_CatererPermit.Address.addressWrapper.zip": {
+      "locator": "input[id='AD_CatererPermit.Address.addressWrapper.zip']",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "AD_CatererPermit.Address.addressWrapper.county": {
+      "locator": "select[id='AD_CatererPermit.Address.addressWrapper.county']",
+      "type": "select",
+      "autoGen": "county"
+
+    },
+    "AD_CatererPermit.Address.addressWrapper.country": {
+      "locator": "select[id='AD_CatererPermit.Address.addressWrapper.country']",
+      "type": "select",
+      "autoGen": "country"
+
+    },
+    "AD_CatererPermit.Address.addressWrapper.addressButton": {
+      "locator": "[id='AD_CatererPermit.Address.addressWrapper.addressButton']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "useSelectedAddressCaterer": {
+      "locator": "text=Use Selected Address",
+      "type": "button",
+      "autoGen": "click"
+    },
+
+    "AD_ClubCatererPermit.ClubCatererQ2": {
+      "locator": "input[id='1583_3']",
+      "type": "radio",
+      "autoGen": "click"
+    },
+    "CateringOnLicenseYes": {
+      "locator": "label[for='AD_ClubCatererPermit.ClubCatererQ1_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+
+
+
+
+
+}

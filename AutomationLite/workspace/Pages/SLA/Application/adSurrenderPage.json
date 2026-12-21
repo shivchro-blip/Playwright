@@ -1,0 +1,77 @@
+{
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "arrestedOrSummonedYes": {
+      "locator": "label[for='AD_Surrender.SurrenderQ1_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "arrestedOrSummonedNo": {
+      "locator": "label[for='AD_Surrender.SurrenderQ1_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "involvedBusinessYes": {
+      "locator": "label[for='AD_Surrender.SurrenderQ2_yes']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "involvedBusinessNo": {
+      "locator": "label[for='AD_Surrender.SurrenderQ2_no']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "addressLine1": {
+      "locator": "input[id='AD_Surrender.Address.addressWrapper.addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "city": {
+      "locator": "input[id='AD_Surrender.Address.addressWrapper.city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "state": {
+      "locator": "select[id='AD_Surrender.Address.addressWrapper.state']",
+      "type": "select",
+      "autoGen": "state"
+    },
+    "zip": {
+      "locator": "input[id='AD_Surrender.Address.addressWrapper.zip']",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "county": {
+      "locator": "select[id='AD_Surrender.Address.addressWrapper.county']",
+      "type": "select",
+      "autoGen": "county"
+    },
+    "country": {
+      "locator": "select[id='AD_Surrender.Address.addressWrapper.country']",
+      "type": "select",
+      "autoGen": "country"
+    },
+    "validateAddress": {
+      "locator": "button[id='AD_Surrender.Address.addressWrapper.addressButton']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "useSelectedAddress": {
+      "locator": "text=Use Selected Address",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "ceaseCheckbox": {
+      "locator": "input[name='AD_Surrender.SurrenderQ3']",
+      "type": "checkbox",
+      "autoGen": "click"
+    },
+    "saveAndContinue": {
+      "locator": "#saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

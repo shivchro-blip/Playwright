@@ -1,0 +1,44 @@
+{
+  "fields": {
+
+
+    "RefundGroup": {
+      "locator": "[id='refundGroup']",
+      "type": "select"
+    },
+
+    "IdFilter": {
+      "tableId": ".k-grid",
+      "type": "table",
+      "index": "0"
+    },
+    "IdFilterNew": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] input",
+      "type": "text",
+      "index": "0"
+    },
+
+    "StartRefund": {
+      "tableId": ".k-grid",
+      "type": "table",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "confirm": {
+      "locator": "table>tbody>tr>td:nth-child(9)",
+      "type": "text"
+    },
+    "AssertNewAppID": {
+      "locator": ".k-grid:has-text('DICT.InitAppID') [aria-rowindex='3'] [aria-colindex='2'] a",
+      "type": "text",
+      "index": "0"
+    },
+    "StartRefundNew": {
+      "locator": "tr:has-text('DICT.InitAppID') [title='Edit Refund']",
+      "type": "button",
+      "index": "0",
+      "waitForNewTab": true
+    }
+  }
+}
+

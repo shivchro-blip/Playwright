@@ -1,0 +1,30 @@
+{
+    "fields": {
+        "ABCOfficer": {
+            "locator": "//span[normalize-space()='ABC Officer']",
+            "type": "button",
+            "index": "0"
+        },
+        "FirstName": {
+            "locator": "[formcontrolname='firstName']",
+            "type": "text",
+            "autoGen": "name"
+
+        },
+        "LastName": {
+            "locator": "[formcontrolname='lastName']",
+            "type": "text",
+            "autoGen": "name"
+        },
+        "save": {
+            "locator": "text=Save",
+            "type": "button",
+            "index": "0"
+        },
+        "FeesAndBond": {
+            "locator": "//span[normalize-space()='Fees & Bond']",
+            "type": "button",
+            "index": "0"
+        }
+    }
+}

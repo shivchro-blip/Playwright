@@ -58,7 +58,7 @@ def test_actions_become_fields_and_one_step_in_order():
     assert rec.start_url == "https://shop.test/login" and rec.actions == 8
     assert rec.fields == {
         "email": {"label": "Email", "type": "text"},
-        # exact=True stays exact (role + name would also match "Sign in with Google")
+        # exact=True stays exact (role + name would also match "Sign in with SSO")
         "signInButton": {"locator": 'internal:role=button[name="Sign in"s]', "type": "button"},
         "redShoesLink": {"role": "link", "name": "Red shoes", "index": 0, "type": "link"},
         "sizeSelect": {"locator": '[data-testid="size"]', "type": "select"},

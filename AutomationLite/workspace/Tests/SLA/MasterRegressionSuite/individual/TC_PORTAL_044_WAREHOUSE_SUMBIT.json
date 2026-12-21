@@ -1,0 +1,26 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_044_WAREHOUSE_SUMBIT",
+      "system": "SLA",
+      "env": "dev",
+      "module": "Individual",
+      "tags": [ "all", "smoke", "TC_PORTAL_044_WAREHOUSE_SUMBIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE",
+          "override": "NYBESearchApplications|searchBox|Warehouse Permit"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "screen": "bondPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" },
+        { "commonAction": "saveAppIdFromDash" }
+      ]
+    }
+  ]
+}

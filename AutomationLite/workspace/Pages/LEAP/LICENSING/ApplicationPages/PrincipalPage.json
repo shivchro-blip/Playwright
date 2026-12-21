@@ -1,0 +1,524 @@
+{
+  "titleLocator": "//span[normalize-space()='Person']",
+  "titleContains": "Person",
+  "fields": {
+    "PrincipalTab": {
+      "locator": "//span[normalize-space()='Principal']",
+      "type": "button",
+      "index": "0"
+
+    },
+    "AttestationTab": {
+      "locator": "//span[normalize-space()='Attestation']",
+      "type": "button",
+      "index": "0"
+    },
+    "FeesAndBondTab": {
+      "locator": "//span[normalize-space()='Fees & Bond']",
+      "type": "button",
+      "index": "0"
+    },
+    "FirstName": {
+      "locator": "[formcontrolname='firstName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "MiddleName": {
+      "locator": "[formcontrolname='middleName']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "LastName": {
+      "locator": "[formcontrolname='lastName']",
+      "type": "text",
+      "autoGen": "name"
+
+    },
+    "Suffix": {
+      "locator": "[formcontrolname='suffix']",
+      "type": "select",
+      "autoGen": "getIntBetween(1, 8)"
+    },
+    "SSN": {
+      "locator": "[formcontrolname='socialSecurityNo']",
+      "type": "text",
+      "autoGen": "ssn"
+    },
+    "BirthDate": {
+      "locator": "[title='Toggle calendar']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear1": {
+      "locator": "li:has-text('2025')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear2": {
+      "locator": "li:has-text('2024')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear3": {
+      "locator": "li:has-text('2023')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear4": {
+      "locator": "li:has-text('2022')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear5": {
+      "locator": "li:has-text('2021')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear6": {
+      "locator": "li:has-text('2020')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear7": {
+      "locator": "li:has-text('2019')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear8": {
+      "locator": "li:has-text('2018')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear9": {
+      "locator": "li:has-text('2017')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear10": {
+      "locator": "li:has-text('2016')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear11": {
+      "locator": "li:has-text('2015')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear12": {
+      "locator": "li:has-text('2014')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear13": {
+      "locator": "li:has-text('2013')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear14": {
+      "locator": "li:has-text('2012')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear15": {
+      "locator": "li:has-text('2011')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear16": {
+      "locator": "li:has-text('2010')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear17": {
+      "locator": "li:has-text('2009')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear18": {
+      "locator": "li:has-text('2008')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear19": {
+      "locator": "li:has-text('2007')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear20": {
+      "locator": "li:has-text('2006')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear21": {
+      "locator": "li:has-text('2005')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear22": {
+      "locator": "li:has-text('2004')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear23": {
+      "locator": "li:has-text('2003')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear24": {
+      "locator": "li:has-text('2002')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear25": {
+      "locator": "li:has-text('2001')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateYear26": {
+      "locator": "li:has-text('2000')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateMonth": {
+      "locator": "li:has-text('Oct')",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SLAReceivedDateClose": {
+      "role": "textbox",
+      "type": "text",
+      "index": "0",
+      "autoGen": "name"
+    },
+    "TodaySelect": {
+      "type": "button",
+      "locator": ".k-calendar-nav-today",
+      "autoGen": "click"
+    },
+    "Search": {
+      "role": "button",
+      "type": "button",
+      "locator": "Search",
+      "autoGen": "click"
+    },
+    "ConvictedOfCrime": {
+      "locator": "[formcontrolname='convictedOfCrime']",
+      "type": "select",
+      "autoGen": "getIntBetween(1, 4)"
+    },
+    "AddressLine1": {
+      "locator": "[formcontrolname='addressLine1']",
+      "type": "text",
+      "autoGen": "addressLine1"
+    },
+    "AddressLine2": {
+      "locator": "[formcontrolname='addressLine2']",
+      "type": "text"
+    },
+    "City": {
+      "locator": "[formcontrolname='city']",
+      "type": "text",
+      "autoGen": "city"
+    },
+    "Zip": {
+      "locator": "[formcontrolname='zipCode']",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
+    "Postal": {
+      "locator": "[formcontrolname='zip4']",
+      "type": "text"
+    },
+    "StateProvice": {
+      "locator": "[formcontrolname='stateId']",
+      "type": "text"
+    },
+    "SelectCounty": {
+      "locator": "kendo-dropdownlist[formcontrolname='county']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SearchboxCounty": {
+      "locator": "input[role='searchbox']",
+      "type": "text",
+      "autoGen": "county"
+    },
+    "SelectCountyList": {
+      "locator": "li[role='option']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "CountryRegion": {
+      "locator": "[formcontrolname='countryId']",
+      "type": "select"
+    },
+    "ValidateAddress": {
+      "locator": "text=Validate Address",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "SuggestedAddress": {
+      "locator": "[name='address']",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "ValidateContinue": {
+      "locator": "text=Continue",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "PhoneNumberType": {
+      "role": "combobox",
+      "type": "select",
+      "index": "6",
+      "autoGen": "getIntBetween(1, 5)"
+    },
+    "CountryCode": {
+      "role": "textbox",
+      "type": "text",
+      "index": "9",
+      "autoGen": "getIntBetween(1, 2)"
+    },
+    "ContactPhoneNumber": {
+      "role": "textbox",
+      "type": "text",
+      "index": "10",
+      "autoGen": "phone"
+    },
+    "Extension": {
+      "role": "textbox",
+      "type": "text",
+      "index": "11",
+      "autoGen": "getIntBetween(100, 999)"
+    },
+    "Email": {
+      "locator": "[formcontrolname='email']",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "ConfirmEmail": {
+      "locator": "[formcontrolname='confirmEmail']",
+      "type": "text",
+      "autoGen": "email"
+    },
+    "PercentageOfOwnership": {
+      "locator": "[formcontrolname='percentageOfOwners']",
+      "type": "text",
+      "autoGen": "getIntBetween(0, 100)"
+    },
+    "FingerPrintsRequired": {
+      "locator": "[formcontrolname='isFingerprintRequired']",
+      "type": "button"
+    },
+    "FingerPrintReviewed": {
+      "locator": "label[for='FingerprintsApproved']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "FingerPrintNotReceived": {
+      "locator": "[id='FingerprintsNotReceived']",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "PrincipalTitle": {
+      "locator": "[formcontrolname='title']",
+      "type": "select",
+      "autoGen": "getIntBetween(1, 24)"
+    },
+    "NumberOfShares": {
+      "locator": "[formcontrolname='numberOfShares']",
+      "type": "text",
+      "autoGen": "getIntBetween(0, 500)"
+    },
+    "SignatureYes": {
+      "locator": "[id='signatureYes']",
+      "type": "button"
+    },
+    "SignatureNo": {
+      "locator": "[id='signatureNo']",
+      "type": "button"
+    },
+    "Date": {
+      "locator": "datepicker-2",
+      "type": "other"
+    },
+    "AddPhoneDetails": {
+      "locator": "text= Add Phone Details ",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "AddPrincipal": {
+      "locator": "text=Add Principal",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "Save": {
+      "locator": "text=Save",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "Next": {
+      "locator": "text=Next",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Ok": {
+      "locator": "text=OK",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "ViewPrincipal": {
+      "locator": "[class='px-1 fas fa-eye ng-star-inserted']",
+      "type": "button"
+    },
+    "PopupViewSSN": {
+      "locator": "app-principal-view i",
+      "type": "button"
+    },
+    "PopupSSN": {
+      "locator": "[formcontrolname='socialSecurityNo'].ng-dirty",
+      "type": "text"
+    },
+    "PopupClose": {
+      "role": "button",
+      "name": "Close",
+      "type": "button"
+    },
+    "PleaseConfirm": {
+      "locator": ".dialogFont",
+      "type": "text",
+      "index": "0"
+    },
+    "FeesAndBond": {
+      "locator": "//span[normalize-space()='Fees & Bond']",
+      "type": "button",
+      "index": "0"
+    },
+    "Representative": {
+      "locator": "//span[normalize-space()='Representative']",
+      "type": "button",
+      "index": "0"
+    },
+    "PersonalQuestionnaire": {
+      "locator": "//span[normalize-space()='Personal Questionnaire']",
+      "type": "button",
+      "index": "0"
+    },
+    "NoticeForm": {
+      "locator": "//span[normalize-space()='Notice Form']",
+      "type": "button",
+      "index": "0"
+    },
+    "EstablishmentQuestionnaire": {
+      "locator": "//span[normalize-space()='Establishment Questionnaire']",
+      "type": "button",
+      "index": "0"
+    },
+    "MethodofOperation": {
+      "locator": "//span[normalize-space()='Method of Operation']",
+      "type": "button",
+      "index": "0"
+    },
+    "RighttoPremises": {
+      "locator": "//span[normalize-space()='Right to Premises']",
+      "type": "button",
+      "index": "0"
+
+    },
+    "500Foot": {
+      "locator": "//span[normalize-space()='500 Foot']",
+      "type": "button",
+      "index": "0"
+
+    },
+    "StatementofArea": {
+      "locator": "//span[normalize-space()='Statement of Area']",
+      "type": "button",
+      "index": "0"
+
+    },
+    "AppStatement": {
+      "locator": "//span[normalize-space()='Applicant Statement']",
+      "type": "button",
+      "index": "0"
+
+    },
+    "PhoneNumberType_QA": {
+      "locator": "app-phone select",
+      "type": "select",
+      "autoGen": "getIntBetween(1, 4)"
+    },
+    "CountryCode_QA": {
+      "locator": "app-phone input",
+      "type": "text",
+      "index": "0"
+    },
+    "ContactPhoneNumber_QA": {
+      "locator": "app-phone input",
+      "type": "text",
+      "index": "1",
+      "autoGen": "phone"
+    },
+    "Extension_QA": {
+      "locator": "app-phone input",
+      "type": "text",
+      "index": "2"
+    },
+    "FirstNameSave": {
+      "locator": "[formcontrolname='firstName']",
+      "type": "text",
+      "index": "1"
+    },
+    "LastNameSave": {
+      "locator": "[formcontrolname='lastName']",
+      "type": "text",
+      "index": "1"
+    },
+    "PopupSSNSave": {
+      "locator": "[formcontrolname='socialSecurityNo']",
+      "type": "text",
+      "index": "1"
+    },
+    "ShowSSN": {
+      "locator": "i[class='far fa-eye eyeCSS ng-star-inserted']",
+      "type": "button"
+    }
+  }
+}

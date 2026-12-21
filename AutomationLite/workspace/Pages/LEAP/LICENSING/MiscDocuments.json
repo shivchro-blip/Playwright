@@ -1,0 +1,35 @@
+{
+  "fields": {
+    "DocumentsTab": {
+      "locator": "//span[normalize-space()='Documents']",
+      "type": "button"
+    },
+    "DocumentDescription": {
+      "role": "textbox",
+      "type": "text",
+      "index": "0",
+      "autoGen": "desc"
+    },
+    "DocType": {
+      "locator": "role=button",
+      "type": "button",
+      "index": "0"
+    },
+    "DocTypeSelect": {
+      "locator": "20 DAY NOTICE",
+      "type": "button",
+      "role": "option"
+    },
+    "AttachDisapprovalDoc": {
+      "locator": "[formcontrolname='file']",
+      "type": "document",
+      "autoGen": "document"
+    },
+    "Confirm": {
+      "locator": "text=Confirm",
+      "type": "button",
+      "autoGen": "click"
+    }
+  }
+
+}

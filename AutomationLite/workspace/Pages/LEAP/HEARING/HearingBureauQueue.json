@@ -1,0 +1,259 @@
+{
+  "fields": {
+    "SelectQueue": {
+      "locator": "select",
+      "type": "text",
+      "index": "0"
+    },
+    "SelectedQueue": {
+      "locator": "select",
+      "type": "select",
+      "index": "0"
+    },
+    "CaseId": {
+      "locator": "text=Case ID",
+      "type": "button",
+      "index": "0"
+    },
+    "CaseIdFilter": {
+      "locator": "[aria-label='Case ID Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "CaseIdFilterOperators": {
+      "locator": ".k-grid [aria-label='Case ID Filter'] button",
+      "type": "button",
+      "index": "0"
+
+    },
+    "LicensePermitID": {
+      "locator": "text=License/Permit ID",
+      "type": "button",
+      "index": "0"
+    },
+    "LicensePermitIDFilter": {
+      "locator": "[aria-label='License/Permit ID Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "LicensePermitIDOperators": {
+      "locator": "[aria-label='License/Permit ID Filter'] button",
+      "type": "button",
+      "index": "0"
+    },
+    "ApplicationID": {
+      "locator": "text=Application ID",
+      "type": "button",
+      "index": "0"
+    },
+    "ApplicationIDFilter": {
+      "locator": "[aria-label='Application ID Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "ApplicationtIDOperators": {
+      "locator": "[aria-label='Application ID Filter'] button",
+      "type": "button",
+      "index": "0"
+    },
+    "HearingDate": {
+      "locator": "text=Hearing Date",
+      "type": "button",
+      "index": "0"
+    },
+    "HearingDateFilter": {
+      "locator": "[aria-label='Hearing Date Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "HearingDateFilterOperators": {
+      "locator": "[aria-label='Hearing Date Filter'] kendo-dropdownlist",
+      "type": "button",
+      "index": "0"
+    },
+    "HearingTime": {
+      "locator": "text=Hearing Time",
+      "type": "button",
+      "index": "0"
+    },
+    "LegalName": {
+      "locator": "text=Legal Name",
+      "type": "button",
+      "index": "0"
+    },
+    "LegalNameFilter": {
+      "locator": "[aria-label='Legal Name Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "LegalNameFilterOperators": {
+      "locator": "[aria-label='Legal Name Filter'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "DBA": {
+      "locator": "text=DBA",
+      "type": "button",
+      "index": "0"
+    },
+    "DBAFilter": {
+      "locator": "[aria-label='DBA Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "DBAFilterOperators": {
+      "locator": "[aria-label='DBA Filter'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "HearingType": {
+      "locator": "text=Hearing Type",
+      "type": "button",
+      "index": "0"
+    },
+    "HearingTypeFilter": {
+      "locator": "[aria-label='Hearing Type Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "HearingTypeFilterOperators": {
+      "locator": "[aria-label='Hearing Type Filter'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "Status": {
+      "locator": ".k-grid :text('Status')",
+      "type": "button",
+      "index": "0"
+    },
+    "StatusFilter": {
+      "locator": "[aria-label='Status Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "StatusFilterOperators": {
+      "locator": "[aria-label='Status Filter'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "County": {
+      "locator": "text=County",
+      "type": "button",
+      "index": "0"
+    },
+    "CountyFilter": {
+      "locator": "[aria-label='County Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "CountyFilterOperators": {
+      "locator": "[aria-label='County Filter'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "Zone": {
+      "locator": "text=Zone",
+      "type": "button",
+      "index": "0"
+    },
+    "ZoneFilter": {
+      "locator": "[aria-label='Zone Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "ZoneFilterOperators": {
+      "locator": "[aria-label='Zone Filter'] button",
+      "type": "text",
+      "index": "0"
+    },
+    "SupplementalDocumentsDueDate": {
+      "locator": "text=Supplemental Documents Due Date",
+      "type": "button",
+      "index": "0"
+    },
+    "SupplementalDocumentsDueDateFilter": {
+      "locator": "[aria-label='Supplemental Documents Due Date Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "SupplementalDocumentsDueDateFilterOperators": {
+      "locator": "[aria-label='Supplemental Documents Due Date Filter'] kendo-dropdownlist",
+      "type": "button",
+      "index": "0"
+    },
+    "ControversionDueDate": {
+      "locator": "text=Controversion Due Date",
+      "type": "button",
+      "index": "0"
+    },
+    "ControversionDueDateFilter": {
+      "locator": "[aria-label='Controversion Due Date Filter'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "ControversionDueDateFilterOperators": {
+      "locator": "[aria-label='Controversion Due Date Filter'] kendo-dropdownlist",
+      "type": "button",
+      "index": "0"
+    },
+    "TableHead": {
+      "locator": "thead",
+      "type": "text"
+    },
+    "FilterOperators": {
+      "locator": "kendo-list",
+      "type": "button",
+      "index": "0"
+    },
+    "FirstPage": {
+      "locator": "[title='Go to the first page']",
+      "type": "button",
+      "index": "0"
+    },
+    "PreviousPage": {
+      "locator": "[title='Go to the previous page']",
+      "type": "button",
+      "index": "0"
+    },
+    "NextPage": {
+      "locator": "[title='Go to the next page']",
+      "type": "button",
+      "index": "0"
+    },
+    "LastPage": {
+      "locator": "[title='Go to the last page']",
+      "type": "button",
+      "index": "0"
+    },
+    "EditIcon": {
+      "locator": "[title='Edit']",
+      "type": "text",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "CommentsIcon": {
+      "locator": "[title='Comments']",
+      "type": "text",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "NotesIcon": {
+      "locator": "[title='Notes']",
+      "type": "text",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "WorkflowIcon": {
+      "locator": "[title='Workflow History']",
+      "type": "text",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "CommunicationsIcon": {
+      "locator": "[title='Communications']",
+      "type": "text",
+      "index": "0",
+      "waitForNewTab": true
+    }
+  }
+}

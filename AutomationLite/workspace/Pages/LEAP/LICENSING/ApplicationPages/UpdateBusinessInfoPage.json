@@ -1,0 +1,28 @@
+{
+  "fields": {
+    "UpdateBusinessInfo": {
+      "locator": "span[class='k-link-text']",
+      "type": "button",
+      "index": "0"
+    },
+    "ActivePrincipals": {
+      "locator": "span:text('Active Principals')",
+      "type": "button",
+      "index": "0"
+    },
+    "InactivePrincipals": {
+      "locator": "span:text('Inactive Principals')",
+      "type": "button",
+      "index": "1"
+    },
+    "PendingPrincipals": {
+      "locator": "span:text('Pending Principals')",
+      "type": "button"
+    },
+    "Save": {
+      "locator": "button.btn.btn-submit.mr-3",
+      "type": "button",
+      "index":"0"
+    }
+  }
+}

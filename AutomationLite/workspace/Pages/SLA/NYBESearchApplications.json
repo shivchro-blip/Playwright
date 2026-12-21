@@ -1,0 +1,24 @@
+{
+  "fields": {
+    "searchBox": {
+      "locator": "input[id='rn_KeywordText_3_Text']",
+      "type": "text"
+    },
+    "searchButton": {
+      "locator": "button[class='rn_SubmitButton']",
+      "type": "button"
+    },
+    "howToApply": {
+      "locator": "div[class='row index-container card-group']:has-text('DICT.licenseType') a[class='card-link']:has-text('HOW TO APPLY')",
+      "type": "button",
+      "index": 0,
+      "hasTextDirty": true
+    },
+    "overview": {
+      "locator": "div[class='row index-container card-group']:has-text('DICT.licenseType') a[class='card-link']:has-text('OVERVIEW')",
+      "type": "button",
+      "index": 0,
+      "hasTextDirty": true
+    }
+  }
+}

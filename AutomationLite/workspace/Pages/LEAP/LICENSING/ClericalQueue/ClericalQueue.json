@@ -1,0 +1,911 @@
+{
+  "fields": {
+    "SurrenderLicensePermit": {
+      "locator": "text=Surrender License/Permit",
+      "type": "button"
+    },
+    "NewRenewal": {
+      "locator": "text=New Renewal",
+      "type": "button"
+    },
+    "Start Reconsideration": {
+      "locator": "text=Start Reconsideration",
+      "type": "button"
+    },
+    "TransferTerminationOfSolicitorsPermit": {
+      "locator": "text=Transfer/Termination of Solicitor's Permit",
+      "type": "button"
+    },
+    "ArrestNotification": {
+      "locator": "text=Arrest Notification",
+      "type": "button"
+    },
+    "NewApplication": {
+      "locator": "text=New Application",
+      "type": "button",
+      "index": "0"
+    },
+    "IntakeDeficienciesConditions": {
+      "locator": "text=Intake Deficiencies/Conditions",
+      "type": "button"
+    },
+    "NewLicenses": {
+      "locator": "text=New-Licenses",
+      "type": "button"
+    },
+    "ExtensionOfTemporaryPermit": {
+      "locator": "text=Extension of Temporary Permit",
+      "type": "button"
+    },
+    "NewPermits": {
+      "locator": "text=New Permits",
+      "type": "button"
+    },
+    "CountyDropDown": {
+      "locator": "[role=combobox] button",
+      "type": "button",
+      "index": "0"
+    },
+    "LicenseDropDown": {
+      "locator": "[role=combobox] button",
+      "type": "button",
+      "index": "1"
+    },
+    "Albany": {
+      "locator": "text=Albany",
+      "type": "button",
+      "index": "0"
+    },
+    "AircraftBeer": {
+      "locator": "text=Aircraft-Beer",
+      "type": "button",
+      "index": "0"
+    },
+    "WholesaleBeerBeer": {
+      "locator": "text=Wholesale Beer-Beer",
+      "type": "button",
+      "index": "0"
+    },
+    "CabaretLiquor": {
+      "locator": "text=Cabaret-Liquor",
+      "type": "button",
+      "index": "0"
+    },
+    "ClubBeer": {
+      "locator": "text=Club-Beer",
+      "type": "button",
+      "index": "0"
+    },
+    "MethodOfOperation": {
+      "locator": "text=Method of Operation",
+      "type": "button",
+      "index": "0"
+    },
+    "TransferAircraftBeer": {
+      "locator": "text=Aircraft-Beer",
+      "type": "button",
+      "index": "1"
+    },
+    "RestaurantBrewerLiquor": {
+      "locator": "text=Restaurant Brewer-Liquor",
+      "type": "button",
+      "index": "0"
+    },
+    "RestaurantBeer": {
+      "locator": "text=Restaurant-Beer",
+      "type": "button",
+      "index": "0"
+    },
+    "GroceryStoreBeer": {
+      "locator": "text=Grocery Store-Beer",
+      "type": "button",
+      "index": "0"
+    },
+    "NewLicense": {
+      "locator": "text=New-Licenses",
+      "type": "button"
+    },
+    "Amendment": {
+      "locator": "text=Amendment",
+      "type": "button"
+    },
+    "RequestNewMasterFileCombinedCraftStatus": {
+      "locator": "text=Request New Master File/Combined Craft Status",
+      "type": "button"
+    },
+    "RequestNewChainRestaurantStatus": {
+      "locator": "text=Request New Chain Restaurant Status",
+      "type": "button"
+    },
+    "ManufacturingOnPermisesApplication": {
+      "locator": "text=Manufacturing On Premises Application",
+      "type": "button"
+    },
+    "AdditionalBars": {
+      "locator": "Additional Bars",
+      "type": "button"
+    },
+    "AssociatedPermit": {
+      "locator": "text=Associated Permit",
+      "type": "button"
+    },
+    "StandalonePermit": {
+      "locator": "text=Standalone Permit",
+      "type": "button"
+    },
+    "TemporaryPermit": {
+      "locator": "label[for='Temp']",
+      "type": "button"
+    },
+    "LiquidatorPermit": {
+      "locator": "text=Liquidator Permit",
+      "type": "button"
+    },
+    "Cancel": {
+      "locator": "text=Cancel",
+      "type": "button"
+    },
+    "LicensePermitName": {
+      "locator": "Select",
+      "type": "button",
+      "role": "combobox"
+    },
+    "AdditionalBarDropdown": {
+      "locator": "kendo-dropdownlist",
+      "type": "button",
+      "index": "3"
+    },
+    "AdditionalBar": {
+      "locator": "role=option [name='Additional Bar']",
+      "type": "button"
+    },
+    "NoOfAdditionalBars": {
+      "locator": ".k-grid input",
+      "type": "text"
+    },
+    "NoOfAdditionalBarsRow2": {
+      "locator": ".k-grid input",
+      "type": "text",
+      "index": "1"
+    },
+    "DeleteAdditionalBar": {
+      "locator": "tr:has-text('Additional Bar') [title='Delete']",
+      "type": "button",
+      "index": "0"
+    },
+    "TransferLicensePermitName": {
+      "locator": "Select",
+      "type": "button",
+      "role": "combobox",
+      "index": "0"
+    },
+    "SelectToTransfer": {
+      "locator": "[role='gridcell'] .custom-control",
+      "type": "button"
+    },
+    "SelectToTransfer_QA": {
+      "locator": "div",
+      "index": "63"
+    },
+    "AircraftPermit": {
+      "locator": "Aircraft Permit",
+      "type": "button",
+      "role": "option"
+    },
+    "AllNight": {
+      "locator": "All night",
+      "type": "button",
+      "role": "option"
+    },
+    "Caterer": {
+      "locator": "Caterer's",
+      "type": "button",
+      "role": "option"
+    },
+    "TruckingOneTimePermit": {
+      "locator": "Trucking One Time Permit",
+      "type": "button",
+      "role": "option"
+    },
+    "Aircraft1xPermit": {
+      "locator": "Aircraft Permit 1x",
+      "type": "button",
+      "role": "option"
+    },
+    "AlcoholDistributorsClassAPermit": {
+      "locator": "Alcohol Distributor's Class A",
+      "type": "button",
+      "role": "option"
+    },
+    "AlcoholDistributorsClassBPermit": {
+      "locator": "Alcohol Distributor's Class B",
+      "type": "button",
+      "role": "option"
+    },
+    "AlcoholPermit": {
+      "locator": "Alcohol",
+      "type": "button",
+      "role": "option"
+    },
+    "DistillerB-1": {
+      "locator": "text=Distiller Class B-1 (Micro-rectifier)-Liquor",
+      "type": "button",
+      "index": "0"
+    },
+    "DistillerA-1": {
+      "locator": "text=Distiller Class A-1 (Micro-distiller)-Liquor",
+      "type": "button",
+      "index": "0"
+    },
+    "DistillerD": {
+      "locator": "text=Distiller Class D (Farm Distiller)-Liquor",
+      "type": "button",
+      "index": "0"
+    },
+    "Trucking": {
+      "locator": "Trucking (individual vehicle)",
+      "type": "button",
+      "role": "option"
+    },
+    "AddPermitButton": {
+      "locator": ".d-flex > .mb-2",
+      "type": "button"
+    },
+    "Next": {
+      "locator": "text=Next",
+      "type": "button"
+    },
+    "Continue": {
+      "locator": "text=Continue",
+      "type": "button",
+      "waitForNewTab": true
+    },
+    "InitAdditionalBarID": {
+      "locator": "app-generated-applications td a",
+      "type": "text",
+      "index": "1"
+    },
+    "StartReconsideration": {
+      "locator": "text=Start Reconsideration",
+      "type": "button"
+    },
+    "StartCorrection": {
+      "locator": "text=Intake Deficiencies/Conditions",
+      "type": "button"
+    },
+    "LicenseID": {
+      "locator": "input[placeholder='License ID']",
+      "type": "text"
+    },
+    "MF/CC": {
+      "locator": "span[class='mat-radio-outer-circle']",
+      "type": "text",
+      "index": "2"
+    },
+    "MF/CCButton": {
+      "locator": "input[id='mat-radio-2-input']",
+      "type": "text"
+    },
+    "LegalName": {
+      "locator": "input[placeholder='Legal Name']",
+      "type": "text"
+    },
+    "ApplicationID": {
+      "locator": "input[placeholder='Application ID']",
+      "type": "text"
+    },
+    "ApplicationIDLink": {
+      "locator": "tr:has-text('DICT.InitAppID') a",
+      "type": "text"
+    },
+    "TempPermitID": {
+      "locator": "input[placeholder='Temporary Permit ID']",
+      "type": "text"
+    },
+    "Search": {
+      "locator": "app-search-common button",
+      "type": "button"
+    },
+    "SearchSurrender": {
+      "locator": ".btn-submit",
+      "type": "button"
+    },
+    "Surrender": {
+      "locator": "[title=Surrender]",
+      "type": "button"
+    },
+    "TransferSearchbtn": {
+      "locator": ".btn.btn-submit.py-1",
+      "type": "button"
+    },
+    "Action": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6'] div",
+      "type": "button"
+    },
+    "SelectAmendment": {
+      "locator": "Select",
+      "type": "button",
+      "role": "combobox"
+    },
+    "ABCOfficer": {
+      "locator": "text=ABC Officer",
+      "type": "button"
+    },
+    "PetitionForRemoval": {
+      "locator": "text=Petition for Removal",
+      "type": "button"
+    },
+    "PlusSign": {
+      "locator": ".d-flex > .mb-2",
+      "type": "button"
+    },
+    "OneDayAlcoholEventPermit": {
+      "locator": "One Day Alcohol Event Permit",
+      "type": "button",
+      "role": "option"
+    },
+    "TemporaryPermitName": {
+      "locator": "kendo-dropdownlist[name='selectTemp']",
+      "type": "button"
+    },
+    "TemporaryRetail": {
+      "locator": "text='Temporary retail'",
+      "type": "button"
+    },
+    "LicenseDescription": {
+      "locator": "Select",
+      "type": "button",
+      "role": "combobox"
+    },
+    "ClassChange": {
+      "locator": "text=Class Change",
+      "type": "button"
+    },
+    "Alteration": {
+      "locator": "text=Alteration",
+      "type": "button",
+      "index": "0"
+    },
+    "FarmBrewerBeer": {
+      "locator": "text=Farm Brewer-Beer",
+      "type": "button"
+    },
+    "reason": {
+      "locator": "id=reason",
+      "type": "text"
+    },
+    "PlusSign2": {
+      "locator": ".d-flex > .mb-2",
+      "type": "button"
+    },
+    "AdditionalBarsNo": {
+      "locator": "[for='AdditionalbarNo']",
+      "type": "button",
+      "index": "0"
+    },
+    "AdditionalBarsYes": {
+      "locator": "[for='AdditionalbarYes']",
+      "type": "button",
+      "index": "0"
+    },
+    "90Days": {
+      "locator": "text=90 Days",
+      "type": "button",
+      "index": "0"
+    },
+    "TempPermitAction": {
+      "locator": ".k-grid .custom-control",
+      "type": "button",
+      "index": "0"
+    },
+    "AssociatedPermitAction": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='5'] div",
+      "type": "button"
+    },
+    "CorporateChange": {
+      "locator": "text=Corporate Change",
+      "type": "button",
+      "index": "0"
+    },
+    "TransferApplication": {
+      "locator": ".custom-control.custom-checkbox",
+      "type": "button",
+      "index": "0"
+    },
+    "SelectToRenew": {
+      "locator": ".custom-control.custom-checkbox",
+      "type": "button",
+      "index": "1"
+    },
+    "TransferSearch": {
+      "locator": "[name='transferSearch']",
+      "type": "text"
+    },
+    "Endorsement": {
+      "locator": "text=Endorsement",
+      "type": "button",
+      "index": "0"
+    },
+    "IdFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='ID Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "EditId": {
+      "locator": "[title='Edit']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "BottleClubLiquor": {
+      "locator": "text=Bottle Club-Liquor",
+      "type": "button",
+      "index": "0"
+    },
+    "RoadsideFarmMarket": {
+      "locator": "text=Roadside Farm Market",
+      "type": "button",
+      "index": "0"
+    },
+    "RenewalLicenseDescription": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='3']"
+    },
+    "RenewalLicenseID": {
+      "locator": ".app-id"
+    },
+    "ApplicantInfoTab": {
+      "locator": "//span[normalize-space()='Applicant Information']",
+      "type": "button",
+      "index": "0",
+      "autoGen": "click"
+    },
+    "LicenseDescriptionSelect": {
+      "locator": "[role=combobox] button",
+      "type": "button",
+      "index": "7"
+    },
+    "LicenseDescriptionAircraftBeer": {
+      "locator": "text=Aircraft-Beer",
+      "type": "button",
+      "index": "1"
+    },
+    "Comment": {
+      "locator": "textarea[name='commentsModel']",
+      "type": "text",
+      "autoGen": "word"
+    },
+    "SummerAircraftBeer": {
+      "locator": "text=Summer Aircraft-Beer",
+      "type": "button"
+    },
+    "SummerAircraftLiquor": {
+      "locator": "text=Summer Aircraft-Liquor",
+      "type": "text"
+    },
+    "SummerRestaurantLiquor": {
+      "locator": "text=Summer Restaurant-Liquor",
+      "type": "text"
+    },
+    "NoOfMonths": {
+      "locator": "[role=combobox] button",
+      "type": "button",
+      "index": "2"
+    },
+    "NoOfMonthsUT": {
+      "locator": "kendo-dropdownlist",
+      "type": "button",
+      "index": "2"
+    },
+    "Bronx": {
+      "locator": "text=Bronx",
+      "type": "button",
+      "index": "0"
+    },
+    "Month": {
+      "locator": "text='6'",
+      "type": "button",
+      "index": "0"
+    },
+    "MasterFileStatus": {
+      "locator": "Master File Status",
+      "type": "button"
+    },
+    "CombinedCraftStatus": {
+      "locator": "text=Combined Craft Status",
+      "type": "button",
+      "index": "1"
+    },
+    "AppID/LicIDRadio": {
+      "locator": "span[class='mat-radio-outer-circle']",
+      "type": "text",
+      "index": "0"
+    },
+    "ApplicationID/LicenseID": {
+      "locator": "input[placeholder='Application ID/License ID']",
+      "type": "text"
+    },
+    "ApplicationID/LicenseIDButton": {
+      "locator": "text=Application ID/License ID",
+      "type": "button"
+    },
+    "ApplicationID/LicenseIDSearchButton": {
+      "locator": "button[class='btn btn-submit py-1']",
+      "type": "button"
+    },
+    "StartDate": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] [title='Toggle calendar']",
+      "type": "button",
+      "index": "0"
+    },
+    "Today": {
+      "locator": "text=Today",
+      "type": "button",
+      "index": "0"
+    },
+    "MF/CCstatusID": {
+      "locator": "input[placeholder='MF/CC Status ID']",
+      "type": "text"
+    },
+    "SelectMF/CCRecord": {
+      "locator": "input",
+      "type": "button",
+      "index": "6"
+    },
+    "LegalNameRadio": {
+      "locator": "span[class='mat-radio-outer-circle']",
+      "type": "text",
+      "index": "1"
+    },
+    "EligibleLicSelect": {
+      "locator": ".k-grid [aria-rowindex='3'] [aria-colindex='6'] div>input",
+      "type": "button"
+    },
+    "AddToEligible": {
+      "locator": "label[for='checkbox-0']",
+      "type": "button"
+    },
+    "SelectAll": {
+      "locator": "input[id='checkbox-main']",
+      "type": "button"
+    },
+    "ValidateText": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='1']",
+      "type": "text",
+      "index": "0"
+    },
+    "ValidateStatus": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='8']",
+      "type": "text",
+      "index": "0"
+    },
+    "EditApplication": {
+      "tableId": ".k-grid",
+      "type": "table",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "DeleteButton": {
+      "locator": "span[title='Delete']",
+      "type": "buton"
+    },
+    "ConfrimDelete": {
+      "locator": "text='Yes'",
+      "type": "buton"
+    },
+    "ConfirmDeleteQA": {
+      "locator": "button:has-text('Yes')",
+      "type": "button",
+      "index": "0"
+    },
+    "AssertAppID": {
+      "locator": "[aria-rowindex='4'] [aria-colindex='1']",
+      "type": "text"
+    },
+    "License/PermitNameSearch": {
+      "locator": "input[role='searchbox']",
+      "type": "text"
+    },
+    "OffPremisesCatererEstablishmentLiquor": {
+      "locator": "span:text('Off Premises Caterer Establishment-Liquor')",
+      "type": "button"
+    },
+    "QueueType": {
+      "locator": "select[name='queueType']",
+      "type": "select"
+    },
+    "Edit": {
+      "locator": "[title='Edit']",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "AssociateTempPermitNo": {
+      "locator": "[for='exitingTempPremitNo']",
+      "type": "button",
+      "index": "0"
+    },
+    "ApplyForTempPermitYes": {
+      "locator": "div [class='custom-control custom-radio custom-control-inline']",
+      "type": "button",
+      "index": "2"
+    },
+    "TempPermitType": {
+      "locator": "[role=combobox] button",
+      "type": "button",
+      "index": "8"
+    },
+    "TemporaryRetailButton": {
+      "locator": "text=Temporary retail",
+      "type": "button"
+    },
+    "ApplyForLiquidator": {
+      "locator": ".custom-control.custom-checkbox",
+      "index": "3"
+    },
+    "InitAppID2": {
+      "locator": "tr a",
+      "type": "text",
+      "index": "1"
+    },
+    "LiquidatorID": {
+      "locator": "tr a",
+      "type": "text",
+      "index": "2"
+    },
+    "TempRetailID": {
+      "locator": "tr a",
+      "type": "text",
+      "index": "3"
+    },
+    "CMRenewalID": {
+      "locator": "span[class='removeBold']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicensesOrPermits": {
+      "locator": "[name='licPermType']",
+      "type": "select"
+    },
+    "BrandOwner": {
+      "locator": "text=Brand Owner",
+      "type": "button",
+      "index": "0"
+    },
+    "For-Profit": {
+      "locator": "text=For-profit Club-Liquor",
+      "type": "button",
+      "index": "0"
+    },
+    "CorporateDining": {
+      "locator": "text=Corporate Dining-Beer",
+      "type": "button",
+      "index": "0"
+    },
+    "ApplyForType": {
+      "locator": "text=Temp Permit",
+      "index": "1"
+    },
+
+
+
+    "TableLoaders": {
+      "locator": "span:has-text('Loading information')",
+      "type": "text"
+    },
+    "ApplicationsGrid": {
+      "locator": "kendo-grid-list[class='k-grid-container']",
+      "type": "text",
+      "index": "0"
+    },
+    "ApplicationsGridPageButton": {
+      "locator": "kendo-pager-numeric-buttons",
+      "type": "button",
+      "index": "0"
+    },
+    "LicApplicationID": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='1']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicApplicationIDFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='ID Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicCounty": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='2']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicCountyFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='County Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicSubmitDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='3']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicSubmitDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='Submit Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicLicenseDescription": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='4']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicLicenseDescriptionFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] [aria-label='License Description Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicLegalName": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='5']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicLegalNameFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] [aria-label='Legal Name Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicPriority": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='6']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicPriorityFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] [aria-label='Priority Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "Lic500Ft": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='7']",
+      "type": "text",
+      "index": "0"
+    },
+    "Lic500FtFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='7']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicStatus": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='8']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicStatusFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='8'] [aria-label='Status Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicLastUpdateDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='9']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicLastUpdateDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='9'] [aria-label='Last Update Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicClericalName": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='10']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicClericalNameFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='10'] [aria-label='Clerical Name Filter']",
+      "type": "text",
+      "index": "0"
+    },
+
+
+    "PerApplicationID": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='1']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerApplicationIDFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='ID Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerSubmitDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='2']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerSubmitDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='Submit Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerLicenseDescription": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='3']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerLicenseDescriptionFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='License Description Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerEventDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='4']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerEventDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] [aria-label='Event Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerLegalName": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='5']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerLegalNameFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] [aria-label='Legal Name Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerPriority": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='6']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerPriorityFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] [aria-label='Priority Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerAddressEvent": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='7']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerAddressEventFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='7'] [aria-label='Address of Event Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerStatus": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='8']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerStatusFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='8'] [aria-label='Status Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerLastUpdateDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='9']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerLastUpdateDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='9'] [aria-label='Last Update Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerClericalName": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='10']",
+      "type": "text",
+      "index": "0"
+    },
+    "PerClericalNameFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='10'] [aria-label='Clerical Name Filter']",
+      "type": "text",
+      "index": "0"
+    }
+  }
+}
+
+
+

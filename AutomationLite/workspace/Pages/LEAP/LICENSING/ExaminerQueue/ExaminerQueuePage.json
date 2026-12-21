@@ -1,0 +1,424 @@
+{
+  "fields": {
+    "Queue": {
+      "locator": "div > div:nth-child(2) > div.col-4.mb-2.align-self-start > select",
+      "type": "select"
+    },
+    "IdFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] input",
+      "type": "text",
+      "index": "0"
+    },
+    "EditExaminer": {
+      "tableId": ".k-grid",
+      "type": "table",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "QueueType": {
+      "locator": "select[name='queueType']",
+      "type": "select"
+    },
+    "LicensesPermits": {
+      "locator": "select[name=\"licPermType\"]",
+      "type": "select"
+    },
+    "LicenseDescription": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='4']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicenseDescriptionButton": {
+      "locator": "text=License Description",
+      "type": "button",
+      "index": "0"
+    },
+    "LicenseDescriptionFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] [aria-label='License Description Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "ValidateText": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='1']",
+      "type": "text",
+      "index": "0"
+    },
+    "TableLoaders": {
+      "locator": "span:has-text('Loading information')",
+      "type": "text"
+    },
+    "PermitDescription": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='3']",
+      "type": "text",
+      "index": "0"
+    },
+    "Edit": {
+      "locator": "tr:has-text('DICT.InitAppID') [title='Edit']",
+      "type": "button",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "Edit2": {
+      "locator": "tr:has-text('DICT.InitAppID2') [title='Edit']",
+      "type": "button",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "EditCombinedCraft": {
+      "locator": "tr:has-text('DICT.CombinedCraftAppID') [title='Edit']",
+      "type": "button",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "EditLicense": {
+      "locator": "tr:has-text('DICT.LicenseID') [title='Edit']",
+      "type": "button",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "EditTempRetailID": {
+      "locator": "tr:has-text('DICT.TempRetailID') [title='Edit']",
+      "type": "button",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "EditLiquidatorID": {
+      "locator": "tr:has-text('DICT.LiquidatorID') [title='Edit']",
+      "type": "button",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "EditRenID": {
+      "locator": "tr:has-text('DICT.RenAppID') [title='Edit']",
+      "type": "button",
+      "index": "0",
+      "waitForNewTab": true
+    },
+    "LicenseDescriptionPermits": {
+      "locator": ".k-grid [aria-rowindex='4']",
+      "type": "text",
+      "index": "0"
+    },
+    "ApplicationLicenseID": {
+      "locator": "tr:has-text('DICT.LicenseID') a",
+      "type": "text",
+      "index": "0"
+    },
+    "SurApplicationLicenseID": {
+      "locator": "tr:has-text('DICT.SurID') a",
+      "type": "text",
+      "index": "0"
+    },
+    "AddBarApplicationLicenseID": {
+      "locator": "tr:has-text('DICT.InitAdditionalBarID') a",
+      "type": "text",
+      "index": "0"
+    },
+    "ApplicationID": {
+      "locator": "tr:has-text('DICT.InitAppID') a",
+      "type": "text",
+      "index": "0"
+    },
+    "ApplicationID2": {
+      "locator": "tr:has-text('DICT.InitAppID2') a",
+      "type": "text",
+      "index": "0"
+    },
+    "CombinedCraftAppID": {
+      "locator": "tr:has-text('DICT.CombinedCraftAppID') a",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalAppID": {
+      "locator": "tr:has-text('DICT.RenAppID') a",
+      "type": "text",
+      "index": "0"
+    },
+    "IdFilterLeap": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='ID Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "HearingCompleted": {
+      "locator": "span[title='Hearing Completed']",
+      "index": "0"
+    },
+    "AssertRenewalAppID": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='1']",
+      "type": "text",
+      "index": "0"
+    },
+
+
+    "ApplicationsGrid": {
+      "locator": "kendo-grid-list[class='k-grid-container']",
+      "type": "text",
+      "index": "0"
+    },
+    "ApplicationsGridPageButton": {
+      "locator": "kendo-pager-numeric-buttons",
+      "type": "button",
+      "index": "0"
+    },
+    "ApplicationId": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='1']",
+      "type": "text",
+      "index": "0"
+    },
+    "ApplicationIdFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='1'] [aria-label='ID Filter']",
+      "type": "text",
+      "index": "0"
+    },
+
+
+    "PermitSubmitDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='2']",
+      "type": "text",
+      "index": "0"
+    },
+    "PermitSubmitDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='Submit Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "PermitLicenseDescription": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='3']",
+      "type": "text",
+      "index": "0"
+    },
+    "PermitLicenseDescriptionFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='License Description Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "PermitEventDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='4']",
+      "type": "text",
+      "index": "0"
+    },
+    "PermitEventDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] [aria-label='Event Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "PermitLegalName": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='5']",
+      "type": "text",
+      "index": "0"
+    },
+    "PermitLegalNameFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] [aria-label='Legal Name Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "PermitPriority": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='6']",
+      "type": "text",
+      "index": "0"
+    },
+    "PermitPriorityFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] [aria-label='Priority Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "PermitAddressEvent": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='7']",
+      "type": "text",
+      "index": "0"
+    },
+    "PermitAddressEventFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='7'] [aria-label='Address of Event Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "PermitStatus": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='8']",
+      "type": "text",
+      "index": "0"
+    },
+    "PermitStatusFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='8'] [aria-label='Status Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "PermitLastUpdateDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='9']",
+      "type": "text",
+      "index": "0"
+    },
+    "PermitLastUpdateDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='9'] [aria-label='Last Update Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+
+
+    "LicenseCounty": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='2']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicenseCountyFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='County Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicenseSubmitDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='3']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicenseSubmitDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='Submit Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicenseLegalName": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='5']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicenseLegalNameFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] [aria-label='Legal Name Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicensePriority": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='6']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicensePriorityFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] [aria-label='Priority Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "License500Ft": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='7']",
+      "type": "text",
+      "index": "0"
+    },
+    "License500FtFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='7']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicenseStatus": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='8']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicenseStatusFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='8'] [aria-label='Status Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicenseLastUpdateDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='9']",
+      "type": "text",
+      "index": "0"
+    },
+    "LicenseLastUpdateDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='9'] [aria-label='Last Update Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+
+
+    "RenewalCounty": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='2']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalCountyFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='2'] [aria-label='County Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalSubmitDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='3']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalSubmitDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='3'] [aria-label='Submit Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalLicenseDescription": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='4']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalLicenseDescriptionFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='4'] [aria-label='License Description Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalLegalName": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='5']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalLegalNameFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='5'] [aria-label='Legal Name Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalPriority": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='6']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalPriorityFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='6'] [aria-label='Priority Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalEffectiveDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='7']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalEffectiveDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='7'] [aria-label='Effective Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalExpirationDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='8']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalExpirationDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='8'] [aria-label='Expiration Date Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalStatus": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='9']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalStatusFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='9'] [aria-label='Status Filter']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalLastUpdateDate": {
+      "locator": ".k-grid [aria-rowindex='4'] [aria-colindex='10']",
+      "type": "text",
+      "index": "0"
+    },
+    "RenewalLastUpdateDateFilter": {
+      "locator": ".k-grid [aria-rowindex='2'] [aria-colindex='10'] [aria-label='Last Update Date Filter']",
+      "type": "text",
+      "index": "0"
+    }
+
+
+
+
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_029_MARKETING3YR_SUMBIT",
+      "system": "SLA",
+      "env": "dev",
+      "module": "Individual",
+      "tags": [ "all", "smoke", "TC_PORTAL_029_MARKETING3YR_SUMBIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE",
+          "override": "NYBESearchApplications|searchBox|Alcoholic Beverage Control Marketing Permit (Three Years)"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" },
+        { "commonAction": "saveAppIdFromDash" }
+      ]
+    }
+  ]
+}

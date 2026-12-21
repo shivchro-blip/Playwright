@@ -1,0 +1,16 @@
+{
+  "fields": {
+    "confirm": {
+      "role": "main"
+    },
+    "recentActivity": {
+      "locator": "#app > main > div > div:nth-child(2) > div > p > a",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "appCard": {
+      "locator": "[class='dashboard-card-image d-flex justify-content-center warn col-md-3'] [class='font-weight-bold']",
+      "type": "text"
+    }
+  }
+}

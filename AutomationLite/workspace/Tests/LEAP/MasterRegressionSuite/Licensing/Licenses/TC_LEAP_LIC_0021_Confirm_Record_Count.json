@@ -1,0 +1,154 @@
+{
+    "testCases": [
+      {
+        "testCaseID": "TC_LEAP_LIC_0021_Confirm_Record_Count_Principal_Name",
+        "system": "LEAP",
+        "env": "qa",
+        "module": "Licensing",
+        "tags": [ "all", "Licensing", "Confirm_Record_Count", "TC_LEAP_LIC_0021_Confirm_Record_Count_Principal_Name" ],
+        "developer": "Calvin",
+        "steps": [
+
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+              "LICENSING": "click",
+              "Search": "click"
+            }
+          },
+          {
+            "screen": "LicensingSearchPage",
+            "formData": {
+              "SelectParameter": "PrincipalName",
+              "SelectValue": "HIU SING SHIU",
+              "Submit": "click",
+              "CUSTOMFIELD_WAIT": 5,
+              "CUSTOMFIELD_SAVEFIELD": "itemCounter|TargetItemCounter|of\\s+(\\d+)",
+              "CUSTOMFIELD_CONFIRMRECORDCOUNT": ">=|DICT.itemCounter|11"
+            }
+          }
+        ]
+      },
+      {
+        "testCaseID": "TC_LEAP_LIC_0021_Confirm_Record_Count_Principal_SSN_1",
+        "system": "LEAP",
+        "env": "qa",
+        "module": "Licensing",
+        "tags": [ "all", "Licensing", "Confirm_Record_Count", "TC_LEAP_LIC_0021_Confirm_Record_Count_Principal_SSN_1" ],
+        "developer": "Calvin",
+        "steps": [
+
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+              "LICENSING": "click",
+              "Search": "click"
+            }
+          },
+          {
+            "screen": "LicensingSearchPage",
+            "formData": {
+              "SelectParameter": "PrincipalSSN",
+              "SelectValue": "987-97-7979",
+              "Submit": "click",
+              "CUSTOMFIELD_WAIT": 5,
+              "CUSTOMFIELD_SAVEFIELD": "itemCounter|TargetItemCounter|of\\s+(\\d+)",
+              "CUSTOMFIELD_CONFIRMRECORDCOUNT": ">=|DICT.itemCounter|4"
+            }
+          }
+        ]
+      },
+      {
+        "testCaseID": "TC_LEAP_LIC_0021_Confirm_Record_Count_Principal_SSN_2",
+        "system": "LEAP",
+        "env": "qa",
+        "module": "Licensing",
+        "tags": [ "all", "Licensing", "Confirm_Record_Count", "TC_LEAP_LIC_0021_Confirm_Record_Count_Principal_SSN_2" ],
+        "developer": "Calvin",
+        "steps": [
+
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+              "LICENSING": "click",
+              "Search": "click"
+            }
+          },
+          {
+            "screen": "LicensingSearchPage",
+            "formData": {
+              "SelectParameter": "PrincipalSSN",
+              "SelectValue": "987977979",
+              "Submit": "click",
+              "CUSTOMFIELD_WAIT": 5,
+              "CUSTOMFIELD_SAVEFIELD": "itemCounter|TargetItemCounter|of\\s+(\\d+)",
+              "CUSTOMFIELD_CONFIRMRECORDCOUNT": ">=|DICT.itemCounter|4"
+            }
+          }
+        ]
+      },
+      {
+        "testCaseID": "TC_LEAP_LIC_0021_Confirm_Record_Count_Legal_Name",
+        "system": "LEAP",
+        "env": "qa",
+        "module": "Licensing",
+        "tags": [ "all", "Licensing", "Confirm_Record_Count", "TC_LEAP_LIC_0021_Confirm_Record_Count_Legal_Name" ],
+        "developer": "Calvin",
+        "steps": [
+
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+              "LICENSING": "click",
+              "Search": "click"
+            }
+          },
+          {
+            "screen": "LicensingSearchPage",
+            "formData": {
+              "SelectParameter": "LegalName",
+              "SelectValue": "MCCARTHY'S PUB INC",
+              "Submit": "click",
+              "CUSTOMFIELD_WAIT": 5,
+              "CUSTOMFIELD_SAVEFIELD": "itemCounter|TargetItemCounter|of\\s+(\\d+)",
+              "CUSTOMFIELD_CONFIRMRECORDCOUNT": ">=|DICT.itemCounter|1"
+            }
+          }
+        ]
+      },
+      {
+        "testCaseID": "TC_LEAP_LIC_0021_Confirm_Record_Count_LicenseId",
+        "system": "LEAP",
+        "env": "qa",
+        "module": "Licensing",
+        "tags": [ "all", "Licensing", "Confirm_Record_Count", "TC_LEAP_LIC_0021_Confirm_Record_Count_LicenseId" ],
+        "developer": "Calvin",
+        "steps": [
+
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+              "LICENSING": "click",
+              "Search": "click"
+            }
+          },
+          {
+            "screen": "LicensingSearchPage",
+            "formData": {
+              "SelectParameter": "LicenseId",
+              "SelectValue": "0051-20-203852",
+              "Submit": "click",
+              "CUSTOMFIELD_WAIT": 5,
+              "CUSTOMFIELD_SAVEFIELD": "itemCounter|TargetItemCounter|of\\s+(\\d+)",
+              "CUSTOMFIELD_CONFIRMRECORDCOUNT": ">=|DICT.itemCounter|2"
+            }
+          }
+        ]
+      }
+    ]
+}

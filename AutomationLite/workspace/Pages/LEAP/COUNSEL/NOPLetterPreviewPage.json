@@ -1,0 +1,19 @@
+{
+    "fields": {
+        "Submit": {
+            "locator": "input[value='Submit']",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "Print": {
+            "locator": "i[class='fas fa-print']",
+            "type": "button",
+            "autoGen": "click"
+        },
+        "Yes": {
+            "locator": "button span:text('Yes')",
+            "type": "button",
+            "autoGen": "click"
+        }
+    }
+}

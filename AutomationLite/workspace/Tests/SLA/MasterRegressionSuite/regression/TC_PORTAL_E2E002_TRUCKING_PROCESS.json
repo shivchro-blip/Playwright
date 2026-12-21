@@ -1,0 +1,751 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_E2E002_TRUCKING_PROCESS",
+      "system": "SLA",
+      "env": "qa",
+      "module": "Regression",
+      "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
+      "steps": [
+        {
+          "testCase": "TC_PORTAL_042_TRUCKING_INIT"
+        },
+        {
+          "testCase": "CORRECTION_LEAP_DEFICIENT_TRUCKING_INIT"
+        },
+        {
+          "testCase": "CORRECTION_PORTAL_CORRECTION_TRUCKING_INIT"
+        },
+        {
+          "testCase": "CORRECTION_LEAP_DISAPPROVAL_TRUCKING_INIT"
+        },
+        {
+          "testCase": "CORRECTION_PORTAL_RECONSIDERATION_TRUCKING_INIT"
+        },
+        {
+          "testCase": "CORRECTION_LEAP_APPROVAL_RECONSIDERATION_TRUCKING_INIT"
+        },
+        {
+          "testCase": "CORRECTION_PORTAL_RENEWAL_WITHDRAW_TRUCKING_INIT"
+        },
+        {
+          "testCase": "CORRECTION_PORTAL_AMENDMENT_SURRENDER_TRUCKING_INIT"
+        },
+        {
+          "testCase": "CORRECTION_LEAP_APPROVAL_SURRENDER_LICENSE_TRUCKING_INIT"
+        },
+        {
+          "testCase": "CORRECTION_PORTAL_SURRENDER_CONFIRMATION_TRUCKING_INIT"
+        }
+      ]
+    },
+    {
+      "testCaseID": "CORRECTION_LEAP_DEFICIENT_TRUCKING_INIT",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Regression",
+      "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_LEAP_DEFICIENT_TRUCKING_INIT" ],
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Search": "click"
+          }
+        },
+        {
+          "screen": "LicensingSearchPage",
+          "formData": {
+            "SelectParameter": "ApplicationId",
+            "CUSTOMFIELD_FILLFIELD": "InitAppID|SelectValue",
+            "Submit": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "SearchLicensingPageTable": "save|3|Assigned To|Assignee"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "ExaminerQueueClick_Dev": "click",
+            "ExaminerQueueInput_Dev": "DICT.Assignee",
+            "CUSTOMFIELD_KEYBOARD": "ExaminerQueueInput|Enter",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        { "commonAction": "ApplicationAssignmentPageUT" },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Permit Examiner Queue",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+            "CUSTOMFIELD_CONFIRMTEXT": "PermitDescription|Trucking (individual vehicle)",
+            "Edit": "click"
+          }
+        },
+        {
+          "screen": "NotesPage",
+          "formData": {
+            "Notes": "click",
+            "CUSTOMFIELD_WAIT": 10,
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "InitialReviewPage",
+          "formData": {
+            "Decision": "Define Deficiencies",
+            "CUSTOMFIELD_WAIT": 2,
+            "FormFieldDeficiencies": "click",
+            "SectionName": "Applicant_Information (Static)",
+            "SectionDetail": "DBA",
+            "SectionDetailAdd": "click",
+            "AddToDeficiency": "click",
+            "SelectDeficiencies": "Authorization document is not completed fully",
+            "Add": "click",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        }
+      ]
+    },
+    {
+      "testCaseID": "CORRECTION_PORTAL_CORRECTION_TRUCKING_INIT",
+      "description": "This test case is meant to find an application that is in 'Needs Attention' queue, with 'Additional Info Req' status, and submit the required corrections.",
+      "system": "SLA",
+      "env": "qa",
+      "module": "Regression",
+      "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_PORTAL_CORRECTION_TRUCKING_INIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE"
+        },
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "100",
+            "needsAttention": "click"
+          }
+        },
+        {
+          "screen": "needsAttentionPage",
+          "formData": {
+            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "applicationsList|Application ID:|DICT.InitAppID|Start Corrections"
+          }
+        },
+        {
+          "screen": "leftNavBarPage",
+          "formData": {
+            "CUSTOMFIELD_CLICKELEMENTFROMLIST": "navBarList|svg[class='sidebar-icon svg-inline--fa fa-user-check fa-w-20'] path[fill='currentColor']"
+          }
+        },
+        { "screen": "representativePage" },
+        { "screen": "vehiclesPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "corporateInformationPage" },
+        { "screen": "bondPage" },
+        {
+          "screen": "leftNavBarPage",
+          "formData": {
+            "CUSTOMFIELD_CLICKELEMENTFROMLIST": "navBarList|svg[class='sidebar-icon svg-inline--fa fa-file-upload fa-w-12'] path[fill='currentColor']"
+          }
+        },
+        { "screen": "docUploadPage" },
+        {
+          "screen": "leftNavBarPage",
+          "formData": {
+            "CUSTOMFIELD_CLICKELEMENTFROMLIST": "navBarList|svg[class='sidebar-icon svg-inline--fa fa-clipboard-list fa-w-12'] path[fill='currentColor']"
+          }
+        },
+        {
+          "screen": "summaryPage"
+        },
+        {
+          "screen": "attestationPage"
+        },
+        {
+          "screen": "appConfirmPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "confirm|application was successfully submitted"
+          }
+        }
+      ]
+    },
+    {
+      "testCaseID": "CORRECTION_LEAP_DISAPPROVAL_TRUCKING_INIT",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Regression",
+      "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_LEAP_DISAPPROVAL_TRUCKING_INIT" ],
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "80",
+            "LICENSING": "click",
+            "Search": "click"
+          }
+        },
+        {
+          "screen": "LicensingSearchPage",
+          "formData": {
+            "SelectParameter": "ApplicationId",
+            "CUSTOMFIELD_FILLFIELD": "InitAppID|SelectValue",
+            "Submit": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "SearchLicensingPageTable": "save|3|Workflow Status|WorkflowStatus"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Permit Examiner Queue",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|5",
+            "CUSTOMFIELD_CONFIRMTEXT": "PermitDescription|Trucking (individual vehicle)",
+            "Edit": "click"
+          }
+        },
+        {
+          "screen": "NotesPage",
+          "formData": {
+            "Notes": "click",
+            "CUSTOMFIELD_WAIT": 10,
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "DeffeciancyReceivedActions",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "CUSTOMFIELD_SAVEFIELD": "itemCounter|TargetItemCounter|- (.+?) of",
+            "CUSTOMFIELD_WAIT|1": 2
+          }
+        },
+        {
+          "screen": "DeffeciancyReceivedActions",
+          "formData": {
+            "DeficiencyMet|LLoop(DICT.itemCounter)": "true",
+            "CUSTOMFIELD_WAIT": 5,
+            "AllDeficiencyMet": "click",
+            "CUSTOMFIELD_WAIT|1": 2,
+            "Next": "click"
+          }
+        },
+        {
+          "screen": "InitialReviewPage",
+          "formData": {
+            "Decision": "Send to Licensing Board",
+            "CUSTOMFIELD_WAIT": 2,
+            "Recommended": "Approve",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "CUSTOMFIELD_WAIT": 10
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "NewAppLicenseIdFilter": "fill|2|ID|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 10,
+            "ClaimExaminer": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "MyQueueIdFilter": "DICT.InitAppID",
+            "MyQueueIdFilterClose": "DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 10,
+            "EditExaminer": "click"
+          }
+        },
+        {
+          "screen": "NotesPage",
+          "formData": {
+            "Notes": "click",
+            "CUSTOMFIELD_WAIT": 10,
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "FinalApprovalPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "Decision": "Disapproved",
+            "ReasonsDisapprovalAddAll": "click",
+            "AttachDisapproval": "click",
+            "AttachDisapprovalDoc": null,
+            "DocType": "click",
+            "DocTypeSelect": "click",
+            "Confirm": "click",
+            "CUSTOMFIELD_WAIT|": 3,
+            "Submit": "click",
+            "Yes": "click"
+          }
+        }
+      ]
+    },
+    {
+      "testCaseID": "CORRECTION_PORTAL_RECONSIDERATION_TRUCKING_INIT",
+      "description": "This test case is meant to find an application that is in 'Needs Attention' queue, with 'Additional Info Req' status, and submit the required corrections.",
+      "system": "SLA",
+      "env": "qa",
+      "module": "Regression",
+      "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_PORTAL_RECONSIDERATION_TRUCKING_INIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE"
+        },
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "100",
+            "needsAttention": "click",
+            "Home": "click",
+            "CUSTOMFIELD_WAIT|": "10"
+          }
+        },
+        {
+          "screen": "needsAttentionPage",
+          "formData": {
+            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "applicationsList|Application ID:|DICT.InitAppID|Reconsideration"
+          }
+        },
+        {
+          "screen": "leftNavBarPage",
+          "formData": {
+            "CUSTOMFIELD_CLICKELEMENTFROMLIST": "navBarList|svg[class='sidebar-icon svg-inline--fa fa-user-check fa-w-20'] path[fill='currentColor']"
+          }
+        },
+        { "screen": "representativePage" },
+        { "screen": "vehiclesPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "corporateInformationPage" },
+        { "screen": "bondPage" },
+        {
+          "screen": "leftNavBarPage",
+          "formData": {
+            "CUSTOMFIELD_CLICKELEMENTFROMLIST": "navBarList|svg[class='sidebar-icon svg-inline--fa fa-file-upload fa-w-12'] path[fill='currentColor']"
+          }
+        },
+        { "screen": "docUploadPage" },
+        {
+          "screen": "leftNavBarPage",
+          "formData": {
+            "CUSTOMFIELD_CLICKELEMENTFROMLIST": "navBarList|svg[class='sidebar-icon svg-inline--fa fa-clipboard-list fa-w-12'] path[fill='currentColor']"
+          }
+        },
+        {
+          "screen": "summaryPage"
+        },
+        {
+          "screen": "attestationPage"
+        },
+        {
+          "screen": "appConfirmPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "confirm|application was successfully submitted"
+          }
+        }
+      ]
+    },
+    {
+      "testCaseID": "CORRECTION_LEAP_APPROVAL_RECONSIDERATION_TRUCKING_INIT",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Regression",
+      "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_LEAP_APPROVAL_RECONSIDERATION_TRUCKING_INIT" ],
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 40,
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "CUSTOMFIELD_WAIT": 5,
+            "ReconIdFilter": "DICT.InitAppID"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 10,
+            "ClaimRecon": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "CUSTOMFIELD_SEARCHREFRESH": "MyQueueIdFilter|DICT.InitAppID|AssertMyQueueAppID|5",
+            "CUSTOMFIELD_SEARCHREFRESH|": "MyQueueIdFilterClose|DICT.InitAppID|AssertMyQueueAppID|5",
+            "CUSTOMFIELD_WAIT": 10,
+            "EditExaminer": "click"
+          }
+        },
+        {
+          "screen": "NotesPage",
+          "formData": {
+            "Notes": "click",
+            "CUSTOMFIELD_WAIT": 10,
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "ReconFinalApprovalPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 2,
+            "GrantRecon": "click",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Permit Examiner Queue",
+            "QueueType": "Reconsideration",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|6",
+            "CUSTOMFIELD_CONFIRMTEXT": "LicenseDescription|Trucking (individual vehicle)",
+            "Edit": "click"
+          }
+        },
+        {
+          "screen": "NotesPage",
+          "formData": {
+            "Notes": "click",
+            "CUSTOMFIELD_WAIT": 10,
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "InitialReviewPage",
+          "formData": {
+            "Decision": "Send to Licensing Board",
+            "CUSTOMFIELD_WAIT": 2,
+            "Recommended": "Approve",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "LicensesOrPermits": "Permits",
+            "CUSTOMFIELD_SEARCHREFRESH": "MyQueueIdFilter|DICT.InitAppID|AssertMyQueueAppID|5",
+            "EditExaminer": "click"
+          }
+        },
+        {
+          "screen": "NotesPage",
+          "formData": {
+            "Notes": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders"
+          }
+        },
+        {
+          "screen": "FinalApprovalPage",
+          "formData": {
+            "Actions": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_CONFIRMTEXT": "Decision|Select",
+            "Decision": "Approved",
+            "EffectiveDate": "click",
+            "CUSTOMFIELD_KEYBOARD|0": "EffectiveDate|Tab",
+            "CUSTOMFIELD_KEYBOARD|1": "EffectiveDate|Tab",
+            "CUSTOMFIELD_KEYBOARD|2": "EffectiveDate|Tab",
+            "CUSTOMFIELD_KEYBOARD|3": "EffectiveDate|Enter",
+            "CUSTOMFIELD_KEYBOARD|4": "EffectiveDate|Tab",
+            "CUSTOMFIELD_KEYBOARD|5": "EffectiveDate|Tab",
+            "CUSTOMFIELD_KEYBOARD|6": "EffectiveDate|Enter",
+            "ExpirationDate": "click",
+            "CUSTOMFIELD_KEYBOARD|7": "ExpirationDate|Tab",
+            "CUSTOMFIELD_KEYBOARD|8": "ExpirationDate|Tab",
+            "CUSTOMFIELD_KEYBOARD|9": "ExpirationDate|Tab",
+            "CUSTOMFIELD_KEYBOARD|10": "ExpirationDate|Enter",
+            "CUSTOMFIELD_KEYBOARD|11": "ExpirationDate|Tab",
+            "CUSTOMFIELD_KEYBOARD|12": "ExpirationDate|Tab",
+            "CUSTOMFIELD_KEYBOARD|13": "ExpirationDate|Enter",
+            "TextAddComments": "Approve Comment",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "ValidateText|Application(s) approved successfully",
+            "CUSTOMFIELD_SAVEFIELD": "LicenseID|LicenseID|",
+            "Continue": "click"
+          }
+        }
+      ]
+    },
+    {
+      "testCaseID": "CORRECTION_PORTAL_RENEWAL_WITHDRAW_TRUCKING_INIT",
+      "system": "SLA",
+      "env": "dev",
+      "module": "Regression",
+      "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_PORTAL_RENEWAL_WITHDRAW_TRUCKING_INIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE"
+        },
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "100",
+            "MyLicenses": "click"
+          }
+        },
+        {
+          "screen": "myLicensesPage",
+          "formData": {
+            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "licensesTable|License Number:|DICT.LicenseID|Start Renewal",
+            "CUSTOMFIELD_WAIT": "15"
+          }
+        },
+        { "commonAction": "appInfoToRepresentativePageSave" },
+        {
+          "screen": "vehiclesPage",
+          "formData": {
+            "saveAndContinue": null
+          }
+        },
+        {
+          "screen": "applicantInformationQuestionsPage",
+          "formData": {
+            "appInfoQuestion1": null,
+            "licenseNumber": "DICT.LicenseID",
+            "saveAndContinue": null
+          }
+        },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" },
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "100",
+            "needsAttention": "click",
+            "Home": "click",
+            "CUSTOMFIELD_WAIT|": "10",
+            "viewSummaryButton": "click"
+          }
+        },
+        {
+          "screen": "dashboardSummaryPage",
+          "formData": {
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|appID|Application ID:\\s*(.*?)\\s*[\\r\\n]"
+          }
+        },
+        { "commonAction": "withdrawApplication" }
+      ]
+    },
+    {
+      "testCaseID": "CORRECTION_PORTAL_AMENDMENT_SURRENDER_TRUCKING_INIT",
+      "system": "SLA",
+      "env": "dev",
+      "module": "Regression",
+      "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_PORTAL_AMENDMENT_SURRENDER_TRUCKING_INIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE"
+        },
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "5",
+            "MyLicenses": "click",
+            "CUSTOMFIELD_WAIT|1": "5"
+          }
+        },
+        {
+          "screen": "myLicensesPage",
+          "formData": {
+            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "licensesTable|License Number:|DICT.LicenseID|Select Amendment",
+            "CUSTOMFIELD_WAIT": "15"
+          }
+        },
+        {
+          "screen": "amendLicensePage",
+          "formData": {
+            "startAmendmentButton": null
+          }
+        },
+        { "commonAction": "appInfoAndRepresentativePageSave" },
+        {
+          "screen": "vehiclesPage",
+          "formData": {
+            "saveAndContinue": null
+          }
+        },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmissionNoFee" },
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "20",
+            "Home": "click",
+            "CUSTOMFIELD_WAIT|": "10",
+            "viewSummaryButton": "click"
+          }
+        },
+        {
+          "screen": "dashboardSummaryPage",
+          "formData": {
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|appID|Application ID:\\s*(.*?)\\s*[\\r\\n]"
+          }
+        },
+        { "commonAction": "SurrenderLicense" }
+      ]
+    },
+    {
+      "testCaseID": "CORRECTION_LEAP_APPROVAL_SURRENDER_LICENSE_TRUCKING_INIT",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Regression",
+      "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_LEAP_APPROVAL_SURRENDER_LICENSE_TRUCKING_INIT" ],
+      "steps": [
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "30",
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Permit Examiner Queue",
+            "QueueType": "Surrender",
+            "CUSTOMFIELD_SEARCHREFRESH": "IdFilterLeap|DICT.InitAppID|ApplicationID|8",
+            "CUSTOMFIELD_WAIT": "1",
+            "EditExaminer": "click|4|Actions|Edit"
+          }
+        },
+        {
+          "screen": "Surrender",
+          "formData": {
+            "Actions": "click"
+
+          }
+        },
+        {
+          "screen": "SurrenderActions",
+          "formData": {
+            "NotDeficient": "click",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "LICENSING": "click",
+            "Search": "click"
+          }
+        },
+        {
+          "screen": "LicensingSearchPage",
+          "formData": {
+            "SelectParameter": "ApplicationId",
+            "CUSTOMFIELD_FILLFIELD": "InitAppID|SelectValue",
+            "Submit": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "LicenseStatus|Surrendered",
+            "CUSTOMFIELD_WAIT": "10"
+          }
+        }
+      ]
+    },
+    {
+      "testCaseID": "CORRECTION_PORTAL_SURRENDER_CONFIRMATION_TRUCKING_INIT",
+      "system": "SLA",
+      "env": "dev",
+      "module": "Regression",
+      "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_PORTAL_SURRENDER_CONFIRMATION_TRUCKING_INIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE"
+        },
+        {
+          "screen": "dashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "60",
+            "MyLicenses": "click",
+            "Home": "click",
+            "CUSTOMFIELD_WAIT|1": "30"
+          }
+        }
+      ]
+    }
+  ]
+} 

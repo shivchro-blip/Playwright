@@ -1,0 +1,24 @@
+{
+  "fields": {
+    "UpdateBusinessInfo": {
+      "locator": "span[class='k-link-text']",
+      "type": "button",
+      "index": "0"
+    },
+    "ActivePrincipals": {
+      "locator": "text=Active Principals",
+      "type": "button",
+      "index": "1"
+    },
+    "InactivePrincipals": {
+      "locator": "span[class='k-link-text']",
+      "type": "button",
+      "index": "2"
+    },
+    "PendingPrincipals": {
+      "locator": "span[class='k-link-text']",
+      "type": "button",
+      "index": "3"
+    }
+  }
+}

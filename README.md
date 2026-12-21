@@ -2,7 +2,7 @@
 
 JSON-driven browser test automation built on Python, pytest and Playwright, with a local web app for running tests and editing them.
 
-Test cases and page objects are plain JSON files, so testers can write and maintain tests without writing Python. The repo ships with a small **GOOGLE** sample system (3 tests) to show how it fits together.
+Test cases and page objects are plain JSON files, so testers can write and maintain tests without writing Python.
 
 [Run presets, locator reuse, handover and optional distributed CI](docs/productivity.md)
 
@@ -42,7 +42,7 @@ start.cmd
 
 Every finished run gets a built-in report (**Report** button, or `runs/<id>/report.html`): summary, failures with screenshots, recent results per test and the system's trend. The Allure CLI is optional; the **Allure** button appears when it is installed.
 
-For the sample, choose system `GOOGLE`, environment `dev`, and tag `GOOGLE` (all tests) or `smoke`.
+For example, choose system `SLA`, environment `dev`, and tag `all` (all tests) or `smoke`.
 
 ## Sharing the app with a team
 
@@ -121,7 +121,7 @@ HTML reports need the [Allure command-line tool](https://allurereport.org/docs/i
 .venv\Scripts\ruff check webapp tests/unit tests/e2e
 ```
 
-GitHub Actions (`.github/workflows/ci.yml`) runs these on Linux and Windows for every push and pull request, plus a dependency vulnerability scan (`pip-audit`). A separate, optional workflow runs the GOOGLE sample tests against the real site.
+GitHub Actions (`.github/workflows/ci.yml`) runs these on Linux and Windows for every push and pull request, plus a dependency vulnerability scan (`pip-audit`).
 
 ## Credentials
 

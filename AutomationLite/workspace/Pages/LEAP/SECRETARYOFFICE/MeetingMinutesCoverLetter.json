@@ -1,0 +1,55 @@
+{
+  "fields": {
+    "MeetingType": {
+      "locator": "select",
+      "type": "select",
+      "index": "1"
+    },
+    "MeetingAdress": {
+      "locator": "select",
+      "type": "select",
+      "index": "2"
+    },
+    "VideoAdress": {
+      "locator": "select",
+      "type": "select",
+      "index": "3"
+    },
+    "AddButton": {
+      "locator": "[class='fas fa-plus-circle']",
+      "type": "button"
+    },
+    "MeetingEndTime": {
+      "locator": "[title='Toggle time list']",
+      "type": "button",
+      "index": "1",
+      "autoGen": "click"
+    },
+    "Now": {
+      "locator": "text=now",
+      "type": "button"
+    },
+    "StaffAttending": {
+      "role": "textbox",
+      "type": "textbox",
+      "index": "1",
+      "autoGen": "desc"
+    },
+    "MeetingText": {
+      "role": "textbox",
+      "type": "textbox",
+      "index": "2",
+      "autoGen": "desc"
+    },
+    "GenerateButton": {
+      "locator": "text=Generate MOM and Preview",
+      "type": "button"
+    },
+    "SendButton": {
+      "locator": "text=Send To Chair",
+      "type": "button"
+    }
+
+
+  }
+}

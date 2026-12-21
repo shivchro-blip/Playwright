@@ -1,0 +1,28 @@
+{
+	"fields": {
+		"DiscoveryTab": {
+			"locator": "//span[normalize-space()='Discovery']",
+			"type": "button",
+			"index": "0"
+		},
+		"DiscoveryTemplateOtherPlea": {
+			"locator": "label[for=discoveryTemplateId328]",
+			"type": "button",
+			"autoGen": "click"
+		},
+		"NotGuilty": {
+			"locator": "label[for='PleaNotGuilty']",
+			"type": "button",
+			"autoGen": "click"
+		},
+		"Submit": {
+			"locator": "input[value='Submit']",
+			"type": "button"
+		},
+		"Yes": {
+			"locator": ".k-button-text:text('Yes')",
+			"type": "button"
+		}
+	}
+
+}

@@ -1,0 +1,27 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_034_PLENARYMISCELLANEOUS_SUMBIT",
+      "system": "SLA",
+      "env": "dev",
+      "module": "Individual",
+      "tags": [ "all", "smoke", "TC_PORTAL_034_PLENARYMISCELLANEOUS_SUMBIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE",
+          "override": "NYBESearchApplications|searchBox|Plenary Permit (Miscellaneous One Time)"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "schedulePage" },
+        { "screen": "licenseVerificationPage" },
+        { "screen": "applicantInfoQuestionsPage" },
+        { "screen": "applicationDetailsPage" },
+        { "screen": "addressBeingAppliedPage" },
+        { "screen": "venuePage" },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" },
+        { "commonAction": "saveAppIdFromDash" }
+      ]
+    }
+  ]
+}

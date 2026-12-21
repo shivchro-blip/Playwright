@@ -1,0 +1,43 @@
+{
+  "fields": {
+    "InitAppID": {
+      "locator": "[class='removeBold']",
+      "type": "text",
+      "index": "0"
+    },
+    "WaitForSubmission": {
+      "locator": "text='Application(s) submission is in progress...'",
+      "type": "text"
+    },
+    "LicenseID": {
+      "locator": "span a",
+      "type": "text"
+    },
+    "LicenseID2": {
+      "locator": "a[class='link mr-0']",
+      "type": "text"
+    },
+    "ValidateText": {
+      "locator": "h5",
+      "type": "text"
+    },
+    "ValidateAppText": {
+      "locator": "label:has-text('Application(s) approved successfully')",
+      "type": "text"
+    },
+    "Continue": {
+      "locator": "input[value='Continue']",
+      "type": "button",
+      "index": "0"
+    },
+    "MasterFile": {
+      "locator": "[class='removeBold']",
+      "type": "text",
+      "index": "0"
+    },
+    "Ok": {
+      "locator": "text=OK",
+      "type": "button"
+    }
+  }
+}

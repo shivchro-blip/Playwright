@@ -1,0 +1,25 @@
+{
+  "fields": {
+    "SelectCondition": {
+      "locator": "select[class='form-control selectGrid']",
+      "type": "select"
+    },
+    "Preview": {
+      "locator": "text=Preview",
+      "type": "button"
+    },
+    "SecretaryOfficeActionsTextConfirm": {
+      "locator": "text=Secretary's Office Actions",
+      "type": "text"
+    },
+    "Submit": {
+      "locator": "input[value='Submit']",
+      "type": "button"
+    },
+    "SubmitYes": {
+      "locator": "kendo-dialog-actions button",
+      "type": "button",
+      "index": "1"
+    }
+  }
+}

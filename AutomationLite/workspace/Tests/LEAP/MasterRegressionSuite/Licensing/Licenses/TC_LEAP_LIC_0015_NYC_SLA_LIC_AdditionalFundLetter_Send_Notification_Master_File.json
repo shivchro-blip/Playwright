@@ -1,0 +1,194 @@
+{
+	"testCases": [
+		{
+			"testCaseID": "TC0015_NYC_SLA_LIC_AdditionalFundLetter_Send_Notification_Master_File",
+			"system": "LEAP",
+			"env": "qa",
+			"module": "Licensing",
+			"tags": [ "all", "Licensing", "TC0015_NYC_SLA_LIC_AdditionalFundLetter_Send_Notification_Master_File" ],
+			"developer": "John",
+			"steps": [
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"LICENSING": "click",
+						"Dashboard": "hover",
+						"ClericalQueue": "click"
+					}
+				},
+				{
+					"screen": "ClericalQueue",
+					"formData": {
+						"CUSTOMFIELD_WAIT": 3,
+						"NewApplication": "click",
+						"NewLicense": "click",
+						"CountyDropDown": "click",
+						"Albany": "click",
+						"LicenseDropDown": "click",
+						"AircraftBeer": "click",
+						"AddPermitButton": "click",
+						"Next": "click",
+						"CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID2|",
+						"Continue": "click"
+					}
+				},
+				{
+					"screen": "PreviewSubmit",
+					"formData": {
+						"CUSTOMFIELD_WAIT": "5",
+						"ApplicantInfoTab": "click"
+					}
+				},
+				{
+					"screen": "ApplicationInformation",
+					"formData": {
+						"IndividualOrganization": "1",
+						"CorporateStructure": "1",
+						"FirstName": null,
+						"MiddleName": null,
+						"LastName": null,
+						"Suffix": "1",
+						"SSN": null,
+						"AddressLine1": null,
+						"SelectCountryRegion": null,
+						"SearchboxCountryRegion": null,
+						"SelectCountryRegionList": null,
+						"SelectStateProvince": null,
+						"SearchboxStateProvince": null,
+						"SelectStateProvinceList": null,
+						"City": null,
+						"Zip": null,
+						"ValidateAddress": "click",
+						"CUSTOMFIELD_CONFIRMTEXT": "PleaseConfirm|Please Confirm",
+						"SuggestedAddress": "click",
+						"ValidateContinue": "click",
+						"PhoneNumberType": "1",
+						"CountryCode": "1",
+						"ContactPhoneNumber": null,
+						"Extension": "123",
+						"Email": null,
+						"ConfirmEmail": null,
+						"BusinessWebsite": null,
+						"DBA": null,
+						"IsMailingAddressSame": "click",
+						"ValidateAddressBus": "click",
+						"CUSTOMFIELD_CONFIRMTEXT|1": "PleaseConfirm|Please Confirm",
+						"SuggestedAddressBus": "click",
+						"ValidateContinueBus": "click",
+						"PhoneNumberTypeBus": "1",
+						"CountryCodeBus": "1",
+						"ContactPhoneNumberBus": "5183900829",
+						"ExtensionBus": "123",
+						"Save": "click",
+						"Next": "click"
+					}
+				},
+				{
+					"screen": "PrincipalPage",
+					"formData": {
+						"FirstName": null,
+						"MiddleName": null,
+						"LastName": null,
+						"Suffix": "1",
+						"SSN": null,
+						"SSN|": "click",
+						"CUSTOMFIELD_KEYBOARD": "SSN|Tab",
+						"CUSTOMFIELD_KEYBOARD|": "SSN|Tab",
+						"CUSTOMFIELD_TYPEDATE": "-|7700",
+						"CUSTOMFIELD_KEYBOARD|8": "SSN|Enter",
+						"Search": "click",
+						"CUSTOMFIELD_WAIT": 1,
+						"Ok": "click",
+						"ConvictedOfCrime": "1",
+						"AddressLine1": null,
+						"AddressLine2": "Apt 3",
+						"City": null,
+						"Zip": null,
+						"SelectCounty": null,
+						"SearchboxCounty": null,
+						"SelectCountyList": null,
+						"ValidateAddress": "click",
+						"CUSTOMFIELD_CONFIRMTEXT": "PleaseConfirm|Please Confirm",
+						"SuggestedAddress": "click",
+						"ValidateContinue": "click",
+						"PhoneNumberType": "1",
+						"ContactPhoneNumber": null,
+						"Email": null,
+						"ConfirmEmail": null,
+						"PercentageOfOwnership": "99",
+						"FingerPrintReviewed": "click",
+						"PrincipalTitle": "1",
+						"NumberOfShares": "2",
+						"SignatureYes": "setchecked",
+						"AddPrincipal": "click",
+						"Save": "click",
+						"Next": "click"
+					}
+				},
+				{
+					"screen": "PreviewSubmit",
+					"formData": {
+						"FeesAndBond": "click"
+					}
+				},
+				{
+					"screen": "FeesAndBond",
+					"override": "true",
+					"formData": {
+						"CUSTOMFIELD_WAIT": 3,
+						"SaveAsDraft": "click"
+					}
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"LICENSING": "click",
+						"Dashboard": "hover",
+						"ClericalQueue": "click"
+					}
+				},
+				{
+					"screen": "ClericalQueue",
+					"formData": {
+						"CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|ValidateText|5",
+						"CUSTOMFIELD_CONFIRMTEXT": "ValidateStatus|Draft",
+						"EditApplication": "click|4|Actions|Edit"
+					}
+				},
+				{
+					"screen": "CommunicationsPage",
+					"formData": {
+						"CUSTOMFIELD_WAIT": 5,
+						"CommunicationsTab": "click",
+						"CUSTOMFIELD_CONFIRMTEXT": "NoRecordsAvailable|No records available."
+					}
+				},
+				{
+					"screen": "PreviewSubmit",
+					"formData": {
+						"CUSTOMFIELD_WAIT": 5,
+						"FeesAndBond": "click"
+					}
+				},
+				{
+					"screen": "FeesAndBond",
+					"override": "true",
+					"formData": {
+						"CUSTOMFIELD_WAIT": 3,
+						"CUSTOMFIELD_CONFIRMTEXT": "FeeAmount|Underpaid by",
+						"SendNotification": "click"
+					}
+				},
+				{
+					"screen": "CommunicationsPage",
+					"formData": {
+						"CUSTOMFIELD_WAIT": 5,
+						"CommunicationsTab": "click",
+						"CUSTOMFIELD_CONFIRMTEXT": "TypeOfNotification|Additional Funds Required",
+						"CUSTOMFIELD_CONFIRMTEXT|0": "ValidateStatus|Draft"
+					}
+				}
+			]
+		}
+	]
+}       

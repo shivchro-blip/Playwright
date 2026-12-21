@@ -1,0 +1,227 @@
+{
+	"testCases": [
+		{
+			"testCaseID": "TC_LEAP_ENF_002_Issue_a_Letter_of_Advice",
+			"system": "LEAP",
+			"env": "qa",
+			"module": "Enforcement",
+			"tags": [ "all", "Enforcement", "TC_LEAP_ENF_002_Issue_a_Letter_of_Advice" ],
+			"developer": "Owen",
+			"steps": [
+				{ "commonAction": "ComplaintIntakeToENFPositivecomplaintwithnoRelatedCase" },
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"ENFORCEMENT": "click",
+						"SupervisorDashboard": "click"
+					}
+				},
+				{
+					"screen": "EnforcementSupervisorDashboardPage",
+					"formData": {
+						"SelectQueue": "Completed Cases",
+						"CUSTOMFIELD_SEARCHREFRESH": "CaseIDFilter|DICT.CaseID|AssertCaseID|5",
+						"EditCase": null
+					}
+				},
+				{
+					"screen": "Actions",
+					"formData": {
+						"TaskDecision": "1: 1",
+						"NWOPNo": "click",
+						"PossibleSummarySuspensionNo": "click",
+						"AssignSupervisor": "DICT.username[2]|DICT.username[1]",
+						"AssignInvestigator": "DICT.username[2]|DICT.username[1]",
+						"Submit": "click",
+						"Yes": "click"
+
+					}
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"ENFORCEMENT": "click",
+						"InvestigatorDashboard": "click"
+					}
+				},
+				{
+					"screen": "InvestigatorDashboard",
+					"formData": {
+						"CUSTOMFIELD_SEARCHREFRESH": "LeadInvestigatorCaseIDFilter|DICT.CaseID|AssertLeadInvestigatorCaseID|5",
+						"EditCase": null
+					}
+				},
+				{
+					"screen": "Actions",
+					"formData": {
+						"SaleToMinorNo": "click",
+						"DocumentType": null,
+						"ReportOfInvestigation": "click",
+						"AttachDocument": null,
+						"Confirm": "click",
+						"ReportOfInvestigationCheckbox": "click",
+						"Next": "click",
+						"AllRequiredSupplemental": "click",
+						"Submit": "click",
+						"Yes": "click"
+					}
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"ENFORCEMENT": "click",
+						"SupervisorDashboard": "click"
+					}
+				},
+				{
+					"screen": "EnforcementSupervisorDashboardPage",
+					"formData": {
+						"SelectQueue": "Completed Cases",
+						"CUSTOMFIELD_SEARCHREFRESH": "CaseIDFilter|DICT.CaseID|AssertCaseID|5",
+						"EditCase": null
+					}
+				},
+				{
+					"screen": "Actions",
+					"formData": {
+						"RequestAdditionalInformation": "click",
+						"RequestNotes": "Request Notes",
+						"Submit": "click",
+						"Yes": "click"
+					}
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"ENFORCEMENT": "click",
+						"InvestigatorDashboard": "click"
+					}
+				},
+				{
+					"screen": "InvestigatorDashboard",
+					"formData": {
+						"CUSTOMFIELD_SEARCHREFRESH": "LeadInvestigatorCaseIDFilter|DICT.CaseID|AssertLeadInvestigatorCaseID|5",
+						"EditCase": null
+					}
+				},
+				{
+					"screen": "Actions",
+					"formData": {
+						"save": "click"
+					}
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"ENFORCEMENT": "click",
+						"InvestigatorDashboard": "click"
+					}
+				},
+				{
+					"screen": "InvestigatorDashboard",
+					"formData": {
+						"CUSTOMFIELD_SEARCHREFRESH": "LeadInvestigatorCaseIDFilter|DICT.CaseID|AssertLeadInvestigatorCaseID|5",
+						"EditCase": null
+					}
+				},
+				{
+					"screen": "Actions",
+					"formData": {
+						"SaleToMinorNo": "click",
+						"DocumentType": null,
+						"ReportOfInvestigation": "click",
+						"AttachDocument": null,
+						"Confirm": "click",
+						"ReportOfInvestigationCheckbox": "click",
+						"Submit": "click",
+						"Yes": "click"
+					}
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"ENFORCEMENT": "click",
+						"SupervisorDashboard": "click"
+					}
+				},
+				{
+					"screen": "EnforcementSupervisorDashboardPage",
+					"formData": {
+						"SelectQueue": "Completed Cases",
+						"CUSTOMFIELD_SEARCHREFRESH": "CaseIDFilter|DICT.CaseID|AssertCaseID|5",
+						"EditCase": null
+					}
+				},
+				{
+					"screen": "Actions",
+					"formData": {
+						"ApproveReport": "click",
+						"CaseActions": "Send Letter Of Advice",
+						"Submit": "click",
+						"Yes": "click"
+					}
+				},
+				{
+					"screen": "LetterOfAdvicePage",
+					"formData": {
+						"Text": null,
+						"Preview": "click"
+					}
+				},
+				{
+					"screen": "PreviewLetterOfAdvicePage",
+					"formData": {
+						"Submit": "click",
+						"Yes": "click"
+					}
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"ENFORCEMENT": "click",
+						"SupervisorDashboard": "click"
+					}
+				},
+				{
+					"screen": "EnforcementSupervisorDashboardPage",
+					"formData": {
+						"SelectQueue": "Completed Cases",
+						"CaseIDFilter": "DICT.CaseID",
+						"CUSTOMFIELD_WAIT": 3,
+						"CUSTOMFIELD_CONFIRMTEXT": "NoRecords|No records available."
+					}
+				},
+				{
+					"screen": "DashboardNavigation",
+					"formData": {
+						"ENFORCEMENT": "click",
+						"EnfSearch": "click"
+					}
+				},
+				{
+					"screen": "EnforcementSearchPage",
+					"formData": {
+						"SelectParameter": "Case ID",
+						"SelectValue": "DICT.CaseID",
+						"Submit": "click",
+						"CUSTOMFIELD_WAIT": 3,
+						"ValidateCaseID": "click"
+					}
+				},
+				{
+					"screen": "CommunicationsPage",
+					"formData": {
+						"CommunicationsTab": "click"
+					}
+				},
+				{
+					"screen": "Documents",
+					"formData": {
+						"DocumentsTab": "click"
+					}
+				}
+
+			]
+		}
+	]
+}

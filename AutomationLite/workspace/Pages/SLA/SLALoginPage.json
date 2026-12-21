@@ -1,0 +1,17 @@
+{
+    "direct": false,
+    "fields": {
+        "username": {
+          "locator": "[id='loginform:username']",
+          "type": "text"
+        },
+        "password": {
+          "locator": "[id='loginform:password']",
+          "type": "text"
+        },
+        "submit": {
+          "locator": "[id='loginform:signinButton']",
+          "type": "button"
+        }
+    }
+}

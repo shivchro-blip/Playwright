@@ -1,0 +1,352 @@
+{
+    "testCases": [
+      {
+        "testCaseID": "TC_LEAP_HEARING_002_ETE_500_Ft_Hearing_Report_Type_As_Default",
+        "system": "LEAP",
+        "env": "UT",
+        "module": "Hearing",
+        "tags": [ "all", "Hearing", "TC_LEAP_HEARING_002_ETE_500_Ft_Hearing_Report_Type_As_Default" ],
+        "developer": "Calvin",
+        "steps": [
+          {
+            "screen": "Home",
+            "formData": {
+              "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+            }
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "LICENSING": "click",
+              "Dashboard": "hover",
+              "ClericalQueue": "click"
+            }
+          },
+          {
+            "screen": "ClericalQueue",
+            "formData": {
+              "CUSTOMFIELD_WAIT": 3,
+              "NewApplication": "click",
+              "NewLicense": "click",
+              "CountyDropDown": "click",
+              "Albany": "click",
+              "LicenseDropDown": "click",
+              "BottleClubLiquor": "click",
+              "AddPermitButton": "click",
+              "Next": "click",
+              "Continue": "click"
+            }
+          },
+          {
+            "commonAction": "LeapCommonApplication500FtHearing"
+          },
+          {
+            "screen": "PreviewSubmit",
+            "formData": {
+              "PreviewSubmit": "click",
+              "Submit": "click",
+              "Yes": "click"
+            }
+          },
+          {
+            "screen": "LeapConfirmation",
+            "formData": {
+              "CUSTOMFIELD_WAITWHILELOADING": "WaitForSubmission",
+              "CUSTOMFIELD_SAVEFIELD": "InitAppID|InitAppID|"
+            }
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+              "LICENSING": "click",
+              "Dashboard": "hover",
+              "ClericalQueue": "click"
+            }
+          },
+          {
+            "screen": "ClericalQueue",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "IdFilter|DICT.InitAppID|AssertAppID|5",
+                "EditId": null
+            }
+          },
+          {
+            "screen": "HearingPage",
+            "formData": {
+              "ActionsTab": "click",
+              "CUSTOMFIELD_WAIT": "2",
+              "Schedule500FootHear": null,
+              "HearingDate": null,
+              "HearingDateToday": null,
+              "HearingTime": null,
+              "HearingTimeNow": null,
+              "HearingLocation500Ft": "New York State Liquor Authority - NYC",
+              "Submit": "click",
+              "Yes": "click"
+            }
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "HEARING": "click",
+              "HearingBureauDashboard": "click"
+            }
+          },
+          {
+            "screen": "HearBureauDashboardPage",
+            "formData": {
+              "SelectQueue": "Licensing",
+              "AppIdHearTypeFilter": "500Ft",
+              "AppIdStatusFilter": "Awaiting Review",
+              "AppIdFilter": "DICT.InitAppID",
+              "CUSTOMFIELD_WAIT": 3,
+              "EditCaseId": "click"
+            }
+          },
+          {
+            "screen": "HearAssignmentPage",
+            "formData": {
+              "CUSTOMFIELD_WAIT": 5,
+              "AssignedALJ": "DICT.username[2]|DICT.username[1]",
+              "AssignedALJSelect": "click",
+              "CUSTOMFIELD_WAIT|1": 5,
+              "Submit": "click",
+              "Yes": "click"
+            }
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "HEARING": "click",
+              "ALJDashboard": "click"
+            }
+          },
+          {
+            "screen": "HearALJQueuePage",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "CaseAppIdFilter|DICT.InitAppID|AssertCaseID|5",
+                "EditCaseAppId": "click"
+            }
+          },
+          {
+            "screen": "HearALJActionPage",
+            "formData": {
+              "CUSTOMFIELD_WAIT": 5,
+              "ConcludeHear": "click",
+              "SuppDocAcceptedYes": "click",
+              "SuppDocDueDate": null,
+              "TodaySelect": null,
+              "ALJNote": null,
+              "Submit": "click",
+              "CUSTOMFIELD_WAIT|1": 5,
+              "YesForSuppDocAcceptedYes": "click"
+            }
+          },
+          {
+            "screen": "HearALJQueuePage",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "CaseAppIdFilter|DICT.InitAppID|AssertCaseID|5",
+                "EditCaseAppId": "click"
+            }
+          },
+          {
+            "screen": "NotesPage",
+            "formData": {
+              "CUSTOMFIELD_WAIT": 20,
+              "HearingInfo": "click"
+            }
+          },
+          {
+            "screen": "HearInfoPage",
+            "formData": {
+              "ViewHearNotesButton": "click",
+              "CUSTOMFIELD_WAIT": 5
+            }
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "HEARING": "click",
+              "ALJDashboard": "click"
+            }
+          },
+          {
+            "screen": "HearALJQueuePage",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "CaseAppIdFilter|DICT.InitAppID|AssertCaseID|5",
+                "EditCaseAppId": "click"
+            }
+          },
+          {
+            "screen": "NotesPage",
+            "formData": {
+              "CUSTOMFIELD_WAIT": 20,
+              "Documents": "click"
+            }
+          },
+          {
+            "screen": "HearDocumentsPage",
+            "formData": {
+              "CUSTOMFIELD_WAIT": 5,
+              "DocDescription": null,
+              "DocType": "Supplemental Documentation",
+              "ReceivedDate": null,
+              "TodaySelect": null,
+              "AttachDisapprovalDoc": null,
+              "CUSTOMFIELD_WAIT|1": 5,
+              "AllSuppDocReceived": "click",
+              "Confirm": "click",
+              "Save": "click"
+            }
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "HEARING": "click",
+              "ALJDashboard": "click"
+            }
+          },
+          {
+            "screen": "HearALJQueuePage",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "CaseAppIdFilter|DICT.InitAppID|AssertCaseID|5",
+                "EditCaseAppId": "click"
+            }
+          },
+          {
+            "screen": "HearCreateALJReportPage",
+            "formData": {
+              "CUSTOMFIELD_WAIT": 5,
+              "ViewSuppDocButton": "click",
+              "CUSTOMFIELD_WAIT|1": 5
+            }
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "HEARING": "click",
+              "ALJDashboard": "click"
+            }
+          },
+          {
+            "screen": "HearALJQueuePage",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "CaseAppIdFilter|DICT.InitAppID|AssertCaseID|5",
+                "EditCaseAppId": "click"
+            }
+          },
+          {
+            "screen": "NotesPage",
+            "formData": {
+              "CUSTOMFIELD_WAIT": 20,
+              "Exhibits": "click"
+            }
+          },
+          {
+            "screen": "HearExhibitsPage",
+            "formData": {
+              "CUSTOMFIELD_WAIT": 5,
+              "ExhibitName": null,
+              "ExhibitType": "ALJ NOTES",
+              "AttachDoc": null,
+              "ReceivedDate": null,
+              "TodaySelect": null,
+              "CUSTOMFIELD_WAIT|1": 5,
+              "Confirm": "click"
+            }
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "HEARING": "click",
+              "ALJDashboard": "click"
+            }
+          },
+          {
+            "screen": "HearALJQueuePage",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "CaseAppIdFilter|DICT.InitAppID|AssertCaseID|5",
+                "EditCaseAppId": "click"
+            }
+          },
+          {
+            "screen": "HearCreateALJReportPage",
+            "formData": {
+              "CUSTOMFIELD_WAIT": 5,
+              "ReportType": "Default",
+              "CUSTOMFIELD_WAIT|1": 5,
+              "DownloadReport": "click",
+              "CUSTOMFIELD_WAIT|2": 3,
+              "ViewSuppDocButton": "click",
+              "CUSTOMFIELD_WAIT|3": 3,
+              "ViewUploadALJButton": "click",
+              "DocDescription": null,
+              "DocType": "ALJ REPORT",
+              "AttachDoc": null,
+              "CUSTOMFIELD_WAIT|4": 5,
+              "ReceivedDate": null,
+              "TodaySelect": null,
+              "Confirm": "click",
+              "CUSTOMFIELD_WAIT|5": 5,
+              "Preview": "click",
+              "CUSTOMFIELD_WAIT|6": 5,
+              "Submit": "click",
+              "CUSTOMFIELD_WAIT|7": 5,
+              "Yes": "click"
+            }
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "HEARING": "click",
+              "HearingBureauReportReviewDashboard": "click"
+            }
+          },
+          {
+            "screen": "HearBureauReportDashboardPage",
+            "formData": {
+                "CUSTOMFIELD_SEARCHREFRESH": "CaseAppIdFilter|DICT.InitAppID|AssertCaseID|5",
+                "EditCaseAppId": "click"
+            }
+          },
+          {
+            "screen": "HearBureauReviewActionPage",
+            "formData": {
+              "CUSTOMFIELD_WAIT": 5,
+              "Action": "Report Complete",
+              "CUSTOMFIELD_WAIT|1": 5,
+              "Submit": "click",
+              "CUSTOMFIELD_WAIT|2": 5,
+              "Yes": "click"
+            }
+          },
+          {
+            "screen": "HearBureauReportDashboardPage",
+            "formData": {
+              "CaseAppIdFilter": "DICT.InitAppID",
+              "CUSTOMFIELD_WAIT": 5
+            }
+          },
+          {
+            "screen": "DashboardNavigation",
+            "formData": {
+              "LICENSING": "click",
+              "Dashboard": "hover",
+              "ExaminerSupervisorQueue": "click"
+            }
+          },
+          {
+            "screen": "ExaminerSupervisorPage",
+            "formData": {
+              "LicensesOrPermits": "Licenses",
+              "CUSTOMFIELD_WAIT": 5,
+              "IdFilterLeap": "DICT.InitAppID",
+              "IdFilterClose": "click",
+              "CUSTOMFIELD_WAIT|1": 10
+            }
+          }
+        ]
+      }
+    ]
+}

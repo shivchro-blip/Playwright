@@ -780,7 +780,7 @@ class ControlPanel:
     def reload_catalog(self, system_changed: bool = False) -> None:
         self.catalog = self.svc.catalog.load(self.system_select.value)
         current = self.tags_select.value or []
-        if system_changed:  # tags of the previous system (e.g. GOOGLE) don't carry over
+        if system_changed:  # tags of the previous system (e.g. LEAP) don't carry over
             current = self.catalog.tags_for(current, self.system_select.value)
         self.tags_select.set_options(sorted(set(self.catalog.all_tags()) | set(current), key=str.casefold),
                                      value=current)

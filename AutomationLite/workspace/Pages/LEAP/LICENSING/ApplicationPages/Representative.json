@@ -1,0 +1,104 @@
+{
+  "titleLocator": ".w-100.mb-3",
+  "titleContains": "Representative",
+    "fields": {
+        "Next": {
+            "locator": "text=Next",
+            "type": "button"
+        },
+        "FeesAndBond": {
+            "locator": "//span[normalize-space()='Fees & Bond']",
+            "type": "button",
+            "index": "0"
+        },
+        "Representative": {
+            "locator": "//span[normalize-space()='Representative']",
+            "type": "button"
+        },
+        "PersonalQuestionnaire": {
+            "locator": "//span[normalize-space()='Personal Questionnaire']",
+            "type": "button",
+            "index": "0"
+        },
+        "NoticeForm": {
+            "locator": "//span[normalize-space()='Notice Form']",
+            "type": "button",
+            "index": "0"
+        },
+        "EstablishmentQuestionnaire": {
+            "locator": "//span[normalize-space()='Establishment Questionnaire']",
+            "type": "button",
+                  "index": "0"
+
+        },
+        "MethodofOperation": {
+            "locator": "//span[normalize-space()='Method of Operation']",
+            "type": "button",
+            "index": "0"
+        },
+        "RighttoPremises": {
+            "locator": "//span[normalize-space()='Right to Premises']",
+            "type": "button"
+        },
+        "500Foot": {
+            "locator": "//span[normalize-space()='500 Foot']",
+            "type": "button"
+        },
+        "StatementofArea": {
+            "locator": "//span[normalize-space()='Statement of Area']",
+            "type": "button"
+        },
+        "AppStatement": {
+            "locator": "//span[normalize-space()='Applicant Statement']",
+            "type": "button"
+        },
+        "FeesAndBondTab": {
+            "locator": "//span[normalize-space()='Fees & Bond']",
+            "type": "button",
+            "index": "0"
+        },
+        "contactType": {
+            "locator": "select[formcontrolname='contactType']",
+            "type": "select"
+
+        },
+        "FirstName": {
+            "locator": "[formcontrolname='firstName']",
+            "type": "text",
+            "autoGen": "name"
+        },
+
+        "LastName": {
+            "locator": "[formcontrolname='lastName']",
+            "type": "text",
+            "autoGen": "name"
+        },
+        "Email": {
+            "locator": "[formcontrolname='email']",
+            "type": "text",
+            "autoGen": "email"
+        },
+        "ConfirmEmail": {
+            "locator": "[formcontrolname='confirmEmail']",
+            "type": "text",
+            "autoGen": "email"
+        },
+        "Save": {
+            "locator": "Save",
+            "type": "button",
+            "role": "button",
+            "autoGen": "click"
+        },
+        "Actions": {
+            "locator": "span[title='Actions']",
+            "type": "button"
+        },
+        "ScheduleTab": {
+            "locator": "//span[normalize-space()='Schedule']",
+            "type": "button",
+            "index": "0"
+        }
+
+    }
+
+}

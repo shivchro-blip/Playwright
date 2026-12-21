@@ -1,0 +1,38 @@
+{
+    "testCases": [
+        {
+            "testCaseID": "DownloadFileTest_001",
+            "system": "LEAP",
+            "env": "qa",
+            "module": "Licensing",
+            "tags": [ "DownloadFileTest_001" ],
+            "steps": [
+                {
+                    "screen": "Home",
+                    "formData": {
+                        "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+                        "LICENSING": "click",
+                        "Dashboard": "hover",
+                        "Search": "click"
+                    }
+                },
+                {
+                    "screen": "LicensingSearchPage",
+                    "formData": {
+                        "SelectParameter": "Application ID",
+                        "SelectValue": "NA-0557-25-06073",
+                        "Submit": "click",
+                        "CUSTOMFIELD_WAIT": 3,
+                        "CUSTOMFIELD_DOWNLOAD": "DownloadPDF"
+                    }
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "fields": {
+      "AddComments": {
+        "locator": "textarea",
+        "type": "text"
+      },
+      "Submit": {
+        "locator": "text=Submit",
+        "type": "button"
+      },
+      "Yes": {
+        "locator": "text=Yes",
+        "type": "button"
+      }
+    }
+}

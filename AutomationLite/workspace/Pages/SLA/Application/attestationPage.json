@@ -1,0 +1,30 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Attestation",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "attestationConfirmed": {
+      "locator": "input[name='Attestation.AttestationConfirmed']",
+      "type": "checkbox",
+      "autoGen": "click"
+    },
+    "fullNameAttestation": {
+      "locator": "input[name='Attestation.FullNameAttestation']",
+      "type": "text",
+      "autoGen": "name"
+    },
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    },
+    "submit": {
+      "locator": "id=summaryNextBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

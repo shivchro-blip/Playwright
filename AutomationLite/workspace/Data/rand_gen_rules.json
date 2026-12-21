@@ -1,9 +1,17 @@
 {
   "rand_gen_rules": {
+    "nybeCardNumber": "4111111111111111",
+    "nybeCardExpiry": "1227",
+    "nybeCardCvv": "123",
     "carBrand": "get_car_brand()",
     "currMonthYear": "get_curr_month_year()",
     "desc": "generate_description()",
     "document": "random_document()",
+    "CountryRegion": "get_country_region()",
+    "StateProvince": "New York",
+    "documentControversionLetter": "random_controversion_letter()",
+    "documentHearingReport": "random_hearing_report()",
+    "documentRoster": "random_roster()",
     "fein": "generate_fein()",
     "fullname": "generate_fullName()",
     "getDateBetween": "get_date_between(start_date_offset, end_date_offset, date_format='%Y-%m-%d')",
@@ -11,15 +19,20 @@
     "getStrBetween": "get_str_between(start_str, total_length, case='mixed')",
     "legalName": "generate_legalName()",
     "legalNameLLC": "generate_legalNameLLC()",
+    "legalNameLLP": "generate_legalNameLLP()",
     "legalNameCorporation": "generate_legalNameCorporation()",
     "legalNameLimited": "generate_legalNameLimited()",
     "legalNameLtd": "generate_legalNameLtd()",
     "legalNameIncorp": "generate_legalNameIncorp()",
     "legalNameInc": "generate_legalNameInc()",
+    "legalNamePartnership": "generate_legalNamePartnership()",
+    "legalNameLP": "generate_legalNameLP()",
     "name": "get_name()",
     "phone": "get_phone()",
     "prevMonthYear": "get_prev_month_year()",
     "ssn": "get_ssn()",
+    "ssnDigits": "get_ssn_digits()",
+    "employerRegNum": "generate_employer_reg_num()",
     "vehicleOwnershipStatus": "get_vehicle_ownership_status()",
     "vin": "get_vin()",
     "yesNo": "get_yes_no()",
@@ -61,7 +74,7 @@
     "foreignCountry": "TT",
     "frgnUS": "Foreign",
     "futureDate": "2030-08-21",
-    "jurisdictionCounty": "Travis",
+    "jurisdictionCounty": "Albany",
     "natureOfInterest": "2",
     "pastDate": "2025-01-01",
     "paymentMethod": "Credit Card",
@@ -78,29 +91,31 @@
     "sessionDate": "05/20/2025",
     "securityDescription": "Free Type description",
     "selectEvent": "Anniversary Party",
-    "tempCity": "Austin",
+    "tempCity": "Albany",
     "time": "03:30 PM",
     "website": " ",
     "word": "generate_word()",
     "yearOnlyFutureDate": "2030",
     "yesOrno": "Yes",
-    "PhoneExtension": "123"
-
-
-
-
+    "PhoneExtension": "123",
+    "dateDaysAgoPart": "date_days_ago_part(days, part)"
   },
   "custom_functions": {
     "get_phone": "\nimport random\ndef get_phone():\n   try:\n       return f'{random.randrange(100, 999)}-{random.randrange(100, 999)}-{random.randrange(1000, 9999)}'\n   except Exception as e:\n       print(f'get_phone() - Error in function: {e}')\n       return None",
     "generate_fein": "\nimport random\ndef generate_fein():\n   try:\n       return f'{random.randrange(10, 99)}-{random.randrange(1000000, 9999999)}'\n   except Exception as e:\n       print(f'generate_fein() - Error in function: {e}')\n       return None",
     "get_ssn": "\nimport random\ndef get_ssn():\n   try:\n       return f'{random.randrange(100, 999)}-{random.randrange(10, 99)}-{random.randrange(1000, 9999)}'\n   except Exception as e:\n       print(f'get_ssn() - Error in function: {e}')\n       return None",
-    "generate_legalName": "\ndef generate_legalName():\n   try:\n       return faker.name().upper() + ' ' + faker.name().upper() + ' LLC'\n   except Exception as e:\n       print(f'get_ssn() - Error in function: {e}')\n       return None",
-    "generate_legalNameLLC": "\ndef generate_legalNameLLC():\n   try:\n       return faker.name().upper() + ' ' + faker.name().upper() + ' LLC'\n   except Exception as e:\n       print(f'get_ssn() - Error in function: {e}')\n       return None",
-    "generate_legalNameCorporation": "\ndef generate_legalNameCorporation():\n   try:\n       return faker.name().upper() + ' ' + faker.name().upper() + ' Corporation'\n   except Exception as e:\n       print(f'get_ssn() - Error in function: {e}')\n       return None",
-    "generate_legalNameLimited": "\ndef generate_legalNameLimited():\n   try:\n       return faker.name().upper() + ' ' + faker.name().upper() + ' Limited'\n   except Exception as e:\n       print(f'get_ssn() - Error in function: {e}')\n       return None",
-    "generate_legalNameLtd": "\ndef generate_legalNameLtd():\n   try:\n       return faker.name().upper() + ' ' + faker.name().upper() + ' Ltd.'\n   except Exception as e:\n       print(f'get_ssn() - Error in function: {e}')\n       return None",
-    "generate_legalNameIncorp": "\ndef generate_legalNameIncorp():\n   try:\n       return faker.name().upper() + ' ' + faker.name().upper() + ' Incorperated'\n   except Exception as e:\n       print(f'get_ssn() - Error in function: {e}')\n       return None",
-    "generate_legalNameInc": "\ndef generate_legalNameInc():\n   try:\n       return faker.name().upper() + ' ' + faker.name().upper() + ' Inc.'\n   except Exception as e:\n       print(f'get_ssn() - Error in function: {e}')\n       return None",
+    "get_ssn_digits": "\nimport random\ndef get_ssn_digits():\n   try:\n       return f'{random.randrange(100, 999)}{random.randrange(10, 99)}{random.randrange(1000, 9999)}'\n   except Exception as e:\n       print(f'get_ssn_digits() - Error in function: {e}')\n       return None",
+    "generate_employer_reg_num": "import random\ndef generate_employer_reg_num():\n   try:\n       return f'{random.randrange(10, 99)}-{random.randrange(10000, 99999)}'\n   except Exception as e:\n       print(f'generate_employer_reg_num() - Error in function: {e}')\n       return None\n",
+    "generate_legalName": "\nimport re\ndef generate_legalName():\n   try:\n       first = re.sub(r'[^A-Za-z]', '', faker.first_name())\n       last = re.sub(r'[^A-Za-z]', '', faker.last_name())\n       return (first + ' ' + last).upper() + ' LLC'\n   except Exception as e:\n       print(f'generate_legalName() - Error in function: {e}')\n       return None",
+    "generate_legalNameLLC": "\nimport re\ndef generate_legalNameLLC():\n   try:\n       first = re.sub(r'[^A-Za-z]', '', faker.first_name())\n       last = re.sub(r'[^A-Za-z]', '', faker.last_name())\n       return (first + ' ' + last).upper() + ' LLC'\n   except Exception as e:\n       print(f'generate_legalNameLLC() - Error in function: {e}')\n       return None",
+    "generate_legalNameLLP": "\nimport re\ndef generate_legalNameLLP():\n   try:\n       first = re.sub(r'[^A-Za-z]', '', faker.first_name())\n       last = re.sub(r'[^A-Za-z]', '', faker.last_name())\n       return (first + ' ' + last).upper() + ' LLP'\n   except Exception as e:\n       print(f'generate_legalNameLLP() - Error in function: {e}')\n       return None",
+    "generate_legalNameCorporation": "\nimport re\ndef generate_legalNameCorporation():\n   try:\n       first = re.sub(r'[^A-Za-z]', '', faker.first_name())\n       last = re.sub(r'[^A-Za-z]', '', faker.last_name())\n       return (first + ' ' + last).upper() + ' Corporation'\n   except Exception as e:\n       print(f'generate_legalNameCorporation() - Error in function: {e}')\n       return None",
+    "generate_legalNameLimited": "\nimport re\ndef generate_legalNameLimited():\n   try:\n       first = re.sub(r'[^A-Za-z]', '', faker.first_name())\n       last = re.sub(r'[^A-Za-z]', '', faker.last_name())\n       return (first + ' ' + last).upper() + ' Limited'\n   except Exception as e:\n       print(f'generate_legalNameLimited() - Error in function: {e}')\n       return None",
+    "generate_legalNameLtd": "\nimport re\ndef generate_legalNameLtd():\n   try:\n       first = re.sub(r'[^A-Za-z]', '', faker.first_name())\n       last = re.sub(r'[^A-Za-z]', '', faker.last_name())\n       return (first + ' ' + last).upper() + ' Ltd.'\n   except Exception as e:\n       print(f'generate_legalNameLtd() - Error in function: {e}')\n       return None",
+    "generate_legalNameIncorp": "\nimport re\ndef generate_legalNameIncorp():\n   try:\n       first = re.sub(r'[^A-Za-z]', '', faker.first_name())\n       last = re.sub(r'[^A-Za-z]', '', faker.last_name())\n       return (first + ' ' + last).upper() + ' Incorporated'\n   except Exception as e:\n       print(f'generate_legalNameIncorp() - Error in function: {e}')\n       return None",
+    "generate_legalNameInc": "\nimport re\ndef generate_legalNameInc():\n   try:\n       first = re.sub(r'[^A-Za-z]', '', faker.first_name())\n       last = re.sub(r'[^A-Za-z]', '', faker.last_name())\n       return (first + ' ' + last).upper() + ' Inc.'\n   except Exception as e:\n       print(f'generate_legalNameInc() - Error in function: {e}')\n       return None",
+    "generate_legalNamePartnership": "\nimport re\ndef generate_legalNamePartnership():\n   try:\n       first = re.sub(r'[^A-Za-z]', '', faker.first_name())\n       last = re.sub(r'[^A-Za-z]', '', faker.last_name())\n       return (first + ' ' + last).upper() + ' PARTNERS'\n   except Exception as e:\n       print(f'generate_legalNamePartnership() - Error in function: {e}')\n       return None",
+    "generate_legalNameLP": "\nimport re\ndef generate_legalNameLP():\n   try:\n       first = re.sub(r'[^A-Za-z]', '', faker.first_name())\n       last = re.sub(r'[^A-Za-z]', '', faker.last_name())\n       return (first + ' ' + last).upper() + ' LP'\n   except Exception as e:\n       print(f'generate_legalNameLP() - Error in function: {e}')\n       return None",
     "generate_fullName": "\ndef generate_fullName():\n   try:\n       return faker.name() + ' ' + faker.name()\n   except Exception as e:\n       print(f'generate_fullName() - Error in function: {e}')\n       return None",
     "get_name": "\nimport random\ndef get_name():\n   try:\n        names = ['Alexandra', 'Catherine', 'Elizabeth', 'Jennifer', 'Samantha', 'Stephanie', 'Margaret', 'Victoria', 'Jacqueline', 'Gabrielle', 'Nicholas', 'Benjamin', 'Christopher', 'Jonathan', 'Zachariah', 'Maximilian', 'Frederick', 'Leonardo', 'Dominique', 'Genevieve', 'Gwendolyn', 'Seraphina', 'Penelope', 'Clementine', 'Guinevere', 'Theodore', 'Nathaniel', 'Valentino', 'Rosamund', 'Valentina', 'Wilhelmina', 'Bernadette', 'Christina', 'Josephine', 'Ludovica', 'Marjorie', 'Veronica', 'Alexandria', 'Vivienne', 'Annalise', 'Kristina', 'Gabriella', 'Marianne', 'Rosalind', 'Evangeline', 'Sebastian', 'Felicity', 'Philippa', 'Caroline', 'Madeline']\n        return random.choice(names)\n   except Exception as e:\n       print(f'get_name() - Error in function: {e}')\n       return None",
     "get_car_brand": "\nimport random\ndef get_car_brand():\n   try:\n        brands = ['Tesla', 'Toyota', 'Honda', 'Ford', 'Chevrolet', 'BMW', 'Mercedes-Benz', 'Audi', 'Volkswagen', 'Hyundai', 'Nissan']\n        return random.choice(brands)\n   except Exception as e:\n       print(f'get_car_brand() - Error in function: {e}')\n       return None",
@@ -108,29 +123,144 @@
     "generate_word": "\ndef generate_word():\n   try:\n       for _ in range(20):\n           word = faker.name()\n           if 4 <= len(word) <= 30 and all(c.isalpha() or c == ' ' for c in word):\n               return word\n       return 'Sample Name'\n   except Exception as e:\n       print(f'generate_word() - Error in function: {e}')\n       return None",
     "generate_description": "\ndef generate_description():\n   try:\n       description = faker.text()\n       for i in range(10):\n          description = description + ' ' + faker.text()\n       return description\n   except Exception as e:\n       print(f'generate_description() - Error in function: {e}')\n       return None",
     "random_document": "\nimport os\ndef random_document():\n   try:\n       return os.path.join(cwd, 'Data', 'Documents', 'Sant1.jpg')\n   except Exception as e:\n       print(f'random_document() - Error in function: {e}')\n       return None",
+    "random_controversion_letter": "\nimport os\ndef random_controversion_letter():\n   try:\n       return os.path.join(cwd, 'Data', 'Documents', 'Letter of Controversion.pdf')\n   except Exception as e:\n       print(f'random_controversion_letter() - Error in function: {e}')\n       return None",
+    "random_hearing_report": "\nimport os\ndef random_hearing_report():\n   try:\n       return os.path.join(cwd, 'Data', 'Documents', 'Hearing Report.docx')\n   except Exception as e:\n       print(f'random_hearing_report() - Error in function: {e}')\n       return None",
+    "random_roster": "\nimport os\ndef random_roster():\n   try:\n       return os.path.join(cwd, 'Data', 'Documents', 'Roster.xls')\n   except Exception as e:\n       print(f'random_roster() - Error in function: {e}')\n       return None",
+    "get_country_region": "\ndef get_country_region():\n   try:\n       return 'United States (US)'\n   except Exception as e:\n       print(f'get_country_region() - Error in function: {e}')\n       return None",
     "get_yes_no": "\nimport random\ndef get_yes_no():\n    try:\n        yes_no = ['True', 'False']\n        return random.choice(yes_no)\n    except Exception as e:\n        print(f'get_yes_no() - Error in function: {e}')\n        return None",
     "get_prev_month_year": "\nfrom datetime import datetime\ndef get_prev_month_year():\n    try:\n        now = datetime.now()\n        prev_month = now.month - 1 or 12\n        year = now.year - 5 if now.month > 1 else now.year - 6\n        return f'{prev_month:02d}/{year}'\n    except Exception as e:\n        print(f'get_prev_month_year() - Error in function: {e}')\n        return None",
     "get_curr_month_year": "\nfrom datetime import datetime\ndef get_curr_month_year():\n    try:\n        now = datetime.now()\n        return now.strftime(f'%m/%Y')\n    except Exception as e:\n        print(f'get_current_month_year() - Error in function: {e}')\n        return None",
     "get_vehicle_ownership_status": "\nimport random\ndef get_vehicle_ownership_status():\n    try:\n        return f'{random.randrange(1, 7)}'\n    except Exception as e:\n        print(f'get_vehicle_ownership_status() - Error in function: {e}')\n        return None",
     "get_int_between": "\nimport random\ndef get_int_between(start_int, end_int):\n    try:\n        if start_int > end_int:\n            start_int, end_int = end_int, start_int\n        return f'{random.randrange(start_int, end_int)}'\n    except Exception as e:\n        print(f'get_int_between() - Error in function: {e}')\n        return None",
     "get_date_between": "\nimport random\nfrom datetime import datetime, timedelta\ndef get_date_between(start_date_offset, end_date_offset, date_format='%Y-%m-%d'):\n    try:\n        today = datetime.today()\n        start_date = today + timedelta(days=start_date_offset)\n        end_date = today + timedelta(days=end_date_offset)\n        if start_date > end_date:\n            start_date, end_date = end_date, start_date\n        random_days = random.randint(0, (end_date - start_date).days)\n        random_date = start_date + timedelta(days=random_days)\n        return f'{random_date.strftime(date_format)}'\n    except Exception as e:\n        print(f'get_date_between() - Error in function: {e}')\n        return None",
-    "get_str_between": "\nimport random\nimport string\ndef get_str_between(start_str, total_length, case='mixed'):\n    try:\n        start_length = len(start_str)\n        if start_length > total_length:\n            total_length += start_length\n        remaining_length = total_length - start_length\n        if case.lower() == 'upper':\n            random_part = ''.join(random.choices(string.ascii_uppercase + string.digits, k=remaining_length))\n        elif case.lower() == 'lower':\n            random_part = ''.join(random.choices(string.ascii_lowercase + string.digits, k=remaining_length))\n        else:\n            random_part = ''.join(random.choices(string.ascii_letters + string.digits, k=remaining_length))\n        return start_str + random_part\n    except Exception as e:\n        print(f'get_str_between() - Error in function: {e}')\n        return None"
+    "get_str_between": "\nimport random\nimport string\ndef get_str_between(start_str, total_length, case='mixed'):\n    try:\n        start_length = len(start_str)\n        if start_length > total_length:\n            total_length += start_length\n        remaining_length = total_length - start_length\n        if case.lower() == 'upper':\n            random_part = ''.join(random.choices(string.ascii_uppercase + string.digits, k=remaining_length))\n        elif case.lower() == 'lower':\n            random_part = ''.join(random.choices(string.ascii_lowercase + string.digits, k=remaining_length))\n        else:\n            random_part = ''.join(random.choices(string.ascii_letters + string.digits, k=remaining_length))\n        return start_str + random_part\n    except Exception as e:\n        print(f'get_str_between() - Error in function: {e}')\n        return None",
+    "date_days_ago_part": "from datetime import datetime, timedelta\ndef date_days_ago_part(days, part):\n   try:\n       day = datetime.today() - timedelta(days=days)\n       return str({'year': day.year, 'month': day.month, 'day': day.day}[part])\n   except Exception as e:\n       print(f'date_days_ago_part() - Error in function: {e}')\n       return None\n"
   },
   "dynamic_objects": {
     "faker": "\ntry:\n    from faker import Faker\n    faker = Faker()\nexcept Exception as e:\n    print(f'Faker - Error: {e}')"
   },
-    "address_list": [
-      {"use": true, "street":  "100 Central Ave", "county": "Travis", "city": "Austin", "state": "TX", "country": "US", "zip": "78701"},
-      {"use": true, "street":  "1000 Washington Ave", "county": "Travis", "city": "Austin", "state": "TX", "country": "US", "zip": "78711"},
-      {"use": true, "street":  "123 5th Ave", "county": "Dallas", "city": "Dallas", "state": "TX", "country": "US", "zip": "75201"},
-      {"use": true, "street":  "123 W 56th St", "county": "Dallas", "city": "Dallas", "state": "TX", "country": "US", "zip": "75202"},
-      {"use": false, "street":  "456 Maple St", "county": "", "city": "Toronto", "state": "ON", "country": "Canada", "zip": "15556"},
-      {"use": false, "street":  "2930 Elm St", "county": "", "city": "Los Angeles", "state": "CA", "country": "US", "zip": "90065"},
-      {"use": false, "street":  "101 Oak Lane", "county": "", "city": "Paris", "state": "FR", "country": "France", "zip": "76001"}
-    ],
-    "custom_list": [
-      {"use": false, "dob": "1995-08-21", "email": "fakeEmail@its.com", "businessEntity": "Individual", "corporateStructure": "1"},
-      {"use": true, "dob": "2001-09-15", "email": "fakeEmail5@its.com", "businessEntity": "Organization", "corporateStructure": "2"},
-      {"use": false, "dob": "2002-11-22", "email": "fakeEmail1@its.com", "businessEntity": "Organization", "corporateStructure": "6"}
-    ]
+  "address_list": [
+    {
+      "use": true,
+      "street": "99 Washington Ave",
+      "county": "Albany",
+      "city": "Albany",
+      "state": "NY",
+      "country": "US",
+      "zip": "12210"
+    },
+    {
+      "use": true,
+      "street": "24 Eagle St",
+      "county": "Albany",
+      "city": "Albany",
+      "state": "NY",
+      "country": "US",
+      "zip": "12207"
+    },
+    {
+      "use": true,
+      "street": "16 Eagle St",
+      "county": "Albany",
+      "city": "Albany",
+      "state": "NY",
+      "country": "US",
+      "zip": "12207"
+    },
+    {
+      "use": true,
+      "street": "1220 Washington Ave",
+      "county": "Albany",
+      "city": "Albany",
+      "state": "NY",
+      "country": "US",
+      "zip": "12226"
+    },
+    {
+      "use": true,
+      "street": "100 Central Ave",
+      "county": "Albany",
+      "city": "Albany",
+      "state": "NY",
+      "country": "US",
+      "zip": "12206"
+    },
+    {
+      "use": true,
+      "street": "1000 Washington Ave",
+      "county": "Albany",
+      "city": "Albany",
+      "state": "NY",
+      "country": "US",
+      "zip": "12226"
+    },
+    {
+      "use": false,
+      "street": "89 Washington Ave",
+      "county": "Albany",
+      "city": "Albany",
+      "state": "NY",
+      "country": "US",
+      "zip": "12234"
+    },
+    {
+      "use": false,
+      "street": "100 Central Ave",
+      "county": "Travis",
+      "city": "Austin",
+      "state": "TX",
+      "country": "US",
+      "zip": "78701"
+    },
+    {
+      "use": false,
+      "street": "1000 Washington Ave",
+      "county": "Travis",
+      "city": "Austin",
+      "state": "TX",
+      "country": "US",
+      "zip": "78711"
+    },
+    {
+      "use": false,
+      "street": "123 5th Ave",
+      "county": "Dallas",
+      "city": "Dallas",
+      "state": "TX",
+      "country": "US",
+      "zip": "75201"
+    },
+    {
+      "use": false,
+      "street": "123 W 56th St",
+      "county": "Dallas",
+      "city": "Dallas",
+      "state": "TX",
+      "country": "US",
+      "zip": "75202"
+    }
+  ],
+  "custom_list": [
+    {
+      "use": false,
+      "dob": "1995-08-21",
+      "email": "fakeEmail@its.com",
+      "businessEntity": "Individual",
+      "corporateStructure": "1"
+    },
+    {
+      "use": true,
+      "dob": "2001-09-15",
+      "email": "fakeEmail5@its.com",
+      "businessEntity": "Organization",
+      "corporateStructure": "2"
+    },
+    {
+      "use": false,
+      "dob": "2002-11-22",
+      "email": "fakeEmail1@its.com",
+      "businessEntity": "Organization",
+      "corporateStructure": "6"
+    }
+  ]
 }

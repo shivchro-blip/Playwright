@@ -1,0 +1,31 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_SO_001_ETE_Review_Misc_Item_Schedule_Full_Board_Queue_Chairman_Review_Meeting_Complete",
+      "system": "LEAP",
+      "env": "UT",
+      "module": "SecretaryOffice",
+      "tags": [ "all", "TC_LEAP_SO_001", "all", "SecretaryOffice" ],
+      "developer": "Amadou",
+      "steps": [
+        {
+          "commonAction": "LEAPMiscIntakeItem"
+        },
+        {
+          "commonAction": "SecretaryApproveMiscItem"
+        },
+
+        {
+          "screen": "PreviewMOM",
+          "formData": {
+            "Download": "click",
+            "Comments": "Overall Comments box",
+            "Approve": "click"
+          }
+        }
+
+
+      ]
+    }
+  ]
+}

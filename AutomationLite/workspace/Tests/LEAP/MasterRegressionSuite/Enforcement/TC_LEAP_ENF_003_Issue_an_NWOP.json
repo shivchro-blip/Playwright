@@ -1,0 +1,274 @@
+{
+    "testCases": [
+        {
+            "testCaseID": "TC_LEAP_ENF_003_Issue_an_NWOP",
+            "system": "LEAP",
+            "env": "qa",
+            "module": "Enforcement",
+            "tags": [ "all", "Enforcement", "TC_LEAP_ENF_003_Issue_an_NWOP" ],
+            "developer": "Owen",
+            "steps": [
+                { "commonAction": "ComplaintIntakeToENFPositivecomplaintwithnoRelatedCase" },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "ENFORCEMENT": "click",
+                        "SupervisorDashboard": "click"
+                    }
+                },
+                {
+                    "screen": "EnforcementSupervisorDashboardPage",
+                    "formData": {
+                        "SelectQueue": "Completed Cases",
+                        "CUSTOMFIELD_SEARCHREFRESH": "CaseIDFilter|DICT.CaseID|AssertCaseID|5",
+                        "EditCase": null
+                    }
+                },
+                {
+                    "screen": "Actions",
+                    "formData": {
+                        "TaskDecision": "1: 1",
+                        "NWOPYes": "click",
+                        "CUSTOMFIELD_CONFIRMTEXT": "ConfirmSectionOfLawOrRuleViolations|Please fill Section of Law or Rule in \"Violations\" tab"
+                    }
+                },
+                {
+                    "screen": "ViolationsPage",
+                    "formData": {
+                        "ViolationsTab": "click",
+                        "SectionOfLawClick": "click",
+                        "UnlicensedSale": "click",
+                        "AddSectionOfLawButton": "click",
+                        "RuleClick": "click",
+                        "GeneralProhibition": "click",
+                        "AddRuleButton": "click",
+                        "Save": "click"
+                    }
+                },
+                {
+                    "screen": "Actions",
+                    "formData": {
+                        "Actions": "click",
+                        "TaskDecision": "1: 1",
+                        "NWOPYes": "click",
+                        "PossibleSummarySuspensionYes": "click",
+                        "AssignSupervisor": "DICT.username[2]|DICT.username[1]",
+                        "AssignInvestigator": "DICT.username[2]|DICT.username[1]",
+                        "Submit": "click",
+                        "Yes": "click"
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "ENFORCEMENT": "click",
+                        "SupervisorDashboard": "click"
+                    }
+                },
+                {
+                    "screen": "EnforcementSupervisorDashboardPage",
+                    "formData": {
+                        "SelectQueue": "Completed Cases",
+                        "CaseIDFilter": "DICT.CaseID",
+                        "CUSTOMFIELD_WAIT": 3,
+                        "CUSTOMFIELD_CONFIRMTEXT": "NoRecords|No records available."
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "ENFORCEMENT": "click",
+                        "InvestigatorDashboard": "click"
+                    }
+                },
+                {
+                    "screen": "InvestigatorDashboard",
+                    "formData": {
+                        "CUSTOMFIELD_SEARCHREFRESH": "LeadInvestigatorCaseIDFilter|DICT.CaseID|AssertLeadInvestigatorCaseID|5",
+                        "NWOPFormCase": null
+                    }
+                },
+                {
+                  "screen": "NWOPFormPage",
+                  "formData": {
+                    "DateOfInterview": "click",
+                    "CUSTOMFIELD_TYPEDATE": "+|1",
+                    "LocationOfInterview": "Premises Address",
+                    "SelectPrincipal": null,
+                      "SelectPrincipalList": "click",
+                    "AddPrincipal": "click",
+                    "Attendees": null,
+                    "AddAttendeesButton": "click",
+                    "Preview": "click"
+                  }
+                },
+                {
+                    "screen": "PreviewNWOPPage",
+                    "formData": {
+                        "Submit": "click",
+                        "Yes": "click"
+                    }
+                },
+                {
+                    "screen": "InvestigatorDashboard",
+                    "formData": {
+                        "CUSTOMFIELD_SEARCHREFRESH": "LeadInvestigatorCaseIDFilter|DICT.CaseID|AssertLeadInvestigatorCaseID|5",
+                        "NWOPFormCase": null
+                    }
+                },
+                {
+                    "screen": "NWOPFormPage",
+                    "formData": {
+                        "EmailAddressToSendNWOP": null,
+                        "AddEmailAddressButton": "click",
+                        "DocumentType": null,
+                        "NoticeOfWarningWOPrejudice": "click",
+                        "AttachDocument": null,
+                        "Confirm": "click",
+                        "Submit": "click",
+                        "Yes": "click"
+
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "ENFORCEMENT": "click",
+                        "SupervisorDashboard": "click",
+                        "CUSTOMFIELD_WAIT": 10,
+                        "ENFORCEMENT|": "click",
+                        "InvestigatorDashboard": "click"
+                    }
+                },
+                {
+                    "screen": "InvestigatorDashboard",
+                    "formData": {
+                        "CUSTOMFIELD_SEARCHREFRESH": "LeadInvestigatorCaseIDFilter|DICT.CaseID|AssertLeadInvestigatorCaseID|5",
+                        "CUSTOMFIELD_CONFIRMICON": "NWOPNoResponseIcon|fas fa-times no-response",
+                        "CommunicationsCase": null
+                    }
+                },
+                {
+                    "screen": "CommunicationsPage",
+                    "formData": {
+                        "CommunicationsTab": "click"
+                    }
+                },
+                {
+                    "screen": "Documents",
+                    "formData": {
+                        "DocumentsTab": "click"
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "ENFORCEMENT": "click",
+                        "InvestigatorDashboard": "click"
+                    }
+                },
+                {
+                    "screen": "InvestigatorDashboard",
+                    "formData": {
+                        "CUSTOMFIELD_SEARCHREFRESH": "LeadInvestigatorCaseIDFilter|DICT.CaseID|AssertLeadInvestigatorCaseID|5",
+                        "NWOPFormCase": null
+                    }
+                },
+                {
+                    "screen": "NWOPFormPage",
+                    "formData": {
+                        "DocumentType": null,
+                        "NoticeOfAction": "click",
+                        "AttachDocument": null,
+                        "Confirm": "click",
+                        "Submit": "click",
+                        "Yes": "click"
+
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "ENFORCEMENT": "click",
+                        "SupervisorDashboard": "click",
+                        "ENFORCEMENT|": "click",
+                        "InvestigatorDashboard": "click"
+                    }
+                },
+                {
+                    "screen": "InvestigatorDashboard",
+                    "formData": {
+                        "CUSTOMFIELD_SEARCHREFRESH": "LeadInvestigatorCaseIDFilter|DICT.CaseID|AssertLeadInvestigatorCaseID|5",
+                        "CUSTOMFIELD_CONFIRMICON": "NWOPResponseIcon|fas fa-check response",
+                        "EditCase": null
+                    }
+                },
+                {
+                    "screen": "Actions",
+                    "formData": {
+                        "SaleToMinorYes": "click",
+                        "MinorFirstName": null,
+                        "MinorLastName": null,
+                        "MinorSex": "Male",
+                        "MinorDOB": "click",
+                        "CUSTOMFIELD_TYPEDATE": "-|7000",
+                        "AddMinor": "click",
+                        "DocumentType": null,
+                        "ReportOfInvestigation": "click",
+                        "AttachDocument": null,
+                        "Confirm": "click",
+                        "ReportOfInvestigationCheckbox": "click",
+                        "Next": "click",
+                        "AllRequiredSupplemental": "click",
+                        "Submit": "click",
+                        "Yes": "click"
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "ENFORCEMENT": "click",
+                        "SupervisorDashboard": "click"
+                    }
+                },
+                {
+                    "screen": "EnforcementSupervisorDashboardPage",
+                    "formData": {
+                        "SelectQueue": "Completed Cases",
+                        "CUSTOMFIELD_SEARCHREFRESH": "CaseIDFilter|DICT.CaseID|AssertCaseID|5",
+                        "EditCase": null
+                    }
+                },
+                {
+                    "screen": "Actions",
+                    "formData": {
+                        "ApproveReport": "click",
+                        "CaseActions": "Send to Counsel",
+                        "Submit": "click",
+                        "Yes": "click"
+                    }
+                },
+                {
+                    "screen": "DashboardNavigation",
+                    "formData": {
+                        "COUNSEL": "click",
+                        "AttorneyDashboard": "click"
+                    }
+                },
+                {
+                    "screen": "AttorneyDashboardPage",
+                    "formData": {
+                        "CUSTOMFIELD_SEARCHREFRESH": "ClaimCasesFilter|DICT.CaseID|AssertClaimCasesID|5",
+                        "ValidateMyQueueCaseID": "click"
+                    }
+                },
+                {
+                    "screen": "Documents",
+                    "formData": {
+                        "DocumentsTab": "click"
+                    }
+                }
+            ]
+        }
+    ]
+}

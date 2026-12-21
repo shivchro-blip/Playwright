@@ -1,9 +1,71 @@
 {
   "systems": {
-    "GOOGLE": {
+    "SLA": {
       "dev": {
-        "base_url": "https://www.google.com",
-        "logged_in_check": "textarea[name='q']"
+        "base_url": "https://nybedev.custhelp.com/",
+        "landingPage": "SLALandingPage",
+        "loginPage": "SLALoginPage",
+        "username_env": "SLA_DEV_USERNAME",
+        "password_env": "SLA_DEV_PASSWORD",
+        "logged_in_check": "[class='nav-link active-screen']:has-text('My Dashboard')",
+        "login_pre": {
+          "type": "steps",
+          "path": "Tests/SLA/auth/login.json"
+        }
+      },
+      "qa": {
+        "base_url": "https://nybedev--tst1.custhelp.com/",
+        "landingPage": "SLALandingPage",
+        "loginPage": "SLALoginPage",
+        "username_env": "SLA_DEV_USERNAME",
+        "password_env": "SLA_DEV_PASSWORD",
+        "logged_in_check": "[class='nav-link active-screen']:has-text('My Dashboard')",
+        "login_pre": {
+          "type": "steps",
+          "path": "Tests/SLA/auth/login.json"
+        }
+      }
+    },
+    "LEAP": {
+      "dev": {
+        "base_url": "https://slalicensing-dev.ny.gov/",
+        "username_env": "LEAP_DEV_USERNAME",
+        "password_env": "LEAP_DEV_PASSWORD",
+        "logged_in_check": "text=Welcome to LEAP application",
+        "login_pre": {
+          "type": "steps",
+          "path": "Tests/LEAP/auth/login.json"
+        }
+      },
+      "qa": {
+        "base_url": "https://slalicensing-qa.ny.gov/",
+        "username_env": "LEAP_DEV_USERNAME",
+        "password_env": "LEAP_DEV_PASSWORD",
+        "logged_in_check": "text=Welcome to LEAP application",
+        "login_pre": {
+          "type": "steps",
+          "path": "Tests/LEAP/auth/login.json"
+        }
+      },
+      "UT": {
+        "base_url": "https://slalicensing-ut.ny.gov/",
+        "username_env": "LEAP_DEV_USERNAME",
+        "password_env": "LEAP_DEV_PASSWORD",
+        "logged_in_check": "text=Welcome to LEAP application",
+        "login_pre": {
+          "type": "steps",
+          "path": "Tests/LEAP/auth/login.json"
+        }
+      }
+    },
+    "SCP": {
+      "dev": {
+        "base_url": "https://ebsmobiledev.ny.gov/slacomplaint/",
+        "logged_in_check": "text=SLA Online Complaint"
+      },
+      "qa": {
+        "base_url": "https://slacomplaints-qa.ny.gov/clientapp/",
+        "logged_in_check": "text=SLA Online Complaint"
       }
     }
   }

@@ -1,0 +1,627 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_ENF_501_Confirm_Column_Filter_Enforcement_Supervisor_Dashboard_New_Complaints",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Enforcement",
+      "tags": [ "all", "Enforcement", "Confirm_Column_Filter", "Confirm_Column_Filter_Enforcement", "TC_LEAP_ENF_501_Confirm_Column_Filter_Enforcement_Supervisor_Dashboard_New_Complaints" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectQueue": "New Complaints",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "NewComplaintID|NewComplaintID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "NewComplaintIDFilter|DICT.NewComplaintID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|2": "NewLegalName|NewLegalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "NewLegalNameFilter|DICT.NewLegalName|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|3": "NewType|NewType|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "NewTypeFilter|DICT.NewType|ApplicationsGrid|2|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|4": "NewApplicationID|NewApplicationID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "NewApplicationIDFilter|DICT.NewApplicationID|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|5": "NewLicensePermitID|NewLicensePermitID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "NewLicensePermitIDFilter|DICT.NewLicensePermitID|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|6": "NewAssignedSupervisor|NewAssignedSupervisor|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "NewAssignedSupervisorFilter|DICT.NewAssignedSupervisor|ApplicationsGrid|5|String|0|ApplicationsGridPageButton|3|False"
+
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "InvestigatorDashboard": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectQueue": "New Complaints",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "NewComplaintID|NewComplaintID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "NewComplaintIDFilter|DICT.NewComplaintID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|2": "NewLegalName|NewLegalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "NewLegalNameFilter|DICT.NewLegalName|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|3": "NewType|NewType|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "NewTypeFilter|DICT.NewType|ApplicationsGrid|2|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|4": "NewApplicationID|NewApplicationID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "NewApplicationIDFilter|DICT.NewApplicationID|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|5": "NewLicensePermitID|NewLicensePermitID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "NewLicensePermitIDFilter|DICT.NewLicensePermitID|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|6": "NewAssignedSupervisor|NewAssignedSupervisor|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "NewAssignedSupervisorFilter|DICT.NewAssignedSupervisor|ApplicationsGrid|5|String|0|ApplicationsGridPageButton|3|True"
+
+          }
+        }
+      ]
+    },
+
+    {
+      "testCaseID": "TC_LEAP_ENF_501_Confirm_Column_Filter_Enforcement_Supervisor_Dashboard_Completed_Cases",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Enforcement",
+      "tags": [ "all", "Enforcement", "Confirm_Column_Filter", "Confirm_Column_Filter_Enforcement", "TC_LEAP_ENF_501_Confirm_Column_Filter_Enforcement_Supervisor_Dashboard_Completed_Cases" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectQueue": "Completed Cases",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "CompletedCaseID|CompletedCaseID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "CompletedCaseIDFilter|DICT.CompletedCaseID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|2": "CompletedLegalName|CompletedLegalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "CompletedLegalNameFilter|DICT.CompletedLegalName|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|3": "CompletedDateAssigned|CompletedDateAssigned|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "CompletedDateAssignedFilter|DICT.CompletedDateAssigned|ApplicationsGrid|2|Date|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|4": "CompletedStatus|CompletedStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "CompletedStatusFilter|DICT.CompletedStatus|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|5": "CompletedAssignedSupervisor|CompletedAssignedSupervisor|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "CompletedAssignedSupervisorFilter|DICT.CompletedAssignedSupervisor|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|6": "CompletedPriority|CompletedPriority|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "CompletedPriorityFilter|DICT.CompletedPriority|ApplicationsGrid|5|String|0|ApplicationsGridPageButton|3|False"
+
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "InvestigatorDashboard": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectQueue": "Completed Cases",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "CompletedCaseID|CompletedCaseID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "CompletedCaseIDFilter|DICT.CompletedCaseID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|2": "CompletedLegalName|CompletedLegalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "CompletedLegalNameFilter|DICT.CompletedLegalName|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|3": "CompletedDateAssigned|CompletedDateAssigned|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "CompletedDateAssignedFilter|DICT.CompletedDateAssigned|ApplicationsGrid|2|Date|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|4": "CompletedStatus|CompletedStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "CompletedStatusFilter|DICT.CompletedStatus|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|5": "CompletedAssignedSupervisor|CompletedAssignedSupervisor|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "CompletedAssignedSupervisorFilter|DICT.CompletedAssignedSupervisor|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|6": "CompletedPriority|CompletedPriority|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "CompletedPriorityFilter|DICT.CompletedPriority|ApplicationsGrid|5|String|0|ApplicationsGridPageButton|3|True"
+
+          }
+        }
+      ]
+    },
+
+    {
+      "testCaseID": "TC_LEAP_ENF_501_Confirm_Column_Filter_Enforcement_Supervisor_Dashboard_Task_Force",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Enforcement",
+      "tags": [ "all", "Enforcement", "Confirm_Column_Filter", "Confirm_Column_Filter_Enforcement", "TC_LEAP_ENF_501_Confirm_Column_Filter_Enforcement_Supervisor_Dashboard_Task_Force" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectQueue": "Task Force/UDI/MARCH Assignments",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "TaskForceAssignmentID|TaskForceAssignmentID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "TaskForceAssignmentIDFilter|DICT.TaskForceAssignmentID|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|2": "TaskForceDateAssigned|TaskForceDateAssigned|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "TaskForceDateAssignedFilter|DICT.TaskForceDateAssigned|ApplicationsGrid|2|Date|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|3": "TaskForceStatus|TaskForceStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "TaskForceStatusFilter|DICT.TaskForceStatus|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|4": "TaskForceSupervisor|TaskForceSupervisor|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "TaskForceSupervisorFilter|DICT.TaskForceSupervisor|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|False"
+
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "InvestigatorDashboard": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectQueue": "Task Force/UDI/MARCH Assignments",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "TaskForceAssignmentID|TaskForceAssignmentID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "TaskForceAssignmentIDFilter|DICT.TaskForceAssignmentID|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|2": "TaskForceDateAssigned|TaskForceDateAssigned|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "TaskForceDateAssignedFilter|DICT.TaskForceDateAssigned|ApplicationsGrid|2|Date|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|3": "TaskForceStatus|TaskForceStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "TaskForceStatusFilter|DICT.TaskForceStatus|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|4": "TaskForceSupervisor|TaskForceSupervisor|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "TaskForceSupervisorFilter|DICT.TaskForceSupervisor|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|True"
+
+          }
+        }
+      ]
+    },
+
+    {
+      "testCaseID": "TC_LEAP_ENF_501_Confirm_Column_Filter_Enforcement_Supervisor_Dashboard_Secretary_Office",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Enforcement",
+      "tags": [ "all", "Enforcement", "Confirm_Column_Filter", "Confirm_Column_Filter_Enforcement", "TC_LEAP_ENF_501_Confirm_Column_Filter_Enforcement_Supervisor_Dashboard_Secretary_Office" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectQueue": "In From Secretary's Office",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "SecretaryCaseID|SecretaryCaseID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "SecretaryCaseIDFilter|DICT.SecretaryCaseID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|2": "SecretaryLegalName|SecretaryLegalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "SecretaryLegalNameFilter|DICT.SecretaryLegalName|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|3": "SecretaryDateAssigned|SecretaryDateAssigned|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "SecretaryDateAssignedFilter|DICT.SecretaryDateAssigned|ApplicationsGrid|2|Date|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|4": "SecretarySecretaryStatus|SecretarySecretaryStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "SecretaryStatusFilter|DICT.SecretarySecretaryStatus|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|5": "SecretaryAssignedSupervisor|SecretaryAssignedSupervisor|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "SecretaryAssignedSupervisorFilter|DICT.SecretaryAssignedSupervisor|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|6": "SecretaryPriority|SecretaryPriority|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "SecretaryPriorityFilter|DICT.SecretaryPriority|ApplicationsGrid|5|String|0|ApplicationsGridPageButton|3|False"
+
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "InvestigatorDashboard": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectQueue": "In From Secretary's Office",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "SecretaryCaseID|SecretaryCaseID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "SecretaryCaseIDFilter|DICT.SecretaryCaseID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|2": "SecretaryLegalName|SecretaryLegalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "SecretaryLegalNameFilter|DICT.SecretaryLegalName|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|3": "SecretaryDateAssigned|SecretaryDateAssigned|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "SecretaryDateAssignedFilter|DICT.SecretaryDateAssigned|ApplicationsGrid|2|Date|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|4": "SecretarySecretaryStatus|SecretarySecretaryStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "SecretaryStatusFilter|DICT.SecretarySecretaryStatus|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|5": "SecretaryAssignedSupervisor|SecretaryAssignedSupervisor|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "SecretaryAssignedSupervisorFilter|DICT.SecretaryAssignedSupervisor|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|6": "SecretaryPriority|SecretaryPriority|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "SecretaryPriorityFilter|DICT.SecretaryPriority|ApplicationsGrid|5|String|0|ApplicationsGridPageButton|3|True"
+
+          }
+        }
+      ]
+    },
+
+    {
+      "testCaseID": "TC_LEAP_ENF_501_Confirm_Column_Filter_Enforcement_Supervisor_Dashboard_Counsel",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Enforcement",
+      "tags": [ "all", "Enforcement", "Confirm_Column_Filter", "Confirm_Column_Filter_Enforcement", "TC_LEAP_ENF_501_Confirm_Column_Filter_Enforcement_Supervisor_Dashboard_Counsel" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectQueue": "In From Counsel's Office",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "CounselCaseID|CounselCaseID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "CounselCaseIDFilter|DICT.CounselCaseID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|2": "CounselLegalName|CounselLegalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "CounselLegalNameFilter|DICT.CounselLegalName|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|3": "CounselDateAssigned|CounselDateAssigned|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "CounselDateAssignedFilter|DICT.CounselDateAssigned|ApplicationsGrid|2|Date|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|4": "CounselStatus|CounselStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "CounselStatusFilter|DICT.CounselStatus|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|5": "CounselAssignedSupervisor|CounselAssignedSupervisor|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "CounselAssignedSupervisorFilter|DICT.CounselAssignedSupervisor|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|6": "CounselPriority|CounselPriority|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "CounselPriorityFilter|DICT.CounselPriority|ApplicationsGrid|5|String|0|ApplicationsGridPageButton|3|False"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "InvestigatorDashboard": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectQueue": "In From Counsel's Office",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "CounselCaseID|CounselCaseID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "CounselCaseIDFilter|DICT.CounselCaseID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|2": "CounselLegalName|CounselLegalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "CounselLegalNameFilter|DICT.CounselLegalName|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|3": "CounselDateAssigned|CounselDateAssigned|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "CounselDateAssignedFilter|DICT.CounselDateAssigned|ApplicationsGrid|2|Date|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|4": "CounselStatus|CounselStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "CounselStatusFilter|DICT.CounselStatus|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|5": "CounselAssignedSupervisor|CounselAssignedSupervisor|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "CounselAssignedSupervisorFilter|DICT.CounselAssignedSupervisor|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|6": "CounselPriority|CounselPriority|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "CounselPriorityFilter|DICT.CounselPriority|ApplicationsGrid|5|String|0|ApplicationsGridPageButton|3|True"
+          }
+        }
+      ]
+    },
+
+    {
+      "testCaseID": "TC_LEAP_ENF_501_Confirm_Column_Filter_Enforcement_Supervisor_Dashboard_Licensing",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Enforcement",
+      "tags": [ "all", "Enforcement", "Confirm_Column_Filter", "Confirm_Column_Filter_Enforcement", "TC_LEAP_ENF_501_Confirm_Column_Filter_Enforcement_Supervisor_Dashboard_Licensing" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectQueue": "In From Licensing",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "LicensingCaseID|LicensingCaseID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "LicensingCaseIDFilter|DICT.LicensingCaseID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|2": "LicensingLegalName|LicensingLegalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "LicensingLegalNameFilter|DICT.LicensingLegalName|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|3": "LicensingDateAssigned|LicensingDateAssigned|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "LicensingDateAssignedFilter|DICT.LicensingDateAssigned|ApplicationsGrid|2|Date|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|4": "LicensingStatus|LicensingStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "LicensingStatusFilter|DICT.LicensingStatus|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|5": "LicensingAssignedSupervisor|LicensingAssignedSupervisor|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "LicensingAssignedSupervisorFilter|DICT.LicensingAssignedSupervisor|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|6": "LicensingPriority|LicensingPriority|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "LicensingPriorityFilter|DICT.LicensingPriority|ApplicationsGrid|5|String|0|ApplicationsGridPageButton|3|False"
+
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "InvestigatorDashboard": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectQueue": "In From Licensing",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "LicensingCaseID|LicensingCaseID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "LicensingCaseIDFilter|DICT.LicensingCaseID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|2": "LicensingLegalName|LicensingLegalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "LicensingLegalNameFilter|DICT.LicensingLegalName|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|3": "LicensingDateAssigned|LicensingDateAssigned|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "LicensingDateAssignedFilter|DICT.LicensingDateAssigned|ApplicationsGrid|2|Date|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|4": "LicensingStatus|LicensingStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "LicensingStatusFilter|DICT.LicensingStatus|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|5": "LicensingAssignedSupervisor|LicensingAssignedSupervisor|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|5": "LicensingAssignedSupervisorFilter|DICT.LicensingAssignedSupervisor|ApplicationsGrid|4|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|6": "LicensingPriority|LicensingPriority|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|6": "LicensingPriorityFilter|DICT.LicensingPriority|ApplicationsGrid|5|String|0|ApplicationsGridPageButton|3|True"
+
+          }
+        }
+      ]
+    },
+
+    {
+      "testCaseID": "TC_LEAP_ENF_501_Confirm_Column_Filter_Enforcement_Supervisor_Dashboard_Arrest",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Enforcement",
+      "tags": [ "all", "Enforcement", "Confirm_Column_Filter", "Confirm_Column_Filter_Enforcement", "TC_LEAP_ENF_501_Confirm_Column_Filter_Enforcement_Supervisor_Dashboard_Arrest" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectQueue": "Arrest Of Licensee",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "ArrestDCJSID|ArrestDCJSID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "ArrestDCJSIDFilter|DICT.ArrestDCJSID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|2": "ArrestPrincipalName|ArrestPrincipalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "ArrestPrincipalNameFilter|DICT.ArrestPrincipalName|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|3": "ArrestDateOfArrest|ArrestDateOfArrest|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "ArrestDateOfArrestFilter|DICT.ArrestDateOfArrest|ApplicationsGrid|2|Date|0|ApplicationsGridPageButton|3|False"
+
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectQueue": "Arrest Of Licensee",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "ArrestDCJSID|ArrestDCJSID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "ArrestDCJSIDFilter|DICT.ArrestDCJSID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|2": "ArrestPrincipalName|ArrestPrincipalName|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "ArrestPrincipalNameFilter|DICT.ArrestPrincipalName|ApplicationsGrid|1|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|3": "ArrestDateOfArrest|ArrestDateOfArrest|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "ArrestDateOfArrestFilter|DICT.ArrestDateOfArrest|ApplicationsGrid|2|Date|0|ApplicationsGridPageButton|3|True"
+
+          }
+        }
+      ]
+    },
+
+    {
+      "testCaseID": "TC_LEAP_ENF_501_Confirm_Column_Filter_Enforcement_Supervisor_Dashboard_Meeting",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Enforcement",
+      "tags": [ "all", "Enforcement", "Confirm_Column_Filter", "Confirm_Column_Filter_Enforcement", "TC_LEAP_ENF_501_Confirm_Column_Filter_Enforcement_Supervisor_Dashboard_Meeting" ],
+      "developer": "Calvin",
+      "steps": [
+        {
+          "screen": "Home",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "HomePageTitle|Welcome to LEAP application"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_SAVELISTFIELD": "username|user|",
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectQueue": "Meeting/Training Assignments",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "MeetingAssignmentID|MeetingAssignmentID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "MeetingAssignmentIDFilter|DICT.MeetingAssignmentID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|2": "MeetingDateAssigned|MeetingDateAssigned|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "MeetingDateAssignedFilter|DICT.MeetingDateAssigned|ApplicationsGrid|1|Date|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|3": "MeetingStatus|MeetingStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "MeetingStatusFilter|DICT.MeetingStatus|ApplicationsGrid|2|String|0|ApplicationsGridPageButton|3|False",
+            "CUSTOMFIELD_SAVEFIELD|4": "MeetingAssignedSupervisor|MeetingAssignedSupervisor|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "MeetingAssignedSupervisorFilter|DICT.MeetingAssignedSupervisor|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|False"
+
+          }
+        },
+
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "InvestigatorDashboard": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "ENFORCEMENT": "click",
+            "SupervisorDashboard": "click"
+          }
+        },
+        {
+          "screen": "EnforcementSupervisorDashboardPage",
+          "formData": {
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "CUSTOMFIELD_WAIT": 3,
+            "SelectQueue": "Meeting/Training Assignments",
+            "CUSTOMFIELD_WAIT|2": 3,
+            "CUSTOMFIELD_SAVEFIELD|1": "MeetingAssignmentID|MeetingAssignmentID|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|1": "MeetingAssignmentIDFilter|DICT.MeetingAssignmentID|ApplicationsGrid|0|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|2": "MeetingDateAssigned|MeetingDateAssigned|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|2": "MeetingDateAssignedFilter|DICT.MeetingDateAssigned|ApplicationsGrid|1|Date|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|3": "MeetingStatus|MeetingStatus|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|3": "MeetingStatusFilter|DICT.MeetingStatus|ApplicationsGrid|2|String|0|ApplicationsGridPageButton|3|True",
+            "CUSTOMFIELD_SAVEFIELD|4": "MeetingAssignedSupervisor|MeetingAssignedSupervisor|",
+            "CUSTOMFIELD_CONFIRMCOLUMNFILTER|4": "MeetingAssignedSupervisorFilter|DICT.MeetingAssignedSupervisor|ApplicationsGrid|3|String|0|ApplicationsGridPageButton|3|True"
+          }
+        }
+
+      ]
+    }
+
+
+  ]
+}

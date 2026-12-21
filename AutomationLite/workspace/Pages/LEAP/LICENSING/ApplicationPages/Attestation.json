@@ -1,0 +1,52 @@
+{
+    "fields": {
+        "AttestationTab": {
+            "locator": "//span[normalize-space()='Attestation']",
+            "type": "button",
+            "index": "0"
+        },
+        "FeesAndBondTab": {
+            "locator": "//span[normalize-space()='Fees & Bond']",
+            "type": "button",
+            "index": "0"
+        },
+        "PreviewSubmitTab": {
+            "locator": "//span[normalize-space()='Preview/Submit']",
+            "type": "button",
+            "index": "0"
+        },
+        "IAgree": {
+            "locator": ".mdc-checkbox",
+            "type": "button",
+            "index": "0"
+        },
+        "IAgree2": {
+            "locator": "mat-checkbox[id='mat-checkbox-1']",
+            "type": "button"
+        },
+        "IAgree3": {
+            "locator": "mat-checkbox input[type='checkbox']",
+            "type": "button"
+        },
+        "FullName": {
+            "role": "textbox",
+            "type": "text",
+            "autoGen": "fullname"
+        },
+        "Save": {
+            "locator": "text=Save",
+            "type": "button",
+            "index": "0"
+        },
+        "Next": {
+            "locator": "text=Next",
+            "type": "button"
+        },
+        "LicenseVerificationTab": {
+            "locator": "//span[normalize-space()='License Verification']",
+            "type": "button",
+            "index": "0"
+        }
+
+    }
+}

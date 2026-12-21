@@ -1,0 +1,41 @@
+{
+  "titleLocator": ".page-header",
+  "titleContains": "Document Upload",
+  "errorLocators": [ "label.error" ],
+  "errorContains": [ "is required", "must be validated" ],
+  "fields": {
+    "deficiencyError": {
+      "locator": "select[id='docErrorSelectId']",
+      "type": "select",
+      "autoGen": "selectFirst"
+    },
+    "documentType": {
+      "locator": "select[id='extraDocumentSelectId']",
+      "type": "select",
+      "autoGen": "selectFirst"
+    },
+    "uploadButton": {
+      "locator": "button[alt='Click to upload file']",
+      "type": "sladocument",
+      "autoGen": "document",
+      "index": "0"
+    },
+    "requiredDocs": {
+      "locator": "button[id='Miscellaneous Document_AddButton']",
+      "type": "fileChooserDocument",
+      "autoGen": "document"
+    },
+    "correctionDocs": {
+      "locator": "button[id='documentType_File_AddButton']",
+      "type": "correctionDocument",
+      "autoGen": "document",
+      "index": "0"
+    },
+    "saveAndContinue": {
+      "locator": "id=saveAndContinueBtn",
+      "type": "button",
+      "autoGen": "click",
+      "focus": true
+    }
+  }
+}

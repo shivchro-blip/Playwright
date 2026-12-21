@@ -1,0 +1,27 @@
+{
+    "testCases": [
+      {
+        "testCaseID": "TC_PORTAL_027_MANUFACTURERNONBEVERAGEPRODUCTS3YR_INIT",
+        "system": "SLA",
+        "env": "dev",
+        "module": "Individual",
+        "tags": [ "all", "smoke", "TC_PORTAL_027_MANUFACTURERNONBEVERAGEPRODUCTS3YR_INIT" ],
+        "steps": [
+          {
+            "commonAction": "startApplicationNYBE",
+            "override": "NYBESearchApplications|searchBox|Non-Beverage Manufacturer\\'s Permit (Three Years)"
+          },
+          { "commonAction": "appInfoToRepresentativePage" },
+          { "screen": "personalQuestionairePage" },
+          { "screen": "licenseVerificationPage" },
+          { "screen": "applicantInfoQuestionsPage" },
+          { "screen": "applicationDetailsPage" },
+          { "screen": "addressBeingAppliedPage" },
+          { "commonAction": "appDocUpload" },
+          { "commonAction": "summaryToConfirmSubmission" },
+          { "commonAction": "saveAppIdFromDash" }
+
+        ]
+      }
+    ]
+}

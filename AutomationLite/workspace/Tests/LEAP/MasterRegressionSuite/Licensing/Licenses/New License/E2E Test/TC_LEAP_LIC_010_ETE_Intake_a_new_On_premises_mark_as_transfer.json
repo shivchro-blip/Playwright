@@ -1,0 +1,412 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_LEAP_LIC_010_ETE_Intake_a_new_On_premises_mark_as_transfer",
+      "system": "LEAP",
+      "env": "qa",
+      "module": "Licensing - E2E",
+      "tags": [ "all", "Parker", "TC_LEAP_LIC_010_ETE_Intake_a_new_On_premises_mark_as_transfer", "Licensing" ],
+      "developer": "Parker",
+      "steps": [
+        {
+          "testCase": "TC_LEAP_LIC_004_New_License_Approved"
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 3,
+            "NewApplication": "click",
+            "NewLicense": "click",
+            "TransferApplication": "click",
+            "CountyDropDown": "click",
+            "Albany": "click",
+            "TransferSearch": "DICT.LicenseID",
+            "TransferSearchbtn": "click",
+            "SelectToTransfer_QA": "click",
+            "TransferLicensePermitName": "click",
+            "TransferAircraftBeer": "click",
+            "PlusSign": "click",
+            "AssociateTempPermitNo": "click",
+            "ApplyForTempPermitYes": "click",
+            "TempPermitType": "click",
+            "TemporaryRetailButton": "click",
+            "AdditionalBarsNo": "click",
+            "ApplyForLiquidator": "click",
+            "Next": "click",
+            "CUSTOMFIELD_WAIT|": "5",
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID2|InitAppID2|",
+            "CUSTOMFIELD_SAVEFIELD|": "LiquidatorID|LiquidatorID|",
+            "CUSTOMFIELD_SAVEFIELD||": "TempRetailID|TempRetailID|",
+            "Continue": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "CUSTOMFIELD_WAIT": "5",
+            "ApplicantInfoTab": "click"
+          }
+        },
+        {
+          "screen": "ApplicationInformation",
+          "formData": {
+            "IndividualOrganization": "1",
+            "CorporateStructure": "1",
+            "FirstName": null,
+            "MiddleName": null,
+            "LastName": null,
+            "Suffix": "1",
+            "SSN": null,
+            "AddressLine1": null,
+            "SelectCountryRegion": null,
+            "SearchboxCountryRegion": null,
+            "SelectCountryRegionList": null,
+            "SelectStateProvince": null,
+            "SearchboxStateProvince": null,
+            "SelectStateProvinceList": null,
+            "City": null,
+            "Zip": null,
+            "ValidateAddress": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "PleaseConfirm|Please Confirm",
+            "SuggestedAddress": "click",
+            "ValidateContinue": "click",
+            "PhoneNumberType": "1",
+            "CountryCode": "1",
+            "ContactPhoneNumber": null,
+            "Extension": "123",
+            "Email": null,
+            "ConfirmEmail": null,
+            "BusinessWebsite": null,
+            "DBA": null,
+            "IsMailingAddressSame": "click",
+            "ValidateAddressBus": "click",
+            "CUSTOMFIELD_CONFIRMTEXT|1": "PleaseConfirm|Please Confirm",
+            "SuggestedAddressBus": "click",
+            "ValidateContinueBus": "click",
+            "PhoneNumberTypeBus": "1",
+            "CountryCodeBus": "1",
+            "ContactPhoneNumberBus": "5183900829",
+            "ExtensionBus": "123",
+            "Save": "click",
+            "Next": "click"
+          }
+        },
+        {
+          "screen": "PrincipalPage",
+          "formData": {
+            "FirstName": null,
+            "MiddleName": null,
+            "LastName": null,
+            "Suffix": "1",
+            "SSN": null,
+            "SSN|": "click",
+            "CUSTOMFIELD_KEYBOARD": "SSN|Tab",
+            "CUSTOMFIELD_KEYBOARD|": "SSN|Tab",
+            "CUSTOMFIELD_TYPEDATE": "-|7700",
+            "CUSTOMFIELD_KEYBOARD|8": "SSN|Enter",
+            "Search": "click",
+            "CUSTOMFIELD_WAIT": 1,
+            "Ok": "click",
+            "ConvictedOfCrime": "1",
+            "AddressLine1": null,
+            "AddressLine2": "Apt 3",
+            "City": null,
+            "Zip": null,
+            "SelectCounty": null,
+            "SearchboxCounty": null,
+            "SelectCountyList": null,
+            "ValidateAddress": "click",
+            "CUSTOMFIELD_CONFIRMTEXT": "PleaseConfirm|Please Confirm",
+            "SuggestedAddress": "click",
+            "ValidateContinue": "click",
+            "PhoneNumberType": "1",
+            "ContactPhoneNumber": null,
+            "Email": null,
+            "ConfirmEmail": null,
+            "PercentageOfOwnership": "99",
+            "FingerPrintReviewed": "click",
+            "PrincipalTitle": "1",
+            "NumberOfShares": "2",
+            "SignatureYes": "setchecked",
+            "AddPrincipal": "click",
+            "Save": "click",
+            "Next": "click"
+          }
+        },
+        {
+          "screen": "Representative",
+          "formData": {
+            "FeesAndBond": "click"
+          }
+        },
+        {
+          "screen": "FeesAndBond",
+          "override": "true",
+          "formData": {
+            "AddCheck": "click",
+            "AddCheck|": "click",
+            "AddCheck||": "click",
+            "CUSTOMFIELD_SAVEFIELD": "Fee1|FeeAmount|\\$(\\d+)",
+            "CUSTOMFIELD_SAVEFIELD|": "Fee2|FeeAmount2|\\$(\\d+)",
+            "CUSTOMFIELD_SAVEFIELD||": "Fee3|FeeAmount3|\\$(\\d+)",
+            "PaymentSource": "click",
+            "Lockbox": "click",
+            "CheckMoneyOrderNo": "556445",
+            "BatchNo": "123454",
+            "ItemNo": "12348794",
+            "SLAReceivedDate": "click",
+            "Today": "click",
+            "Amount": "DICT.Fee1",
+            "PaymentSourceRow2": "click",
+            "Lockbox|": "click",
+            "CheckMoneyOrderNoRow2": "5564454",
+            "BatchNoRow2": "1234544",
+            "ItemNoRow2": "123487944",
+            "SLAReceivedDateRow2": "click",
+            "Today|": "click",
+            "AmountRow2": "DICT.Fee2",
+            "PaymentSourceRow3": "click",
+            "Lockbox||": "click",
+            "CheckMoneyOrderNoRow3": "5564455",
+            "BatchNoRow3": "1234545",
+            "ItemNoRow3": "123487945",
+            "AmountRow3": "DICT.Fee3",
+            "SLAReceivedDateRow3": "click",
+            "Today||": "click",
+            "ApplyPayments": "click",
+            "DollarSign": "click",
+            "checkMoneyOrder": "click",
+            "PaymentOption": "click",
+            "PlusSign": "click",
+            "DollarSign2": "click",
+            "checkMoneyOrder2": "click",
+            "PaymentOption2": "click",
+            "PlusSign2": "click",
+            "DollarSign3": "click",
+            "checkMoneyOrder3": "click",
+            "PaymentOption3": "click",
+            "PlusSign3": "click",
+            "Save": "click",
+            "CUSTOMFIELD_WAITWHILELOADING": "SpinLoader",
+            "Next": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "PreviewSubmit": "click",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ClericalQueue": "click"
+          }
+        },
+        {
+          "screen": "ClericalQueue",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAIT": "5",
+            "IdFilter": "DICT.LiquidatorID",
+            "Edit": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "ApplicationDetails": "click"
+          }
+        },
+        {
+          "screen": "ApplicationDetails",
+          "formData": {
+            "DateOfSale": "click",
+            "Today": "click",
+            "FeesAndBond": "click"
+          }
+        },
+        {
+          "screen": "FeesAndBond",
+          "override": "true",
+          "formData": {
+            "WaivedFee": "click",
+            "Comments": "Test",
+            "PreviewSubmitTab": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "PreviewSubmit": "click",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerSupervisorQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerSupervisorPage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAIT": "5",
+            "IdFilterLeap": "DICT.TempRetailID",
+            "IdFilterClose": "click",
+            "AssignToExaminerLeap": "click"
+          }
+        },
+        {
+          "screen": "ApplicationAssignmentPage",
+          "formData": {
+            "SelectExaminer5": "click",
+            "Searchbox": "|DICT.username[2]|DICT.username[1]",
+            "SelectExaminerList": "click",
+            "AssignToExaminer": "click",
+            "SelectExaminerTempRetail": "click",
+            "Searchbox|": "|DICT.username[2]|DICT.username[1]",
+            "SelectExaminerList|": "click",
+            "AssignToExaminer|": "click",
+            "SelectExaminerLiquidator": "click",
+            "Searchbox||": "|DICT.username[2]|DICT.username[1]",
+            "SelectExaminerList||": "click",
+            "AssignToExaminer||": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Temp & Liq. Examiner Queue",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "IdFilter": "DICT.TempRetailID",
+            "EditTempRetailID": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Decision": "Approve",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_SAVEFIELD": "LicenseID|LicenseID|"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "ExaminerQueue": "click"
+          }
+        },
+        {
+          "screen": "ExaminerQueuePage",
+          "formData": {
+            "Queue": "Temp & Liq. Examiner Queue",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "IdFilter": "DICT.LiquidatorID",
+            "EditLiquidatorID": "click"
+          }
+        },
+        {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Decision": "Send to Licensing Board",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "DashboardNavigation",
+          "formData": {
+            "CUSTOMFIELD_WAIT": 5,
+            "LICENSING": "click",
+            "Dashboard": "hover",
+            "LbQueue": "click"
+          }
+        },
+        {
+          "screen": "lBQueuePage",
+          "formData": {
+            "LicensesOrPermits": "Permits",
+            "QueueType": "New Application",
+            "CUSTOMFIELD_WAITWHILELOADING": "TableLoaders",
+            "IdFilter": "DICT.LiquidatorID",
+            "Claim": "click",
+            "MyQueueIdFilter": "DICT.LiquidatorID",
+            "EditExaminer": "click"
+          }
+        },
+         {
+          "screen": "PreviewSubmit",
+          "formData": {
+            "Actions": "click"
+          }
+        },
+        {
+          "screen": "Actions",
+          "formData": {
+            "Decision": "Approved",
+            "Submit": "click",
+            "Yes": "click"
+          }
+        },
+        {
+          "screen": "LeapConfirmation",
+          "formData": {
+            "CUSTOMFIELD_SAVEFIELD": "LicenseID|LicenseID|"
+          }
+        }
+      ]
+    }
+  ]
+}

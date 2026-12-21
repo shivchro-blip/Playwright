@@ -1,0 +1,44 @@
+{
+  "fields": {
+    "CaseIDValidate": {
+      "locator": "label:text('Case ID')"
+    },
+    "License/PermitIDValidate": {
+      "locator": "label:text('License/Permit ID')"
+    },
+    "LegalNameValidate": {
+      "locator": "label:text('Legal Name')"
+    },
+    "ApplicationIDValidate": {
+      "locator": "label:text('Application ID')"
+    },
+    "SearchGridHeaderValidate": {
+      "locator": "app-counsel-case-search thead"
+    },
+    "ApplicationID": {
+      "locator": "input[formcontrolname='applicationId']",
+      "type": "text"
+    },
+    "Search": {
+      "locator": "button:text('Search')",
+      "type": "button",
+      "autoGen": "click"
+    },
+    "Recon": {
+      "locator": "span[title='Recon']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "DisapprovalHearing": {
+      "locator": "span[title='Disapproval Hearing']",
+      "type": "button",
+      "autoGen": "click",
+      "waitForNewTab": true
+    },
+    "TableLoaders": {
+      "locator": "span:has-text('Loading information')",
+      "type": "text"
+    }
+  }
+}
