@@ -189,8 +189,7 @@
       "autoGen": "click"
     },
     "AD_AlcoholPermit.ThreeYRQ1": {
-      "name": "*Purpose for which the",
-      "role": "textbox",
+      "locator": "input[name='AD_AlcoholPermit.ThreeYRQ1']",
       "type": "text",
       "autoGen": "word"
     },

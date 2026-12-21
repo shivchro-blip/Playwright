@@ -13,7 +13,7 @@
         },
         { "commonAction": "appInfoToRepresentativePage" },
         { "screen": "licenseVerificationPage" },
-        { "screen": "applicationDetailsPage" },
+        { "screen": "applicationDetailsPage", "formData": { "AD_AlcoholPermit.ThreeYRQ1": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" },
         { "commonAction": "saveAppIdFromDash" }
