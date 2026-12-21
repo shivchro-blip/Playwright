@@ -49,7 +49,7 @@ user's own role. The header shows the role and, on hover, the grants; `GET /api/
 
 ## Single sign-on (OpenID Connect)
 
-People can sign in with your identity provider (Entra ID, Okta, Google Workspace, Keycloak, Auth0, ...). Register
+People can sign in with your identity provider (Entra ID, Okta, Keycloak, Auth0, ...). Register
 AutoPlay there as a web application with the redirect URI `<public url>/login/sso/callback`, then set:
 
 | Setting | Meaning |
