@@ -15,7 +15,7 @@
           { "screen": "schedulePage", "formData": { "startTime": null, "endTime": null, "eventDate": null, "rainDate": null, "saveAndContinue": "click" } },
           { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "saveAndContinue": "click" } },
           { "screen": "addressBeingAppliedPage" },
-          { "screen": "eventInfoPage", "formData": { "eventOpenYes": null, "ticketsSold": null, "eventAdvertiseYes": null, "typeOfAd": null, "adWebsite": null, "howBeveragesAcquired": null, "saveAndContinue": "click" } },
+          { "screen": "eventInfoPage", "formData": { "eventOpenYes": null, "ticketsSold": null, "eventAdvertiseYes": null, "typeOfAd": null, "adWebsite": null, "numberOfCases": null, "howBeveragesAcquired": null, "saveAndContinue": "click" } },
           { "screen": "venuePage", "formData": { "venue.VenueQ1": null, "venue.VenueQ5": null, "liquirAuthlicensenum": null, "venue.VenueQ10": null, "venue.VenueQ11": null, "venue.VenueQ12_no": null, "Venue.VenueQ13": null, "saveAndContinue": "click" } },
           { "commonAction": "appDocUpload" },
           { "commonAction": "summaryToConfirmSubmission" },
