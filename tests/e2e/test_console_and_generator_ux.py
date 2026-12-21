@@ -49,6 +49,17 @@ def test_a_reopened_run_shows_its_whole_log_and_the_tools_find_filter_wrap_and_c
         expect(count).to_contain_text("2 of")
         find.fill("zz-not-in-the-log")
         expect(count).to_have_text("No matches")
+        find.fill("MissingElement")
+        matches_only = tools.get_by_role("button", name="Matches only")
+        matches_only.click()
+        expect(matches_only).to_have_attribute("aria-pressed", "true")
+        assert rows.count() > 0
+        assert rows.evaluate_all("els => els.every(el => el.textContent.toLowerCase().includes('missingelement'))")
+        find.press("Escape")
+        expect(find).to_have_value("")
+        expect(matches_only).to_have_attribute("aria-pressed", "false")
+        expect(matches_only).to_be_disabled()
+        expect(tools.get_by_role("button", name="Clear console search")).to_have_count(0)
         find.fill("")
 
         total = rows.count()
@@ -206,6 +217,20 @@ def test_the_generator_keeps_its_place_between_tabs_and_after_a_reload(workspace
         page.get_by_role("tab", name="Generator").click()
         expect(page.get_by_role("tab", name="Test cases")).to_have_attribute("aria-selected", "true")
         expect(page.locator("#tc-id")).to_have_value("TC-SMOKE-002-NotesAutoGen", timeout=15_000)
+        browser.close()
+
+
+def test_generator_search_empty_state_explains_filters(workspace: Path, tmp_path: Path):
+    with running_app(tmp_path) as url, sync_playwright() as p:
+        browser, page = open_app(p, url)
+        page.get_by_role("tab", name="Generator").click()
+        page.get_by_role("tab", name="Test cases").click()
+        search = page.get_by_label("Search tests")
+        search.fill("NoSuchTestCaseUniqueToken")
+        expect(page.get_by_text("No test cases match your search.")).to_be_visible()
+        search.fill("")
+        expect(page.get_by_text("No test cases match your search.")).to_have_count(0)
+        expect(page.get_by_text("TC-SMOKE-002").first).to_be_visible()
         browser.close()
 
 
