@@ -159,8 +159,7 @@ def test_the_lists_filter_by_folder_and_show_the_description(workspace: Path, tm
         expect(page.get_by_text("Fills the search box in AAA")).to_have_count(0)
         expect(page.locator("[title*='Fills the search box in AAA']")).to_have_count(1)
         expect(page.locator("[title*='Fills the search box in BBB']")).to_have_count(1)
-        expect(page.get_by_text("TC_AAA_1", exact=True)).to_have_count(2)  # the ID and its ID tag
-        expect(page.locator(".any-tag", has_text="TC_AAA_1")).to_have_count(1)
+        expect(page.get_by_text("TC_AAA_1", exact=True)).to_have_count(1)
         page.get_by_test_id("test-folder-filter").click()
         page.get_by_role("option", name="BBB (1)").click()
         expect(page.locator("[title*='Fills the search box in AAA']")).to_have_count(0)
@@ -187,7 +186,7 @@ def test_control_filters_by_folder_runs_only_that_folder_and_asks_before_a_big_r
         options = [o.inner_text() for o in page.locator(".q-menu .q-item").all()]
         assert "smoke" in options and "TC_AAA_1" in options
         page.keyboard.press("Escape")
-        expect(page.locator(".any-tags").filter(has_text="TC_AAA_1")).to_have_count(1)
+        expect(page.locator(".any-tags").filter(has_text="TC_AAA_1")).to_have_count(0)
         expect(page.get_by_test_id("run-formula")).to_contain_text("5")  # 2 smoke tests + the 3 of the folders
         page.get_by_test_id("run-button").click()
         confirm = page.get_by_test_id("run-confirm")

@@ -30,7 +30,7 @@ Preview of what will run: test case, tags, file and step count. **Selected only*
 
 **See a test case's steps.** Click a test case (or the step count at the end of its row) to open its steps in a popup: step number, what it is (a page, a common action, a reused test or an API request) and, for a page, the names of the fields it fills. The values are not shown. It reads the test case's file as it is now, so you do not need the Generator just to look. The checkbox in the row only ticks or unticks the test; it does not open the popup.
 
-When a test case has a description, it is shown under its ID. Every tag is shown, including one that repeats the test's own ID, and every tag is offered in the **Tags** picker, so a single test can be run by picking its ID tag.
+When a test case has a description, it is shown under its ID. A tag that only repeats a test's own ID is not shown in the table (it says nothing the ID does not), but every tag, ID tags included, is offered in the **Tags** picker, so a single test can be run by picking its ID tag.
 
 **Folder.** When the matching tests sit in two or more folders of the suite, a **Folder** filter above the table narrows the run to one folder (each folder shows how many tests it has). Only the tests of that folder are run, and the counts, the Run button and the run itself follow the filter. It goes back to all folders when you change system or tags.
 
