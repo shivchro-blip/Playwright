@@ -22,7 +22,7 @@ FIELD_TYPES = [
 PAGE_KEYS = ["path", "fullpath", "titleLocator", "titleContains", "errorLocators", "errorContains"]
 # Common per-field keys shown as columns; anything else is kept and editable as JSON
 FIELD_KEYS = ["type", "locator", "role", "name", "index", "autoGen", "contains", "placeholder", "label",
-              "text", "tableId", "waitForNewTab", "focus", "within"]
+              "text", "tableId", "waitForNewTab", "focus", "within", "all"]
 
 _CUSTOM_RE = re.compile(r"['\"](CUSTOMFIELD_[A-Z_]+)['\"]")
 
