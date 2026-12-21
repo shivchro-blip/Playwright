@@ -152,7 +152,7 @@ def readiness(svc, config, also=()):
         warnings.extend(f"{tid}: {issue}" for issue in svc.tests.validate(config.system, tc).errors)
     envs = list(dict.fromkeys([config.env, *also]))
     for env in envs:
-        status = svc.credential_status(config.system, env)
+        status = svc.credential_status(config.system, env, [base for base, _ in ids.values()])
         if status is None:
             warnings.append(f"{env}: environment unavailable.")
         elif any(not item["set"] for item in status):

@@ -158,7 +158,7 @@ class Scheduler:
         self.store, self.runs, self.catalog, self.notifier, self.clock = store, runs, catalog, notifier, clock
         self.errors: dict[str, str] = {}  # schedule id -> why its last start failed
         # (system, env, use the secret store) -> login values to run with; set by the app when a store is set up
-        self.credentials_for: Callable[[str, str, bool], dict[str, str]] | None = None
+        self.credentials_for: Callable[[str, str, bool, list[str]], dict[str, str]] | None = None
         self._fired: dict[str, str] = {}  # schedule id -> minute it last fired ("YYYY-MM-DDTHH:MM")
         self._lock = threading.Lock()
         self._stop = threading.Event()
@@ -226,7 +226,8 @@ class Scheduler:
             credentials = None
             if self.credentials_for:
                 try:
-                    credentials = self.credentials_for(schedule.system, schedule.env, not schedule.runner)
+                    credentials = self.credentials_for(schedule.system, schedule.env, not schedule.runner,
+                                                       [t.test_id for t in selected])
                 except Exception:  # a secret store that is down must not stop the schedule from trying
                     logger.warning("Schedule %s: could not fetch login values", schedule.name, exc_info=True)
             extra = {"credentials": credentials} if credentials else {}

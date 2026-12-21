@@ -18,7 +18,7 @@
 
 **Accessibility scan** checks the page after every screen step for basic problems a tester can raise: images without alt text, form fields, buttons and links without a name, a missing page title or language, duplicate ids, positive tabindex, empty or skipped headings, and focusable elements inside `aria-hidden`. Each finding is logged as `[a11y] <screen>: ...` and attached to the test as *Accessibility: <screen>* (JSON, under the test's details); one is reported once per page however many steps stay on it. It never fails a test and does not check colour contrast, so it is a quick screen, not a full audit.
 
-**Login credentials** lists the env var names the selected system/environment needs and whether each is set in `.env`. Values are never shown.
+**Login credentials** lists the env var names the selected system/environment needs and whether each is set in `.env`. When a checked test calls a test of another system (a portal test that has an application approved in LEAP, for example), that system's names are listed too. Values are never shown.
 
 A variable that is **not** set in `.env` or the environment gets a box: type the value there and it is used for the next runs of this page session only. Values from `.env` always win, so the box is a fallback. Typed values are held in memory, never written to disk or to `.env`, masked in the console and test messages, and not sent to AI assist. A re-run of the same run reuses them, and so do runs started from the Generator and from **Plan**; scheduled runs, journeys, monitors and change-impact runs do not (they use `.env` only), and they are gone when the app restarts.
 

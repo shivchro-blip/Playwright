@@ -253,7 +253,8 @@ def start_run(req: RunRequest, user=require("run", scoped=True)) -> dict:
     unknown = [e for e in req.also_envs if e not in known]
     if unknown:
         raise HTTPException(400, f"Unknown environment for {req.system}: {', '.join(unknown)}")
-    credentials, _, _ = svc.prepare_credentials(req.system, [req.env, *req.also_envs], use_vault=not req.runner)
+    credentials, _, _ = svc.prepare_credentials(req.system, [req.env, *req.also_envs], use_vault=not req.runner,
+                                                test_ids=req.test_ids or [t.test_id for t in selected])
     try:
         runs = svc.runs.start_compared(RunConfig(**req.model_dump(exclude={"also_envs"})), req.also_envs,
                                        expected=len(selected) * max(len(req.browsers), 1), credentials=credentials)

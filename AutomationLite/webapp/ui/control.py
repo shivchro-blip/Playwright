@@ -295,7 +295,7 @@ class ControlPanel:
 
     @ui.refreshable_method
     def credentials(self) -> None:
-        status = self.svc.credential_status(self.system_select.value, self.env_select.value)
+        status = self.svc.credential_status(self.system_select.value, self.env_select.value, self._selected_ids())
         with ui.element("div").classes("any-cred"):
             with ui.element("div").classes("any-cred-tile"):
                 ui.icon(icon("key-round")).props('aria-hidden="true"')
@@ -685,6 +685,12 @@ class ControlPanel:
         matched = [t for t in self._tag_matched() if in_folder(folder_of(t.file), self.folder)]
         return matched, [t for t in matched if t.test_id not in self.excluded]
 
+    def _selected_ids(self) -> list[str]:
+        """The checked tests, for the logins they need: none while the tab is still being built."""
+        if not hasattr(self, "tags_select"):
+            return []
+        return [t.test_id for t in self._selection()[1]]
+
     def _set_folder(self, folder: str) -> None:
         self.folder = folder or ALL_FOLDERS
         self.tests_view.refresh()
@@ -723,6 +729,7 @@ class ControlPanel:
         self.f_runs.text = str(self.planned_runs)
         self.f_runs_word.text = " " + plural(self.planned_runs, "run")
         self.run_badge.text = str(self.planned_runs)
+        self.credentials.refresh()  # the checked tests decide which logins are asked for
         if hasattr(self, "cancel_button"):  # the run card is built after the tests card
             self._update_buttons(self._run())
 
@@ -887,20 +894,22 @@ class ControlPanel:
                 groups=sorted({folder_of(t.file) or "(top level)" for t in selected}),
                 runs_so_far=self.svc.runs.list()[:60], test_ids=[t.test_id for t in selected]):
             return
-        status = self.svc.credential_status(self.system_select.value, self.env_select.value)
+        test_ids_run = [t.test_id for t in selected]
+        status = self.svc.credential_status(self.system_select.value, self.env_select.value, test_ids_run)
         if status is None:
             ui.notify("No login entry in systemData.json for this system/environment.", type="negative")
             return
         also = list(self.compare_select.value or [])
         for other in also:  # the same logins may differ per environment: check each one
-            other_status = self.svc.credential_status(self.system_select.value, other)
+            other_status = self.svc.credential_status(self.system_select.value, other, test_ids_run)
             if other_status is None:
                 ui.notify(f"No login entry in systemData.json for {other}.", type="negative")
                 return
             status = [*status, *(c for c in other_status if c["key"] not in {x["key"] for x in status})]
         typed, missing, vault_errors = await nrun.io_bound(
             self.svc.prepare_credentials, self.system_select.value, [self.env_select.value, *also], self.entered,
-            not (self.runner_select.value or ""))  # a remote runner uses its own secret store
+            not (self.runner_select.value or ""),  # a remote runner uses its own secret store
+            test_ids_run)
         if workbench.request(self) != original or list(self.compare_select.value or []) != original_envs:
             ui.notify("Selection changed during setup. Review and start again.", type="warning")
             return

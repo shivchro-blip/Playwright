@@ -23,7 +23,7 @@ class FakeServices(SimpleNamespace):
         self.started.append(config)
         return SimpleNamespace(id="r1", config=config)
 
-    def prepare_credentials(self, system, envs, typed=None, use_vault=True):
+    def prepare_credentials(self, system, envs, typed=None, use_vault=True, test_ids=None):
         self.typed.append(dict(typed or {}))
         return dict(typed or {}), [], {}
 

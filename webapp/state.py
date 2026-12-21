@@ -30,6 +30,7 @@ from webapp.services.releases import ReleaseService, ReleaseStore
 from webapp.services.heals import HealService
 from webapp.services.quarantine_service import QuarantineService
 from webapp.services.runners import RunnerStore
+from webapp.services.linked_logins import linked_logins
 from webapp.services.vault import Vault, missing_credentials
 from webapp.services.schedules import Scheduler, ScheduleStore
 from webapp.services.system_data import SystemDataService
@@ -118,17 +119,19 @@ class Services:
                     "listens on this machine only (AUTOPLAY_HOST=127.0.0.1).")
         return ""
 
-    def credential_status(self, system: str | None, env: str | None) -> list[dict] | None:
+    def credential_status(self, system: str | None, env: str | None, test_ids=None) -> list[dict] | None:
         """Which credential env vars a system/env needs and whether each is set. Never returns values.
-        None = no systemData entry; [] = entry needs no credentials (e.g. public site)."""
+        None = no systemData entry; [] = entry needs no credentials (e.g. public site).
+        With test_ids, also those of the other systems these tests sign in to."""
         login = self.systems.login(system, env)
         if not login:
             return None
-        status = []
-        for key in (login.username_env, login.password_env):
-            if key:
-                status.append({"key": key, "set": bool(os.environ.get(key)) or self.env.is_set(key)})
-        return status
+        logins = [login]
+        if test_ids:
+            others = linked_logins(self.settings.workspace, self.systems, login.system, login.env, test_ids)
+            logins += [found for found in (self.systems.login(*other) for other in others) if found]
+        keys = dict.fromkeys(key for entry in logins for key in (entry.username_env, entry.password_env) if key)
+        return [{"key": key, "set": bool(os.environ.get(key)) or self.env.is_set(key)} for key in keys]
 
     def start_journey(self, journey_id: str, env: str, browsers: list[str] | None = None):
         """Run every test case of a journey on one environment, with the saved browser options from .env."""
@@ -185,7 +188,8 @@ class Services:
         options.update(extra_options or {})
         browsers = browsers or [b.strip() for b in defaults.get("browsers", "").split(",") if b.strip()] \
             or ["chromium"]
-        credentials, _, vault_errors = self.prepare_credentials(system, [env], typed_credentials)
+        credentials, _, vault_errors = self.prepare_credentials(system, [env], typed_credentials,
+                                                                test_ids=test_ids)
         run = self.runs.start(RunConfig(system=system, env=env, tags=tags, browsers=browsers,
                                         options=options, test_ids=test_ids),
                               expected=len(test_ids) * len(browsers), trigger=trigger, credentials=credentials)
@@ -196,12 +200,12 @@ class Services:
         return saved[:1] or ["chromium"]
 
     def prepare_credentials(self, system: str | None, envs: list[str | None], typed: dict[str, str] | None = None,
-                            use_vault: bool = True) -> tuple[dict[str, str], list[str], dict[str, str]]:
+                            use_vault: bool = True, test_ids=None) -> tuple[dict[str, str], list[str], dict[str, str]]:
         """Login values beyond env/.env: (values, still missing, vault errors). Typed values win; nothing is saved."""
         typed = typed or {}
         status: list[dict] = []
         for env in envs:
-            status += [c for c in self.credential_status(system, env) or [] if c["key"] not in
+            status += [c for c in self.credential_status(system, env, test_ids) or [] if c["key"] not in
                        {x["key"] for x in status}]
         wanted = [c["key"] for c in status if not c["set"]]
         values = {k: typed[k] for k in wanted if typed.get(k)}
@@ -298,8 +302,8 @@ def services() -> Services:
         lambda m: svc.start_journeys(m.system, m.journeys, m.env, svc.monitor_browsers(), trigger=f"monitor:{m.id}"))
     svc.impact = ImpactService(s.workspace, journeys,
                                lambda system, ids, env, trigger: svc.start_tests(system, ids, env, trigger))
-    svc.scheduler.credentials_for = lambda system, env, vault: svc.prepare_credentials(
-        system, [env], use_vault=vault)[0]
+    svc.scheduler.credentials_for = lambda system, env, vault, test_ids: svc.prepare_credentials(
+        system, [env], use_vault=vault, test_ids=test_ids)[0]
     json_files.WRITE_LISTENERS.append(workspace_writes(runs.bus, s.workspace))
     svc.automations = automation_engine(svc)
     runs.bus.subscribe(svc.automations.on_event, ["run", "monitor", "deploy"])
