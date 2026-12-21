@@ -112,7 +112,7 @@ Report status: `""`, `generating`, `ready`, `unavailable`, `failed`.
 
 ## Verification record
 
-Environment: NiceGUI 3.18 / FastAPI 0.162 / Playwright 1.64.1, headless Chromium. Runs used a temporary **LOCAL** system: a scratch workspace with a local HTTP page and 4 test cases. It is not committed. google.com is not reachable from the build environment, so a real GOOGLE/dev run could only fail on network access.
+Environment: NiceGUI 3.18 / FastAPI 0.162 / Playwright 1.64.1, headless Chromium. Runs used a temporary **LOCAL** system: a scratch workspace with a local HTTP page and 4 test cases. It is not committed. Public sites are not reachable from the build environment, so a run against a real system could only fail on network access.
 
 **Checks**
 
