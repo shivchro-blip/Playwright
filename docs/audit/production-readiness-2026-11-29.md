@@ -57,7 +57,7 @@ The project-workspace items (DATA-01..03) are out of scope by the owner's decisi
 |---|---|---|---|---|
 | DATA-01 | High | Repo workspace | `workspace/Tests/com/commonActions.json` is `{}` but the project's tests call 6 common actions 552 times (`Save and continue` 363, `Next` 90, `Validate address` 68, `Submit application` 22, `Proceed to payment` 5, `Proceed` 4). From a clean checkout every project test fails at its first common action. | Commit your real `commonActions.json` (or keep the project suite out of the repo). `python tools/check_pom.py workspace/Pages/<SYSTEM> workspace/Tests/<SYSTEM>/MasterRegressionSuite --strict` now fails until it is there. |
 | DATA-02 | High | Repo workspace | autoGen rule `employerRegNum` (used by a project POM field, filled with null in one of the project's tests) is not in the committed `rand_gen_rules.json` → `Unknown autoGen rule`. | Commit the rule from your local file. |
-| DATA-03 | High | Repo workspace | `Data/systemData.json` has only `GOOGLE`; the project's runs stop with "Missing login data for system '<SYSTEM>'". | Commit the project's entry (URLs only; credentials stay in `.env`/vault). |
+| DATA-03 | High | Repo workspace | `Data/systemData.json` has no entry for the project's system; the project's runs stop with "Missing login data for system '<SYSTEM>'". | Commit the project's entry (URLs only; credentials stay in `.env`/vault). |
 | PROC-01 | High | Process | #75–#77 were merged with failing required-looking checks. | Branch protection on `main`: require Lint, Tests (3 jobs), Dependency audit. |
 
 ### Fixed in the follow-up change set
