@@ -59,6 +59,10 @@ Put `{value}` in a field's locator and the test supplies the option, so the page
 
 The value is put into the locator (quotes are escaped) and the field is clicked. `ENV.NAME` and `DICT.key` work as the value. A `{value}` field with no value fails with a message naming it; when a page runs without form data at all, such fields are skipped.
 
+## Number fields
+
+A field of type `number` types its value into the box (`ENV.NAME` and `DICT.key` work). When the locator finds a component that wraps its box, such as a `kendo-numerictextbox`, the value goes into the input inside it. With no value (`null` and no `autoGen`) the box is left as the page shows it, so a value already filled in is kept.
+
 ## Date pickers
 
 A field of type `datepicker` picks a date in a Material UI calendar popup: it opens the calendar from the button next to the input (or from `"picker": "<locator>"` on the field), pages to the month and clicks the day.

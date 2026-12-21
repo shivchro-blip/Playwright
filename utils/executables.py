@@ -306,6 +306,26 @@ async def dropdownAction(page, dictionaryContext, element, action, target):
         await addFail(f"Dropdown action failed for element {element}: {e}")
 
 
+async def typeNumberAction(page, dictionaryContext, element, action, target):
+    """A "type": "number" field. With no value (null and no autoGen) the box is left as it is, so a value the page
+    already shows is kept. A component that wraps its box (a kendo-numerictextbox) is typed into through the input
+    inside it."""
+    value = action.get("value")
+    if value is None or not str(value).strip():
+        logger.info(f"'{target}' has no value in the test: left as it is")
+        return
+    box = element
+    try:
+        tag = await element.evaluate("e => e.tagName.toLowerCase()")
+        if tag not in ("input", "textarea"):
+            box = element.locator("input").first
+    except Exception as e:
+        await attach_allure_failure_details(page, action=action, name="Number Action Failure")
+        await addFail(f"Number action failed for element {element}: {e}")
+        return
+    await fillAction(page, dictionaryContext, box, {**action, "value": str(value)}, target)
+
+
 async def numberAction(page, element, value):
     try:
         await element.press(value)

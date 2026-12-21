@@ -44,8 +44,13 @@
       "type": "select",
       "autoGen": "state"
     },
+    "zip": {
+      "locator": "input[name='Representative.address.addressWrapper.zip']",
+      "type": "text",
+      "autoGen": "zipcode"
+    },
     "county": {
-      "label": "County",
+      "locator": "select[name='Representative.address.addressWrapper.county']",
       "type": "select",
       "autoGen": "county"
     },
@@ -69,6 +74,11 @@
       "type": "text",
       "autoGen": "email"
     },
+    "phoneType": {
+      "locator": "select[name='Representative.communication.phones[0].phoneType']",
+      "type": "select",
+      "autoGen": "phoneType"
+    },
     "phoneCountryCode": {
       "locator": "input[name='Representative.communication.phones[0].countryCode']",
       "type": "text",
@@ -88,7 +98,7 @@
       "type": "select"
     },
     "OtherDescription": {
-      "locator": "#app > main > div > div > form > div > div.row > div > div.card.pt-3 > div:nth-child(9) > div > div > div > div > div > textarea",
+      "locator": "textarea[name='Representative.otherDescription']",
       "type": "text",
       "autoGen": "name"
     },
