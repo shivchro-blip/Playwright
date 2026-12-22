@@ -87,8 +87,7 @@
     "useSelectedAddress": {
       "locator": "text=Use Selected Address",
       "type": "button",
-      "autoGen": "click",
-      "focus": true
+      "autoGen": "click"
     },
     "employmentFrom": {
       "locator": "input[name='Personal_Questionnaire.principalInfo[0].employmentHistory.items[0].from']",
@@ -158,8 +157,7 @@
     "empuseSelectedAddress": {
       "locator": "text=Use Selected Address",
       "type": "button",
-      "autoGen": "click",
-      "focus": true
+      "autoGen": "click"
     },
     "typeOfBusiness": {
       "locator": "input[name='Personal_Questionnaire.principalInfo[0].employmentHistory.items[0].typeOfBusiness']",
@@ -304,8 +302,7 @@
     "useSelectedAddress2": {
       "locator": "text=Use Selected Address",
       "type": "button",
-      "autoGen": "click",
-      "focus": true
+      "autoGen": "click"
     },
     "employmentFrom2": {
       "locator": "input[name='Personal_Questionnaire.principalInfo[1].employmentHistory.items[0].from']",
@@ -375,8 +372,7 @@
     "empuseSelectedAddress2": {
       "locator": "text=Use Selected Address",
       "type": "button",
-      "autoGen": "click",
-      "focus": true
+      "autoGen": "click"
     },
     "typeOfBusiness2": {
       "locator": "input[name='Personal_Questionnaire.principalInfo[1].employmentHistory.items[0].typeOfBusiness']",
@@ -521,8 +517,7 @@
     "useSelectedAddress3": {
       "locator": "text=Use Selected Address",
       "type": "button",
-      "autoGen": "click",
-      "focus": true
+      "autoGen": "click"
     },
     "employmentFrom3": {
       "locator": "input[name='Personal_Questionnaire.principalInfo[2].employmentHistory.items[0].from']",
@@ -592,8 +587,7 @@
     "empuseSelectedAddress3": {
       "locator": "text=Use Selected Address",
       "type": "button",
-      "autoGen": "click",
-      "focus": true
+      "autoGen": "click"
     },
     "typeOfBusiness3": {
       "locator": "input[name='Personal_Questionnaire.principalInfo[2].employmentHistory.items[0].typeOfBusiness']",

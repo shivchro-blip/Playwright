@@ -12,7 +12,7 @@
             "override": "NYBESearchApplications|searchBox|Hospital Permit"
           },
           { "commonAction": "appInfoToRepresentativePage" },
-          { "screen": "applicantInfoQuestionsPage" },
+          { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "saveAndContinue": "click" } },
           { "commonAction": "appDocUpload" },
           { "commonAction": "summaryToConfirmSubmission" },
           { "commonAction": "saveAppIdFromDash" }
