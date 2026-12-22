@@ -14,6 +14,8 @@ Checks (exit code 1 if any ERROR):
   ERROR  description empty or cut off (ends with "and", "complete", "...", ",")
   WARN   a test step calls a common action that <workspace>/Tests/com does not define
   WARN   a POM field's autoGen rule is not in <workspace>/Data/rand_gen_rules.json (or is not "name" / "name(...)")
+  WARN   two fields of a POM find the same element but generate different values (autoGen): the later one overwrites
+         the earlier when a step fills the whole page
   INFO   POMs that no test uses
 
 Usage:
@@ -158,6 +160,33 @@ def autogen_problems(pages_dir, rules):
     return out
 
 
+LOOKUP_KEYS = ("locator", "role", "name", "nested", "label", "text", "placeholder", "contains", "index", "within")
+
+
+def same_element_problems(pages_dir):
+    """One line per set of POM fields that are looked up the same way but whose autoGen rules differ."""
+    out = []
+    for dirpath, _, filenames in os.walk(pages_dir):
+        for fn in sorted(filenames):
+            if not fn.endswith(".json"):
+                continue
+            try:
+                fields = load(os.path.join(dirpath, fn)).get("fields") or {}
+                found = defaultdict(list)
+                for name, cfg in fields.items():
+                    lookup = {k: cfg[k] for k in LOOKUP_KEYS if cfg.get(k) not in (None, "")}
+                    if set(lookup) - {"index", "within"} and cfg.get("autoGen"):
+                        found[json.dumps(lookup, sort_keys=True)].append((name, str(cfg["autoGen"])))
+            except (OSError, ValueError, AttributeError):
+                continue  # reported as an invalid POM
+            rel = os.path.relpath(os.path.join(dirpath, fn), pages_dir).replace(os.sep, "/")
+            for same in found.values():
+                if len({rule for _, rule in same}) > 1:
+                    listed = ", ".join(f"'{name}' ({rule})" for name, rule in same)
+                    out.append(f"{rel}: fields {listed} find the same element but generate different values")
+    return out
+
+
 def fullpath_problems(pages_dir):
     """One line per POM whose "fullpath" is not an absolute URL: page.goto() fails on it ("invalid URL")."""
     out = []
@@ -227,6 +256,7 @@ def main(argv):
                         errors.append(f"{fn}: screen '{screen}' has no field '{field}'")
     if rules is not None:
         warnings += autogen_problems(pages_dir, rules)
+    warnings += same_element_problems(pages_dir)
     for e in sorted(set(errors)):
         print("ERROR ", e)
     for w in sorted(set(warnings)):
