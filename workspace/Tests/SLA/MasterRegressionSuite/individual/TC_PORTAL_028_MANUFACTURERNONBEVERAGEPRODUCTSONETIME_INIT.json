@@ -9,7 +9,7 @@
       "steps": [
         {
           "commonAction": "startApplicationNYBE",
-          "override": "NYBESearchApplications|searchBox|Non-Beverage Manufacturer\\'s Permit (One Time)"
+          "override": "NYBESearchApplications|searchBox|Non-Beverage Manufacturer's Permit (One Time)"
         },
         { "commonAction": "appInfoToRepresentativePage" },
         { "screen": "licenseVerificationPage" },

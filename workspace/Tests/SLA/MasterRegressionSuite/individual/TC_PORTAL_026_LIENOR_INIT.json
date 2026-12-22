@@ -9,7 +9,7 @@
       "steps": [
         {
           "commonAction": "startApplicationNYBE",
-          "override": "NYBESearchApplications|searchBox|Lienor\\'s Permit"
+          "override": "NYBESearchApplications|searchBox|Lienor's Permit"
         },
         { "commonAction": "appInfoToRepresentativePage" },
         { "screen": "applicantInfoQuestionsPage" },

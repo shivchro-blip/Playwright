@@ -9,7 +9,7 @@
         "steps": [
           {
             "commonAction": "startApplicationNYBE",
-            "override": "NYBESearchApplications|searchBox|Broker\\'s Permit (3 Years)"
+            "override": "NYBESearchApplications|searchBox|Broker's Permit (3 Years)"
           },
           { "commonAction": "appInfoToRepresentativePage" },
           { "screen": "applicantInfoQuestionsPage" },

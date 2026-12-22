@@ -51,6 +51,7 @@
         {
           "screen": "NYBEPermitPage",
           "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "permitTitle|DICT.licenseType",
             "applyOnline": "click",
             "proceed": "click"
           }
@@ -94,6 +95,7 @@
         {
           "screen": "NYBEPermitPage",
           "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "permitTitle|DICT.licenseType",
             "applyOnlineHeader": "click"
           }
         },
@@ -136,6 +138,7 @@
         {
           "screen": "NYBEPermitPage",
           "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "permitTitle|DICT.licenseType",
             "applyOnline": "click",
             "proceed": "click"
           }
