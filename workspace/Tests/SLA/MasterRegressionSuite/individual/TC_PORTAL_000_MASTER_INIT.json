@@ -220,7 +220,7 @@
         { "screen": "addressBeingAppliedPage" },
         { "screen": "venuePage" },
         { "commonAction": "appDocUpload" },
-        { "commonAction": "summaryToConfirmSubmission" }
+        { "commonAction": "summaryToConfirmWithNoPayment" }
       ]
     },
     {
