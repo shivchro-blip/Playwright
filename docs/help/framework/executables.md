@@ -237,6 +237,13 @@ When no regex is used, the executor applies some system-specific cleanup:
 
 ---
 
+## `save` with `"required": true` (from `CUSTOMFIELD_SAVEREQUIRED`)
+
+- reads the field until the regex matches, for up to 30 seconds
+- fails the test with the field's actual text when it never does; nothing is saved
+
+---
+
 ## `confirmtext` (executed by `confirmTextAction`)
 
 **Purpose:** Assert element contains a text value (supports `DICT.*` token).
