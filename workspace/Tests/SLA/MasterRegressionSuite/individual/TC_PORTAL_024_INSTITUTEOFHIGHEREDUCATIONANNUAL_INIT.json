@@ -12,7 +12,7 @@
           "override": "NYBESearchApplications|searchBox|Institution of Higher Education (Annual)"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "applicationDetailsPage" },
+        { "screen": "applicationDetailsPage", "formData": { "alcoholic_beverages_stored": null, "AD_Higher_Ed_One_Time.InstructorBlock[0].HigherEdANameInstruc": null, "AD_Higher_Ed_One_Time.InstructorBlock[0].HigherEdACourseName": null, "AD_Higher_Ed_Annual.HigherEdAQ3": null, "AD_Higher_Ed_Annual.HigherEdAQ4": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" },
         { "commonAction": "saveAppIdFromDash" }
