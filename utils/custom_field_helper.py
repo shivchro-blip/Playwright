@@ -38,6 +38,8 @@ async def customFieldHandler(dictionaryContext, pomFields, field_name, field_val
         return await customField_KeyboardTypeDate_CreateAction(field_value)
     if field_name == 'CUSTOMFIELD_SAVEFIELD':
         return await customField_SaveField_CreateAction(pomFields, field_value)
+    elif field_name == 'CUSTOMFIELD_SAVEREQUIRED':
+        return await customField_SaveRequired_CreateAction(pomFields, field_value)
     elif field_name == 'CUSTOMFIELD_SAVELOCATOR':
         return await customField_SaveLocator_CreateAction(pomFields, field_value)
     elif field_name == 'CUSTOMFIELD_FILLFIELD':
@@ -131,6 +133,15 @@ async def customField_SaveField_CreateAction(pomFields, field_value):
         "regex": regex
     }
     return action
+
+async def customField_SaveRequired_CreateAction(pomFields, field_value):
+    """SAVEFIELD for a value the test cannot go on without: the field is read until the regex matches, and the
+    step fails when it never does."""
+    parts = field_value.split('|', 2)
+    if len(parts) < 3 or not parts[2] or re.compile(parts[2]).groups < 1:
+        raise ValueError("CUSTOMFIELD_SAVEREQUIRED takes variable|field|regex, with a (group) for the value to "
+                         f"save, got {field_value!r}")
+    return {**await customField_SaveField_CreateAction(pomFields, field_value), "required": True}
 
 async def customField_SaveCount_CreateAction(pomFields, field_value):
     variableName, screenFieldName = field_value.split('|')[:2]

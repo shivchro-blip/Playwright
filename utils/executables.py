@@ -473,8 +473,41 @@ async def fillFromDictionaryAction(page, dictionaryContext, action,element,targe
         await attach_allure_failure_details(page, action=action, name="Fill From Dictionary Action Failure")
         await addFail(f"FillFromDictionary action failed for field {fieldName}: {e}")
 
+SAVE_REQUIRED_SECONDS = 30  # how long a required value may take to show (CUSTOMFIELD_SAVEREQUIRED)
+
+
+async def _save_required(page, dictionaryContext, action, element):
+    """Read the field until the regex finds the value, then save it. Nothing is clicked or reloaded. When it never
+    does, the test fails here: nothing is saved, so an earlier value cannot stand in for this one."""
+    variable, regex = action.get("value"), action.get("regex")
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + SAVE_REQUIRED_SECONDS
+    shown = None  # what the field last held
+    while True:
+        try:
+            left = max(deadline - loop.time(), 0.1)
+            shown = str(await asyncio.wait_for(ActionHelper.extract_value(element), left))
+        except Exception as e:  # not there yet, or redrawn while being read
+            logger.info(f"saveAction: could not read '{action.get('field')}': {e!r}")
+        match = re.search(regex, shown) if shown is not None else None
+        if match and match.group(1):
+            dictionaryContext.set(variable, match.group(1))
+            logger.info(f"Extracted and saved '{match.group(1)}' to '{variable}'")
+            return
+        if loop.time() >= deadline:
+            break
+        await asyncio.sleep(0.25)
+    actual = "the field could not be read" if shown is None else repr(shown[:200])
+    await attach_allure_failure_details(page, action=action, name="Required Value Missing")
+    await addFail(f"Required value '{variable}' was not found in '{action.get('field')}' within "
+                  f"{SAVE_REQUIRED_SECONDS}s. Expected a match for {regex!r}; actual: {actual}")
+
+
 async def saveAction(page, dictionaryContext, action,element, locator = None):
     logger.info(f"saveAction: - action: {action} \n- element: {element} \n- locator: {locator}")
+    if action.get("required"):
+        await _save_required(page, dictionaryContext, action, element)
+        return
     try:
         saveValue = await ActionHelper.extract_value(element)
         logger.info(f"saveValue: {saveValue}")

@@ -183,6 +183,23 @@ At execution time, each `contains` value can be a `DICT.*` token (resolved by th
 
 ---
 
+## `CUSTOMFIELD_SAVEREQUIRED`
+
+**Purpose:** Save a value the test cannot go on without, such as an application ID. `CUSTOMFIELD_SAVEFIELD` reads the field once and only warns when its regex finds nothing; this reads the field again and again until the regex matches, and fails the test after 30 seconds if it never does. Nothing is clicked or reloaded meanwhile.
+
+### `field_value` format
+```
+<variable>|<pomFieldName>|<regex>
+```
+
+The regex is required and needs a `(group)`: the text in the first group is what is saved. It may contain `|`.
+
+```json
+"CUSTOMFIELD_SAVEREQUIRED": "ApplicationID|saveApplicationID|:\\s*([A-Z]{2}-\\d{2}-\\d{6}-[A-Z])"
+```
+
+---
+
 ## `CUSTOMFIELD_CONFIRMTEXT`
 
 **Purpose:** Assert that an element contains the expected text (supports `DICT.*`). For a text box, or a grid cell that shows a text box instead of text, the box's value is checked.
