@@ -72,7 +72,7 @@
       "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_CLAIM_LICENSE" ],
       "steps": [
         {
-          "commonAction": "startApplicationNYBE"
+          "commonAction": "startApplicationNYBEBase"
         },
         { "commonAction": "ClaimLicenseInPortal" }
       ]

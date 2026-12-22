@@ -139,7 +139,7 @@
       "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_E2E001_CORRECTION" ],
       "steps": [
         {
-          "commonAction": "startApplicationNYBE"
+          "commonAction": "startApplicationNYBEBase"
         },
         {
           "screen": "dashboardPage",
