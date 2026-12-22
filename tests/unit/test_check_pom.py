@@ -136,3 +136,17 @@ def test_fullpath_that_is_not_a_url_is_an_error(tmp_path, capsys):
     assert code == 1
     assert "Dash.json: \"fullpath\" 'SlaDashboardPageFullPath' is not a full URL" in out
     assert "Ok.json" not in out.split("INFO")[0] and "Rel.json" not in out.split("INFO")[0]
+
+
+def test_fields_that_find_one_element_with_different_values_are_warned_about(tmp_path):
+    date = {"role": "textbox", "name": "Date"}
+    button = {"locator": "#add", "autoGen": "click"}
+    (tmp_path / "page.json").write_text(json.dumps({"fields": {
+        "soon": {**date, "autoGen": "getDateBetween(28, 30)"}, "later": {**date, "autoGen": "getDateBetween(90, 100)"},
+        "add": button, "addAgain": button,  # the same value: nothing is overwritten
+        "plain": {"locator": "#a", "autoGen": "word"}, "indexed": {"locator": "#a", "index": 1, "autoGen": "city"},
+        "noRule": {"locator": "#a"}, "noLookupA": {"autoGen": "word"}, "noLookupB": {"autoGen": "city"},
+    }}), encoding="utf-8")
+    assert check_pom.same_element_problems(str(tmp_path)) == [
+        "page.json: fields 'soon' (getDateBetween(28, 30)), 'later' (getDateBetween(90, 100)) "
+        "find the same element but generate different values"]
