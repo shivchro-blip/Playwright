@@ -181,7 +181,7 @@
       "name": "*Date of Event",
       "role": "textbox",
       "type": "text",
-      "autoGen": "getDateBetween(90, 100, '%Y-%m-%d')"
+      "autoGen": "getDateBetween(28, 30, '%Y-%m-%d')"
     },
     "ParentConsent": {
       "locator": "label[for='AD_EntertainerMinor.EntertainerQ3_yes']",
@@ -448,8 +448,7 @@
       "autoGen": "word"
     },
     "AD_Homemade.DateSaleEvent.DateOfEvent": {
-      "role": "textbox",
-      "name": "*Date of Event",
+      "locator": "input[name='AD_Homemade.DateSaleEvent.DateOfEvent']",
       "type": "text",
       "autoGen": "getDateBetween(28, 30, '%Y-%m-%d')"
     },
