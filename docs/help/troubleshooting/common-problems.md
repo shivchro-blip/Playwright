@@ -62,3 +62,15 @@ Someone (another tab, a teammate, `git pull`) changed the file. Click **Revert**
 ## Parallel runs
 
 With more than one worker, live framework prints are hidden (pytest-xdist captures them) but per-test results still update. Each test opens its own browser, so watch memory with many workers.
+
+**Only failed tests have logs in `console.log`.** Parallel workers cannot stream their logs, and pytest prints them afterwards only for tests that failed. To get the passed tests too, add this to `.env` (the one in your workspace folder if there is one, otherwise the one in the project root):
+
+```
+logPassedTests=true
+```
+
+- The passed tests' logs are printed under `PASSES` at the end of `console.log`, so a cancelled run does not have them.
+- The file gets very large. The run page keeps only the last 20,000 lines; open `console.log` to see them all.
+- Keep **Console log level** at *Info* or *Debug*; *Errors only* leaves the steps out.
+- It changes nothing with one worker, where everything is already logged. Set it back to `false` when you are done.
+- Without it, each test's log is still in the run's `allure-results` folder.

@@ -20,6 +20,10 @@ def pytest_configure(config):
     if os.path.exists(dotenv_path):
         load_dotenv(dotenv_path=dotenv_path, override=False)
 
+    # parallel workers can't stream logs, so without this only failed tests have any in console.log
+    if _is_true(os.getenv("logPassedTests")) and getattr(config.option, "numprocesses", None):
+        config.option.reportchars += "P"
+
     results_dir = config.getoption("allure_report_dir", default=None)
     if not results_dir or not _is_true(os.getenv("del_allure")):
         return
