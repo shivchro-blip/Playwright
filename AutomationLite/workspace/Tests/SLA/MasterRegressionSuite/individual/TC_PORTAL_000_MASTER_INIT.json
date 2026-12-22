@@ -12,8 +12,8 @@
           "override": "developerToolsPage|applicationType|df9f8143:4f5663d5"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "applicantInfoQuestionsPage" },
-        { "screen": "corporateInformationPage" },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "AppInfoQuestion3": null, "saveAndContinue": "click" } },
+        { "screen": "corporateInformationPage", "formData": { "corpInfoQ2": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         {
           "commonAction": "summaryToConfirmSubmission"
@@ -32,9 +32,9 @@
           "override": "developerToolsPage|applicationType|df9f8143:c51817d0"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "applicantInfoQuestionsPage" },
-        { "screen": "applicationDetailsPage" },
-        { "screen": "corporateInformationPage" },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "AppInfoQuestion3": null, "saveAndContinue": "click" } },
+        { "screen": "applicationDetailsPage", "formData": { "alcoholicbevTransporting": null, "saveAndContinue": "click" } },
+        { "screen": "corporateInformationPage", "formData": { "corpInfoQ2": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
       ]
