@@ -9,7 +9,7 @@
         "steps": [
           {
             "commonAction": "startApplicationNYBE",
-            "override": "NYBESearchApplications|searchBox|Non-Beverage Manufacturer\\'s Permit (Three Years)"
+            "override": "NYBESearchApplications|searchBox|Non-Beverage Manufacturer's Permit (Three Years)"
           },
           { "commonAction": "appInfoToRepresentativePage" },
           { "screen": "personalQuestionairePage" },

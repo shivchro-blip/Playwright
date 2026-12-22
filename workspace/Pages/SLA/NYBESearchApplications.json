@@ -9,16 +9,14 @@
       "type": "button"
     },
     "howToApply": {
-      "locator": "div[class='row index-container card-group']:has-text('DICT.licenseType') a[class='card-link']:has-text('HOW TO APPLY')",
+      "locator": "xpath=//h3[@class='index-lead-title']/a[normalize-space()=\"DICT.licenseType\"]/following::a[@class='card-link'][normalize-space()='HOW TO APPLY'][1]",
       "type": "button",
-      "index": 0,
-      "hasTextDirty": true
+      "index": 0
     },
     "overview": {
-      "locator": "div[class='row index-container card-group']:has-text('DICT.licenseType') a[class='card-link']:has-text('OVERVIEW')",
+      "locator": "xpath=//h3[@class='index-lead-title']/a[normalize-space()=\"DICT.licenseType\"]/following::a[@class='card-link'][normalize-space()='OVERVIEW'][1]",
       "type": "button",
-      "index": 0,
-      "hasTextDirty": true
+      "index": 0
     }
   }
 }

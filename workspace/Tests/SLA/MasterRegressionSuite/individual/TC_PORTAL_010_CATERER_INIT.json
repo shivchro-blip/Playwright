@@ -24,7 +24,7 @@
       "steps": [
         {
           "commonAction": "startApplicationNYBEBase",
-          "override": "NYBESearchApplications|searchBox|Caterer\\'s Permit (One Time)"
+          "override": "NYBESearchApplications|searchBox|Caterer's Permit (One Time)"
         },
         {
           "screen": "selectABusinessPage",

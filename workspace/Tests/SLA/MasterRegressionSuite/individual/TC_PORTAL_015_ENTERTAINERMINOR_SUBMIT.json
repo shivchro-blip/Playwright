@@ -9,7 +9,7 @@
         "steps": [
           {
             "commonAction": "startApplicationNYBE",
-            "override": "NYBESearchApplications|searchBox|Special Entertainer\\'s Permit (Minor) (Form200-009)"
+            "override": "NYBESearchApplications|searchBox|Special Entertainer's Permit (Minor) (Form200-009)"
           },
           { "commonAction": "appInfoToRepresentativePage" },
           { "screen": "licenseVerificationPage" },

@@ -26,6 +26,7 @@
         {
           "screen": "NYBEPermitPage",
           "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "permitTitle|DICT.licenseType",
             "applyOnline": "click",
             "proceed": "click"
           }

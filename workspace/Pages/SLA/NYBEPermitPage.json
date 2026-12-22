@@ -1,5 +1,9 @@
 {
   "fields": {
+    "permitTitle": {
+      "locator": "h2[id='page_title']",
+      "type": "text"
+    },
     "applyOnline": {
       "locator": "span[id='REPORT_APPLY_ONLINE'] a:has-text('Apply Online')",
       "type": "button"
