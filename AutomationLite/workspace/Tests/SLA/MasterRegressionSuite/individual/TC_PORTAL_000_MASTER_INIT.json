@@ -556,7 +556,7 @@
           "commonAction": "startApplication",
           "override": "developerToolsPage|applicationType|df9f8143:02aa2324"
         },
-        { "commonAction": "appInfoToRepresentativePage" },
+        { "commonAction": "appInfoToRepresentativePageNoBusiness" },
         { "screen": "applicationDetailsPage" },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
