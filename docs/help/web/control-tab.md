@@ -8,7 +8,7 @@
 | **Environment** | Environment key under that system in `systemData.json` (base URL, login). A test case's own `"env"` wins over this. |
 | **Tags** | Only test cases with at least one matching tag run (case-insensitive). No tags = nothing runs. Type to add a tag that is not in the list. |
 | **Browsers** | `chrome`, `msedge`, `chromium`, `firefox`, `webkit`. Each selected test runs once per browser. |
-| **Parallel workers** | More than 1 runs tests in parallel with pytest-xdist. Live framework prints are hidden in parallel mode; results still update. |
+| **Parallel workers** | More than 1 runs tests in parallel with pytest-xdist. Live framework prints are hidden in parallel mode; results still update. The console log then holds step logs for **failed tests only**; set `logPassedTests=true` in `.env` to add the passed ones (see *Parallel runs* under common problems). |
 | **Retry failed tests** | Run a test that failed again, once or twice (pytest-rerunfailures). The retry is **traced** even when *Playwright trace* is off, so the attempt that shows the problem has a trace. A test that passes only on a retry is reported as *Passed on retry* and counts as **flaky** in History. |
 | **Also run on** | Pick one or more other environments of the system to run the same tests there too, as separate runs started together. When they finish, **Compare** in History opens with the other environment already chosen: *new failure* means a test fails on the later environment that passed on the earlier one. (REST API: `"also_envs": ["test"]`.) |
 | **Run on** | Shown once remote runners exist (see *Remote runners*): this machine, one runner, or any runner with a label. |
