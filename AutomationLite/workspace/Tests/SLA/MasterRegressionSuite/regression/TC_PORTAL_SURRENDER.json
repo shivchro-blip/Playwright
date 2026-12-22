@@ -37,7 +37,7 @@
       "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_SURRENDER" ],
       "steps": [
         {
-          "commonAction": "startApplicationNYBE"
+          "commonAction": "startApplicationNYBEBase"
         },
         {
           "screen": "dashboardPage",

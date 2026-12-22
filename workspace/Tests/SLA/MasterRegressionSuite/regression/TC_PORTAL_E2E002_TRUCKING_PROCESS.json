@@ -138,7 +138,7 @@
       "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_PORTAL_CORRECTION_TRUCKING_INIT" ],
       "steps": [
         {
-          "commonAction": "startApplicationNYBE"
+          "commonAction": "startApplicationNYBEBase"
         },
         {
           "screen": "dashboardPage",
@@ -337,7 +337,7 @@
       "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_PORTAL_RECONSIDERATION_TRUCKING_INIT" ],
       "steps": [
         {
-          "commonAction": "startApplicationNYBE"
+          "commonAction": "startApplicationNYBEBase"
         },
         {
           "screen": "dashboardPage",
@@ -556,7 +556,7 @@
       "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_PORTAL_RENEWAL_WITHDRAW_TRUCKING_INIT" ],
       "steps": [
         {
-          "commonAction": "startApplicationNYBE"
+          "commonAction": "startApplicationNYBEBase"
         },
         {
           "screen": "dashboardPage",
@@ -616,7 +616,7 @@
       "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_PORTAL_AMENDMENT_SURRENDER_TRUCKING_INIT" ],
       "steps": [
         {
-          "commonAction": "startApplicationNYBE"
+          "commonAction": "startApplicationNYBEBase"
         },
         {
           "screen": "dashboardPage",
@@ -734,7 +734,7 @@
       "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_PORTAL_SURRENDER_CONFIRMATION_TRUCKING_INIT" ],
       "steps": [
         {
-          "commonAction": "startApplicationNYBE"
+          "commonAction": "startApplicationNYBEBase"
         },
         {
           "screen": "dashboardPage",
