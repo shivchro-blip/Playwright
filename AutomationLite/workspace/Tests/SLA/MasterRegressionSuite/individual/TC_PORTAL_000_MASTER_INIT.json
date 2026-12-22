@@ -276,9 +276,9 @@
           "override": "developerToolsPage|applicationType|df9f8143:c2b1eab3"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "applicationDetailsPage" },
-        { "screen": "addressBeingAppliedPage" },
-        { "screen": "venuePage" },
+        { "screen": "applicationDetailsPage", "formData": { "AD_Homemade.HomemadeSecurePlan": null, "AD_Homemade.DateSaleEvent.DateOfEvent": null, "saveAndContinue": "click" } },
+        { "screen": "addressBeingAppliedPage", "formData": { "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "saveAndContinue": "click" } },
+        { "screen": "venuePage", "formData": { "venue.VenueQ1": null, "venue.VenueQ2": null, "venue.VenueQ3": null, "venue.VenueQ4": null, "venue.VenueQ5": null, "venue.VenueQ10": null, "venue.VenueQ11": null, "Venue.VenueQ13": null, "liquirAuthlicensenum": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
 
