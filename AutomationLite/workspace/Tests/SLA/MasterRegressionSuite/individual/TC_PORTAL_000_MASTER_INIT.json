@@ -335,8 +335,8 @@
           "override": "developerToolsPage|applicationType|df9f8143:f370bada"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "applicationDetailsPage" },
-        { "screen": "addressBeingAppliedPage" },
+        { "screen": "applicationDetailsPage", "formData": { "AD_Higher_Ed_One_Time.HigherEdAQ1_yes": null, "AD_Higher_Ed_One_Time.HigherEdAQ3": null, "AD_Higher_Ed_One_Time.DateSaleEvent.DateOfClass": null, "AD_Higher_Ed_One_Time.InstructorBlock[0].HigherEdANameInstruc": null, "AD_Higher_Ed_One_Time.InstructorBlock[0].HigherEdACourseName": null, "saveAndContinue": "click" } },
+        { "screen": "addressBeingAppliedPage", "formData": { "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         {
           "commonAction": "summaryToConfirmSubmission"
@@ -355,8 +355,8 @@
           "override": "developerToolsPage|applicationType|df9f8143:937757e3"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "applicantInfoQuestionsPage" },
-        { "screen": "applicationDetailsPage" },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "saveAndContinue": "click" } },
+        { "screen": "applicationDetailsPage", "formData": { "sheriffMarshall.DateSaleEvent.DateOfSaleEvent": null, "AD_Lienor.LienorQ1": null, "AD_Lienor.LienorQ2": null, "AD_Lienor.LienorQ3": null, "AD_Lienor.LienorQ4_yes": null, "AD_Lienor.LienorQ5": null, "AD_Lienor.LienorQ6_yes": null, "AD_Lienor.LienorQ7_yes": null, "AD_Lienor.LienorQ8": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
       ]
