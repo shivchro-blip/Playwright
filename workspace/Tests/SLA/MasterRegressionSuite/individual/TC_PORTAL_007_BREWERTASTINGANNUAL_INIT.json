@@ -12,8 +12,8 @@
             "override": "NYBESearchApplications|searchBox|Brewer Tasting (Annual) Permit"
           },
           { "commonAction": "appInfoToRepresentativePage" },
-          { "screen": "applicantInfoQuestionsPage" },
-          { "screen": "licenseVerificationPage" },
+          { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "natureOfInterest": null, "saveAndContinue": "click" } },
+          { "screen": "licenseVerificationPage", "formData": { "licenseIssuedYes": null, "licenseNumber": null, "saveAndContinue": "click" } },
           { "commonAction": "appDocUpload" },
           { "commonAction": "summaryToConfirmSubmission" },
           { "commonAction": "saveAppIdFromDash" }
