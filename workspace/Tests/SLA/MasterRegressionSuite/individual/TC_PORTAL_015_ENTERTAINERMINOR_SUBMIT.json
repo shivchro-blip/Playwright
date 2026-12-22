@@ -12,10 +12,10 @@
             "override": "NYBESearchApplications|searchBox|Special Entertainer's Permit (Minor) (Form200-009)"
           },
           { "commonAction": "appInfoToRepresentativePage" },
-          { "screen": "licenseVerificationPage" },
-          { "screen": "applicationDetailsPage" },
-          { "screen": "addressBeingAppliedPage" },
-          { "screen": "venuePage" },
+          { "screen": "licenseVerificationPage", "formData": { "licenseIssuedYes": null, "licenseNumber": null, "saveAndContinue": "click" } },
+          { "screen": "applicationDetailsPage", "formData": { "EntertainmentType": null, "StageName": null, "DateOfEvent": null, "ParentConsent": null, "saveAndContinue": "click" } },
+          { "screen": "addressBeingAppliedPage", "formData": { "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "saveAndContinue": "click" } },
+          { "screen": "venuePage", "formData": { "liquirAuthlicensenum": null, "saveAndContinue": "click" } },
           { "commonAction": "appDocUpload" },
           { "commonAction": "summaryToConfirmWithNoPayment" },
           { "commonAction": "saveAppIdFromDash" }
