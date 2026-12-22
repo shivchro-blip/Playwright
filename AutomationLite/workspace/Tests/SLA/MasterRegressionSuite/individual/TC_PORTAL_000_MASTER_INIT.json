@@ -417,9 +417,9 @@
           "override": "developerToolsPage|applicationType|df9f8143:b927c7fd"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "licenseVerificationPage" },
-        { "screen": "applicantInfoQuestionsPage" },
-        { "screen": "applicationDetailsPage" },
+        { "screen": "licenseVerificationPage", "formData": { "licenseIssuedYes": null, "licenseNumber": null, "saveAndContinue": "click" } },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "saveAndContinue": "click" } },
+        { "screen": "applicationDetailsPage", "formData": { "alcoholWarehousePermitMarketing3YR": null, "NYSTransportationPermitMarketing3YR": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
 
@@ -437,10 +437,10 @@
           "override": "developerToolsPage|applicationType|df9f8143:0211f7ee"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "licenseVerificationPage" },
-        { "screen": "applicantInfoQuestionsPage" },
-        { "screen": "applicantDetailsPage" },
-        { "screen": "addressBeingAppliedPage" },
+        { "screen": "licenseVerificationPage", "formData": { "licenseIssuedYes": null, "licenseNumber": null, "saveAndContinue": "click" } },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "saveAndContinue": "click" } },
+        { "screen": "applicantDetailsPage", "formData": { "EventDetails": null, "DateOfSaleEvent": null, "EventDetails_Yes": null, "saveAndContinue": "click" } },
+        { "screen": "addressBeingAppliedPage", "formData": { "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         {
           "commonAction": "summaryToConfirmSubmission"
@@ -459,8 +459,8 @@
           "override": "developerToolsPage|applicationType|df9f8143:a4ceb5e0"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "applicantInfoQuestionsPage" },
-        { "screen": "applicationDetailsPage" },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "AppInfoQuestion3": null, "ForeignOrUS": null, "saveAndContinue": "click" } },
+        { "screen": "applicationDetailsPage", "formData": { "Negotiator3Y_firstName": null, "Negotiator3Y_lastName": null, "Negotiator3Y_behalfofApplicant": null, "Negotiator3Y_addressLine1": null, "Negotiator3Y_addressLine2": null, "Negotiator3Y_city": null, "Negotiator3Y_zipcode": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
       ]
@@ -477,8 +477,8 @@
           "override": "developerToolsPage|applicationType|df9f8143:f02793ef"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "applicantInfoQuestionsPage" },
-        { "screen": "applicationDetailsPage" },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "AppInfoQuestion3": null, "ForeignOrUS": null, "saveAndContinue": "click" } },
+        { "screen": "applicationDetailsPage", "formData": { "NegotiatorOneTimeDate": null, "lastName": null, "firstName": null, "behalfofApplicant": null, "NegotiatorOneTime_addressLine1": null, "NegotiatorOneTime_addressLine2": null, "NegotiatorOneTime_city": null, "NegotiatorOneTime_zipcode": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
       ]
@@ -495,9 +495,9 @@
           "override": "developerToolsPage|applicationType|df9f8143:ff53905e"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "schedulePage" },
-        { "screen": "applicationDetailsPage" },
-        { "screen": "addressBeingAppliedPage" },
+        { "screen": "schedulePage", "formData": { "startTime": null, "endTime": null, "eventDate": null, "rainDate": null, "saveAndContinue": "click" } },
+        { "screen": "applicationDetailsPage", "formData": { "buildingMarketResearch": null, "licenseFactEvent": null, "PartRecruited": null, "paidParticipations": null, "maintainList": null, "samplesizeDetail": null, "numOfSamples": null, "participantsTransportation": null, "licenseNumber": null, "legalName": null, "addressLinePM1": null, "cityPM": null, "countryPM": null, "statePM": null, "countyPM": null, "validateAddressPM": null, "useSelectedAddressPM": null, "email": null, "confirmEmail": null, "phoneCountryCode": null, "phone": null, "foodProvided": null, "product": null, "licenseNumberD": null, "legalName2": null, "addressLinePMT1": null, "cityPMT": null, "countryPMT": null, "statePMT": null, "countyPMT": null, "validateAddressPMT": null, "useSelectedAddressPMT": null, "emailT": null, "confirmEmailT": null, "phoneCountryCodeT": null, "phoneT": null, "productRegistered": null, "saveAndContinue": "click" } },
+        { "screen": "addressBeingAppliedPage", "formData": { "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
       ]
@@ -514,12 +514,12 @@
           "override": "developerToolsPage|applicationType|df9f8143:a76cb8ef"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "schedulePage" },
-        { "screen": "licenseVerificationPage" },
-        { "screen": "applicantInfoQuestionsPage" },
-        { "screen": "applicationDetailsPage" },
-        { "screen": "addressBeingAppliedPage" },
-        { "screen": "venuePage" },
+        { "screen": "schedulePage", "formData": { "startTime": null, "endTime": null, "eventDate": null, "saveAndContinue": "click" } },
+        { "screen": "licenseVerificationPage", "formData": { "licenseIssuedYes": null, "licenseNumber": null, "saveAndContinue": "click" } },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "natureOfInterest": null, "saveAndContinue": "click" } },
+        { "screen": "applicationDetailsPage", "formData": { "purposeForAlcohol": null, "saveAndContinue": "click" } },
+        { "screen": "addressBeingAppliedPage", "formData": { "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "saveAndContinue": "click" } },
+        { "screen": "venuePage", "formData": { "venue.VenueQ1": null, "venue.VenueQ2": null, "venue.VenueQ3": null, "venue.VenueQ4": null, "venue.VenueQ11": null, "Venue.VenueQ13": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
       ]
@@ -536,10 +536,10 @@
           "override": "developerToolsPage|applicationType|df9f8143:c040e7b5"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "applicantInfoQuestionsPage" },
-        { "screen": "applicationDetailsPage" },
-        { "screen": "addressBeingAppliedPage" },
-        { "screen": "venuePage" },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "saveAndContinue": "click" } },
+        { "screen": "applicationDetailsPage", "formData": { "title": null, "sheriffMarshall.ExecutorQ1": null, "sheriffMarshall.ExecutorQ2": null, "sheriffMarshall.ExecutorQ3_no": null, "sheriffMarshall.DateSaleEvent.DateOfSaleEvent": null, "saveAndContinue": "click" } },
+        { "screen": "addressBeingAppliedPage", "formData": { "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "saveAndContinue": "click" } },
+        { "screen": "venuePage", "formData": { "venue.VenueQ8_no": null, "venue.VenueQ9_no": null, "venue.VenueQ10": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
 
@@ -557,7 +557,7 @@
           "override": "developerToolsPage|applicationType|df9f8143:02aa2324"
         },
         { "commonAction": "appInfoToRepresentativePageNoBusiness" },
-        { "screen": "applicationDetailsPage" },
+        { "screen": "applicationDetailsPage", "formData": { "VendorSpaceNumber": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
       ]
@@ -574,8 +574,8 @@
           "override": "developerToolsPage|applicationType|df9f8143:8a2513c5"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "applicantInfoQuestionsPage" },
-        { "screen": "corporateInformationPage" },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "AppInfoQuestion3": null, "saveAndContinue": "click" } },
+        { "screen": "corporateInformationPage", "formData": { "corpInfoQ2": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
 
@@ -593,9 +593,9 @@
           "override": "developerToolsPage|applicationType|df9f8143:1c963577"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "applicantInfoQuestionsPage" },
-        { "screen": "applicationDetailsPage" },
-        { "screen": "corporateInformationPage" },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "AppInfoQuestion3": null, "saveAndContinue": "click" } },
+        { "screen": "applicationDetailsPage", "formData": { "steamdhipDate": null, "saveAndContinue": "click" } },
+        { "screen": "corporateInformationPage", "formData": { "corpInfoQ2": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
 
@@ -613,10 +613,10 @@
           "override": "developerToolsPage|applicationType|df9f8143:c85be364"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "vehiclesPage" },
-        { "screen": "applicantInfoQuestionsPage" },
-        { "screen": "applicationDetailsPage" },
-        { "screen": "bondPage" },
+        { "screen": "vehiclesPage", "formData": { "vehicleType2": null, "vehicleMake2": null, "vehicleVIN2": null, "vehicleYear": null, "vehicleNameOwner2": null, "saveAndContinue": "click" } },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "AppInfoQuestion3": null, "saveAndContinue": "click" } },
+        { "screen": "applicationDetailsPage", "formData": { "proofOfAge": null, "saveAndContinue": "click" } },
+        { "screen": "bondPage", "formData": { "bondNumber": null, "bondExpirationDate": null, "bondCompany": null, "phone": null, "email": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
       ]
@@ -633,13 +633,13 @@
           "override": "developerToolsPage|applicationType|df9f8143:f21ba8c1"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "schedulePage" },
-        { "screen": "licenseVerificationPage" },
-        { "screen": "applicantInfoQuestionsPage" },
-        { "screen": "addressBeingAppliedPage" },
-        { "screen": "eventInfoPage" },
-        { "screen": "venuePage" },
-        { "screen": "securityPage" },
+        { "screen": "schedulePage", "formData": { "startTime": null, "endTime": null, "eventDate": null, "rainDate": null, "numberOfBars": null, "saveAndContinue": "click" } },
+        { "screen": "licenseVerificationPage", "formData": { "licenseIssuedYes": null, "licenseNumber": null, "saveAndContinue": "click" } },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "EverAppliedForBeerWine": null, "saveAndContinue": "click" } },
+        { "screen": "addressBeingAppliedPage", "formData": { "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "saveAndContinue": "click" } },
+        { "screen": "eventInfoPage", "formData": { "eventOpenYes": null, "ticketsSold": null, "eventAdvertiseYes": null, "typeOfAd": null, "adWebsite": null, "selectEvent": null, "eventFundraiserYes": null, "beneficiaryName": null, "funddescription": null, "saveAndContinue": "click" } },
+        { "screen": "venuePage", "formData": { "venue.VenueQ1": null, "venue.VenueQ2": null, "venue.VenueQ3": null, "venue.VenueQ4": null, "venue.VenueQ5": null, "venue.VenueQ10": null, "venue.VenueQ11": null, "liquirAuthlicensenum": null, "telephoneNumber": null, "saveAndContinue": "click" } },
+        { "screen": "securityPage", "formData": { "jurisdictionCounty": null, "policeJurisdiction": null, "securityRadiobutton": null, "securityDescription": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
       ]
@@ -656,10 +656,10 @@
           "override": "developerToolsPage|applicationType|df9f8143:3676b379"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "vehiclesPage" },
-        { "screen": "applicantInfoQuestionsPage" },
-        { "screen": "corporateInformationPage" },
-        { "screen": "bondPage" },
+        { "screen": "vehiclesPage", "formData": { "vehicleType2": null, "vehicleMake2": null, "vehicleVIN2": null, "vehicleYear": null, "vehicleNameOwner2": null, "saveAndContinue": "click" } },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "AppInfoQuestion3": null, "saveAndContinue": "click" } },
+        { "screen": "corporateInformationPage", "formData": { "corpInfoQ1": null, "corpInfoQ2": null, "saveAndContinue": "click" } },
+        { "screen": "bondPage", "formData": { "bondNumber": null, "bondExpirationDate": null, "bondCompany": null, "phone": null, "email": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
       ]
@@ -698,11 +698,11 @@
           "override": "developerToolsPage|applicationType|df9f8143:fc2159df"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "licenseVerificationPage" },
-        { "screen": "applicantInfoQuestionsPage" },
-        { "screen": "applicationDetailsPage" },
-        { "screen": "addressBeingAppliedPage" },
-        { "screen": "bondPage" },
+        { "screen": "licenseVerificationPage", "formData": { "licenseIssuedYes": null, "licenseNumber": null, "saveAndContinue": "click" } },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "saveAndContinue": "click" } },
+        { "screen": "applicationDetailsPage", "formData": { "otherBusinessinPremises": null, "bondSubmittedmatches": null, "saveAndContinue": "click" } },
+        { "screen": "addressBeingAppliedPage", "formData": { "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "saveAndContinue": "click" } },
+        { "screen": "bondPage", "formData": { "bondNumber": null, "bondExpirationDate": null, "bondCompany": null, "phone": null, "email": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" }
 

@@ -12,10 +12,10 @@
 					"override": "NYBESearchApplications|searchBox|Taxicab Delivery (One Year)"
 				},
 				{ "commonAction": "appInfoToRepresentativePage" },
-				{ "screen": "vehiclesPage" },
-				{ "screen": "applicantInfoQuestionsPage" },
-				{ "screen": "applicationDetailsPage" },
-				{ "screen": "bondPage" },
+				{ "screen": "vehiclesPage", "formData": { "vehicleType2": null, "vehicleMake2": null, "vehicleVIN2": null, "vehicleYear": null, "vehicleNameOwner2": null, "saveAndContinue": "click" } },
+				{ "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "AppInfoQuestion3": null, "saveAndContinue": "click" } },
+				{ "screen": "applicationDetailsPage", "formData": { "proofOfAge": null, "saveAndContinue": "click" } },
+				{ "screen": "bondPage", "formData": { "bondNumber": null, "bondExpirationDate": null, "bondCompany": null, "phone": null, "email": null, "saveAndContinue": "click" } },
 				{ "commonAction": "appDocUpload" },
 				{ "commonAction": "summaryToConfirmSubmission" },
 				{ "commonAction": "saveAppIdFromDash" }
