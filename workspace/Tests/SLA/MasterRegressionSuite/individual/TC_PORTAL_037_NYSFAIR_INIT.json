@@ -12,7 +12,7 @@
 					"override": "NYBESearchApplications|searchBox|NYS Fair Permit"
 				},
 				{ "commonAction": "appInfoToRepresentativePageNoBusiness" },
-				{ "screen": "applicationDetailsPage" },
+				{ "screen": "applicationDetailsPage", "formData": { "VendorSpaceNumber": null, "saveAndContinue": "click" } },
 				{ "commonAction": "appDocUpload" },
 				{ "commonAction": "summaryToConfirmSubmission" },
 				{ "commonAction": "saveAppIdFromDash" }

@@ -12,10 +12,10 @@
 					"override": "NYBESearchApplications|searchBox|Sheriff, Marshall, Trustee, Receiver, Executor, Assignee Alcohol Permit"
 				},
 				{ "commonAction": "appInfoToRepresentativePage" },
-				{ "screen": "applicantInfoQuestionsPage" },
-				{ "screen": "applicationDetailsPage" },
-				{ "screen": "addressBeingAppliedPage" },
-				{ "screen": "venuePage" },
+				{ "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "saveAndContinue": "click" } },
+				{ "screen": "applicationDetailsPage", "formData": { "title": null, "sheriffMarshall.ExecutorQ1": null, "sheriffMarshall.ExecutorQ2": null, "sheriffMarshall.ExecutorQ3_no": null, "sheriffMarshall.DateSaleEvent.DateOfSaleEvent": null, "saveAndContinue": "click" } },
+				{ "screen": "addressBeingAppliedPage", "formData": { "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "saveAndContinue": "click" } },
+				{ "screen": "venuePage", "formData": { "venue.VenueQ8_no": null, "venue.VenueQ9_no": null, "venue.VenueQ10": null, "saveAndContinue": "click" } },
 				{ "commonAction": "appDocUpload" },
 				{ "commonAction": "summaryToConfirmSubmission" },
 				{ "commonAction": "saveAppIdFromDash" }
