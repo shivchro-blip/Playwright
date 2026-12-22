@@ -12,7 +12,7 @@
           "override": "NYBESearchApplications|searchBox|Alcohol Permit"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "licenseVerificationPage" },
+        { "screen": "licenseVerificationPage", "formData": { "licenseIssuedYes": null, "licenseNumber": null, "saveAndContinue": "click" } },
         { "screen": "applicationDetailsPage", "formData": { "AD_AlcoholPermit.ThreeYRQ1": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" },

@@ -51,8 +51,8 @@
           "override": "developerToolsPage|applicationType|df9f8143:4bdd9935"
         },
         { "commonAction": "appInfoToRepresentativePage" },
-        { "screen": "licenseVerificationPage" },
-        { "screen": "applicationDetailsPage" },
+        { "screen": "licenseVerificationPage", "formData": { "licenseIssuedYes": null, "licenseNumber": null, "saveAndContinue": "click" } },
+        { "screen": "applicationDetailsPage", "formData": { "AD_AlcoholPermit.ThreeYRQ1": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         {
           "commonAction": "summaryToConfirmSubmission"
