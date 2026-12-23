@@ -5,7 +5,7 @@
       "description": "Claim a wholesale beer license, then submit a Fleet Company permit for it.",
       "system": "SLA",
       "module": "Regression",
-      "tags": [ "SLA", "all", "smoke", "TC_PORTAL_E2E006_FLEETCOMPANY_CLAIM_APPLY" ],
+      "tags": [ "all", "claim", "TC_PORTAL_E2E006_FLEETCOMPANY_CLAIM_APPLY" ],
       "steps": [
         {
           "testCase": "TC_PORTAL_CLAIM_LICENSE_WHOLESALE_BEER_BEER_MAIN"
