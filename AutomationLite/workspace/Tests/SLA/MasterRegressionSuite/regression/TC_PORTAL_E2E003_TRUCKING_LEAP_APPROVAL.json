@@ -1,0 +1,20 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_E2E003_TRUCKING_LEAP_APPROVAL",
+      "description": "Submit a Trucking Permit in the portal, then approve it in LEAP with the saved application ID.",
+      "system": "SLA",
+      "env": "dev",
+      "module": "Regression",
+      "tags": [ "SLA", "regression", "smoke", "TC_PORTAL_E2E003_TRUCKING_LEAP_APPROVAL" ],
+      "steps": [
+        {
+          "testCase": "TC_PORTAL_042_TRUCKING_INIT"
+        },
+        {
+          "testCase": "TC_PORTAL_042_TRUCKING_INIT-LeapApproval"
+        }
+      ]
+    }
+  ]
+}
