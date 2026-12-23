@@ -499,7 +499,7 @@
       ]
     },
     {
-      "testCaseID": "TC_PORTAL_036_SHERIFFETAL.PERMIT_INIT_MASTER",
+      "testCaseID": "TC_PORTAL_036_SHERIFFETAL_PERMIT_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master", "leap", "endtoend" ],
       "module": "Master",
