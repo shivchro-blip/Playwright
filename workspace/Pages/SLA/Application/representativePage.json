@@ -114,8 +114,7 @@
     "saveAndContinue": {
       "locator": "#saveAndContinueBtn",
       "type": "button",
-      "autoGen": "click",
-      "focus": true
+      "autoGen": "click"
     }
   }
 }
