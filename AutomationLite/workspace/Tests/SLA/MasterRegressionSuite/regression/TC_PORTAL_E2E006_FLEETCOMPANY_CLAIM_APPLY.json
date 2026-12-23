@@ -4,7 +4,6 @@
       "testCaseID": "TC_PORTAL_E2E006_FLEETCOMPANY_CLAIM_APPLY",
       "description": "Claim a wholesale beer license, then submit a Fleet Company permit for it.",
       "system": "SLA",
-      "module": "Regression",
       "tags": [ "all", "claim", "TC_PORTAL_E2E006_FLEETCOMPANY_CLAIM_APPLY" ],
       "steps": [
         {

@@ -3,7 +3,6 @@
     {
       "testCaseID": "TC_PORTAL_003_ALCOHOL3YR_INIT",
       "system": "SLA",
-      "module": "Individual",
       "tags": [ "all", "individual", "TC_PORTAL_003_ALCOHOL3YR_INIT" ],
       "steps": [
         {

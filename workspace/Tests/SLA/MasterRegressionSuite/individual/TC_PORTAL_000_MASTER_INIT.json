@@ -4,7 +4,6 @@
       "testCaseID": "TC_PORTAL_001_AIRCRAFT3YR_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -23,7 +22,6 @@
       "testCaseID": "TC_PORTAL_002_AIRCRAFTONETIME_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -41,7 +39,6 @@
       "testCaseID": "TC_PORTAL_003_ALCOHOL3YR_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -60,7 +57,6 @@
       "testCaseID": "TC_PORTAL_006_BOTTLING_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master", "leap", "endtoend" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -81,7 +77,6 @@
       "testCaseID": "TC_PORTAL_007_BREWERTASTINGANNUAL_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master", "leap", "endtoend" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -99,7 +94,6 @@
       "testCaseID": "TC_PORTAL_008_BREWERTASTINGONETIME_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master", "leap", "endtoend" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -118,7 +112,6 @@
       "testCaseID": "TC_PORTAL_009_BROKER3YR_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master", "leap", "endtoend" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -138,7 +131,6 @@
       "testCaseID": "TC_PORTAL_011_CHARITABLE_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master", "leap", "endtoend" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -159,7 +151,6 @@
       "testCaseID": "TC_PORTAL_013_DRUGSTORE_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -178,7 +169,6 @@
       "testCaseID": "TC_PORTAL_014_BROKERONETIME_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -197,7 +187,6 @@
       "testCaseID": "TC_PORTAL_015_ENTERTAINERMINOR_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -216,7 +205,6 @@
       "testCaseID": "TC_PORTAL_016_FIREINSURANCESALVAGE_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master", "leap", "endtoend" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -235,7 +223,6 @@
       "testCaseID": "TC_PORTAL_018_FLEETTRUCKING_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master", "leap", "endtoend" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -255,7 +242,6 @@
       "testCaseID": "TC_PORTAL_019_HOMEMADEWINETASTING_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master", "leap", "endtoend" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -274,7 +260,6 @@
       "testCaseID": "TC_PORTAL_020_HOSPITAL_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master", "leap", "endtoend" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -291,7 +276,6 @@
       "testCaseID": "TC_PORTAL_021_INDUSTRIALALCOHOL3YR_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master", "leap", "endtoend" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -311,7 +295,6 @@
       "testCaseID": "TC_PORTAL_025_INSTITUTEOFHIGHEREDUCATIONONETIME_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -330,7 +313,6 @@
       "testCaseID": "TC_PORTAL_026_LIENOR_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -347,7 +329,6 @@
       "testCaseID": "TC_PORTAL_027_MANUFACTURERNONBEVERAGEPRODUCTS3YR_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master", "leap", "endtoend" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -368,7 +349,6 @@
       "testCaseID": "TC_PORTAL_028_MANUFACTURERNONBEVERAGEPRODUCTSONETIME_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -389,7 +369,6 @@
       "testCaseID": "TC_PORTAL_029_MARKETING3YR_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -408,7 +387,6 @@
       "testCaseID": "TC_PORTAL_030_MARKETINGONETIME_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -429,7 +407,6 @@
       "testCaseID": "TC_PORTAL_031_NEGOTIATOR3YR_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -446,7 +423,6 @@
       "testCaseID": "TC_PORTAL_032_NEGOTIATORONETIME_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -463,7 +439,6 @@
       "testCaseID": "TC_PORTAL_033_PLENARYMARKETRESEARCH_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -481,7 +456,6 @@
       "testCaseID": "TC_PORTAL_034_PLENARYMISCELLANEOUS_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -502,7 +476,6 @@
       "testCaseID": "TC_PORTAL_036_SHERIFFETAL_PERMIT_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master", "leap", "endtoend" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -522,7 +495,6 @@
       "testCaseID": "TC_PORTAL_037_NYSFAIR_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -538,7 +510,6 @@
       "testCaseID": "TC_PORTAL_038_STEAMSHIP3YR_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -556,7 +527,6 @@
       "testCaseID": "TC_PORTAL_039_STEAMSHIPONETIME_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -575,7 +545,6 @@
       "testCaseID": "TC_PORTAL_040_TAXICABDELIVERY_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -594,7 +563,6 @@
       "testCaseID": "TC_PORTAL_041_TEMPORARYBEERWINE_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master", "leap", "endtoend" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -616,7 +584,6 @@
       "testCaseID": "TC_PORTAL_042_TRUCKING_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -635,7 +602,6 @@
       "testCaseID": "TC_PORTAL_043_TRUCKINGONETIME_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",
@@ -656,7 +622,6 @@
       "testCaseID": "TC_PORTAL_044_WAREHOUSE_INIT_MASTER",
       "system": "SLA",
       "tags": [ "master" ],
-      "module": "Master",
       "steps": [
         {
           "commonAction": "startApplication",

@@ -3,7 +3,6 @@
     {
       "testCaseID": "TC_PORTAL_S001_SURRENDER_MAIN",
       "system": "SLA",
-      "module": "Regression",
       "tags": [ "all", "portal", "ete", "TC_PORTAL_SURRENDER_MAIN" ],
       "steps": [
         {
@@ -20,7 +19,6 @@
     {
       "testCaseID": "TC_PORTAL_LEAP_APPROVAL",
       "system": "LEAP",
-      "module": "Regression",
       "tags": [ "helper" ],
       "steps": [
         { "commonAction": "LeapApproval" },
@@ -30,7 +28,6 @@
     {
       "testCaseID": "TC_PORTAL_S001_SURRENDER",
       "system": "SLA",
-      "module": "Regression",
       "tags": [ "helper" ],
       "steps": [
         {

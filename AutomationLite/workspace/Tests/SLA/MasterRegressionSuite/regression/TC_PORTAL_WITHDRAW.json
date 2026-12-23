@@ -3,7 +3,6 @@
     {
       "testCaseID": "TC_PORTAL_W001_WITHDRAW",
       "system": "SLA",
-      "module": "Regression",
       "tags": [ "all", "withdraw", "TC_PORTAL_WITHDRAW" ],
       "steps": [
         {

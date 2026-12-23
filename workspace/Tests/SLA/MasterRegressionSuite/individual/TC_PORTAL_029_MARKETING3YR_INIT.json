@@ -3,7 +3,6 @@
     {
       "testCaseID": "TC_PORTAL_029_MARKETING3YR_INIT",
       "system": "SLA",
-      "module": "Individual",
       "tags": [ "all", "individual", "TC_PORTAL_029_MARKETING3YR_INIT" ],
       "steps": [
         {

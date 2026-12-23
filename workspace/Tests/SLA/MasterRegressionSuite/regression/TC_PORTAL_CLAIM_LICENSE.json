@@ -3,7 +3,6 @@
     {
       "testCaseID": "TC_PORTAL_CLAIM_LICENSE_AIRCRAFT_BEER_MAIN",
       "system": "SLA",
-      "module": "Regression",
       "tags": [ "all", "claim", "TC_PORTAL_CLAIM_LICENSE" ],
       "steps": [
         {
@@ -20,7 +19,6 @@
     {
       "testCaseID": "TC_PORTAL_CLAIM_LICENSE_CLUB_BEER_MAIN",
       "system": "SLA",
-      "module": "Regression",
       "tags": [ "all", "claim", "TC_PORTAL_CLAIM_LICENSE" ],
       "steps": [
         {
@@ -37,7 +35,6 @@
     {
       "testCaseID": "TC_PORTAL_CLAIM_LICENSE_WHOLESALE_BEER_BEER_MAIN",
       "system": "SLA",
-      "module": "Regression",
       "tags": [ "all", "claim", "TC_PORTAL_CLAIM_LICENSE" ],
       "steps": [
         {
@@ -54,7 +51,6 @@
     {
       "testCaseID": "LEAP_GATHER_LICENSE_NUMBER",
       "system": "LEAP",
-      "module": "Regression",
       "tags": [ "helper" ],
       "steps": [
         { "commonAction": "LeapFinalSaveClaimInfo" }
@@ -63,7 +59,6 @@
     {
       "testCaseID": "PORTAL_CLAIM_LICENSE",
       "system": "SLA",
-      "module": "Regression",
       "tags": [ "helper" ],
       "steps": [
         {

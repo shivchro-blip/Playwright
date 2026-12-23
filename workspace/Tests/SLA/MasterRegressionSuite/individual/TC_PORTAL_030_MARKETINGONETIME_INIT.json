@@ -3,7 +3,6 @@
 		{
 			"testCaseID": "TC_PORTAL_030_MARKETINGONETIME_INIT",
 			"system": "SLA",
-			"module": "Individual",
 			"tags": [ "all", "individual", "TC_PORTAL_030_MARKETINGONETIME_INIT" ],
 			"steps": [
 				{

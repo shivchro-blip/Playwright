@@ -4,7 +4,6 @@
       "testCaseID": "TC_PORTAL_E2E003_TRUCKING_LEAP_APPROVAL",
       "description": "Submit a Trucking Permit in the portal, then approve it in LEAP with the saved application ID.",
       "system": "SLA",
-      "module": "Regression",
       "tags": [ "SLA", "all", "smoke", "TC_PORTAL_E2E003_TRUCKING_LEAP_APPROVAL" ],
       "steps": [
         {
@@ -19,7 +18,6 @@
       "testCaseID": "TC_PORTAL_E2E003_LEAP_APPROVAL",
       "description": "Approve the submitted Trucking Permit in LEAP. Needs InitAppID from the portal part.",
       "system": "LEAP",
-      "module": "Regression",
       "tags": [ "helper" ],
       "steps": [
         { "commonAction": "LeapApproval" }
