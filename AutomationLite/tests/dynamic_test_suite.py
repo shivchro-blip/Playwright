@@ -987,6 +987,7 @@ if test_cases:
         logger.info(f"Dictionary Context Root: {dictionaryContext.get_root()}")
 
         dictionaryContext.populateDictionary()
+        debug_pause.watch_values(dictionaryContext)
 
         allure.dynamic.parent_suite(f"{testSystem} - {envConfig}")
         allure.dynamic.suite(f"{testCaseId}")

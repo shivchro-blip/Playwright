@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from utils import debug_pause as dp
+from utils.context_manager import ContextManager
 
 
 class FakePage:
@@ -463,3 +464,35 @@ def test_a_jump_without_a_usable_step_is_refused_not_a_crash(pause_env):
 
     assert asyncio.run(run()) is None
     assert "is not in this test" in [e for e in events if e["phase"] == "paused"][1]["notice"]
+
+
+def test_saved_values_are_shown_and_can_be_changed_while_paused(pause_env, tmp_path, monkeypatch):
+    folder, events = pause_env
+    monkeypatch.setenv("runDir", str(tmp_path / "run"))
+    context = ContextManager()
+    context.start_root("TC-1")
+    context.set("InitAppID", "NA-0001-26-000001-A")
+    context.set("authToken", "abc123")
+    monkeypatch.setitem(dp._dictionary, "context", context)
+
+    async def run():
+        task = asyncio.create_task(dp.on_breakpoint(page=FakePage(), step_no=2, step={}, of=4, kind="test", label="S2",
+                                                    reload_steps=lambda: [{}, {}, {}, {}], test_id="TC-1"))
+        while not events:
+            await asyncio.sleep(0.01)
+        seq = events[0]["seq"]
+        for command in ({"name": "InitAppID", "value": "NA-0002-26-000002-B"}, {"name": "authToken", "value": "x"}):
+            (folder / "command.json").write_text(json.dumps({"do": "set", "seq": seq, **command}))
+            before = len(events)
+            while len(events) == before:
+                await asyncio.sleep(0.01)
+            assert not task.done()
+        (folder / "command.json").write_text(json.dumps({"do": "retry", "seq": seq}))
+        return await task
+
+    assert asyncio.run(run()) is not None
+    assert events[0]["values"] == {"InitAppID": "NA-0001-26-000001-A"}  # the token is not listed
+    notes = [e for e in events if e["phase"] == "note"]
+    assert notes[0]["values"] == {"InitAppID": "NA-0002-26-000002-B"}
+    assert "Could not change" in notes[1]["info"]
+    assert context.get("InitAppID") == "NA-0002-26-000002-B" and context.get("authToken") == "abc123"

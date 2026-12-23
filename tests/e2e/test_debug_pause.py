@@ -288,3 +288,41 @@ def test_jump_to_step_skips_the_steps_done_by_hand_and_goes_on_in_the_same_brows
         browser.close()
     log = console(tmp_path)
     assert "JUMPING to step 3" in log
+
+
+VALUE_TESTS = {"testCases": [{
+    "testCaseID": "TC-SMOKE-013-Value", "description": "Fills a value an earlier test would have saved.",
+    "system": "SMOKE", "module": "smoke", "environment": ["dev"], "tags": ["E2E", "valuetest"],
+    "steps": [{"screen": "SmokeHome", "formData": {"searchBox": "DICT.InitAppID"}}]}]}
+
+
+def test_a_saved_value_can_be_added_and_changed_while_paused(workspace: Path, tmp_path: Path):
+    """Pause before the step that reads DICT.InitAppID, give it a value, change it: the step fills the changed one."""
+    folder = workspace / "Tests" / "SMOKE" / "MasterRegressionSuite"
+    (folder / "ValueTests.json").write_text(json.dumps(VALUE_TESTS), encoding="utf-8")
+    with running_app(tmp_path) as url, sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1440, "height": 1000})
+        page.goto(url, wait_until="networkidle")
+        page.get_by_label("Remove tag smoke").click()
+        page.locator("#sel-tags").click()
+        page.locator(".q-menu .q-item", has_text="valuetest").click()
+        page.keyboard.press("Escape")
+        page.get_by_text("Browser & artifacts").click()
+        page.get_by_test_id("in-pause-before").fill("1")
+        page.get_by_test_id("run-button").click()
+        expect(page.locator(".any-headline")).to_have_text("Paused: waiting for you", timeout=180_000)
+        values = page.get_by_test_id("debug-values")
+        page.get_by_test_id("in-value-name").fill("InitAppID")
+        page.get_by_test_id("in-value").fill("NA-first")
+        page.get_by_test_id("debug-add-value").click()
+        box = values.get_by_label("InitAppID", exact=True)
+        expect(box).to_have_value("NA-first")
+        box.fill("NA-changed")
+        values.get_by_label("InitAppID", exact=True).locator("xpath=ancestor::div[contains(@class,'any-debug-actions')]") \
+            .get_by_role("button", name="Save").click()
+        expect(page.get_by_test_id("debug-banner")).to_contain_text("is now 'NA-changed'")
+        page.get_by_test_id("debug-retry").click()
+        expect(page.locator(".any-headline")).to_have_text("Passed", timeout=180_000)
+        browser.close()
+    assert "NA-changed" in console(tmp_path)
