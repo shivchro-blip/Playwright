@@ -1,0 +1,29 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_E2E007_DRUGSTORE_LEAP_APPROVAL",
+      "description": "Submit a Drug Store Permit in the portal, then approve it in LEAP with the saved application ID.",
+      "system": "SLA",
+      "module": "Regression",
+      "tags": [ "SLA", "all", "smoke", "TC_PORTAL_E2E007_DRUGSTORE_LEAP_APPROVAL" ],
+      "steps": [
+        {
+          "testCase": "TC_PORTAL_013_DRUGSTORE_INIT"
+        },
+        {
+          "testCase": "TC_PORTAL_E2E007_LEAP_APPROVAL"
+        }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_E2E007_LEAP_APPROVAL",
+      "description": "Approve the submitted Drug Store Permit in LEAP. Needs InitAppID from the portal part.",
+      "system": "LEAP",
+      "module": "Regression",
+      "tags": [ "subRegression", "TC_PORTAL_E2E007_LEAP_APPROVAL" ],
+      "steps": [
+        { "commonAction": "LeapApproval" }
+      ]
+    }
+  ]
+}
