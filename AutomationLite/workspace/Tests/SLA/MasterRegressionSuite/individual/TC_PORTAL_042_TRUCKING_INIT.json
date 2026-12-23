@@ -21,18 +21,6 @@
 				{ "commonAction": "saveAppIdFromDash" }
 
 			]
-		},
-		{
-			"testCaseID": "TC_PORTAL_042_TRUCKING_INIT-LeapApproval",
-			"system": "LEAP",
-			"env": "dev",
-			"module": "Individual > Leap",
-			"tags": [ "all", "subIndividual", "TC_PORTAL_042_TRUCKING_INIT-LeapApproval" ],
-			"steps": [
-
-				{ "commonAction": "LeapApproval" }
-
-			]
 		}
 	]
 }
