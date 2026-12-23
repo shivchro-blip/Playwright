@@ -320,8 +320,8 @@ def test_a_saved_value_can_be_added_and_changed_while_paused(workspace: Path, tm
         box = values.get_by_label("InitAppID", exact=True)
         expect(box).to_have_value("NA-first")
         box.fill("NA-changed")
-        values.get_by_label("InitAppID", exact=True).locator("xpath=ancestor::div[contains(@class,'any-debug-actions')]") \
-            .get_by_role("button", name="Save").click()
+        row = "xpath=ancestor::div[contains(@class,'any-debug-actions')]"
+        values.get_by_label("InitAppID", exact=True).locator(row).get_by_role("button", name="Save").click()
         expect(page.get_by_test_id("debug-banner")).to_contain_text("is now 'NA-changed'")
         page.get_by_test_id("debug-retry").click()
         expect(page.locator(".any-headline")).to_have_text("Passed", timeout=180_000)

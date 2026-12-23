@@ -221,7 +221,8 @@ def _saved_values(values: dict, needed: list, act: Callable[..., Awaitable[None]
             with ui.element("div").classes("any-debug-actions"):
                 box = ui.input(label=name, value=value).props(f'dense outlined aria-label="{name}"') \
                     .classes("w-80")
-                ui.button("Save", color=None, on_click=lambda _, n=name, b=box: act("set", name=n, value=b.value or "")) \
+                ui.button("Save", color=None,
+                          on_click=lambda _, n=name, b=box: act("set", name=n, value=b.value or "")) \
                     .props('flat unelevated no-caps').classes("any-btn is-32")
         with ui.element("div").classes("any-debug-actions"):
             new_name = ui.input(label="New name") \
