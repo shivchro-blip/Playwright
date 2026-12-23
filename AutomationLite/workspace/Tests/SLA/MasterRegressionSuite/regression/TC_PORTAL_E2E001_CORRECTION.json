@@ -3,7 +3,7 @@
     {
       "testCaseID": "TC_PORTAL_E2E001_CORRECTION_MAIN",
       "system": "SLA",
-      "tags": [ "all", "portal", "ete", "TC_PORTAL_E2E001_CORRECTION_MAIN" ],
+      "tags": [ "all", "endtoend", "TC_PORTAL_E2E001_CORRECTION_MAIN" ],
       "steps": [
         {
           "testCase": "CORRECTION_PORTAL_SUBMIT_AIRCRAFT3YR"

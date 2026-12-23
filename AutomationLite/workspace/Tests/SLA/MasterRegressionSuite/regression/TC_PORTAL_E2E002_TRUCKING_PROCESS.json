@@ -3,7 +3,7 @@
     {
       "testCaseID": "TC_PORTAL_E2E002_TRUCKING_PROCESS",
       "system": "SLA",
-      "tags": [ "all", "portal", "ete", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
+      "tags": [ "all", "endtoend", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
       "steps": [
         {
           "testCase": "TC_PORTAL_042_TRUCKING_INIT"
