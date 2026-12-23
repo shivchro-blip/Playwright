@@ -4,7 +4,7 @@
       "testCaseID": "TC_PORTAL_E2E007_DRUGSTORE_LEAP_APPROVAL",
       "description": "Submit a Drug Store Permit in the portal, then approve it in LEAP with the saved application ID.",
       "system": "SLA",
-      "tags": [ "SLA", "all", "smoke", "TC_PORTAL_E2E007_DRUGSTORE_LEAP_APPROVAL" ],
+      "tags": [ "all", "TC_PORTAL_E2E007_DRUGSTORE_LEAP_APPROVAL" ],
       "steps": [
         {
           "testCase": "TC_PORTAL_013_DRUGSTORE_INIT"
