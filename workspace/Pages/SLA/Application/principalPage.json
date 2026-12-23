@@ -79,16 +79,6 @@
       "locator": "button:has-text('Use Selected Address')",
       "autoGen": "click"
     },
-    "email": {
-      "type": "text",
-      "locator": "input[name='Principal.principals[0].communication.email']",
-      "autoGen": "email"
-    },
-    "confirmEmail": {
-      "type": "text",
-      "locator": "input[name='Principal.principals[0].communication.confirmEmail']",
-      "autoGen": "email"
-    },
     "phoneType": {
       "type": "select",
       "locator": "select[name='Principal.principals[0].communication.phones[0].phoneType']",
@@ -157,6 +147,16 @@
     "phoneExtension2": {
       "locator": "input[name='Principal.principals[0].communication.phones[2].phoneExtension']",
       "type": "number"
+    },
+    "email": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[0].communication.email']",
+      "autoGen": "email"
+    },
+    "confirmEmail": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[0].communication.confirmEmail']",
+      "autoGen": "email"
     },
     "principalTitle": {
       "type": "select",
@@ -244,16 +244,6 @@
       "locator": "button:has-text('Use Selected Address')",
       "autoGen": "click"
     },
-    "email2": {
-      "type": "text",
-      "locator": "input[name='Principal.principals[1].communication.email']",
-      "autoGen": "email"
-    },
-    "confirmEmail2": {
-      "type": "text",
-      "locator": "input[name='Principal.principals[1].communication.confirmEmail']",
-      "autoGen": "email"
-    },
     "phoneTypeP2": {
       "type": "select",
       "locator": "select[name='Principal.principals[1].communication.phones[0].phoneType']",
@@ -272,6 +262,16 @@
     "phoneExtensionP2": {
       "type": "number",
       "locator": "input[name='Principal.principals[1].communication.phones[0].phoneExtension']"
+    },
+    "email2": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[1].communication.email']",
+      "autoGen": "email"
+    },
+    "confirmEmail2": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[1].communication.confirmEmail']",
+      "autoGen": "email"
     },
     "principalTitleP2": {
       "type": "select",
@@ -359,16 +359,6 @@
       "locator": "button:has-text('Use Selected Address')",
       "autoGen": "click"
     },
-    "email3": {
-      "type": "text",
-      "locator": "input[name='Principal.principals[2].communication.email']",
-      "autoGen": "email"
-    },
-    "confirmEmail3": {
-      "type": "text",
-      "locator": "input[name='Principal.principals[2].communication.confirmEmail']",
-      "autoGen": "email"
-    },
     "phoneTypeP3": {
       "type": "select",
       "locator": "select[name='Principal.principals[2].communication.phones[0].phoneType']",
@@ -388,6 +378,16 @@
       "type": "number",
       "locator": "input[name='Principal.principals[2].communication.phones[0].phoneExtension']"
     },
+    "email3": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[2].communication.email']",
+      "autoGen": "email"
+    },
+    "confirmEmail3": {
+      "type": "text",
+      "locator": "input[name='Principal.principals[2].communication.confirmEmail']",
+      "autoGen": "email"
+    },
     "principalTitleP3": {
       "type": "select",
       "locator": "select[name='Principal.principals[2].title']",
@@ -396,8 +396,7 @@
     "saveAndContinue": {
       "type": "button",
       "locator": "#saveAndContinueBtn",
-      "autoGen": "click",
-      "focus": true
+      "autoGen": "click"
     }
   }
 }

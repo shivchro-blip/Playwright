@@ -372,22 +372,22 @@
             "city": null,
             "country": null,
             "state": null,
-            "county": null,
             "zip": null,
+            "county": null,
             "validateAddress": null,
             "useSelectedAddress": null,
             "phoneCountryCode": null,
             "phone": null,
+            "email": null,
+            "confirmEmail": null,
             "useBusinessAddress": null,
             "validateLocationAddress": null,
             "useSelectedAddress|": null,
-            "email": null,
-            "confirmEmail": null,
             "validateBusiness|": null,
             "saveAndContinue": null
           }
         },
-        { "screen": "principalPage", "formData": { "firstName": null, "middleName": null, "lastName": null, "suffix": null, "ssn": null, "dob": null, "convictedOfCrime": null, "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "email": null, "confirmEmail": null, "phoneType": null, "phoneCountryCode": null, "phone": null, "AddMorePhone": null, "phoneType1": null, "phoneCountryCode1": null, "phone1": null, "AddMorePhone2": null, "phoneType2": null, "phoneCountryCode2": null, "phone2": null, "principalTitle": null, "AddMorePrinciple": null, "firstName2": null, "middleName2": null, "lastName2": null, "suffix2": null, "ssn2": null, "dob2": null, "convictedOfCrime2": null, "addressLine1p2": null, "city2": null, "country2": null, "state2": null, "zip2": null, "county2": null, "validateAddress2": null, "useSelectedAddress2": null, "email2": null, "confirmEmail2": null, "phoneTypeP2": null, "phoneCountryCodep2": null, "phoneP2": null, "principalTitleP2": null, "AddMorePrinciple3": null, "firstName3": null, "middleName3": null, "lastName3": null, "suffix3": null, "ssn3": null, "dob3": null, "convictedOfCrime3": null, "addressLine1P3": null, "city3": null, "country3": null, "state3": null, "zip3": null, "county3": null, "validateAddress3": null, "useSelectedAddress3": null, "email3": null, "confirmEmail3": null, "phoneTypeP3": null, "phoneCountryCodeP3": null, "phoneP3": null, "principalTitleP3": null, "saveAndContinue": "click" } },
+        { "screen": "principalPage", "formData": { "firstName": null, "middleName": null, "lastName": null, "suffix": null, "ssn": null, "dob": null, "convictedOfCrime": null, "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "phoneType": null, "phoneCountryCode": null, "phone": null, "AddMorePhone": null, "phoneType1": null, "phoneCountryCode1": null, "phone1": null, "AddMorePhone2": null, "phoneType2": null, "phoneCountryCode2": null, "phone2": null, "email": null, "confirmEmail": null, "principalTitle": null, "AddMorePrinciple": null, "firstName2": null, "middleName2": null, "lastName2": null, "suffix2": null, "ssn2": null, "dob2": null, "convictedOfCrime2": null, "addressLine1p2": null, "city2": null, "country2": null, "state2": null, "zip2": null, "county2": null, "validateAddress2": null, "useSelectedAddress2": null, "phoneTypeP2": null, "phoneCountryCodep2": null, "phoneP2": null, "email2": null, "confirmEmail2": null, "principalTitleP2": null, "AddMorePrinciple3": null, "firstName3": null, "middleName3": null, "lastName3": null, "suffix3": null, "ssn3": null, "dob3": null, "convictedOfCrime3": null, "addressLine1P3": null, "city3": null, "country3": null, "state3": null, "zip3": null, "county3": null, "validateAddress3": null, "useSelectedAddress3": null, "phoneTypeP3": null, "phoneCountryCodeP3": null, "phoneP3": null, "email3": null, "confirmEmail3": null, "principalTitleP3": null, "saveAndContinue": "click" } },
         { "screen": "representativePage", "formData": { "contactType": null, "firstName": null, "middleName": null, "lastName": null, "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "email": null, "confirmEmail": null, "phoneType": null, "phoneCountryCode": null, "phone": null, "SubjectOfAppearance": null, "OtherDescription": null, "compensatedNo": null, "saveAndContinue": "click" } }
       ]
     },
@@ -407,8 +407,8 @@
             "city": null,
             "country": null,
             "state": null,
-            "county": null,
             "zip": null,
+            "county": null,
             "validateAddress": null,
             "useSelectedAddress": null,
             "phoneCountryCode": null,
@@ -419,8 +419,8 @@
             "saveAndContinue": null
           }
         },
-        { "screen": "principalPage" },
-        { "screen": "representativePage" }
+        { "screen": "principalPage", "formData": { "firstName": null, "middleName": null, "lastName": null, "suffix": null, "ssn": null, "dob": null, "convictedOfCrime": null, "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "phoneType": null, "phoneCountryCode": null, "phone": null, "AddMorePhone": null, "phoneType1": null, "phoneCountryCode1": null, "phone1": null, "AddMorePhone2": null, "phoneType2": null, "phoneCountryCode2": null, "phone2": null, "email": null, "confirmEmail": null, "principalTitle": null, "AddMorePrinciple": null, "firstName2": null, "middleName2": null, "lastName2": null, "suffix2": null, "ssn2": null, "dob2": null, "convictedOfCrime2": null, "addressLine1p2": null, "city2": null, "country2": null, "state2": null, "zip2": null, "county2": null, "validateAddress2": null, "useSelectedAddress2": null, "phoneTypeP2": null, "phoneCountryCodep2": null, "phoneP2": null, "email2": null, "confirmEmail2": null, "principalTitleP2": null, "AddMorePrinciple3": null, "firstName3": null, "middleName3": null, "lastName3": null, "suffix3": null, "ssn3": null, "dob3": null, "convictedOfCrime3": null, "addressLine1P3": null, "city3": null, "country3": null, "state3": null, "zip3": null, "county3": null, "validateAddress3": null, "useSelectedAddress3": null, "phoneTypeP3": null, "phoneCountryCodeP3": null, "phoneP3": null, "email3": null, "confirmEmail3": null, "principalTitleP3": null, "saveAndContinue": "click" } },
+        { "screen": "representativePage", "formData": { "contactType": null, "firstName": null, "middleName": null, "lastName": null, "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "email": null, "confirmEmail": null, "phoneType": null, "phoneCountryCode": null, "phone": null, "SubjectOfAppearance": null, "OtherDescription": null, "compensatedNo": null, "saveAndContinue": "click" } }
       ]
     },
     "appInfoToRepresentativePageFromLicense": {
@@ -447,7 +447,7 @@
             "saveAndContinue": null
           }
         },
-        { "screen": "representativePage" }
+        { "screen": "representativePage", "formData": { "contactType": null, "firstName": null, "middleName": null, "lastName": null, "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "email": null, "confirmEmail": null, "phoneType": null, "phoneCountryCode": null, "phone": null, "SubjectOfAppearance": null, "OtherDescription": null, "compensatedNo": null, "saveAndContinue": "click" } }
       ]
     },
     "appInfoToRepresentativePageSave": {
