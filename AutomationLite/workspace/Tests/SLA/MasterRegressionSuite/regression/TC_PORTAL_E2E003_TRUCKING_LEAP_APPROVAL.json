@@ -6,7 +6,7 @@
       "system": "SLA",
       "env": "dev",
       "module": "Regression",
-      "tags": [ "SLA", "regression", "smoke", "TC_PORTAL_E2E003_TRUCKING_LEAP_APPROVAL" ],
+      "tags": [ "SLA", "all", "smoke", "TC_PORTAL_E2E003_TRUCKING_LEAP_APPROVAL" ],
       "steps": [
         {
           "testCase": "TC_PORTAL_042_TRUCKING_INIT"
@@ -22,7 +22,7 @@
       "system": "LEAP",
       "env": "dev",
       "module": "Regression",
-      "tags": [ "all", "subRegression", "ete", "TC_PORTAL_E2E003_LEAP_APPROVAL" ],
+      "tags": [ "subRegression", "TC_PORTAL_E2E003_LEAP_APPROVAL" ],
       "steps": [
         { "commonAction": "LeapApproval" }
       ]
