@@ -12,8 +12,19 @@
           "testCase": "TC_PORTAL_042_TRUCKING_INIT"
         },
         {
-          "testCase": "TC_PORTAL_042_TRUCKING_INIT-LeapApproval"
+          "testCase": "TC_PORTAL_E2E003_LEAP_APPROVAL"
         }
+      ]
+    },
+    {
+      "testCaseID": "TC_PORTAL_E2E003_LEAP_APPROVAL",
+      "description": "Approve the submitted Trucking Permit in LEAP. Needs InitAppID from the portal part.",
+      "system": "LEAP",
+      "env": "dev",
+      "module": "Regression",
+      "tags": [ "all", "subRegression", "ete", "TC_PORTAL_E2E003_LEAP_APPROVAL" ],
+      "steps": [
+        { "commonAction": "LeapApproval" }
       ]
     }
   ]
