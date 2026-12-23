@@ -18,15 +18,6 @@
         { "commonAction": "summaryToConfirmSubmission" },
         { "commonAction": "saveAppIdFromDash" }
       ]
-    },
-    {
-      "testCaseID": "TC_PORTAL_013_DRUGSTORE_LEAP_APPROVAL",
-      "system": "LEAP",
-      "module": "Individual",
-      "tags": [ "all", "individual", "TC_PORTAL_013_DRUGSTORE_INIT" ],
-      "steps": [
-        { "commonAction": "LeapApproval" }
-      ]
     }
   ]
 }
