@@ -21,7 +21,7 @@
       "testCaseID": "TC_PORTAL_LEAP_APPROVAL",
       "system": "LEAP",
       "module": "Regression",
-      "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_SURRENDER" ],
+      "tags": [ "subRegression", "TC_PORTAL_LEAP_APPROVAL" ],
       "steps": [
         { "commonAction": "LeapApproval" },
         { "commonAction": "LeapGetLicenseFromApp" }
@@ -31,7 +31,7 @@
       "testCaseID": "TC_PORTAL_S001_SURRENDER",
       "system": "SLA",
       "module": "Regression",
-      "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_SURRENDER" ],
+      "tags": [ "subRegression", "TC_PORTAL_S001_SURRENDER" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBEBase"
