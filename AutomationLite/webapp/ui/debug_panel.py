@@ -142,7 +142,7 @@ def debug_banner(run: Run, jump: Jump | None = None, has_unsaved: Callable[[], b
                     ui.button("Save state here", icon=icon("save"), color=None, on_click=lambda: act("savestate")) \
                         .props('flat unelevated no-caps data-testid="debug-savestate"').classes("any-btn is-32") \
                         .tooltip(f"Keep the browser as it is, so Run from step {step_abs} can start from here later")
-            _saved_values(paused.get("values") or {}, act)
+            _saved_values(paused.get("values") or {}, paused.get("needed") or [], act)
             with ui.element("div").classes("any-debug-actions"):
                 if before_step:
                     ui.button("Run this step", icon=icon("play-solid"), color=None, on_click=lambda: act("retry")) \
@@ -202,10 +202,19 @@ def debug_banner(run: Run, jump: Jump | None = None, has_unsaved: Callable[[], b
             ui.timer(1.0, refresh_clock)
 
 
-def _saved_values(values: dict, act: Callable[..., Awaitable[None]]) -> None:
+def _saved_values(values: dict, needed: list, act: Callable[..., Awaitable[None]]) -> None:
     """What the test saved so far (DICT.name), each one editable before the run goes on; a new one can be added."""
     with ui.expansion(f"Saved values ({len(values)})", value=True) \
             .classes("any-disclosure w-full").props('data-testid="debug-values"'):
+        if needed:
+            with ui.element("div").classes("w-full").props('data-testid="debug-needed"'):
+                text("div", "This test needs these and has no value for them yet:", "any-err-line")
+                for name in needed:
+                    with ui.element("div").classes("any-debug-actions"):
+                        box = ui.input(label=name).props(f'dense outlined aria-label="{name}"').classes("w-80")
+                        ui.button("Add", color=None,
+                                  on_click=lambda _, n=name, b=box: act("set", name=n, value=b.value or "")) \
+                            .props('flat unelevated no-caps').classes("any-btn is-32")
         ui.label("The next steps read these as DICT.name. Change one and press Save before you go on.") \
             .classes("any-muted text-xs")
         for name, value in sorted(values.items(), key=lambda item: item[0].casefold()):
