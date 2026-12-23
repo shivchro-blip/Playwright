@@ -4,7 +4,7 @@
       "testCaseID": "TC_PORTAL_E2E001_CORRECTION_MAIN",
       "system": "SLA",
       "module": "Regression",
-      "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_E2E001_CORRECTION_MAIN" ],
+      "tags": [ "all", "portal", "ete", "TC_PORTAL_E2E001_CORRECTION_MAIN" ],
       "steps": [
         {
           "testCase": "CORRECTION_PORTAL_SUBMIT_AIRCRAFT3YR"
@@ -24,7 +24,7 @@
       "testCaseID": "CORRECTION_PORTAL_SUBMIT_AIRCRAFT3YR",
       "system": "SLA",
       "module": "Regression",
-      "tags": [ "subRegression", "CORRECTION_PORTAL_SUBMIT_AIRCRAFT3YR" ],
+      "tags": [ "all", "correction", "TC_PORTAL_E2E001_CORRECTION" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBE",
@@ -42,7 +42,7 @@
       "testCaseID": "CORRECTION_LEAP_DEFICIENT",
       "system": "LEAP",
       "module": "Regression",
-      "tags": [ "subRegression", "CORRECTION_LEAP_DEFICIENT" ],
+      "tags": [ "all", "correction", "TC_PORTAL_E2E001_CORRECTION" ],
       "steps": [
         {
           "screen": "DashboardNavigation",
@@ -132,7 +132,7 @@
       "description": "This test case is meant to find an application that is in 'Needs Attention' queue, with 'Additional Info Req' status, and submit the required corrections.",
       "system": "SLA",
       "module": "Regression",
-      "tags": [ "subRegression", "CORRECTION_PORTAL_CORRECTION" ],
+      "tags": [ "all", "correction", "TC_PORTAL_E2E001_CORRECTION" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBEBase"
@@ -189,7 +189,7 @@
       "testCaseID": "CORRECTION_LEAP_APPROVAL",
       "system": "LEAP",
       "module": "Regression",
-      "tags": [ "subRegression", "CORRECTION_LEAP_APPROVAL" ],
+      "tags": [ "all", "correction", "TC_PORTAL_E2E001_CORRECTION" ],
       "steps": [
         {
           "screen": "DashboardNavigation",
