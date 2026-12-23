@@ -4,7 +4,7 @@
       "testCaseID": "TC_PORTAL_CLAIM_LICENSE_AIRCRAFT_BEER_MAIN",
       "system": "SLA",
       "module": "Regression",
-      "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_CLAIM_LICENSE_AIRCRAFT_BEER_MAIN" ],
+      "tags": [ "all", "claim", "TC_PORTAL_CLAIM_LICENSE" ],
       "steps": [
         {
           "testCase": "TC_LEAP_LIC_004_New_License_Approved"
@@ -21,7 +21,7 @@
       "testCaseID": "TC_PORTAL_CLAIM_LICENSE_CLUB_BEER_MAIN",
       "system": "SLA",
       "module": "Regression",
-      "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_CLAIM_LICENSE_CLUB_BEER_MAIN" ],
+      "tags": [ "all", "claim", "TC_PORTAL_CLAIM_LICENSE" ],
       "steps": [
         {
           "testCase": "TC_LEAP_LIC_010_New_License_Club_Beer_Approved"
@@ -38,7 +38,7 @@
       "testCaseID": "TC_PORTAL_CLAIM_LICENSE_WHOLESALE_BEER_BEER_MAIN",
       "system": "SLA",
       "module": "Regression",
-      "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_CLAIM_LICENSE_WHOLESALE_BEER_BEER_MAIN" ],
+      "tags": [ "all", "claim", "TC_PORTAL_CLAIM_LICENSE" ],
       "steps": [
         {
           "testCase": "TC_LEAP_LIC_011_New_License_Wholesale_Beer_Beer_Approved"
@@ -55,7 +55,7 @@
       "testCaseID": "LEAP_GATHER_LICENSE_NUMBER",
       "system": "LEAP",
       "module": "Regression",
-      "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_CLAIM_LICENSE" ],
+      "tags": [ "all", "claim", "TC_PORTAL_CLAIM_LICENSE" ],
       "steps": [
         { "commonAction": "LeapFinalSaveClaimInfo" }
       ]
@@ -64,7 +64,7 @@
       "testCaseID": "PORTAL_CLAIM_LICENSE",
       "system": "SLA",
       "module": "Regression",
-      "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_CLAIM_LICENSE" ],
+      "tags": [ "all", "claim", "TC_PORTAL_CLAIM_LICENSE" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBEBase"
