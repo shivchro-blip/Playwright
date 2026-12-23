@@ -3,9 +3,8 @@
     {
       "testCaseID": "TC_PORTAL_043_TRUCKINGONETIME_INIT",
       "system": "SLA",
-      "env": "dev",
       "module": "Individual",
-      "tags": [ "all", "smoke", "TC_PORTAL_043_TRUCKINGONETIME_INIT" ],
+      "tags": [ "all", "individual", "TC_PORTAL_043_TRUCKINGONETIME_INIT" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBEOverview",

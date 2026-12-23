@@ -3,7 +3,6 @@
     {
       "testCaseID": "TC_PORTAL_E2E002_TRUCKING_PROCESS",
       "system": "SLA",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
       "steps": [
@@ -42,7 +41,6 @@
     {
       "testCaseID": "CORRECTION_LEAP_DEFICIENT_TRUCKING_INIT",
       "system": "LEAP",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_LEAP_DEFICIENT_TRUCKING_INIT" ],
       "steps": [
@@ -133,7 +131,6 @@
       "testCaseID": "CORRECTION_PORTAL_CORRECTION_TRUCKING_INIT",
       "description": "This test case is meant to find an application that is in 'Needs Attention' queue, with 'Additional Info Req' status, and submit the required corrections.",
       "system": "SLA",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_PORTAL_CORRECTION_TRUCKING_INIT" ],
       "steps": [
@@ -194,7 +191,6 @@
     {
       "testCaseID": "CORRECTION_LEAP_DISAPPROVAL_TRUCKING_INIT",
       "system": "LEAP",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_LEAP_DISAPPROVAL_TRUCKING_INIT" ],
       "steps": [
@@ -332,7 +328,6 @@
       "testCaseID": "CORRECTION_PORTAL_RECONSIDERATION_TRUCKING_INIT",
       "description": "This test case is meant to find an application that is in 'Needs Attention' queue, with 'Additional Info Req' status, and submit the required corrections.",
       "system": "SLA",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_PORTAL_RECONSIDERATION_TRUCKING_INIT" ],
       "steps": [
@@ -395,7 +390,6 @@
     {
       "testCaseID": "CORRECTION_LEAP_APPROVAL_RECONSIDERATION_TRUCKING_INIT",
       "system": "LEAP",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_LEAP_APPROVAL_RECONSIDERATION_TRUCKING_INIT" ],
       "steps": [
@@ -551,7 +545,6 @@
     {
       "testCaseID": "CORRECTION_PORTAL_RENEWAL_WITHDRAW_TRUCKING_INIT",
       "system": "SLA",
-      "env": "dev",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_PORTAL_RENEWAL_WITHDRAW_TRUCKING_INIT" ],
       "steps": [
@@ -611,7 +604,6 @@
     {
       "testCaseID": "CORRECTION_PORTAL_AMENDMENT_SURRENDER_TRUCKING_INIT",
       "system": "SLA",
-      "env": "dev",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_PORTAL_AMENDMENT_SURRENDER_TRUCKING_INIT" ],
       "steps": [
@@ -669,7 +661,6 @@
     {
       "testCaseID": "CORRECTION_LEAP_APPROVAL_SURRENDER_LICENSE_TRUCKING_INIT",
       "system": "LEAP",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_LEAP_APPROVAL_SURRENDER_LICENSE_TRUCKING_INIT" ],
       "steps": [
@@ -729,7 +720,6 @@
     {
       "testCaseID": "CORRECTION_PORTAL_SURRENDER_CONFIRMATION_TRUCKING_INIT",
       "system": "SLA",
-      "env": "dev",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "CORRECTION_PORTAL_SURRENDER_CONFIRMATION_TRUCKING_INIT" ],
       "steps": [

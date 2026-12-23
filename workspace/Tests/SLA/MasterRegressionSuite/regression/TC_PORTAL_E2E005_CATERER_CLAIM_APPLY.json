@@ -1,0 +1,19 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_E2E005_CATERER_CLAIM_APPLY",
+      "description": "Claim an aircraft beer license, then submit a Caterer's Permit for it.",
+      "system": "SLA",
+      "module": "Regression",
+      "tags": [ "SLA", "all", "smoke", "TC_PORTAL_E2E005_CATERER_CLAIM_APPLY" ],
+      "steps": [
+        {
+          "testCase": "TC_PORTAL_CLAIM_LICENSE_AIRCRAFT_BEER_MAIN"
+        },
+        {
+          "testCase": "TC_PORTAL_010_CATERER_INIT"
+        }
+      ]
+    }
+  ]
+}

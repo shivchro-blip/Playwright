@@ -1,0 +1,22 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_025_INSTITUTEOFHIGHEREDUCATIONONETIME_INIT",
+      "system": "SLA",
+      "module": "Individual",
+      "tags": [ "all", "individual", "TC_PORTAL_025_INSTITUTEOFHIGHEREDUCATIONONETIME_INIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE",
+          "override": "NYBESearchApplications|searchBox|Institution of Higher Education (One Time)"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicationDetailsPage", "formData": { "AD_Higher_Ed_One_Time.HigherEdAQ1_yes": null, "AD_Higher_Ed_One_Time.HigherEdAQ3": null, "AD_Higher_Ed_One_Time.DateSaleEvent.DateOfClass": null, "AD_Higher_Ed_One_Time.InstructorBlock[0].HigherEdANameInstruc": null, "AD_Higher_Ed_One_Time.InstructorBlock[0].HigherEdACourseName": null, "saveAndContinue": "click" } },
+        { "screen": "addressBeingAppliedPage", "formData": { "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "saveAndContinue": "click" } },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" },
+        { "commonAction": "saveAppIdFromDash" }
+      ]
+    }
+  ]
+}

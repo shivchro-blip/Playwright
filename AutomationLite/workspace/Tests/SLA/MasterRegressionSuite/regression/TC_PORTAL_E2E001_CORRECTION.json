@@ -3,7 +3,6 @@
     {
       "testCaseID": "TC_PORTAL_E2E001_CORRECTION_MAIN",
       "system": "SLA",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_E2E001_CORRECTION_MAIN" ],
       "steps": [
@@ -24,7 +23,6 @@
     {
       "testCaseID": "CORRECTION_PORTAL_SUBMIT_AIRCRAFT3YR",
       "system": "SLA",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_E2E001_CORRECTION" ],
       "steps": [
@@ -43,7 +41,6 @@
     {
       "testCaseID": "CORRECTION_LEAP_DEFICIENT",
       "system": "LEAP",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_E2E001_CORRECTION" ],
       "steps": [
@@ -134,7 +131,6 @@
       "testCaseID": "CORRECTION_PORTAL_CORRECTION",
       "description": "This test case is meant to find an application that is in 'Needs Attention' queue, with 'Additional Info Req' status, and submit the required corrections.",
       "system": "SLA",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_E2E001_CORRECTION" ],
       "steps": [
@@ -192,7 +188,6 @@
     {
       "testCaseID": "CORRECTION_LEAP_APPROVAL",
       "system": "LEAP",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_E2E001_CORRECTION" ],
       "steps": [

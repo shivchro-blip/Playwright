@@ -3,7 +3,6 @@
     {
       "testCaseID": "TC_PORTAL_S001_SURRENDER_MAIN",
       "system": "SLA",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_SURRENDER_MAIN" ],
       "steps": [
@@ -21,7 +20,6 @@
     {
       "testCaseID": "TC_PORTAL_LEAP_APPROVAL",
       "system": "LEAP",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_SURRENDER" ],
       "steps": [
@@ -32,7 +30,6 @@
     {
       "testCaseID": "TC_PORTAL_S001_SURRENDER",
       "system": "SLA",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_SURRENDER" ],
       "steps": [

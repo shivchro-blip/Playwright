@@ -3,9 +3,8 @@
     {
       "testCaseID": "TC_PORTAL_024_INSTITUTEOFHIGHEREDUCATIONANNUAL_INIT",
       "system": "SLA",
-      "env": "dev",
       "module": "Individual",
-      "tags": [ "all", "smoke", "TC_PORTAL_024_INSTITUTEOFHIGHEREDUCATIONANNUAL_INIT" ],
+      "tags": [ "all", "individual", "TC_PORTAL_024_INSTITUTEOFHIGHEREDUCATIONANNUAL_INIT" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBE",

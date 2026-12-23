@@ -3,9 +3,8 @@
     {
       "testCaseID": "TC_PORTAL_014_BROKERONETIME_INIT",
       "system": "SLA",
-      "env": "dev",
       "module": "Individual",
-      "tags": [ "all", "smoke", "TC_PORTAL_014_BROKERONETIME_INIT" ],
+      "tags": [ "all", "individual", "TC_PORTAL_014_BROKERONETIME_INIT" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBE",

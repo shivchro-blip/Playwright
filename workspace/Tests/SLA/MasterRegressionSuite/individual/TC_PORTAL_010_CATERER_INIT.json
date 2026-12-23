@@ -1,26 +1,10 @@
 {
   "testCases": [
     {
-      "testCaseID": "TC_PORTAL_010_CATERER_INIT_MAIN",
-      "system": "SLA",
-      "env": "qa",
-      "module": "Individual",
-      "tags": [ "all", "smoke", "TC_PORTAL_010_CATERER_INIT_MAIN" ],
-      "steps": [
-        {
-          "testCase": "TC_PORTAL_CLAIM_LICENSE_AIRCRAFT_BEER_MAIN"
-        },
-        {
-          "testCase": "TC_PORTAL_010_CATERER_INIT"
-        }
-      ]
-    },
-    {
       "testCaseID": "TC_PORTAL_010_CATERER_INIT",
       "system": "SLA",
-      "env": "dev",
       "module": "Individual",
-      "tags": [ "all", "subIndividual", "TC_PORTAL_010_CATERER_INIT" ],
+      "tags": [ "all", "individual", "TC_PORTAL_010_CATERER_INIT" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBEBase",

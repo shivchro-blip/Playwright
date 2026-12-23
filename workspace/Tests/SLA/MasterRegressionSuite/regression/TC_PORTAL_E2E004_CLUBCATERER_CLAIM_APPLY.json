@@ -1,0 +1,19 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_E2E004_CLUBCATERER_CLAIM_APPLY",
+      "description": "Claim a club beer license, then submit a Caterer's (Club) One Time Permit for it.",
+      "system": "SLA",
+      "module": "Regression",
+      "tags": [ "SLA", "all", "smoke", "TC_PORTAL_E2E004_CLUBCATERER_CLAIM_APPLY" ],
+      "steps": [
+        {
+          "testCase": "TC_PORTAL_CLAIM_LICENSE_CLUB_BEER_MAIN"
+        },
+        {
+          "testCase": "TC_PORTAL_012_CLUBCATERER_INIT"
+        }
+      ]
+    }
+  ]
+}

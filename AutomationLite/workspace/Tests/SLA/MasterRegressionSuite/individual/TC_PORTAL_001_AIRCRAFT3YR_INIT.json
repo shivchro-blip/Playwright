@@ -3,9 +3,8 @@
     {
       "testCaseID": "TC_PORTAL_001_AIRCRAFT3YR_INIT",
       "system": "SLA",
-      "env": "qa",
       "module": "Individual",
-      "tags": [ "all", "smoke", "TC_PORTAL_001_AIRCRAFT3YR_INIT" ],
+      "tags": [ "all", "individual", "TC_PORTAL_001_AIRCRAFT3YR_INIT" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBE",

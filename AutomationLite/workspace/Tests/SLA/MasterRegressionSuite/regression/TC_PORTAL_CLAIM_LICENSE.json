@@ -3,7 +3,6 @@
     {
       "testCaseID": "TC_PORTAL_CLAIM_LICENSE_AIRCRAFT_BEER_MAIN",
       "system": "SLA",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_CLAIM_LICENSE_AIRCRAFT_BEER_MAIN" ],
       "steps": [
@@ -21,7 +20,6 @@
     {
       "testCaseID": "TC_PORTAL_CLAIM_LICENSE_CLUB_BEER_MAIN",
       "system": "SLA",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_CLAIM_LICENSE_CLUB_BEER_MAIN" ],
       "steps": [
@@ -39,7 +37,6 @@
     {
       "testCaseID": "TC_PORTAL_CLAIM_LICENSE_WHOLESALE_BEER_BEER_MAIN",
       "system": "SLA",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_CLAIM_LICENSE_WHOLESALE_BEER_BEER_MAIN" ],
       "steps": [
@@ -57,7 +54,6 @@
     {
       "testCaseID": "LEAP_GATHER_LICENSE_NUMBER",
       "system": "LEAP",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_CLAIM_LICENSE" ],
       "steps": [
@@ -67,7 +63,6 @@
     {
       "testCaseID": "PORTAL_CLAIM_LICENSE",
       "system": "SLA",
-      "env": "qa",
       "module": "Regression",
       "tags": [ "all", "portal", "subRegression", "ete", "TC_PORTAL_CLAIM_LICENSE" ],
       "steps": [

@@ -3,9 +3,8 @@
 		{
 			"testCaseID": "TC_PORTAL_042_TRUCKING_INIT",
 			"system": "SLA",
-			"env": "dev",
 			"module": "Individual",
-			"tags": [ "all", "smoke", "TC_PORTAL_042_TRUCKING_INIT" ],
+			"tags": [ "all", "individual", "TC_PORTAL_042_TRUCKING_INIT" ],
 			"steps": [
 				{
 					"commonAction": "startApplicationNYBE",
