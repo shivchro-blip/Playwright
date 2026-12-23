@@ -3,7 +3,6 @@
       {
         "testCaseID": "TC_PORTAL_002_AIRCRAFTONETIME_INIT",
         "system": "SLA",
-        "module": "Individual",
         "tags": [ "all", "individual", "TC_PORTAL_002_AIRCRAFTONETIME_INIT" ],
         "steps": [
           {

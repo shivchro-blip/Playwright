@@ -3,7 +3,6 @@
       {
         "testCaseID": "TC_PORTAL_015_ENTERTAINERMINOR_INIT",
         "system": "SLA",
-        "module": "Individual",
         "tags": [ "all", "individual", "TC_PORTAL_015_ENTERTAINERMINOR_INIT" ],
         "steps": [
           {

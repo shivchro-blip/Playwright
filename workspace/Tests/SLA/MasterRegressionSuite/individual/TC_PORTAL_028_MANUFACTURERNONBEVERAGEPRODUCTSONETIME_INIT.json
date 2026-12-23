@@ -3,7 +3,6 @@
     {
       "testCaseID": "TC_PORTAL_028_MANUFACTURERNONBEVERAGEPRODUCTSONETIME_INIT",
       "system": "SLA",
-      "module": "Individual",
       "tags": [ "all", "individual", "TC_PORTAL_028_MANUFACTURERNONBEVERAGEPRODUCTSONETIME_INIT" ],
       "steps": [
         {

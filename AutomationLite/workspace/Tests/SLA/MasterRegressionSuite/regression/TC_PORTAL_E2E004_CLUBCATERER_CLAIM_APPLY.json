@@ -4,7 +4,6 @@
       "testCaseID": "TC_PORTAL_E2E004_CLUBCATERER_CLAIM_APPLY",
       "description": "Claim a club beer license, then submit a Caterer's (Club) One Time Permit for it.",
       "system": "SLA",
-      "module": "Regression",
       "tags": [ "all", "claim", "TC_PORTAL_E2E004_CLUBCATERER_CLAIM_APPLY" ],
       "steps": [
         {

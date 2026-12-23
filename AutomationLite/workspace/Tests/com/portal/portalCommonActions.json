@@ -1,8 +1,6 @@
 {
   "commonActions": {
     "startApplication": {
-      "system": "SLA",
-      "env": "dev",
       "steps": [
         {
           "screen": "dashboardPage",
@@ -28,8 +26,6 @@
       ]
     },
     "startApplicationNYBE": {
-      "system": "SLA",
-      "env": "dev",
       "steps": [
         {
           "screen": "NYBEDashboard",
@@ -72,8 +68,6 @@
       ]
     },
     "startApplicationNYBEOverview": {
-      "system": "SLA",
-      "env": "dev",
       "steps": [
         {
           "screen": "NYBEDashboard",
@@ -115,8 +109,6 @@
       ]
     },
     "startApplicationNYBEBase": {
-      "system": "SLA",
-      "env": "dev",
       "steps": [
         {
           "screen": "NYBEDashboard",
@@ -152,8 +144,6 @@
       ]
     },
     "appDocUpload": {
-      "system": "SLA",
-      "env": "dev",
       "steps": [
         {
           "screen": "docUploadPage",
@@ -165,8 +155,6 @@
       ]
     },
     "summaryToConfirmWithNoPayment": {
-      "system": "SLA",
-      "env": "dev",
       "steps": [
         {
           "screen": "summaryPage",
@@ -197,8 +185,6 @@
       ]
     },
     "summaryToConfirmSubmission": {
-      "system": "SLA",
-      "env": "dev",
       "steps": [
         { "screen": "summaryPage", "formData": { "nextButton": null } },
         { "screen": "attestationPage", "formData": { "attestationConfirmed": null, "fullNameAttestation": null, "saveAndContinue": "click" } },
@@ -231,8 +217,6 @@
       ]
     },
     "summaryToConfirmSubmissionNoFee": {
-      "system": "SLA",
-      "env": "dev",
       "steps": [
         {
           "screen": "summaryPage"
@@ -252,8 +236,6 @@
       ]
     },
     "saveAppIdFromDash": {
-      "system": "SLA",
-      "env": "dev",
       "steps": [
         {
           "screen": "dashboardPage",
@@ -285,23 +267,7 @@
         }
       ]
     },
-    "selectSummary": {
-      "system": "SLA",
-      "env": "dev",
-      "steps": [
-        {
-          "screen": "dashboardPage",
-          "formData": {
-            "Home": "click",
-            "CUSTOMFIELD_WAIT": 5,
-            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "applicationsTable|Application ID:|DICT.InitAppID|View Summary"
-          }
-        }
-      ]
-    },
     "ClaimLicenseInPortal": {
-      "system": "SLA",
-      "env": "qa",
       "steps": [
         {
           "screen": "dashboardPage",
@@ -391,8 +357,6 @@
       ]
     },
     "appInfoToRepresentativePage": {
-      "system": "SLA",
-      "env": "dev",
       "steps": [
         {
           "screen": "applicantInfoPage",
@@ -428,8 +392,6 @@
       ]
     },
     "appInfoToRepresentativePageNoBusiness": {
-      "system": "SLA",
-      "env": "dev",
       "steps": [
         {
           "screen": "applicantInfoPage",
@@ -462,8 +424,6 @@
       ]
     },
     "appInfoToRepresentativePageFromLicense": {
-      "system": "SLA",
-      "env": "dev",
       "steps": [
         {
           "screen": "applicantInfoPage",
@@ -491,8 +451,6 @@
       ]
     },
     "appInfoToRepresentativePageSave": {
-      "system": "SLA",
-      "env": "dev",
       "steps": [
         {
           "screen": "applicantInfoPage",
@@ -515,8 +473,6 @@
       ]
     },
     "appInfoAndRepresentativePageSave": {
-      "system": "SLA",
-      "env": "dev",
       "steps": [
         {
           "screen": "applicantInfoPage",
@@ -533,8 +489,6 @@
       ]
     },
     "withdrawApplication": {
-      "system": "SLA",
-      "env": "dev",
       "steps": [
         {
           "screen": "dashboardPage",
@@ -548,8 +502,6 @@
       ]
     },
     "SurrenderLicense": {
-      "system": "SLA",
-      "env": "dev",
       "steps": [
         {
           "screen": "dashboardPage",
