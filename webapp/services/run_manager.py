@@ -50,7 +50,8 @@ RUNNER_SILENCE_SECONDS = 90  # a remote run whose runner has not called in this 
 WATCH_INTERVAL = 15  # seconds between checks for lost runners
 
 
-DEBUG_COMMANDS = ("retry", "restep", "skip", "go", "abort", "jump", "savestate", "extend")  # utils/debug_pause.py
+DEBUG_COMMANDS = ("retry", "restep", "skip", "go", "abort", "jump", "savestate", "extend",
+                  "set")  # utils/debug_pause.py
 
 
 def is_truthy(value: object) -> bool:
@@ -520,9 +521,9 @@ class RunManager:
         first = (step_abs or step) - step + 1  # the test's first step in this run (a run from step 5 starts at 5)
         return first, first + total - 1
 
-    def debug_command(self, run_id: str, do: str, to: int | None = None) -> bool:
-        """Send retry/restep/skip/jump/abort to a run waiting after a failure (`to`: where jump resumes); False if not
-        waiting or invalid."""
+    def debug_command(self, run_id: str, do: str, to: int | None = None, name: str = "", value: str = "") -> bool:
+        """Send retry/restep/skip/jump/abort to a run waiting after a failure (`to`: where jump resumes; `name` and
+        `value`: the saved value "set" changes); False if not waiting or invalid."""
         run = self._runs.get(run_id)
         paused = run.paused if run else None
         if run and run.active and not paused and do == "abort":
@@ -538,11 +539,15 @@ class RunManager:
             span = self.jump_range(paused)
             if span is None or isinstance(to, bool) or not isinstance(to, int) or not span[0] <= to <= span[1]:
                 return False
+        if do == "set" and not str(name).strip():
+            return False
         folder = run.dir / "debug"
         # with the test: an "abort" that arrives once the test went on to its next pause still ends it there
         command = {"do": do, "seq": paused.get("seq"), "test": paused.get("test")}
         if do == "jump":
             command["to"] = to
+        if do == "set":
+            command.update(name=str(name).strip(), value=str(value))
         # own temp file: two quick clicks must not move each other's file (replace() raised FileNotFoundError)
         atomic_write_text(folder / "command.json", json.dumps(command))
         return True
@@ -913,6 +918,7 @@ class RunManager:
                 run.paused = {**{k: (run.scrub(str(v)) if isinstance(v, str) else v) for k, v in evt.items()},
                               "at": _now(), "since": time.time(),
                               "deadline_at": time.time() + float(evt.get("deadline_in") or 0)}
+                run.paused["values"] = {k: run.scrub(str(v)) for k, v in (evt.get("values") or {}).items()}
                 if not evt.get("notice"):  # a pause told again because the edited files could not be read is the same
                     run.debug_pauses += 1
                 if evt.get("reason") == "step":
@@ -925,6 +931,8 @@ class RunManager:
             elif evt.get("phase") == "note":  # something done while paused (state saved, waiting longer)
                 if run.paused:
                     run.paused["info"] = run.scrub(str(evt.get("info") or ""))
+                    if isinstance(evt.get("values"), dict):
+                        run.paused["values"] = {k: run.scrub(str(v)) for k, v in evt["values"].items()}
                     if evt.get("deadline_in") is not None:
                         run.paused["deadline_at"] = time.time() + float(evt.get("deadline_in") or 0)
                 self._append(run, f"[webapp] {evt.get('info')}")

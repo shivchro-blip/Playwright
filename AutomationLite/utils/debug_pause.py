@@ -27,6 +27,7 @@ What happens on each command (run_steps in tests/dynamic_test_suite.py does the 
     abort    the failure stands (or the test ends): the test fails the usual way and the browser closes
 and, without ending the pause:
     savestate  save the browser's state as the start point of this step (Run from step... can use it later)
+    set        {"name": ..., "value": ...}: change (or add) a saved value, the DICT.name the next steps read
     extend     wait another full period before giving up
 
 Never waits forever: no command for debugTimeoutMinutes (default 30), the browser window closed, or the web app gone
@@ -38,11 +39,14 @@ import asyncio
 import json
 import logging
 import os
+import re
 import socket
 import sys
 import time
 from dataclasses import dataclass
 from pathlib import Path
+
+from utils.context_manager import SECRET_KEY
 
 logger = logging.getLogger(__name__)
 
@@ -51,7 +55,7 @@ POLL_SECONDS = 0.3
 DEFAULT_TIMEOUT_MINUTES = 30
 DEFAULT_FAST_FAIL_MS = 5000  # how long a debug run waits for a missing element before pausing
 COMMANDS = ("retry", "restep", "skip", "go", "abort", "jump")  # these end a pause
-SIDE_COMMANDS = ("savestate", "extend")  # these do something and keep waiting
+SIDE_COMMANDS = ("savestate", "extend", "set")  # these do something and keep waiting
 ERROR_CHARS = 600
 
 _PARENT = os.getppid()
@@ -65,6 +69,7 @@ _window = {"first": 1}  # the test's first step number in this run (a run from s
 _cdp = {"port": 0}  # the browser's remote debugging port, when it has one
 summary: dict = {"pauses": 0, "retries": 0, "restarts": 0, "skips": 0, "aborts": 0, "saved": 0, "jumps": 0}
 _jump = {"to": 0}  # the step number (in the test case) the last "jump" command asked to carry on from
+_dictionary = {"context": None}  # the running test's saved values (utils/context_manager.ContextManager)
 
 
 def enabled() -> bool:
@@ -120,6 +125,30 @@ def _take_pause_request() -> bool:
     except OSError:
         pass
     return False
+
+
+def watch_values(context) -> None:
+    """The test's saved values, so a pause can show them and take a new one."""
+    _dictionary["context"] = context
+
+
+def saved_values() -> dict:
+    """name -> value of what the test has saved so far (plain values only, never a password or a token)."""
+    context = _dictionary["context"]
+    if context is None:
+        return {}
+    return {str(key): str(value) for (_root, key), value in context.dump().items()
+            if isinstance(value, (str, int, float)) and not SECRET_KEY.search(str(key))}
+
+
+def _set_value(name, value) -> str:
+    """Change one saved value; returns what to tell the person."""
+    context = _dictionary["context"]
+    name = str(name or "").strip()
+    if context is None or not re.fullmatch(r"[\w.-]+", name) or SECRET_KEY.search(name) or value is None:
+        return f"Could not change the saved value '{name}'. A name has letters, digits, '_', '.' or '-'."
+    context.set(name, str(value))
+    return f"Saved value {name} is now '{value}': the next steps read it as DICT.{name}."
 
 
 def stop_before(step_no: int) -> bool:
@@ -283,6 +312,10 @@ async def _wait_for_command(page, seq: int, minutes: float, clock: dict, test_id
                 _emit(phase="note", seq=seq, info=await _save_state(page, test_id, step_abs_no),
                       deadline_in=max(clock["deadline"] - time.monotonic(), 0))
                 continue
+            if data.get("seq") == seq and do == "set":
+                _emit(phase="note", seq=seq, info=_set_value(data.get("name"), data.get("value")),
+                      values=saved_values(), deadline_in=max(clock["deadline"] - time.monotonic(), 0))
+                continue
             if data.get("seq") == seq and do == "extend":
                 clock["deadline"] = time.monotonic() + minutes * 60
                 _emit(phase="note", seq=seq, info=f"Waiting another {minutes:g} minutes.", deadline_in=minutes * 60)
@@ -331,7 +364,7 @@ async def _pause(*, reason: str, message: str, page, step_no: int, of: int, kind
               kind=kind, label=label, screen=where["screen"] or (label if kind == "page" else ""), field=field,
               action=where["type"], action_no=where["completed"] + 1, error=message, url=url, can_skip=can_skip,
               notice=notice, timeout_minutes=minutes, deadline_in=minutes * 60, cdp_port=_cdp["port"],
-              has_picture=(folder / "paused.png").exists())
+              has_picture=(folder / "paused.png").exists(), values=saved_values())
         _write_summary()
         do = await _wait_for_command(page, seq, minutes, clock, test_id, step_abs(step_no))
         _emit(phase="resumed", seq=seq, do=do)

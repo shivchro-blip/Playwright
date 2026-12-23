@@ -98,6 +98,8 @@ A step that fails normally ends the test and closes the browser. With **Pause on
 
 **Step through.** Type step numbers (`3,5`) or `all` in **Pause before steps** (Control), tick **Pause before every step** in *From step...*, or choose **Step through** in the test case's **More** menu. The test waits *before* those steps: **Run this step**, **Skip this step**, **Run to the end** (no more stops), **Jump to step** (carry on from a later step after you did the steps in between by hand), or **End the test**. Edits you save are read again before the step runs.
 
+**Saved values.** The paused panel lists what the test has saved so far (`DICT.InitAppID` and the like). Change one and press **Save**, or add one that is missing, then go on: the next steps read the new value. To check an application ID between the two parts of an end-to-end test, type the number of the second part's step in **Pause before steps**. To run the second part by itself, pause before step 1 and add the value it needs. Passwords and tokens are not listed.
+
 **Fix on the live page** (Chromium browsers: chrome, msedge, chromium). The paused browser is looked at in place, on this machine only, without moving the page:
 
 - **Check '<field>'** says what the field's current locator matches on the page as the test left it, with the matches outlined.

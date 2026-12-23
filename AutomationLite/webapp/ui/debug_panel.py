@@ -55,7 +55,7 @@ def debug_banner(run: Run, jump: Jump | None = None, has_unsaved: Callable[[], b
     step_abs = int(paused.get("step_abs") or paused.get("step") or 0)
     span = svc.runs.jump_range(paused)  # the steps "Jump to step" can go on from; None while signing in
 
-    async def act(do: str, to: int | None = None) -> None:
+    async def act(do: str, to: int | None = None, name: str = "", value: str = "") -> None:
         if not guard("run", "resume a paused run", run.id, system=system, env=run.config.env):
             return
         if do in ("retry", "restep", "skip", "go", "jump") and has_unsaved and has_unsaved() and not await _confirm(
@@ -66,15 +66,20 @@ def debug_banner(run: Run, jump: Jump | None = None, has_unsaved: Callable[[], b
             ui.notify("Type a step number between %s and %s." % span if span else "No step to jump to here.",
                       type="warning")
             return
-        if not svc.runs.debug_command(run.id, do, to):
+        if do == "set" and not name.strip():
+            ui.notify("Type the name of the value.", type="warning")
+            return
+        if not svc.runs.debug_command(run.id, do, to, name, value):
             ui.notify("The run is not waiting any more.", type="warning")
             return
-        audit("run.debug", run.id, do=do, test_id=test_id, **({"to": to} if do == "jump" else {}))
+        audit("run.debug", run.id, do=do, test_id=test_id, **({"to": to} if do == "jump" else {}),
+              **({"value_name": name} if do == "set" else {}))
         words = {"abort": "Ending the test: the failure stands..." if not before_step else "Ending the test...",
                  "skip": "Skipping and going on...", "restep": "Running the step again from its first field...",
                  "retry": "Running again, in the same browser...", "go": "Running to the end without stopping...",
                  "jump": f"Going on from step {to}, in the same browser...",
-                 "savestate": "Saving the browser's state...", "extend": "Waiting longer..."}
+                 "savestate": "Saving the browser's state...", "extend": "Waiting longer...",
+                 "set": "Saving the value..."}
         ui.notify(words[do], type="info")
 
     title = ("Paused before step %s: %s" % (step_abs, paused.get("label") or kind)) if before_step else \
@@ -137,6 +142,7 @@ def debug_banner(run: Run, jump: Jump | None = None, has_unsaved: Callable[[], b
                     ui.button("Save state here", icon=icon("save"), color=None, on_click=lambda: act("savestate")) \
                         .props('flat unelevated no-caps data-testid="debug-savestate"').classes("any-btn is-32") \
                         .tooltip(f"Keep the browser as it is, so Run from step {step_abs} can start from here later")
+            _saved_values(paused.get("values") or {}, act)
             with ui.element("div").classes("any-debug-actions"):
                 if before_step:
                     ui.button("Run this step", icon=icon("play-solid"), color=None, on_click=lambda: act("retry")) \
@@ -194,6 +200,27 @@ def debug_banner(run: Run, jump: Jump | None = None, has_unsaved: Callable[[], b
 
             refresh_clock()
             ui.timer(1.0, refresh_clock)
+
+
+def _saved_values(values: dict, act: Callable[..., Awaitable[None]]) -> None:
+    """What the test saved so far (DICT.name), each one editable before the run goes on; a new one can be added."""
+    with ui.expansion(f"Saved values ({len(values)})", value=True) \
+            .classes("any-disclosure w-full").props('data-testid="debug-values"'):
+        ui.label("The next steps read these as DICT.name. Change one and press Save before you go on.") \
+            .classes("any-muted text-xs")
+        for name, value in sorted(values.items(), key=lambda item: item[0].casefold()):
+            with ui.element("div").classes("any-debug-actions"):
+                box = ui.input(label=name, value=value).props(f'dense outlined aria-label="{name}"') \
+                    .classes("w-80")
+                ui.button("Save", color=None, on_click=lambda _, n=name, b=box: act("set", name=n, value=b.value or "")) \
+                    .props('flat unelevated no-caps').classes("any-btn is-32")
+        with ui.element("div").classes("any-debug-actions"):
+            new_name = ui.input(label="New name") \
+                .props('dense outlined data-testid="in-value-name"').classes("w-48")
+            new_value = ui.input(label="Value").props('dense outlined data-testid="in-value"').classes("w-80")
+            ui.button("Add", color=None,
+                      on_click=lambda: act("set", name=new_name.value or "", value=new_value.value or "")) \
+                .props('flat unelevated no-caps data-testid="debug-add-value"').classes("any-btn is-32")
 
 
 def debug_note(run: Run) -> None:
