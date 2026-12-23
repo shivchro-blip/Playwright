@@ -1,10 +1,10 @@
 {
 	"testCases": [
 		{
-			"testCaseID": "TC_PORTAL_036_SHERIFFETAL.PERMIT_INIT",
+			"testCaseID": "TC_PORTAL_036_SHERIFFETAL_PERMIT_INIT",
 			"system": "SLA",
 			"module": "Individual",
-			"tags": [ "all", "individual", "TC_PORTAL_036_SHERIFFETAL.PERMIT_INIT" ],
+			"tags": [ "all", "individual", "TC_PORTAL_036_SHERIFFETAL_PERMIT_INIT" ],
 			"steps": [
 				{
 					"commonAction": "startApplicationNYBE",
