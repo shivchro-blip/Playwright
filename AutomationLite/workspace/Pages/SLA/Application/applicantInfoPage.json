@@ -83,6 +83,10 @@
       "locator": "input[name='Applicant_Information.businessInfo.communication.phones[0].phoneExtension']",
       "type": "number"
     },
+    "dba": {
+      "locator": "input[name='Applicant_Information.premisesInfo.dba']",
+      "type": "text"
+    },
     "useBusinessAddress": {
       "locator": "text=Use Business Address",
       "type": "button",
