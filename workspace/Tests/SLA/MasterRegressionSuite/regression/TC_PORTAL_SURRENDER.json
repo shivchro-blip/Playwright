@@ -4,7 +4,7 @@
       "testCaseID": "TC_PORTAL_S001_SURRENDER_MAIN",
       "system": "SLA",
       "module": "Regression",
-      "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_SURRENDER_MAIN" ],
+      "tags": [ "all", "portal", "ete", "TC_PORTAL_SURRENDER_MAIN" ],
       "steps": [
         {
           "testCase": "TC_PORTAL_001_AIRCRAFT3YR_INIT"
@@ -21,7 +21,7 @@
       "testCaseID": "TC_PORTAL_LEAP_APPROVAL",
       "system": "LEAP",
       "module": "Regression",
-      "tags": [ "subRegression", "TC_PORTAL_LEAP_APPROVAL" ],
+      "tags": [ "helper" ],
       "steps": [
         { "commonAction": "LeapApproval" },
         { "commonAction": "LeapGetLicenseFromApp" }
@@ -31,7 +31,7 @@
       "testCaseID": "TC_PORTAL_S001_SURRENDER",
       "system": "SLA",
       "module": "Regression",
-      "tags": [ "subRegression", "TC_PORTAL_S001_SURRENDER" ],
+      "tags": [ "helper" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBEBase"

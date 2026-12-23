@@ -20,7 +20,7 @@
       "description": "Approve the submitted Trucking Permit in LEAP. Needs InitAppID from the portal part.",
       "system": "LEAP",
       "module": "Regression",
-      "tags": [ "subRegression", "TC_PORTAL_E2E003_LEAP_APPROVAL" ],
+      "tags": [ "helper" ],
       "steps": [
         { "commonAction": "LeapApproval" }
       ]

@@ -4,7 +4,7 @@
       "testCaseID": "TC_PORTAL_W001_WITHDRAW",
       "system": "SLA",
       "module": "Regression",
-      "tags": [ "all", "portal", "regression", "ete", "TC_PORTAL_WITHDRAW" ],
+      "tags": [ "all", "withdraw", "TC_PORTAL_WITHDRAW" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBE",
