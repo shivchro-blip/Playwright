@@ -919,6 +919,7 @@ class RunManager:
                               "at": _now(), "since": time.time(),
                               "deadline_at": time.time() + float(evt.get("deadline_in") or 0)}
                 run.paused["values"] = {k: run.scrub(str(v)) for k, v in (evt.get("values") or {}).items()}
+                run.paused["needed"] = [str(n) for n in evt.get("needed") or []]
                 if not evt.get("notice"):  # a pause told again because the edited files could not be read is the same
                     run.debug_pauses += 1
                 if evt.get("reason") == "step":
@@ -933,6 +934,7 @@ class RunManager:
                     run.paused["info"] = run.scrub(str(evt.get("info") or ""))
                     if isinstance(evt.get("values"), dict):
                         run.paused["values"] = {k: run.scrub(str(v)) for k, v in evt["values"].items()}
+                        run.paused["needed"] = [str(n) for n in evt.get("needed") or []]
                     if evt.get("deadline_in") is not None:
                         run.paused["deadline_at"] = time.time() + float(evt.get("deadline_in") or 0)
                 self._append(run, f"[webapp] {evt.get('info')}")

@@ -15,6 +15,7 @@ from utils.data_sets import expand as expand_data_sets
 import utils.a11y as a11y
 import utils.checkpoints as checkpoints
 import utils.debug_pause as debug_pause
+from utils.needed_values import needed_values
 import utils.retry_trace as retry_trace
 import utils.self_heal as self_heal
 import utils.step_events as step_events
@@ -539,6 +540,7 @@ async def run_steps(steps, page, browser, dictionaryContext, testSystem, current
     if current_login_state.get("system") != system_needed:
         logger.info(f"[LOGIN SWITCH] CURRENT = {current_login_state.get('system')} → NEW = {system_needed}")
         debug_pause.begin_step()
+        debug_pause.note_remaining(steps)
         try:
             system_data = login_data["systems"].get(system_needed, {}).get(env, {})
             if not system_data:
@@ -583,6 +585,7 @@ async def run_steps(steps, page, browser, dictionaryContext, testSystem, current
 
     for step_no, step in enumerate(steps, 1 + step_offset):
         debug_pause.begin_step()
+        debug_pause.note_remaining(steps[step_no - 1 - step_offset:])
         if step_reporter is not None and debug_pause.stop_before(step_no):  # step through: wait before this step
             kind, label = step_events.describe(step if isinstance(step, dict) else {})
             decision = await debug_pause.on_breakpoint(page=page, step_no=step_no, step=step,
@@ -987,7 +990,8 @@ if test_cases:
         logger.info(f"Dictionary Context Root: {dictionaryContext.get_root()}")
 
         dictionaryContext.populateDictionary()
-        debug_pause.watch_values(dictionaryContext)
+        debug_pause.watch_values(dictionaryContext, needed=lambda steps, have: needed_values(
+            steps, commonActions, reusableTestCases, have))
 
         allure.dynamic.parent_suite(f"{testSystem} - {envConfig}")
         allure.dynamic.suite(f"{testCaseId}")

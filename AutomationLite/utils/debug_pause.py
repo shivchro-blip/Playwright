@@ -69,7 +69,9 @@ _window = {"first": 1}  # the test's first step number in this run (a run from s
 _cdp = {"port": 0}  # the browser's remote debugging port, when it has one
 summary: dict = {"pauses": 0, "retries": 0, "restarts": 0, "skips": 0, "aborts": 0, "saved": 0, "jumps": 0}
 _jump = {"to": 0}  # the step number (in the test case) the last "jump" command asked to carry on from
-_dictionary = {"context": None}  # the running test's saved values (utils/context_manager.ContextManager)
+# the running test's saved values (utils/context_manager.ContextManager), what finds the names a list of steps still
+# needs (utils/needed_values.py), and the steps left at this pause
+_dictionary: dict = {"context": None, "needed": None, "steps": []}
 
 
 def enabled() -> bool:
@@ -127,9 +129,28 @@ def _take_pause_request() -> bool:
     return False
 
 
-def watch_values(context) -> None:
-    """The test's saved values, so a pause can show them and take a new one."""
-    _dictionary["context"] = context
+def watch_values(context, needed=None) -> None:
+    """The test's saved values, so a pause can show them and take a new one. needed(steps, have) names the values
+    those steps read and nothing has saved."""
+    _dictionary.update(context=context, needed=needed, steps=[])
+
+
+def missing_values() -> list:
+    """Names the steps left at this pause read that have no value yet."""
+    find = _dictionary["needed"]
+    if find is None:
+        return []
+    try:
+        names = find(_dictionary["steps"], saved_values())
+    except Exception:  # noqa: BLE001 - the list is a help: a step it cannot read must not end the pause
+        logger.debug("[debug] could not list the values the test needs", exc_info=True)
+        return []
+    return [name for name in names if not SECRET_KEY.search(name)]
+
+
+def note_remaining(steps: list) -> None:
+    """The step about to run and the ones after it: what a pause here still has to do."""
+    _dictionary["steps"] = list(steps)
 
 
 def saved_values() -> dict:
@@ -314,7 +335,7 @@ async def _wait_for_command(page, seq: int, minutes: float, clock: dict, test_id
                 continue
             if data.get("seq") == seq and do == "set":
                 _emit(phase="note", seq=seq, info=_set_value(data.get("name"), data.get("value")),
-                      values=saved_values(), deadline_in=max(clock["deadline"] - time.monotonic(), 0))
+                      values=saved_values(), needed=missing_values(), deadline_in=max(clock["deadline"] - time.monotonic(), 0))
                 continue
             if data.get("seq") == seq and do == "extend":
                 clock["deadline"] = time.monotonic() + minutes * 60
@@ -364,7 +385,8 @@ async def _pause(*, reason: str, message: str, page, step_no: int, of: int, kind
               kind=kind, label=label, screen=where["screen"] or (label if kind == "page" else ""), field=field,
               action=where["type"], action_no=where["completed"] + 1, error=message, url=url, can_skip=can_skip,
               notice=notice, timeout_minutes=minutes, deadline_in=minutes * 60, cdp_port=_cdp["port"],
-              has_picture=(folder / "paused.png").exists(), values=saved_values())
+              has_picture=(folder / "paused.png").exists(), values=saved_values(),
+              needed=missing_values())
         _write_summary()
         do = await _wait_for_command(page, seq, minutes, clock, test_id, step_abs(step_no))
         _emit(phase="resumed", seq=seq, do=do)
