@@ -1,0 +1,24 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_018_FLEETTRUCKING_INIT",
+      "system": "SLA",
+      "module": "Individual",
+      "tags": [ "all", "individual", "TC_PORTAL_018_FLEETTRUCKING_INIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE",
+          "override": "NYBESearchApplications|searchBox|Fleet Trucking Permit"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "applicantInfoQuestionsPage", "formData": { "appInfoQuestion1": null, "AppInfoQuestion3": null, "saveAndContinue": "click" } },
+        { "screen": "applicationDetailsPage", "formData": { "vehicleInformation": null, "saveAndContinue": "click" } },
+        { "screen": "corporateInformationPage", "formData": { "corpInfoQ1": null, "corpInfoQ2": null, "saveAndContinue": "click" } },
+        { "screen": "bondPage", "formData": { "bondNumber": null, "bondExpirationDate": null, "bondCompany": null, "phone": null, "email": null, "saveAndContinue": "click" } },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" },
+        { "commonAction": "saveAppIdFromDash" }
+      ]
+    }
+  ]
+}

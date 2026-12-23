@@ -1,11 +1,10 @@
 {
   "testCases": [
     {
-      "testCaseID": "TC_PORTAL_013_DRUGSTORE_SUMBIT",
+      "testCaseID": "TC_PORTAL_013_DRUGSTORE_INIT",
       "system": "SLA",
-      "env": "dev",
       "module": "Individual",
-      "tags": [ "all", "smoke", "TC_PORTAL_013_DRUGSTORE_SUMBIT" ],
+      "tags": [ "all", "individual", "TC_PORTAL_013_DRUGSTORE_INIT" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBE",
@@ -23,9 +22,8 @@
     {
       "testCaseID": "TC_PORTAL_013_DRUGSTORE_LEAP_APPROVAL",
       "system": "LEAP",
-      "env": "dev",
       "module": "Individual",
-      "tags": [ "all", "subIndividual", "TC_PORTAL_013_DRUGSTORE_LEAP_APPROVAL" ],
+      "tags": [ "all", "individual", "TC_PORTAL_013_DRUGSTORE_INIT" ],
       "steps": [
         { "commonAction": "LeapApproval" }
       ]

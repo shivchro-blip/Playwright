@@ -1,0 +1,23 @@
+{
+  "testCases": [
+    {
+      "testCaseID": "TC_PORTAL_033_PLENARYMARKETRESEARCH_INIT",
+      "system": "SLA",
+      "module": "Individual",
+      "tags": [ "all", "individual", "TC_PORTAL_033_PLENARYMARKETRESEARCH_INIT" ],
+      "steps": [
+        {
+          "commonAction": "startApplicationNYBE",
+          "override": "NYBESearchApplications|searchBox|Plenary Miscellaneous Permit for Market Research Testing"
+        },
+        { "commonAction": "appInfoToRepresentativePage" },
+        { "screen": "schedulePage", "formData": { "startTime": null, "endTime": null, "eventDate": null, "rainDate": null, "saveAndContinue": "click" } },
+        { "screen": "applicationDetailsPage", "formData": { "buildingMarketResearch": null, "licenseFactEvent": null, "PartRecruited": null, "paidParticipations": null, "maintainList": null, "samplesizeDetail": null, "numOfSamples": null, "participantsTransportation": null, "licenseNumber": null, "legalName": null, "addressLinePM1": null, "cityPM": null, "countryPM": null, "statePM": null, "countyPM": null, "validateAddressPM": null, "useSelectedAddressPM": null, "email": null, "confirmEmail": null, "phoneCountryCode": null, "phone": null, "foodProvided": null, "product": null, "licenseNumberD": null, "legalName2": null, "addressLinePMT1": null, "cityPMT": null, "countryPMT": null, "statePMT": null, "countyPMT": null, "validateAddressPMT": null, "useSelectedAddressPMT": null, "emailT": null, "confirmEmailT": null, "phoneCountryCodeT": null, "phoneT": null, "productRegistered": null, "saveAndContinue": "click" } },
+        { "screen": "addressBeingAppliedPage", "formData": { "addressLine1": null, "city": null, "country": null, "state": null, "zip": null, "county": null, "validateAddress": null, "useSelectedAddress": null, "saveAndContinue": "click" } },
+        { "commonAction": "appDocUpload" },
+        { "commonAction": "summaryToConfirmSubmission" },
+        { "commonAction": "saveAppIdFromDash" }
+      ]
+    }
+  ]
+}
