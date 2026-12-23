@@ -280,8 +280,7 @@
           "screen": "dashboardSummaryPage",
           "formData": {
             "CUSTOMFIELD_WAITFORCONTAINS": "appID|NA-|RE-|SU-|TA-",
-            "CUSTOMFIELD_CONFIRMTEXT": "appID|DICT.ApplicationID",
-            "CUSTOMFIELD_SAVEFIELD": "InitAppID|appID|Application ID:\\s*([A-Z]{2}-\\d{2}-\\d{6}-[A-Z])"
+            "CUSTOMFIELD_SAVEFIELD": "InitAppID|appID|Application ID:\\s*([A-Z]{2}-\\d{4}-\\d{2}-\\d+)"
           }
         }
       ]
