@@ -55,7 +55,7 @@
       "testCaseID": "LEAP_GATHER_LICENSE_NUMBER",
       "system": "LEAP",
       "module": "Regression",
-      "tags": [ "all", "claim", "TC_PORTAL_CLAIM_LICENSE" ],
+      "tags": [ "subRegression", "LEAP_GATHER_LICENSE_NUMBER" ],
       "steps": [
         { "commonAction": "LeapFinalSaveClaimInfo" }
       ]
@@ -64,7 +64,7 @@
       "testCaseID": "PORTAL_CLAIM_LICENSE",
       "system": "SLA",
       "module": "Regression",
-      "tags": [ "all", "claim", "TC_PORTAL_CLAIM_LICENSE" ],
+      "tags": [ "subRegression", "PORTAL_CLAIM_LICENSE" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBEBase"
