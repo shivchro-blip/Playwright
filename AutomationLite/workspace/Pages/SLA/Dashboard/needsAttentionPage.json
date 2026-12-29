@@ -1,14 +1,14 @@
 {
   "fields": {
-    "applicationsTable": {
-      "locator": "#applicationsTable"
+    "pageBody": {
+      "locator": "body"
     },
     "startCorrections": {
-      "locator": "xpath=//*[@id='applicationsTable']//p[starts-with(normalize-space(),'Application ID:') and contains(concat(normalize-space(),' '),' DICT.InitAppID ')]/ancestor::*[.//*[(self::a or self::button) and normalize-space()='Start Corrections']][1][count(.//p[starts-with(normalize-space(),'Application ID:')])=1]//*[(self::a or self::button) and normalize-space()='Start Corrections']",
+      "locator": "xpath=//*[@id='applicationsTable']//p[starts-with(normalize-space(),'Application ID:') and contains(concat(normalize-space(),' '),' DICT.InitAppID ')]/following::*[(self::a or self::button) and normalize-space()='Start Corrections'][1][preceding::p[starts-with(normalize-space(),'Application ID:')][1][contains(concat(normalize-space(),' '),' DICT.InitAppID ')]]",
       "type": "button"
     },
     "startReconsideration": {
-      "locator": "xpath=//*[@id='applicationsTable']//p[starts-with(normalize-space(),'Application ID:') and contains(concat(normalize-space(),' '),' DICT.InitAppID ')]/ancestor::*[.//*[(self::a or self::button) and normalize-space()='Reconsideration']][1][count(.//p[starts-with(normalize-space(),'Application ID:')])=1]//*[(self::a or self::button) and normalize-space()='Reconsideration']",
+      "locator": "xpath=//*[@id='applicationsTable']//p[starts-with(normalize-space(),'Application ID:') and contains(concat(normalize-space(),' '),' DICT.InitAppID ')]/following::*[(self::a or self::button) and normalize-space()='Reconsideration'][1][preceding::p[starts-with(normalize-space(),'Application ID:')][1][contains(concat(normalize-space(),' '),' DICT.InitAppID ')]]",
       "type": "button"
     },
     "applicationsList": {
