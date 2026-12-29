@@ -158,7 +158,7 @@ StatusBanner|Approved|Completed
 ```
 
 ### DICT support
-At execution time, each `contains` value can be a `DICT.*` token (resolved by the executor).
+At execution time, each `contains` value can be a `DICT.*` token (resolved by the executor). If none of the values has anything saved, the step fails at once instead of reloading; with **Pause on failure** on, enter the value in the paused panel and retry.
 
 ---
 

@@ -550,6 +550,10 @@ async def saveAction(page, dictionaryContext, action,element, locator = None):
 async def waitForContainsAction(action, dictionaryContext, element, page):
     found = False
     contains = action.get("contains")
+    # with no saved value nothing can ever match: fail here, so a paused run can ask for it
+    if all(val.startswith("DICT.") and not dictionaryContext.get(val[5:].strip()) for val in contains):
+        await addFail(f"Nothing to wait for: {', '.join(contains)} has no saved value. "
+                      "Run the step that saves it first, or enter it in the paused panel and retry.")
     for _ in range(10):
         if found:
             break
