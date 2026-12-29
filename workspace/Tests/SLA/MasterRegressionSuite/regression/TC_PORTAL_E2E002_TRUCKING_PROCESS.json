@@ -144,7 +144,7 @@
         {
           "screen": "needsAttentionPage",
           "formData": {
-            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "applicationsList|Application ID:|DICT.InitAppID|Start Corrections"
+            "startCorrections": "click"
           }
         },
         {
@@ -342,7 +342,7 @@
             "CUSTOMFIELD_WAITFORCONTAINS": "applicationsTable|DICT.InitAppID",
             "CUSTOMFIELD_WAITFORCONTAINS|": "applicationsTable|DICT.InitAppID",
             "CUSTOMFIELD_WAITFORCONTAINS||": "applicationsTable|DICT.InitAppID",
-            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "applicationsList|Application ID:|DICT.InitAppID|Reconsideration"
+            "startReconsideration": "click"
           }
         },
         {
