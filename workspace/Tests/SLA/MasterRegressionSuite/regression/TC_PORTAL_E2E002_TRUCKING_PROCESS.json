@@ -137,13 +137,17 @@
         {
           "screen": "dashboardPage",
           "formData": {
-            "CUSTOMFIELD_WAIT": "100",
+            "Home": "click",
             "needsAttention": "click"
           }
         },
         {
           "screen": "needsAttentionPage",
           "formData": {
+            "CUSTOMFIELD_WAIT": 3,
+            "CUSTOMFIELD_WAITFORCONTAINS": "pageBody|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS|": "pageBody|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS||": "pageBody|DICT.InitAppID",
             "startCorrections": "click"
           }
         },
@@ -339,9 +343,10 @@
         {
           "screen": "needsAttentionPage",
           "formData": {
-            "CUSTOMFIELD_WAITFORCONTAINS": "applicationsTable|DICT.InitAppID",
-            "CUSTOMFIELD_WAITFORCONTAINS|": "applicationsTable|DICT.InitAppID",
-            "CUSTOMFIELD_WAITFORCONTAINS||": "applicationsTable|DICT.InitAppID",
+            "CUSTOMFIELD_WAIT": 3,
+            "CUSTOMFIELD_WAITFORCONTAINS": "pageBody|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS|": "pageBody|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS||": "pageBody|DICT.InitAppID",
             "startReconsideration": "click"
           }
         },
