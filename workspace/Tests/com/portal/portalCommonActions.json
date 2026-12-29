@@ -350,7 +350,8 @@
         {
           "screen": "myLicensesPage",
           "formData": {
-            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "licensesTable|License Number:|DICT.LicenseID|View License Details",
+            "CUSTOMFIELD_WAITFORCONTAINS": "pageBody|DICT.LicenseID",
+            "viewLicenseDetails": "click",
             "CUSTOMFIELD_WAIT": 10
           }
         }
@@ -513,7 +514,8 @@
         {
           "screen": "myLicensesPage",
           "formData": {
-            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "licensesTable|License Number:|DICT.LicenseID|Surrender"
+            "CUSTOMFIELD_WAITFORCONTAINS": "pageBody|DICT.LicenseID",
+            "startSurrender": "click"
           }
         },
         { "screen": "adSurrenderPage" },
