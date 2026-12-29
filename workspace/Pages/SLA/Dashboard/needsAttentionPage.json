@@ -1,5 +1,8 @@
 {
   "fields": {
+    "applicationsTable": {
+      "locator": "#applicationsTable"
+    },
     "applicationsList": {
       "locator": "#applicationsTable .card.mb-3",
       "type": "table",
