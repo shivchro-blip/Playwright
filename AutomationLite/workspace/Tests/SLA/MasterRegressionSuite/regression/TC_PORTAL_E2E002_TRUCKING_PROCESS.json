@@ -560,7 +560,8 @@
         {
           "screen": "myLicensesPage",
           "formData": {
-            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "licensesTable|License Number:|DICT.LicenseID|Start Renewal",
+            "CUSTOMFIELD_WAITFORCONTAINS": "pageBody|DICT.LicenseID",
+            "startRenewal": "click",
             "CUSTOMFIELD_WAIT": "15"
           }
         },
@@ -619,7 +620,8 @@
         {
           "screen": "myLicensesPage",
           "formData": {
-            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "licensesTable|License Number:|DICT.LicenseID|Select Amendment",
+            "CUSTOMFIELD_WAITFORCONTAINS": "pageBody|DICT.LicenseID",
+            "selectAmendment": "click",
             "CUSTOMFIELD_WAIT": "15"
           }
         },
