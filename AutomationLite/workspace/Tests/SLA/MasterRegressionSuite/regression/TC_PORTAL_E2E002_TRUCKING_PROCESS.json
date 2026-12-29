@@ -332,15 +332,16 @@
         {
           "screen": "dashboardPage",
           "formData": {
-            "CUSTOMFIELD_WAIT": "100",
-            "needsAttention": "click",
             "Home": "click",
-            "CUSTOMFIELD_WAIT|": "10"
+            "needsAttention": "click"
           }
         },
         {
           "screen": "needsAttentionPage",
           "formData": {
+            "CUSTOMFIELD_WAITFORCONTAINS": "applicationsTable|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS|": "applicationsTable|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS||": "applicationsTable|DICT.InitAppID",
             "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "applicationsList|Application ID:|DICT.InitAppID|Reconsideration"
           }
         },
