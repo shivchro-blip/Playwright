@@ -1,5 +1,8 @@
 {
   "fields": {
+    "pageBody": {
+      "locator": "body"
+    },
     "licensesTable": {
       "locator": ".card.mb-3",
       "type": "table",

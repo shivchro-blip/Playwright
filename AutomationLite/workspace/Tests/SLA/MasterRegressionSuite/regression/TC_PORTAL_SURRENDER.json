@@ -36,13 +36,19 @@
         {
           "screen": "dashboardPage",
           "formData": {
-            "CUSTOMFIELD_WAIT": "300",
+            "Home": "click",
             "MyLicenses": "click"
           }
         },
         {
           "screen": "myLicensesPage",
           "formData": {
+            "CUSTOMFIELD_WAITFORCONTAINS": "pageBody|DICT.LicenseID",
+            "CUSTOMFIELD_WAITFORCONTAINS|": "pageBody|DICT.LicenseID",
+            "CUSTOMFIELD_WAITFORCONTAINS||": "pageBody|DICT.LicenseID",
+            "CUSTOMFIELD_WAITFORCONTAINS|||": "pageBody|DICT.LicenseID",
+            "CUSTOMFIELD_WAITFORCONTAINS||||": "pageBody|DICT.LicenseID",
+            "CUSTOMFIELD_WAITFORCONTAINS|||||": "pageBody|DICT.LicenseID",
             "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "licensesTable|License Number:|DICT.LicenseID|Surrender"
           }
         },
