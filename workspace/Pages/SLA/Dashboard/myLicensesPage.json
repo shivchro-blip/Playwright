@@ -8,6 +8,10 @@
       "type": "table",
       "index": "0"
     },
+    "startSurrender": {
+      "locator": "xpath=//p[starts-with(normalize-space(),'License Number:') and contains(.,'DICT.LicenseID')]/following::a[normalize-space()='Surrender'][1][preceding::p[starts-with(normalize-space(),'License Number:')][1][contains(.,'DICT.LicenseID')]]",
+      "type": "button"
+    },
     "claimLicense": {
       "role": "link",
       "name": "here",

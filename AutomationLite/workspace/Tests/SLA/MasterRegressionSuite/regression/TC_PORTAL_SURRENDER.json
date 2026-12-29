@@ -49,7 +49,7 @@
             "CUSTOMFIELD_WAITFORCONTAINS|||": "pageBody|DICT.LicenseID",
             "CUSTOMFIELD_WAITFORCONTAINS||||": "pageBody|DICT.LicenseID",
             "CUSTOMFIELD_WAITFORCONTAINS|||||": "pageBody|DICT.LicenseID",
-            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "licensesTable|License Number:|DICT.LicenseID|Surrender"
+            "startSurrender": "click"
           }
         },
         { "screen": "adSurrenderPage" },
