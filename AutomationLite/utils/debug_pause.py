@@ -53,7 +53,7 @@ logger = logging.getLogger(__name__)
 PREFIX = "@@AUTOPLAY@@ "  # webapp/pytest_events.PREFIX; utils never imports the web app
 POLL_SECONDS = 0.3
 DEFAULT_TIMEOUT_MINUTES = 30
-DEFAULT_FAST_FAIL_MS = 5000  # how long a debug run waits for a missing element before pausing
+DEFAULT_FAST_FAIL_MS = 30000  # as a normal run: a debug run must not fail on a page that is only slow
 COMMANDS = ("retry", "restep", "skip", "go", "abort", "jump")  # these end a pause
 SIDE_COMMANDS = ("savestate", "extend", "set")  # these do something and keep waiting
 ERROR_CHARS = 600
@@ -107,7 +107,8 @@ def reserve_cdp_port() -> int:
 
 
 def fast_ms(default_ms: int) -> int:
-    """How long to wait for an element: a debug run gives up sooner (the pause lets the person decide), the rest don't."""
+    """How long to wait for an element. A debug run waits as long as any other unless AUTOPLAY_DEBUG_FAST_FAIL_MS
+    asks it to give up sooner (the pause lets the person decide)."""
     if not enabled():
         return default_ms
     try:
