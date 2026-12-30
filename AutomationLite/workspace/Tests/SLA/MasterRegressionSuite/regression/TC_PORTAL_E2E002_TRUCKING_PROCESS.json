@@ -138,6 +138,12 @@
           "screen": "dashboardPage",
           "formData": {
             "Home": "click",
+            "CUSTOMFIELD_WAITFORCONTAINS": "pageBody|Attention",
+            "CUSTOMFIELD_WAITFORCONTAINS|": "pageBody|Attention",
+            "CUSTOMFIELD_WAITFORCONTAINS||": "pageBody|Attention",
+            "CUSTOMFIELD_WAITFORCONTAINS|||": "pageBody|Attention",
+            "CUSTOMFIELD_WAITFORCONTAINS||||": "pageBody|Attention",
+            "CUSTOMFIELD_WAITFORCONTAINS|||||": "pageBody|Attention",
             "needsAttention": "click"
           }
         },
@@ -148,6 +154,9 @@
             "CUSTOMFIELD_WAITFORCONTAINS": "pageBody|DICT.InitAppID",
             "CUSTOMFIELD_WAITFORCONTAINS|": "pageBody|DICT.InitAppID",
             "CUSTOMFIELD_WAITFORCONTAINS||": "pageBody|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS|||": "pageBody|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS||||": "pageBody|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS|||||": "pageBody|DICT.InitAppID",
             "startCorrections": "click"
           }
         },
@@ -337,6 +346,12 @@
           "screen": "dashboardPage",
           "formData": {
             "Home": "click",
+            "CUSTOMFIELD_WAITFORCONTAINS": "pageBody|Attention",
+            "CUSTOMFIELD_WAITFORCONTAINS|": "pageBody|Attention",
+            "CUSTOMFIELD_WAITFORCONTAINS||": "pageBody|Attention",
+            "CUSTOMFIELD_WAITFORCONTAINS|||": "pageBody|Attention",
+            "CUSTOMFIELD_WAITFORCONTAINS||||": "pageBody|Attention",
+            "CUSTOMFIELD_WAITFORCONTAINS|||||": "pageBody|Attention",
             "needsAttention": "click"
           }
         },
@@ -347,6 +362,9 @@
             "CUSTOMFIELD_WAITFORCONTAINS": "pageBody|DICT.InitAppID",
             "CUSTOMFIELD_WAITFORCONTAINS|": "pageBody|DICT.InitAppID",
             "CUSTOMFIELD_WAITFORCONTAINS||": "pageBody|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS|||": "pageBody|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS||||": "pageBody|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS|||||": "pageBody|DICT.InitAppID",
             "startReconsideration": "click"
           }
         },
