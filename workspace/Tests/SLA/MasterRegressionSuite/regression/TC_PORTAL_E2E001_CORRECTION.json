@@ -137,6 +137,12 @@
           "screen": "dashboardPage",
           "formData": {
             "Home": "click",
+            "CUSTOMFIELD_WAITFORCONTAINS": "pageBody|Attention",
+            "CUSTOMFIELD_WAITFORCONTAINS|": "pageBody|Attention",
+            "CUSTOMFIELD_WAITFORCONTAINS||": "pageBody|Attention",
+            "CUSTOMFIELD_WAITFORCONTAINS|||": "pageBody|Attention",
+            "CUSTOMFIELD_WAITFORCONTAINS||||": "pageBody|Attention",
+            "CUSTOMFIELD_WAITFORCONTAINS|||||": "pageBody|Attention",
             "needsAttention": "click"
           }
         },
