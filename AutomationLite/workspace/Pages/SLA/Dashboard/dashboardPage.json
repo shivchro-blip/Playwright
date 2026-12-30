@@ -32,6 +32,10 @@
     "heading": {
       "role": "main"
     },
+    "withdrawApplication": {
+      "locator": "xpath=//*[@id='applicationsTable']//p[starts-with(normalize-space(),'Application ID:') and contains(concat(normalize-space(),' '),' DICT.InitAppID ')]/following::*[(self::a or self::button) and normalize-space()='Withdraw Application'][1][preceding::p[starts-with(normalize-space(),'Application ID:')][1][contains(concat(normalize-space(),' '),' DICT.InitAppID ')]]",
+      "type": "button"
+    },
     "viewSummaryAppID": {
       "locator": "div[class='card mb-3']:has(input[value=DICT.ApplicationID]) a:text('View Summary')",
       "type": "button"

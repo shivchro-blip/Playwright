@@ -217,7 +217,7 @@ async def getElementFromListByElement(page, locator, elementToFind):
         try:
             foundElement = element.locator(elementToFind)
             await expect(foundElement).to_be_visible(timeout=500)
-            logger.error(f"FOUND ELEMENT : {foundElement}")
+            logger.info(f"FOUND ELEMENT : {foundElement}")
             return element
         except Exception as e:
             logger.info(f"Failed to find element in list that contains element : {elementToFind} \n Error: {e}")
