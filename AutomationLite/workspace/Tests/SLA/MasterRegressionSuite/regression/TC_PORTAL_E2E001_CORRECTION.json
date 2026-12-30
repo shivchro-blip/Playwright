@@ -31,7 +31,7 @@
         { "commonAction": "appInfoToRepresentativePage" },
         { "screen": "applicantInfoQuestionsPage" },
         { "screen": "corporateInformationPage" },
-        { "screen": "docUploadPage" },
+        { "commonAction": "appDocUpload" },
         { "commonAction": "summaryToConfirmSubmission" },
         { "commonAction": "saveAppIdFromDash" }
       ]
