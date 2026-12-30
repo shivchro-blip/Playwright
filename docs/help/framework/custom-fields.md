@@ -131,6 +131,11 @@ APP_ID|ApplicationIdInput
 
 ---
 
+## Missing saved values
+`CUSTOMFIELD_FILLFIELD`, `CUSTOMFIELD_SEARCHREFRESH` and `CUSTOMFIELD_WAITFORCONTAINS` fail at once when the `DICT.*` value they need was never saved, for example when one step of an end-to-end test is run on its own.
+
+---
+
 ## `CUSTOMFIELD_WAITFORCONTAINS`
 
 **Purpose:** Wait until a target field contains *any* of the provided values.

@@ -3,7 +3,7 @@
     {
       "testCaseID": "TC_PORTAL_E2E001_CORRECTION_MAIN",
       "system": "SLA",
-      "tags": [ "all", "endtoend", "TC_PORTAL_E2E001_CORRECTION_MAIN" ],
+      "tags": [ "all", "endtoend", "correction", "TC_PORTAL_E2E001_CORRECTION_MAIN" ],
       "steps": [
         {
           "testCase": "CORRECTION_PORTAL_SUBMIT_AIRCRAFT3YR"
@@ -22,7 +22,7 @@
     {
       "testCaseID": "CORRECTION_PORTAL_SUBMIT_AIRCRAFT3YR",
       "system": "SLA",
-      "tags": [ "all", "correction", "TC_PORTAL_E2E001_CORRECTION" ],
+      "tags": [ "helper" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBE",
@@ -39,7 +39,7 @@
     {
       "testCaseID": "CORRECTION_LEAP_DEFICIENT",
       "system": "LEAP",
-      "tags": [ "all", "correction", "TC_PORTAL_E2E001_CORRECTION" ],
+      "tags": [ "helper" ],
       "steps": [
         {
           "screen": "DashboardNavigation",
@@ -128,7 +128,7 @@
       "testCaseID": "CORRECTION_PORTAL_CORRECTION",
       "description": "This test case is meant to find an application that is in 'Needs Attention' queue, with 'Additional Info Req' status, and submit the required corrections.",
       "system": "SLA",
-      "tags": [ "all", "correction", "TC_PORTAL_E2E001_CORRECTION" ],
+      "tags": [ "helper" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBEBase"
@@ -191,7 +191,7 @@
     {
       "testCaseID": "CORRECTION_LEAP_APPROVAL",
       "system": "LEAP",
-      "tags": [ "all", "correction", "TC_PORTAL_E2E001_CORRECTION" ],
+      "tags": [ "helper" ],
       "steps": [
         {
           "screen": "DashboardNavigation",
