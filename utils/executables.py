@@ -461,11 +461,18 @@ async def fileChooserDocumentAction(action, page, element):
         await attach_allure_failure_details(page, action=action, name="File Chooser Document Action Failure")
         await addFail(f"File Chooser Document Document upload failed for element {element}: {e}")
 
+def _no_saved_value(name, purpose):
+    return (f"Nothing to {purpose}: DICT.{name} has no saved value. "
+            "Run the step that saves it first, or enter it in the paused panel and retry.")
+
+
 async def fillFromDictionaryAction(page, dictionaryContext, action,element,target):
+    fieldName = action.get("field")
+    variable = action.get("value")
+    fillValue = dictionaryContext.get(variable)
+    if not fillValue:
+        await addFail(_no_saved_value(variable, f"fill {fieldName}"))
     try:
-        fieldName = action.get("field")
-        variable = action.get("value")
-        fillValue = dictionaryContext.get(variable)
         await element.fill(fillValue)
         logger.info(f"Filled '{target}' from dictionary with value '{fillValue}'")
     except Exception as e:
@@ -790,6 +797,8 @@ async def searchRefresh(action, dictionaryContext, page):
         if "DICT." in searchValue:
             strippedValue = searchValue.replace("DICT.", "").strip()
             searchValue = dictionaryContext.get(strippedValue)
+            if not searchValue:
+                await addFail(_no_saved_value(strippedValue, "search for"))
         if "{value}" in confirmFieldLocator:  # a row field (the grid row holding a cell): the row searched for
             confirmFieldLocator = confirmFieldLocator.replace("{value}", str(searchValue).replace("'", "\\'"))
 

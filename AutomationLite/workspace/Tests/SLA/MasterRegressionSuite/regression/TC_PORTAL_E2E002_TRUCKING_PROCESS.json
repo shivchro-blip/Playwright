@@ -3,7 +3,7 @@
     {
       "testCaseID": "TC_PORTAL_E2E002_TRUCKING_PROCESS",
       "system": "SLA",
-      "tags": [ "all", "endtoend", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
+      "tags": [ "all", "endtoend", "correction", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
       "steps": [
         {
           "testCase": "TC_PORTAL_042_TRUCKING_INIT"
@@ -40,7 +40,7 @@
     {
       "testCaseID": "CORRECTION_LEAP_DEFICIENT_TRUCKING_INIT",
       "system": "LEAP",
-      "tags": [ "all", "correction", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
+      "tags": [ "helper" ],
       "steps": [
         {
           "screen": "DashboardNavigation",
@@ -129,7 +129,7 @@
       "testCaseID": "CORRECTION_PORTAL_CORRECTION_TRUCKING_INIT",
       "description": "This test case is meant to find an application that is in 'Needs Attention' queue, with 'Additional Info Req' status, and submit the required corrections.",
       "system": "SLA",
-      "tags": [ "all", "correction", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
+      "tags": [ "helper" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBEBase"
@@ -192,7 +192,7 @@
     {
       "testCaseID": "CORRECTION_LEAP_DISAPPROVAL_TRUCKING_INIT",
       "system": "LEAP",
-      "tags": [ "all", "correction", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
+      "tags": [ "helper" ],
       "steps": [
         {
           "screen": "DashboardNavigation",
@@ -328,7 +328,7 @@
       "testCaseID": "CORRECTION_PORTAL_RECONSIDERATION_TRUCKING_INIT",
       "description": "This test case is meant to find an application that is in 'Needs Attention' queue, with 'Additional Info Req' status, and submit the required corrections.",
       "system": "SLA",
-      "tags": [ "all", "correction", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
+      "tags": [ "helper" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBEBase"
@@ -391,7 +391,7 @@
     {
       "testCaseID": "CORRECTION_LEAP_APPROVAL_RECONSIDERATION_TRUCKING_INIT",
       "system": "LEAP",
-      "tags": [ "all", "correction", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
+      "tags": [ "helper" ],
       "steps": [
         {
           "screen": "DashboardNavigation",
@@ -545,7 +545,7 @@
     {
       "testCaseID": "CORRECTION_PORTAL_RENEWAL_WITHDRAW_TRUCKING_INIT",
       "system": "SLA",
-      "tags": [ "all", "correction", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
+      "tags": [ "helper" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBEBase"
@@ -604,7 +604,7 @@
     {
       "testCaseID": "CORRECTION_PORTAL_AMENDMENT_SURRENDER_TRUCKING_INIT",
       "system": "SLA",
-      "tags": [ "all", "correction", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
+      "tags": [ "helper" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBEBase"
@@ -661,7 +661,7 @@
     {
       "testCaseID": "CORRECTION_LEAP_APPROVAL_SURRENDER_LICENSE_TRUCKING_INIT",
       "system": "LEAP",
-      "tags": [ "all", "correction", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
+      "tags": [ "helper" ],
       "steps": [
         {
           "screen": "DashboardNavigation",
@@ -719,7 +719,7 @@
     {
       "testCaseID": "CORRECTION_PORTAL_SURRENDER_CONFIRMATION_TRUCKING_INIT",
       "system": "SLA",
-      "tags": [ "all", "correction", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
+      "tags": [ "helper" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBEBase"
