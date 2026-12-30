@@ -553,7 +553,7 @@
         {
           "screen": "dashboardPage",
           "formData": {
-            "CUSTOMFIELD_WAIT": "100",
+            "Home": "click",
             "MyLicenses": "click"
           }
         },
@@ -561,6 +561,8 @@
           "screen": "myLicensesPage",
           "formData": {
             "CUSTOMFIELD_WAITFORCONTAINS": "pageBody|DICT.LicenseID",
+            "CUSTOMFIELD_WAITFORCONTAINS|": "pageBody|DICT.LicenseID",
+            "CUSTOMFIELD_WAITFORCONTAINS||": "pageBody|DICT.LicenseID",
             "startRenewal": "click",
             "CUSTOMFIELD_WAIT": "15"
           }
@@ -586,7 +588,6 @@
           "screen": "dashboardPage",
           "formData": {
             "CUSTOMFIELD_WAIT": "100",
-            "needsAttention": "click",
             "Home": "click",
             "CUSTOMFIELD_WAIT|": "10",
             "viewSummaryButton": "click"
@@ -612,9 +613,8 @@
         {
           "screen": "dashboardPage",
           "formData": {
-            "CUSTOMFIELD_WAIT": "5",
-            "MyLicenses": "click",
-            "CUSTOMFIELD_WAIT|1": "5"
+            "Home": "click",
+            "MyLicenses": "click"
           }
         },
         {
@@ -727,10 +727,8 @@
         {
           "screen": "dashboardPage",
           "formData": {
-            "CUSTOMFIELD_WAIT": "60",
-            "MyLicenses": "click",
             "Home": "click",
-            "CUSTOMFIELD_WAIT|1": "30"
+            "MyLicenses": "click"
           }
         }
       ]
