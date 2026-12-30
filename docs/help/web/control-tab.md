@@ -94,7 +94,7 @@ A step that fails normally ends the test and closes the browser. With **Pause on
 
 **Signing in pauses too.** If the sign-in before the first step fails (for example `logged_in_check` is missing from `systemData.json`), the run waits with **Try signing in again**; `systemData.json` and the sign-in steps are read again.
 
-**Waiting fast.** A run with Pause on failure gives up on a missing element after 5 seconds instead of 30 (`AUTOPLAY_DEBUG_FAST_FAIL_MS`), so the pause comes sooner; you decide what to do from there.
+**Waiting fast.** A run with Pause on failure waits 30 seconds for a missing element, like any other run. To pause sooner, set `AUTOPLAY_DEBUG_FAST_FAIL_MS` (milliseconds); a page slower than that then pauses although a normal run would pass. When it pauses, you decide what to do from there.
 
 **Step through.** Type step numbers (`3,5`) or `all` in **Pause before steps** (Control), tick **Pause before every step** in *From step...*, or choose **Step through** in the test case's **More** menu. The test waits *before* those steps: **Run this step**, **Skip this step**, **Run to the end** (no more stops), **Jump to step** (carry on from a later step after you did the steps in between by hand), or **End the test**. Edits you save are read again before the step runs.
 
