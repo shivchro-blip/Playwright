@@ -129,7 +129,7 @@
       "testCaseID": "CORRECTION_PORTAL_CORRECTION_TRUCKING_INIT",
       "description": "This test case is meant to find an application that is in 'Needs Attention' queue, with 'Additional Info Req' status, and submit the required corrections.",
       "system": "SLA",
-      "tags": [ "all", "correction", "TC_PORTAL_E2E002_TRUCKING_PROCESS", "CORRECTION_PORTAL_CORRECTION_TRUCKING_INIT" ],
+      "tags": [ "all", "correction", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBEBase"
@@ -328,7 +328,7 @@
       "testCaseID": "CORRECTION_PORTAL_RECONSIDERATION_TRUCKING_INIT",
       "description": "This test case is meant to find an application that is in 'Needs Attention' queue, with 'Additional Info Req' status, and submit the required corrections.",
       "system": "SLA",
-      "tags": [ "all", "correction", "TC_PORTAL_E2E002_TRUCKING_PROCESS", "CORRECTION_PORTAL_RECONSIDERATION_TRUCKING_INIT" ],
+      "tags": [ "all", "correction", "TC_PORTAL_E2E002_TRUCKING_PROCESS" ],
       "steps": [
         {
           "commonAction": "startApplicationNYBEBase"
