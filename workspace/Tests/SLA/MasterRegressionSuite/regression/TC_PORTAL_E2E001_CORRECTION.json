@@ -136,14 +136,21 @@
         {
           "screen": "dashboardPage",
           "formData": {
-            "CUSTOMFIELD_WAIT": "300",
+            "Home": "click",
             "needsAttention": "click"
           }
         },
         {
           "screen": "needsAttentionPage",
           "formData": {
-            "CUSTOMFIELD_CLICKINELEMENTFROMLIST": "applicationsList|Application ID:|DICT.InitAppID|Start Corrections"
+            "CUSTOMFIELD_WAIT": 3,
+            "CUSTOMFIELD_WAITFORCONTAINS": "pageBody|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS|": "pageBody|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS||": "pageBody|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS|||": "pageBody|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS||||": "pageBody|DICT.InitAppID",
+            "CUSTOMFIELD_WAITFORCONTAINS|||||": "pageBody|DICT.InitAppID",
+            "startCorrections": "click"
           }
         },
         {
