@@ -4,6 +4,10 @@
       "locator": "h2[id='page_title']",
       "type": "text"
     },
+    "permitBannerTitle": {
+      "locator": "xpath=(//h2[@id='page_title'] | //h1[normalize-space()=\"DICT.licenseType\"])[1]",
+      "type": "text"
+    },
     "applyOnline": {
       "locator": "span[id='REPORT_APPLY_ONLINE'] a:has-text('Apply Online')",
       "type": "button"

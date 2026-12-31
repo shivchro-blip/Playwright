@@ -18,7 +18,7 @@
         {
           "screen": "NYBEPermitPage",
           "formData": {
-            "CUSTOMFIELD_CONFIRMTEXT": "permitTitle|DICT.licenseType",
+            "CUSTOMFIELD_CONFIRMTEXT": "permitBannerTitle|DICT.licenseType",
             "applyOnlineHeader": "click"
           }
         },
