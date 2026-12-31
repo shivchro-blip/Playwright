@@ -610,7 +610,7 @@
 
         { "commonAction": "appInfoToRepresentativePage" },
         { "screen": "vehiclesPage" },
-        { "screen": "schedulePage" },
+        { "screen": "schedulePage", "formData": { "eventDate": null, "saveAndContinue": "click" } },
         { "commonAction": "appDocUpload" },
         {
           "commonAction": "summaryToConfirmSubmission"
