@@ -5,10 +5,25 @@
       "system": "SLA",
       "tags": [ "all", "individual", "TC_PORTAL_043_TRUCKINGONETIME_INIT" ],
       "steps": [
+        { "screen": "NYBEDashboard", "formData": { "searchApplications": "click" } },
         {
-          "commonAction": "startApplicationNYBEOverview",
-          "override": "NYBESearchApplications|searchBox|One Time Trucking Permit"
+          "screen": "NYBESearchApplications",
+          "formData": {
+            "searchBox": "One Time Trucking Permit",
+            "searchButton": "click",
+            "CUSTOMFIELD_SAVEREQUIRED": "licenseType|truckingOneTimeTitle|^\\s*(\\S.*\\S)\\s*$",
+            "overview": "click"
+          }
         },
+        {
+          "screen": "NYBEPermitPage",
+          "formData": {
+            "CUSTOMFIELD_CONFIRMTEXT": "permitTitle|DICT.licenseType",
+            "applyOnlineHeader": "click"
+          }
+        },
+        { "screen": "SLALandingPage", "formData": { "loginToMylicenseNyGov": "click" } },
+        { "screen": "selectABusinessPage", "formData": { "bizNotListedRadio": "click", "StartAppButton": "click" } },
         { "commonAction": "appInfoToRepresentativePage" },
         { "screen": "vehiclesPage" },
         { "screen": "schedulePage" },

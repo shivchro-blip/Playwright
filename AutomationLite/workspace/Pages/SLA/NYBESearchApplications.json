@@ -8,6 +8,10 @@
       "locator": "button[class='rn_SubmitButton']",
       "type": "button"
     },
+    "truckingOneTimeTitle": {
+      "locator": "xpath=(//h3[@class='index-lead-title']/a[normalize-space()='Trucking One Time Permit' or normalize-space()='One Time Trucking Permit'])[1]",
+      "type": "text"
+    },
     "howToApply": {
       "locator": "xpath=//h3[@class='index-lead-title']/a[normalize-space()=\"DICT.licenseType\"]/following::a[@class='card-link'][normalize-space()='HOW TO APPLY'][1]",
       "type": "button",
